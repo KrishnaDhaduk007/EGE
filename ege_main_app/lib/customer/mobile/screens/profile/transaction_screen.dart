@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-/// add new N.
+/// add new N
 class TransactionScreen extends StatelessWidget {
   TransactionScreen({super.key});
 
