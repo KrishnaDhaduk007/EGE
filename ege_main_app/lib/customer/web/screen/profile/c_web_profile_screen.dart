@@ -1,9 +1,306 @@
+// import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+// import 'package:ege_main_app/customer/controller/search/search_controller.dart';
+// import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
+// import 'package:ege_main_app/customer/web/widgets/c_profile_menu_Item_widget.dart';
+// import 'package:ege_main_app/customer/web/widgets/c_web_profile_edit_widget.dart';
+// import 'package:ege_main_app/customer/web/widgets/c_web_profile_quick_action_item.dart';
+// import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+// import 'package:ege_main_app/customer/widgets/common_text.dart';
+// import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
+// import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
+// import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+// import 'package:ege_main_app/utils/colors.dart';
+// import 'package:ege_main_app/utils/constant.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:get/get.dart';
+//
+// class CWebProfileScreen extends StatefulWidget {
+//   const CWebProfileScreen({super.key});
+//
+//   @override
+//   State<CWebProfileScreen> createState() => _CWebProfileScreenState();
+// }
+//
+// class _CWebProfileScreenState extends State<CWebProfileScreen> {
+//   final ProfileController profileController = Get.put(ProfileController());
+//   final ProductSearchController searchController = Get.put(ProductSearchController());
+//   bool isEditMode = false;
+//
+//   String userName = 'Jackson Carter';
+//   String userEmail = 'jackson.carter@email.com';
+//   String userPhone = '+1 234 567 8900';
+//   String userAddress = '123 Main Street, City, State 12345';
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return LayoutBuilder(
+//       builder: (context, constraints) {
+//         final isTabletOrMobile = constraints.maxWidth < 900;
+//         return Scaffold(
+//           backgroundColor: AppColors.backGroundColor,
+//           body: SingleChildScrollView(
+//             padding: AppDimensions.paddingAllMedium,
+//             child: Center(
+//               child: ConstrainedBox(
+//                 constraints: BoxConstraints(maxWidth: 1200.w),
+//                 child: Column(
+//                   crossAxisAlignment: CrossAxisAlignment.start,
+//                   children: [
+//                     CommonWebAppbar(
+//                       controller: searchController.searchValueController,
+//                       focusNode: searchController.searchFocusNode,
+//                       onChanged: searchController.onTextChanged,
+//                       searchItems: searchController.performSearch(searchController.searchText.value),
+//                       onSearchItemSelected: (item) {
+//                         searchController.onSearchSubmitted(item.title);
+//                       },
+//                       bagTap: () {},
+//                       notificationTap: () {},
+//                       padding: EdgeInsets.zero,
+//
+//                     ),
+//                     Row(
+//                       children: [
+//                         CommonText(
+//                           text: 'Profile',
+//                           fontSize: AppDimensions.fontXLarge,
+//                           fontWeight: FontWeight.bold,
+//                         ),
+//                         Spacer(),
+//                         if (!isEditMode)
+//                           CommonButton(
+//                             text: 'Edit Profile',
+//                             backgroundColor: AppColors.buttonColor,
+//                             textColor: AppColors.backGroundColor,
+//                             onPressed: () {
+//                               setState(() {
+//                                 isEditMode = true;
+//                               });
+//                             },
+//                           ),
+//                       ],
+//                     ),
+//                     Spacing.height(45),
+//                     isTabletOrMobile
+//                         ? Column(
+//                             crossAxisAlignment: CrossAxisAlignment.start,
+//                             children: [
+//                               _buildLeftSection(),
+//                               Spacing.height(24),
+//                               _buildRightSection(),
+//                             ],
+//                           )
+//                         : Row(
+//                             crossAxisAlignment: CrossAxisAlignment.start,
+//                             children: [
+//                               Expanded(flex: 2, child: _buildLeftSection()),
+//                               Spacing.width(50),
+//                               Expanded(flex: 3, child: _buildRightSection()),
+//                             ],
+//                           ),
+//                     Spacing.height(80),
+//                     CommonWebFooter(
+//                       padding: EdgeInsets.zero,
+//                     )
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ),
+//         );
+//       },
+//     );
+//   }
+//
+//   Widget _buildLeftSection() {
+//     return Container(
+//       decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(16.r),
+//       ),
+//       child: Column(
+//         crossAxisAlignment: CrossAxisAlignment.start,
+//         children: [
+//           Container(
+//             width: double.infinity,
+//             decoration: BoxDecoration(
+//               color: AppColors.buttonColor,
+//               borderRadius: BorderRadius.only(
+//                 topLeft: Radius.circular(16.r),
+//                 topRight: Radius.circular(16.r),
+//               ),
+//             ),
+//             child: Column(
+//               children: [
+//                 Spacing.height(20),
+//                 Container(
+//                   height: 80.h,
+//                   width: 80.w,
+//                   decoration: BoxDecoration(
+//                     color: AppColors.backGroundColor,
+//                     shape: BoxShape.circle,
+//                     image: DecorationImage(
+//                       image: NetworkImage(
+//                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s",
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 Spacing.height(16),
+//                 CommonText(
+//                   text: userName,
+//                   color: AppColors.backGroundColor,
+//                   fontSize: AppDimensions.fontLarge,
+//                   fontWeight: FontWeight.w700,
+//                 ),
+//                 Spacing.height(8),
+//                 CommonButton(
+//                   text: 'Subscribe Member',
+//                   fontSize: AppDimensions.fontSmall,
+//                   backgroundColor: AppColors.darkOrange,
+//                   textColor: AppColors.backGroundColor,
+//                   height: 60.h,
+//                   icon: getSvgImage("diamond.svg",
+//                       color: AppColors.backGroundColor,
+//                       height: 25.h,
+//                       width: 25.w),
+//                   onPressed: () {},
+//                 ),
+//                 Spacing.height(32),
+//               ],
+//             ),
+//           ),
+//           Spacing.height(22),
+//           Container(
+//             padding: EdgeInsets.symmetric(
+//                 horizontal: AppDimensions.paddingLarge,
+//                 vertical: AppDimensions.paddingMedium - 4),
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(16.r),
+//               border: Border.all(
+//                 color: AppColors.borderColor,
+//                 width: 1,
+//               ),
+//             ),
+//             child: Column(
+//               crossAxisAlignment: CrossAxisAlignment.start,
+//               children: [
+//                 CommonText(
+//                   text: 'Quick View',
+//                   color: AppColors.buttonColor,
+//                   fontSize: AppDimensions.fontXMedium + 2,
+//                   fontWeight: AppFontWeights.bold,
+//                 ),
+//                 Spacing.height(16),
+//                 Row(
+//                   mainAxisAlignment: MainAxisAlignment.spaceAround,
+//                   children: List.generate(
+//                     profileController.quickActions.length,
+//                     (index) => ProfileQuickActionItem(
+//                       image: profileController.quickActions[index]['icon']!,
+//                       label: profileController.quickActions[index]['label']!,
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//           Spacing.height(22),
+//           Container(
+//             padding: EdgeInsets.only(
+//               left: AppDimensions.paddingLarge,
+//               right: AppDimensions.paddingLarge,
+//               top: AppDimensions.paddingMedium - 4,
+//             ),
+//             decoration: BoxDecoration(
+//               borderRadius: BorderRadius.circular(16.r),
+//               border: Border.all(
+//                 color: AppColors.borderColor,
+//                 width: 1,
+//               ),
+//             ),
+//             child: Column(
+//               children: [
+//                 ...List.generate(
+//                   profileController.profileMenuItems.length,
+//                   (index) => ProfileMenuItem(
+//                     image: profileController.profileMenuItems[index]['icon'],
+//                     title: profileController.profileMenuItems[index]['title'],
+//                     onTap: profileController.profileMenuItems[index]['onTap'],
+//                     isLast:
+//                         index == profileController.profileMenuItems.length - 1,
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+//
+//   Widget _buildRightSection() {
+//     return isEditMode
+//         ? ProfileEditWidget(
+//             initialName: userName,
+//             initialEmail: userEmail,
+//             initialPhone: userPhone,
+//             initialAddress: userAddress,
+//             onSave: (updatedData) {
+//               setState(() {
+//                 userName = updatedData['name']!;
+//                 userEmail = updatedData['email']!;
+//                 userPhone = updatedData['phone']!;
+//                 userAddress = updatedData['address']!;
+//                 isEditMode = false;
+//               });
+//             },
+//             onCancel: () {
+//               setState(() {
+//                 isEditMode = false;
+//               });
+//             },
+//             isShowAddress: false,
+//           )
+//         : ProfileDetailsWidget(
+//             invoiceNumber: '#220615V5UTVXJ',
+//             totalPayment: '\$79.97',
+//             purchaseTime: '20 July 2026',
+//             purchasedItems: [
+//               {
+//                 'name': 'Celery',
+//                 'quantity': 'Quantity: 4 kg',
+//                 'price': '\$72.40',
+//                 'hasLowCarbonIcon': true,
+//               },
+//               {
+//                 'name': 'Broad Beans',
+//                 'quantity': 'Quantity: 1 kg',
+//                 'price': '\$4.36',
+//                 'hasLowCarbonIcon': false,
+//               },
+//             ],
+//             paymentMethod: 'random@upi',
+//             orderSummary: {
+//               'Subtotal': '\$84.97',
+//               'Discount': '-\$10.00',
+//               'Subscription Benefit': '\$0.00',
+//               'Delivery Fee': 'Free',
+//               'Carbon Impact': '-\$5.00',
+//             },
+//             orderTotal: '\$79.97',
+//           );
+//   }
+// }
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
+import 'package:ege_main_app/customer/web/screen/address/c_web_address_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_menu_Item_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_profile_edit_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_profile_quick_action_item.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
@@ -41,72 +338,78 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
         return Scaffold(
           backgroundColor: AppColors.backGroundColor,
           body: SingleChildScrollView(
-            padding: AppDimensions.paddingAllMedium,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 1200.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonWebAppbar(
-                      controller: searchController.searchValueController,
-                      focusNode: searchController.searchFocusNode,
-                      onChanged: searchController.onTextChanged,
-                      searchItems: searchController.performSearch(searchController.searchText.value),
-                      onSearchItemSelected: (item) {
-                        searchController.onSearchSubmitted(item.title);
-                      },
-                      bagTap: () {},
-                      notificationTap: () {},
-                      padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                CommonHeaderWidget(),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CommonText(
+                        text: 'Profile',
+                        fontSize: AppDimensions.fontXLarge,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      isTabletOrMobile
+                          ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _buildLeftSection(),
+                          Spacing.height(24),
+                          _buildRightSection(),
+                        ],
+                      )
+                          : Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 2, child: _buildLeftSection()),
+                          Spacing.width(50),
+                          Expanded(flex: 3, child: Column(
+                            children: [
+                              Spacing.height(34),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  CommonText(
+                                    text: "Select Language",
+                                    color: AppColors.buttonColor,
+                                    fontSize: AppDimensions.fontXLarge32,
+                                    fontWeight: AppFontWeights.bold,
+                                  ),
+                                  CommonButton(
+                                    text: 'Edit',
+                                    backgroundColor: Colors.transparent,
+                                    textColor: AppColors.darkOrange,
+                                    borderColor: AppColors.darkOrange,
+                                    icon: getSvgImage("edit.svg",color: AppColors.darkOrange),
+                                    onPressed: () {
+                                      // Add new address logic here
+                                    },
+                                  ),
+                                ],
+                              ),
+                              Spacing.height(30),
+                              LanguageSelectionWidget(
+                                onLanguageSelected: (p0) {
 
-                    ),
-                    Row(
-                      children: [
-                        CommonText(
-                          text: 'Profile',
-                          fontSize: AppDimensions.fontXLarge,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        Spacer(),
-                        if (!isEditMode)
-                          CommonButton(
-                            text: 'Edit Profile',
-                            backgroundColor: AppColors.buttonColor,
-                            textColor: AppColors.backGroundColor,
-                            onPressed: () {
-                              setState(() {
-                                isEditMode = true;
-                              });
-                            },
-                          ),
-                      ],
-                    ),
-                    Spacing.height(45),
-                    isTabletOrMobile
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildLeftSection(),
-                              Spacing.height(24),
-                              _buildRightSection(),
+                                },
+                              ),
+                              Spacing.height(30),
+                              CWebAddressScreen(),
                             ],
-                          )
-                        : Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(flex: 2, child: _buildLeftSection()),
-                              Spacing.width(50),
-                              Expanded(flex: 3, child: _buildRightSection()),
-                            ],
-                          ),
-                    Spacing.height(80),
-                    CommonWebFooter(
-                      padding: EdgeInsets.zero,
-                    )
-                  ],
+                          )),
+                          // Expanded(flex: 3, child: _buildRightSection()),
+                        ],
+                      ),
+                      Spacing.height(80),
+                      CommonWebFooter(
+                        padding: EdgeInsets.zero,
+                      )
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         );
@@ -197,7 +500,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: List.generate(
                     profileController.quickActions.length,
-                    (index) => ProfileQuickActionItem(
+                        (index) => ProfileQuickActionItem(
                       image: profileController.quickActions[index]['icon']!,
                       label: profileController.quickActions[index]['label']!,
                     ),
@@ -224,12 +527,125 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
               children: [
                 ...List.generate(
                   profileController.profileMenuItems.length,
-                  (index) => ProfileMenuItem(
+                      (index) => ProfileMenuItem(
                     image: profileController.profileMenuItems[index]['icon'],
                     title: profileController.profileMenuItems[index]['title'],
                     onTap: profileController.profileMenuItems[index]['onTap'],
                     isLast:
-                        index == profileController.profileMenuItems.length - 1,
+                    index == profileController.profileMenuItems.length - 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Spacing.height(15),
+          Container(
+            padding: EdgeInsets.only(
+              left: AppDimensions.paddingLarge,
+              right: AppDimensions.paddingLarge,
+              top: AppDimensions.paddingMedium - 4,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: AppColors.borderColor,
+                width: 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(
+                  text: "General",
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.blueLightGray,
+                ),
+                Spacing.height(12),
+
+                ...List.generate(
+                  profileController.generalMenuItems.length,
+                      (index) => ProfileMenuItem(
+                    image: profileController.generalMenuItems[index]['icon'],
+                    title: profileController.generalMenuItems[index]['title'],
+                    onTap: profileController.generalMenuItems[index]['onTap'],
+                    isLast:
+                    index == profileController.generalMenuItems.length - 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Spacing.height(15),
+          Container(
+            padding: EdgeInsets.only(
+              left: AppDimensions.paddingLarge,
+              right: AppDimensions.paddingLarge,
+              top: AppDimensions.paddingMedium - 4,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: AppColors.borderColor,
+                width: 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(
+                  text: "Setting",
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.blueLightGray,
+                ),
+                Spacing.height(12),
+
+                ...List.generate(
+                  profileController.settingMenuItems.length,
+                      (index) => ProfileMenuItem(
+                    image: profileController.settingMenuItems[index]['icon'],
+                    title: profileController.settingMenuItems[index]['title'],
+                    onTap: profileController.settingMenuItems[index]['onTap'],
+                    isLast:
+                    index == profileController.settingMenuItems.length - 1,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Spacing.height(15),
+          Container(
+            padding: EdgeInsets.only(
+              left: AppDimensions.paddingLarge,
+              right: AppDimensions.paddingLarge,
+              top: AppDimensions.paddingMedium - 4,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: AppColors.borderColor,
+                width: 1,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(
+                  text: "Others",
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.blueLightGray,
+                ),
+                Spacing.height(12),
+                ...List.generate(
+                  profileController.othersMenuItems.length,
+                      (index) => ProfileMenuItem(
+                    image: profileController.othersMenuItems[index]['icon'],
+                    title: profileController.othersMenuItems[index]['title'],
+                    onTap: profileController.othersMenuItems[index]['onTap'],
+                    isLast:
+                    index == profileController.othersMenuItems.length - 1,
                   ),
                 ),
               ],
@@ -243,53 +659,158 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
   Widget _buildRightSection() {
     return isEditMode
         ? ProfileEditWidget(
-            initialName: userName,
-            initialEmail: userEmail,
-            initialPhone: userPhone,
-            initialAddress: userAddress,
-            onSave: (updatedData) {
-              setState(() {
-                userName = updatedData['name']!;
-                userEmail = updatedData['email']!;
-                userPhone = updatedData['phone']!;
-                userAddress = updatedData['address']!;
-                isEditMode = false;
-              });
-            },
-            onCancel: () {
-              setState(() {
-                isEditMode = false;
-              });
-            },
-            isShowAddress: false,
-          )
+      initialName: userName,
+      initialEmail: userEmail,
+      initialPhone: userPhone,
+      initialAddress: userAddress,
+      onSave: (updatedData) {
+        setState(() {
+          userName = updatedData['name']!;
+          userEmail = updatedData['email']!;
+          userPhone = updatedData['phone']!;
+          userAddress = updatedData['address']!;
+          isEditMode = false;
+        });
+      },
+      onCancel: () {
+        setState(() {
+          isEditMode = false;
+        });
+      },
+      isShowAddress: false,
+    )
         : ProfileDetailsWidget(
-            invoiceNumber: '#220615V5UTVXJ',
-            totalPayment: '\$79.97',
-            purchaseTime: '20 July 2026',
-            purchasedItems: [
-              {
-                'name': 'Celery',
-                'quantity': 'Quantity: 4 kg',
-                'price': '\$72.40',
-                'hasLowCarbonIcon': true,
-              },
-              {
-                'name': 'Broad Beans',
-                'quantity': 'Quantity: 1 kg',
-                'price': '\$4.36',
-                'hasLowCarbonIcon': false,
-              },
-            ],
-            paymentMethod: 'random@upi',
-            orderSummary: {
-              'Subtotal': '\$84.97',
-              'Discount': '-\$10.00',
-              'Subscription Benefit': '\$0.00',
-              'Delivery Fee': 'Free',
-              'Carbon Impact': '-\$5.00',
+      invoiceNumber: '#220615V5UTVXJ',
+      totalPayment: '\$79.97',
+      purchaseTime: '20 July 2026',
+      purchasedItems: [
+        {
+          'name': 'Celery',
+          'quantity': 'Quantity: 4 kg',
+          'price': '\$72.40',
+          'hasLowCarbonIcon': true,
+        },
+        {
+          'name': 'Broad Beans',
+          'quantity': 'Quantity: 1 kg',
+          'price': '\$4.36',
+          'hasLowCarbonIcon': false,
+        },
+      ],
+      paymentMethod: 'random@upi',
+      orderSummary: {
+        'Subtotal': '\$84.97',
+        'Discount': '-\$10.00',
+        'Subscription Benefit': '\$0.00',
+        'Delivery Fee': 'Free',
+        'Carbon Impact': '-\$5.00',
+      },
+      orderTotal: '\$79.97',
+    );
+  }
+}
+
+class LanguageSelectionWidget extends StatefulWidget {
+  final Function(String) onLanguageSelected;
+
+  const LanguageSelectionWidget({
+    super.key,
+    required this.onLanguageSelected,
+  });
+
+  @override
+  State<LanguageSelectionWidget> createState() => _LanguageSelectionWidgetState();
+}
+
+class _LanguageSelectionWidgetState extends State<LanguageSelectionWidget> {
+  String selectedLanguage = "English (US)";
+
+  final List<Map<String, String>> languages = [
+    {"name": "English (US)", "flag": "🇺🇸"},
+    {"name": "English (ENG)", "flag": "🇬🇧"},
+    {"name": "Indonesian", "flag": "🇮🇩"},
+    {"name": "Russia", "flag": "🇷🇺"},
+    {"name": "French", "flag": "🇫🇷"},
+    {"name": "Chinese", "flag": "🇨🇳"},
+    {"name": "Germany", "flag": "🇩🇪"},
+    {"name": "Netherland", "flag": "🇳🇱"},
+    {"name": "Japanese", "flag": "🇯🇵"},
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: Colors.blueAccent.shade100),
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "Select Language",
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 20),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3, // ek row me 3
+              childAspectRatio: 3,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+            ),
+            itemCount: languages.length,
+            itemBuilder: (context, index) {
+              final lang = languages[index];
+              final isSelected = selectedLanguage == lang["name"];
+              return GestureDetector(
+                onTap: () {
+                  setState(() {
+                    selectedLanguage = lang["name"]!;
+                  });
+                  widget.onLanguageSelected(selectedLanguage);
+                },
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: isSelected ? Colors.orange : Colors.grey.shade300,
+                      width: 1.5,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.white,
+                  ),
+                  child: Row(
+                    children: [
+                      Text(lang["flag"]!, style: const TextStyle(fontSize: 20)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          lang["name"]!,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      if (isSelected)
+                        const Icon(Icons.check_circle, color: Colors.orange),
+                    ],
+                  ),
+                ),
+              );
             },
-            orderTotal: '\$79.97',
-          );
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -4,7 +4,7 @@
 // import 'package:ege_main_app/utils/colors.dart';
 // import 'package:ege_main_app/utils/constant.dart';
 // import 'package:ege_main_app/utils/images.dart';
-// import 'package:ege_main_app/widgets/common_bottom_nav.dart';
+// import 'package:ege_main_app/widgets/c_common_bottom_nav.dart';
 // import 'package:ege_main_app/widgets/common_button_widget.dart';
 // import 'package:ege_main_app/widgets/common_text.dart';
 // import 'package:ege_main_app/widgets/constant_widget.dart';

@@ -17,7 +17,7 @@ class CWebHomeController extends GetxController {
     selectRecommendationsIndex.value = index;
   }
 
-  final selectedIndex = 0.obs;
+
   void toggleFavorite(String name) {
     if (favorites.contains(name)) {
       favorites.remove(name);
@@ -33,10 +33,6 @@ class CWebHomeController extends GetxController {
     'FAQs',
     'Contact',
   ];
-  final List<int> pageList = [
-    1,2,3,4,5,6,
-  ];
-
 
   @override
   void onInit() {
@@ -154,6 +150,36 @@ class CWebHomeController extends GetxController {
       },
       {
         "name": "Ginger",
+        "image":
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqvxjZ6Rj_roo_uVg7Tim-FXNfjU2aUObA9Q&s",
+        "weight": "1kg",
+        "price": "₹40",
+        "mrp": "₹199",
+        "offer": "10%\nOFF",
+        "discount": "10% OFF"
+      },
+      {
+        "name": "Tomato",
+        "image":
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqvxjZ6Rj_roo_uVg7Tim-FXNfjU2aUObA9Q&s",
+        "weight": "1kg",
+        "price": "₹40",
+        "mrp": "₹199",
+        "offer": "10%\nOFF",
+        "discount": "10% OFF"
+      },
+      {
+        "name": "Carrots",
+        "image":
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqvxjZ6Rj_roo_uVg7Tim-FXNfjU2aUObA9Q&s",
+        "weight": "1kg",
+        "price": "₹40",
+        "mrp": "₹199",
+        "offer": "10%\nOFF",
+        "discount": "10% OFF"
+      },
+      {
+        "name": "Celery",
         "image":
             "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqvxjZ6Rj_roo_uVg7Tim-FXNfjU2aUObA9Q&s",
         "weight": "1kg",

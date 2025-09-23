@@ -12,9 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
-import '../../../widgets/common_web_footer.dart';
-
 final MyOrderController myOrderController = Get.put(MyOrderController());
 
 class MyOrderScreen extends StatefulWidget {
@@ -29,85 +26,59 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
+      appBar: CommonAppBar(
+        showGradient: true,
+        // leading: getSvgImage("app_bar_logo.svg"),
+        leading: InkWell(
+          splashColor: Colors.transparent,
+          onTap: () {
+            Get.back();
+          },
+          child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
+        ),
+        actions: [
+          IconButton(
+            icon: getSvgImage('notification.svg', color: AppColors.buttonColor),
+            onPressed: () {
+              print('Filter/Settings pressed');
+            },
+          ),
+        ],
+        title: "My Order",
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CommonHeaderWidget(isTopBanner: true,),
-
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      CommonText(
-                        text: "My Order",
-                        fontSize: AppDimensions.fontMedium,
-                        color: AppColors.buttonColor,
-                        fontWeight: AppFontWeights.bold,
-                      ),
-                      Spacing.height(20),
-                      SizedBox(width:  Get.width/2.8),
-                      ...myOrderController.filters.asMap().entries.map((entry) {
-                        int index = entry.key;
-                        var filter = entry.value;
-                        return Obx(() => FilterButton(
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+              child: Row(
+                children: myOrderController.filters.asMap().entries.map((entry) {
+                  int index = entry.key;
+                  var filter = entry.value;
+                  return Padding(
+                    padding: EdgeInsets.only(right: 8.0.w),
+                    child: Obx(() => FilterButton(
                           label: filter['label'],
                           icon: filter['icon'],
                           isHighlighted: myOrderController.selectedFilterIndex.value == index,
                           onTap: () {
                             myOrderController.selectedFilterIndex.value = index;
+                            print("index==>${myOrderController.selectedFilterIndex.value}");
                           },
-                        ));
-                      }).toList(),
-                    ],
-                  ),
-                  Spacing.height(20),
-
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final w = constraints.maxWidth;
-
-                      int crossAxisCount;
-                      if (w >= 1400) {
-                        crossAxisCount = 4;
-                      } else if (w >= 1200) {
-                        crossAxisCount = 4;
-                      } else if (w >= 900) {
-                        crossAxisCount = 3;
-                      } else if (w >= 600) {
-                        crossAxisCount = 2;
-                      } else {
-                        crossAxisCount = 1;
-                      }
-
-                      // card is wider than tall; tweak ratio to your OrderCard height
-                      final childAspectRatio = 1.4; // 2.4–3.0 typically looks nice
-
-
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: myOrderController.orders.length,
-                        padding: EdgeInsets.zero,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: crossAxisCount,       // <-- use the computed value
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
-                          childAspectRatio: childAspectRatio,
-                        ),
-                        itemBuilder: (_, i) => OrderCard(order: myOrderController.orders[i]),
-                      );
-                    },
-                  ),
-                  Spacing.height(40),
-                  Padding(
-                    padding: EdgeInsets.only( left:  Get.width * 0.05,right: Get.width * 0.05,bottom: Get.width * 0.01),
-                    child: CommonWebFooter(padding: EdgeInsets.zero),
-                  ),
-                ],
+                        )),
+                  );
+                }).toList(),
               ),
+            ),
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(20),
+              itemCount: myOrderController.orders.length,
+              itemBuilder: (context, index) {
+                return OrderCard(order: myOrderController.orders[index]);
+              },
             ),
           ],
         ),
@@ -124,7 +95,7 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // margin: EdgeInsets.only(bottom: 16.h),
+      margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
           // color: Colors.white,
@@ -137,20 +108,16 @@ class OrderCard extends StatelessWidget {
             children: [
               Icon(
                 Icons.store,
-                size: 15.sp,
+                size: 20.sp,
                 color: Colors.grey,
               ),
               Spacing.width(12),
-              Expanded(
-                child: CommonText(
-                  text: order.storeName,
-                  fontSize: AppDimensions.fontNenoSmall,
-                  fontWeight: AppFontWeights.bold,
-                  overflow: TextOverflow.ellipsis,
-
-                ),
+              CommonText(
+                text: order.storeName,
+                fontSize: AppDimensions.fontSmall,
+                fontWeight: AppFontWeights.bold,
               ),
-              // const Spacer(),
+              const Spacer(),
               Obx(
                 () {
                   return Container(
@@ -213,19 +180,19 @@ class OrderCard extends StatelessWidget {
                   children: [
                     CommonText(
                       text: order.productName,
-                      fontSize: AppDimensions.fontNenoSmall,
+                      fontSize: AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.bold,
                     ),
                     Spacing.height(4),
                     CommonText(
                       text: 'Quantity: ${order.quantity}',
-                      fontSize: AppDimensions.fontNenoSmall,
+                      fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.medium,
                     ),
                     Spacing.height(5),
                     CommonText(
                       text: '\$${order.price.toStringAsFixed(2)}',
-                      fontSize: AppDimensions.fontNenoSmall,
+                      fontSize: AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.bold,
                     ),
                   ],
@@ -266,6 +233,7 @@ class OrderCard extends StatelessWidget {
             },
           ),
           Spacing.height(15),
+
           // Order Total and Pay Button
           Obx(
             () {
@@ -277,30 +245,30 @@ class OrderCard extends StatelessWidget {
                           children: [
                             CommonText(
                               text: 'Canceled date',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
                             const SizedBox(height: 4),
                             CommonText(
                               text: 'July 23, 2025',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.bold,
                             ),
                           ],
                         ),
-                        // Spacer(),
+                        Spacer(),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             CommonText(
                               text: 'Order Total',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
                             const SizedBox(height: 4),
                             CommonText(
                               text: '\$${order.price.toStringAsFixed(2)}',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.bold,
                             ),
                           ],
@@ -315,13 +283,13 @@ class OrderCard extends StatelessWidget {
                           children: [
                             CommonText(
                               text: 'Order Total',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
                             const SizedBox(height: 4),
                             CommonText(
                               text: '\$${order.price.toStringAsFixed(2)}',
-                              fontSize: AppDimensions.fontNenoSmall,
+                              fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.bold,
                             ),
                           ],
@@ -329,14 +297,14 @@ class OrderCard extends StatelessWidget {
                         Obx(
                           () {
                             return CommonButton(
-                              width: 100,
-                              height: 40,backgroundColor: AppColors.darkGreen,
+                              width: 120,
+                              height: 50,
                               text: myOrderController.selectedFilterIndex.value == 2
                                   ? order.status
                                   : myOrderController.selectedFilterIndex.value == 1
                                       ? "Track Order"
                                       : "Pay Now",
-                              fontSize: 10,
+                              fontSize: 13,
                               onPressed: () {
                                 Get.to(OrderDetailOrderScreen());
                               },

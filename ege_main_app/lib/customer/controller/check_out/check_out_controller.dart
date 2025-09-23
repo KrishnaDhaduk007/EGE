@@ -33,7 +33,9 @@ class CheckOutController extends GetxController {
     {
       'title': 'Jackson C.',
       'subtitle': '1234 Oakwood Drive,Springfield, IL 62701 - United States',
+      // 'icon': "home-address.svg",
       'icon': Icons.home,
+      'image': "home-address.svg",
     },
   ];
 
@@ -41,7 +43,8 @@ class CheckOutController extends GetxController {
     {
       'title': 'UPI',
       'subtitle': 'random123@upi',
-      'icon': "upi.svg",
+      'icon': "wallet_new.svg",
+      // 'icon': "upi.svg",
       'iconColor': Colors.orange,
       'bgColor': Colors.orangeAccent.shade100,
     },
@@ -96,25 +99,26 @@ class CheckOutController extends GetxController {
   // Promo data list
   final List<Map<String, dynamic>> promoList = [
     {
-      'icon': Icons.account_balance_wallet,
+      'icon': "money.svg",
+      // 'icon': Icons.account_balance_wallet,
       'title': 'Cashback',
       'discount': 'Up to 50%',
       'validity': 'Valid until July 14, 2022',
     },
     {
-      'icon': Icons.local_shipping,
+      'icon': "money.svg",
       'title': 'Free Shipping',
       'discount': 'Up to \$12',
       'validity': 'End in 12 hours',
     },
     {
-      'icon': Icons.discount,
+      'icon': "money.svg",
       'title': 'Discount',
       'discount': 'Up to 20%',
       'validity': 'Valid until July 15, 2022',
     },
     {
-      'icon': Icons.account_balance_wallet,
+      'icon': "money.svg",
       'title': 'Cashback',
       'discount': 'Up to 50%',
       'validity': 'Valid until July 15, 2022',

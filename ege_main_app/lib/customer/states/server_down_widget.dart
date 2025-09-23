@@ -43,7 +43,7 @@ class ServerDownWidget extends StatelessWidget {
                 fontSize: AppDimensions.fontMedium,
                 backgroundColor: AppColors.buttonColor,
                 textColor: AppColors.backGroundColor,
-                height: 48.h,
+                // height: 48.h,
                 width: double.infinity,
                 onPressed: () {},
               ),

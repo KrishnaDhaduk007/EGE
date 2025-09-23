@@ -669,6 +669,41 @@ class CustomPopupMenuSimple extends StatelessWidget {
       itemBuilder: (context) {
         List<PopupMenuEntry<String>> items = [];
 
+        // for (int i = 0; i < options.length; i++) {
+        //   items.add(
+        //     PopupMenuItem<String>(
+        //       value: options[i],
+        //       child: Row(
+        //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        //         children: [
+        //           Padding(
+        //             padding: EdgeInsets.only(right: 18.0),
+        //             child: CommonText(
+        //               text: options[i],
+        //               fontSize: AppDimensions.fontXMedium,
+        //               fontWeight: AppFontWeights.medium,
+        //               color: AppColors.buttonColor,
+        //             ),
+        //           ),
+        //           Icon(
+        //             selectedValue == options[i]
+        //                 ? Icons.radio_button_checked
+        //                 : Icons.radio_button_off,
+        //             size: 20.sp,
+        //             color: selectedValue == options[i]
+        //                 ? AppColors.buttonColor
+        //                 : Colors.grey,
+        //           ),
+        //         ],
+        //       ),
+        //     ),
+        //   );
+        //
+        //   if (i < options.length - 1) {
+        //     items.add(PopupMenuDivider(
+        //         height: 2, color: AppColors.borderColor));
+        //   }
+        // }
         for (int i = 0; i < options.length; i++) {
           items.add(
             PopupMenuItem<String>(

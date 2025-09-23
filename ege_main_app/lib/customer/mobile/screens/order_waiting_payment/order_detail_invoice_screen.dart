@@ -23,6 +23,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
     return Scaffold(
       backgroundColor: AppColors.lightXXGray,
       appBar: CommonAppBar(
+        showGradient: true,
         // leading: getSvgImage("app_bar_logo.svg"),
         backgroundColor: AppColors.lightXXGray,
         leading: InkWell(
@@ -241,7 +242,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Divider(color: AppColors.lightXGray),
                       Spacing.height(5),
                       OrderSummaryRow(
-                        label: 'Total',
+                        label: 'Order Total',
                         value: '\$79.97',
                         valueColor: AppColors.buttonColor,
                         labelColor: AppColors.buttonColor,

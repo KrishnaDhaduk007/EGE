@@ -42,7 +42,7 @@ class OnboardingScreen extends StatelessWidget {
                             CommonText(
                               text: data.title,
                               textAlign: TextAlign.center,
-                              fontSize: 27,
+                              fontSize: 22.sp,
                               fontWeight: FontWeight.w700,
                               color: AppColors.buttonColor,
                             ),

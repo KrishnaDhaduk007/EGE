@@ -199,7 +199,7 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
         );
       },
       child: Container(
-        height: 56.h,
+        // height: 56.h,
         padding: AppDimensions.paddingAllMedium,
         decoration: BoxDecoration(
             color: AppColors.backGroundColor,

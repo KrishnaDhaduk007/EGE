@@ -45,15 +45,15 @@ class CWebAddressCard extends StatelessWidget {
               CommonText(
                 text: addressData.type,
                 color: AppColors.buttonColor,
-                fontSize: AppDimensions.fontMedium,
+                fontSize: AppDimensions.fontSmall,
                 fontWeight: FontWeight.w700,
               ),
               const Spacer(),
               if (isSelected)
-                Icon(Icons.check_rounded, color: AppColors.darkOrange, size: 24),
+                Icon(Icons.check_rounded, color: AppColors.darkOrange, size: 20),
             ],
           ),
-          Spacing.height(16),
+          Spacing.height(14),
           Row(
             children: [
               Expanded(
@@ -63,21 +63,21 @@ class CWebAddressCard extends StatelessWidget {
                     CommonText(
                       text: addressData.address,
                       color: AppColors.buttonColor,
-                      fontSize: AppDimensions.fontSmall,
+                      fontSize: AppDimensions.fontSmall - 2,
                       fontWeight: FontWeight.w500,
                     ),
                     Spacing.height(4),
                     CommonText(
                       text: addressData.city,
                       color: AppColors.buttonColor,
-                      fontSize: AppDimensions.fontSmall,
+                      fontSize: AppDimensions.fontSmall - 2,
                       fontWeight: FontWeight.w500,
                     ),
                     Spacing.height(8),
                     CommonText(
                       text: addressData.phone,
                       color: AppColors.buttonColor,
-                      fontSize: AppDimensions.fontSmall,
+                      fontSize: AppDimensions.fontSmall -2,
                       fontWeight: FontWeight.w500,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -95,7 +95,7 @@ class CWebAddressCard extends StatelessWidget {
                 child: MapPreviewCard(
                   latitude: 19.0760,
                   longitude: 72.8777,
-                  height: 180,
+                  height: 170,
                   borderRadius: 16,
                 ),
               ),

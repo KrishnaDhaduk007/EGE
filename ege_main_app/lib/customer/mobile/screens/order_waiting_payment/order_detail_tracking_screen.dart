@@ -23,6 +23,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
     return Scaffold(
       backgroundColor: AppColors.lightXXGray,
       appBar: CommonAppBar(
+        showGradient: true,
         // leading: getSvgImage("app_bar_logo.svg"),
         backgroundColor: AppColors.lightXXGray,
         leading: InkWell(
