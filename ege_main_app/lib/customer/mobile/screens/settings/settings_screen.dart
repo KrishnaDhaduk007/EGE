@@ -15,8 +15,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key});
+class CSettingsScreen extends StatelessWidget {
+  const CSettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
                 "location.svg",
                 'Address List',
                 onTap: () {
-                  Get.to(AddressScreen());
+                  Get.to(CAddressScreen());
                 },
               ),
               ..._buildSettingItem("payment_card.svg", 'Manage Payment', onTap: () {}, isLast: true),

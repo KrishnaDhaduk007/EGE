@@ -242,7 +242,7 @@ class WishListProductListCard extends StatelessWidget {
                           children: [
                             CommonText(
                               text: item['name']!,
-                              fontSize: AppDimensions.fontMedium,
+                              fontSize: AppDimensions.fontLarge,
                               fontWeight: AppFontWeights.bold,
                               color: AppColors.buttonColor,
                             ),
@@ -258,14 +258,14 @@ class WishListProductListCard extends StatelessWidget {
                         Spacing.height(4),
                         CommonText(
                           text: item['quantity'] ?? '',
-                          fontSize: AppDimensions.fontSmall,
+                          fontSize: AppDimensions.fontMedium,
                           color: AppColors.buttonColor,
                           fontWeight: AppFontWeights.bold,
                         ),
                         Spacing.height(16),
                         CommonText(
                           text: item['price'] ?? '',
-                          fontSize: AppDimensions.fontMedium - 2,
+                          fontSize: AppDimensions.fontLarge - 2,
                           fontWeight: AppFontWeights.bold,
                           color: AppColors.buttonColor,
                         ),

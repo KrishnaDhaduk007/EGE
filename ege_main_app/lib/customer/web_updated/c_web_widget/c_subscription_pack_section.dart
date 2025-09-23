@@ -10,15 +10,129 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
-import '../../widgets/constant_widget.dart';
-
+// class SubscriptionPackSection extends StatelessWidget {
+//   final SubscriptionController subscriptionController;
+//
+//   const SubscriptionPackSection({
+//     super.key,
+//     required this.subscriptionController,
+//   });
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         CommonText(
+//           text: "Subscription pack",
+//           fontSize: AppDimensions.fontXLarge,
+//           fontWeight: AppFontWeights.semiBold,
+//           color: AppColors.buttonColor,
+//         ),
+//         Spacing.height(32),
+//
+//         // Plans Row
+//         Obx(() {
+//           final plans = subscriptionController.subscriptionPlans;
+//           return Row(
+//             children: List.generate(plans.length, (index) {
+//               final plan = plans[index];
+//               final isSelected =
+//               subscriptionController.selectedPlans.contains(plan['id']);
+//               return Expanded(
+//                 child: Padding(
+//                   padding: EdgeInsets.symmetric(horizontal: 6.w),
+//                   child: _buildSubscriptionCard(
+//                     context,
+//                     price: plan['price'],
+//                     letter: plan['letter'],
+//                     bgColor: plan['color'],
+//                     title: plan['title'],
+//                     textColor: plan['textColor'],
+//                     purchased: plan['purchased'],
+//                     isFavorite: isSelected,
+//                   ),
+//                 ),
+//               );
+//             }),
+//           );
+//         }),
+//       ],
+//     );
+//   }
+//
+//   Widget _buildSubscriptionCard(
+//       BuildContext context, {
+//         String? letter,
+//         Color? bgColor,
+//         String? title,
+//         String? price,
+//         String? purchased,
+//         Color? textColor,
+//         required bool isFavorite,
+//       }) {
+//     final screenHeight = MediaQuery.of(context).size.height;
+//     final screenWidth = MediaQuery.of(context).size.width;
+//     final isMobile = screenWidth < 600;
+//
+//     double containerHeight =
+//     isMobile ? screenHeight * 0.28 : screenHeight * 0.26;
+//
+//     return Column(
+//       crossAxisAlignment: CrossAxisAlignment.start,
+//       children: [
+//         Container(
+//           height: containerHeight,
+//           padding: AppDimensions.paddingAllXMedium,
+//           decoration: BoxDecoration(
+//             color: bgColor,
+//             borderRadius: BorderRadius.circular(20.r),
+//           ),
+//           child: Center(
+//             child: CommonText(
+//               text: "$letter",
+//               fontSize: 80.sp,
+//               fontWeight: AppFontWeights.bold,
+//               color: textColor ?? AppColors.blueLightGray,
+//             ),
+//           ),
+//         ),
+//         Spacing.height(12),
+//         CommonText(
+//           text: "$title",
+//           fontSize: AppDimensions.fontMedium,
+//           fontWeight: AppFontWeights.bold,
+//           color: AppColors.buttonColor,
+//         ),
+//         Spacing.height(4),
+//         Row(
+//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//           children: [
+//             CommonText(
+//               text: "$price",
+//               fontSize: AppDimensions.fontMedium,
+//               fontWeight: AppFontWeights.bold,
+//               color: AppColors.buttonColor,
+//             ),
+//             CommonText(
+//               text: "$purchased",
+//               fontSize: AppDimensions.fontMedium,
+//               fontWeight: AppFontWeights.medium,
+//               color: AppColors.blueLightGray,
+//             ),
+//           ],
+//         ),
+//       ],
+//     );
+//   }
+// }
 class SubscriptionPackSection extends StatelessWidget {
+  final String? title;
   final SubscriptionController subscriptionController;
-  final String?  title;
 
   const SubscriptionPackSection({
     super.key,
-    required this.subscriptionController,  this.title,
+    required this.subscriptionController,this.title
   });
 
   @override
@@ -35,7 +149,7 @@ class SubscriptionPackSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text: title?? "Subscription pack",
+              text: title ?? "Subscription pack",
               fontSize: isMobile ? AppDimensions.fontMedium : AppDimensions.fontXLarge,
               fontWeight: AppFontWeights.extraBold,
               color: AppColors.buttonColor,
@@ -54,47 +168,47 @@ class SubscriptionPackSection extends StatelessWidget {
         Spacing.height(isMobile ? 16.h : 32.h),
         // Obx(() {
 
-        isMobile ?
-        SizedBox(
-          height: MediaQuery.of(context).size.height * 0.28,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: plans.length,
-            itemBuilder: (context, index) {
-              final plan = plans[index];
-              final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
+          isMobile ?
+           SizedBox(
+              height: MediaQuery.of(context).size.height * 0.28,
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: plans.length,
+                itemBuilder: (context, index) {
+                  final plan = plans[index];
+                  final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
 
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w), // reduce horizontal spacing
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.45, // reduce card width from 0.6 → 0.45
-                  child: _buildSubscriptionCard(
-                    plan: plan,
-                    isSelected: isSelected,
-                    isMobile: true,
-                  ),
-                ),
-              );
-            },
-          ),
-        ) :
-
-        Row(
-          children: List.generate(plans.length, (index) {
-            final plan = plans[index];
-            final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
-            return Expanded(
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w),
-                child: _buildSubscriptionCard(
-                  plan: plan,
-                  isSelected: isSelected,
-                  isMobile: false,
-                ),
+                  return Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6.w), // reduce horizontal spacing
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.45, // reduce card width from 0.6 → 0.45
+                      child: _buildSubscriptionCard(
+                        plan: plan,
+                        isSelected: isSelected,
+                        isMobile: true,
+                      ),
+                    ),
+                  );
+                },
               ),
-            );
-          }),
-        ),
+            ) :
+
+             Row(
+              children: List.generate(plans.length, (index) {
+                final plan = plans[index];
+                final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
+                return Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 6.w),
+                    child: _buildSubscriptionCard(
+                      plan: plan,
+                      isSelected: isSelected,
+                      isMobile: false,
+                    ),
+                  ),
+                );
+              }),
+            ),
 
         // }),
       ],
@@ -155,66 +269,6 @@ class SubscriptionPackSection extends StatelessWidget {
             ),
           ],
         ),
-        Spacing.height(20.h),
-        Row(
-          children: [
-            GestureDetector(
-              onTap: () {
-
-              },
-              child: Container(
-                width: 24.w,
-                height: 24.h,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.lightGray),
-                  borderRadius: BorderRadius.circular(6.r),
-                ),
-                child: Icon(Icons.remove,
-                    size: 16.sp, color: AppColors.blueLightGray),
-              ),
-            ),
-            Spacing.width(5),
-            CommonText(
-              text: '1 Week',
-              fontSize: AppDimensions.fontSmall,
-              fontWeight: AppFontWeights.bold,
-            ),
-            Spacing.width(5),
-            GestureDetector(
-              onTap: () {
-              },
-              child: Container(
-                width: 24.w,
-                height: 24.h,
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.lightGray),
-                  borderRadius: BorderRadius.circular(6.r),
-                ),
-                child: Icon(Icons.add,
-                    size: 16.sp, color: AppColors.blueLightGray),
-              ),
-            ),
-            Spacing.width(5),
-            getSvgImage('calendar-edit.svg', color: AppColors.buttonColor,height: 18.h),
-
-          ],
-        ),
-        Spacing.height(20.h),
-
-        Container(
-          // height: 30,
-          width: Get.width,
-          decoration: BoxDecoration(color: AppColors.buttonColor,borderRadius: BorderRadius.circular(25)),
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Center(
-              child: CommonText(
-                text: 'Pause Plans',color: AppColors.backGroundColor,
-                fontSize: AppDimensions.marginSmall,
-                fontWeight: AppFontWeights.semiBold,
-              ),
-            ),
-          ),)
       ],
     );
   }

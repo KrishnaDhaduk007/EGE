@@ -20,7 +20,7 @@ class PaymentSuccessWidget extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-                getSvgImage("payment_ success.svg", height: 180.h, width: 180.w),
+              getSvgImage("payment_ success.svg", height: 180.h, width: 180.w),
               Spacing.height(25),
               CommonText(
                 text: "Payment Success!",
@@ -38,25 +38,22 @@ class PaymentSuccessWidget extends StatelessWidget {
                 fontWeight: FontWeight.w400,
               ),
               Spacing.height(32),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CommonButton(
-                    text: "Explore More",
-                    fontSize: AppDimensions.fontMedium,
-                    backgroundColor: AppColors.buttonColor,
-                    textColor: AppColors.backGroundColor,
-                    onPressed: () {},
-                  ),
-                  Spacing.width(15),
-                  CommonButton(
-                    text: 'Track Order',
-                    backgroundColor: Colors.transparent,
-                    textColor: AppColors.buttonColor,
-                    borderColor: AppColors.buttonColor,
-                    onPressed: () {},
-                  ),
-                ],
+              CommonButton(
+                width: double.infinity,
+                text: "Explore More",
+                fontSize: AppDimensions.fontMedium,
+                backgroundColor: AppColors.pinkMagenta,
+                textColor: AppColors.backGroundColor,
+                onPressed: () {},
+              ),
+              Spacing.height(15),
+              CommonButton(
+                width: double.infinity,
+                text: 'Track Order',
+                backgroundColor: Colors.transparent,
+                textColor: AppColors.pinkMagenta,
+                borderColor: AppColors.pinkMagenta,
+                onPressed: () {},
               ),
             ],
           ),

@@ -3,6 +3,10 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 class WishListController extends GetxController {
+
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
+
   RxInt selectedSortIndex = 0.obs;
 
   final List<String> sortOptions = [
@@ -122,6 +126,4 @@ class WishListController extends GetxController {
       image: "promotion.svg",
     ),
   ];
-
-
 }

@@ -43,7 +43,7 @@ class NoConnectionWidget extends StatelessWidget {
                 fontSize: AppDimensions.fontMedium,
                 backgroundColor: AppColors.buttonColor,
                 textColor: AppColors.backGroundColor,
-                height: 48.h,
+                // height: 48.h,
                 width: 200.w,
                 onPressed: () {},
               ),

@@ -119,7 +119,7 @@ class MobileProfileScreen extends StatelessWidget {
                               image: "setting.svg",
                               title: 'Settings',
                               onTap: () {
-                                Get.to(SettingsScreen());
+                                Get.to(CSettingsScreen());
                               },
                             ),
                             _buildMenuItem(
@@ -133,7 +133,7 @@ class MobileProfileScreen extends StatelessWidget {
                               fontSize: AppDimensions.fontSmall - 2,
                               backgroundColor: AppColors.darkOrange,
                               textColor: AppColors.backGroundColor,
-                              height: 24.h,
+                              // height: 24.h,
                               width: 130.w,
                               icon: getSvgImage(
                                 "diamond.svg",
@@ -141,11 +141,13 @@ class MobileProfileScreen extends StatelessWidget {
                                 height: 15.h,
                                 width: 14.w,
                               ),
-                              padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: AppDimensions.paddingSmall - 4),
+                              padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: AppDimensions.paddingSmall - 8),
                               onPressed: () {
                                 Get.to(MobileEditProfileScreen());
                               },
                             ),
+                            Spacing.height(32),
+
                           ],
                         ),
                       ),

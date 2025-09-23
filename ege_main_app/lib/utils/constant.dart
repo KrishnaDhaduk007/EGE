@@ -78,8 +78,7 @@ class AppDimensions {
   static const double marginXLarge = 32.0;
 
   // Font Sizes
-  static double fontNenoSmall = 10.0.sp;
-  static double   fontSmall = 12.0.sp;
+  static double fontSmall = 12.0.sp;
   static double fontMedium = 14.0.sp;
   static double fontXMedium = 16.0.sp;
   static double fontLarge = 20.0.sp;
@@ -87,6 +86,7 @@ class AppDimensions {
   static double fontXLarge26 = 26.0.sp;
   static double fontXLarge32 = 32.0.sp;
   static double fontXLarge36 = 36.0.sp;
+  static double fontNenoSmall = 10.0.sp;
 
   // Icon Sizes
   static double iconSmall = 16.0.r;

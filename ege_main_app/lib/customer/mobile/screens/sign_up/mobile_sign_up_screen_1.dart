@@ -237,6 +237,7 @@
 // }
 import 'package:ege_main_app/customer/controller/sign_up/sign_up_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
+import 'package:ege_main_app/customer/mobile/screens/verification_code/verification_code_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -365,9 +366,15 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           isLoading: dSignUpController.issSgnUpLogin.value,
                           onPressed: () {
                             /// Added 01/09
-                            if (_formKey.currentState!.validate()) {
-                              dSignUpController.signUp(context);
-                            }
+                            /// for testing
+                            // if (_formKey.currentState!.validate()) {
+                            //   dSignUpController.signUp(context);
+                            // }
+                            Get.to(() => VerificationCodeScreen1(
+                              email: "isEmail@gmail.com" ,
+                              mobile: "9987654323",
+                              // email: emailController.text.trim(),
+                            ));
                           }),
                       Spacing.height(30),
                       Row(
@@ -448,7 +455,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           ),
                         ],
                       ),
-                      Spacing.height(100),
+                      Spacing.height(80),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -471,6 +478,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           ),
                         ],
                       ),
+                      Spacing.height(30),
                     ],
                   ),
                 ),

@@ -168,6 +168,8 @@ class DSignUpController extends GetxController {
             isVerifying.value = false;
             Constant().showCommonSnackBar(message: "$data");
             Get.to(AvailabilityToggleScreen());
+
+            // CMainScreen
           },
           onErrorCallback: (message, statusCode) {
             isVerifying.value = false;

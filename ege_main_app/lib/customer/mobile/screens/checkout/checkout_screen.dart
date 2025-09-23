@@ -85,10 +85,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       () {
                         return GestureDetector(
                           onTap: () {
-                            setState(() {
-                              checkOutController.selectedPaymentMethod.value =
-                                  method['title'];
-                            });
+                            // setState(() {
+                              checkOutController.selectedPaymentMethod.value = method['title'];
+                            // });
                           },
                           child: Container(
                             margin: EdgeInsets.only(bottom: 15.h),
@@ -104,17 +103,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               children: [
                                 Spacing.width(16),
                                 Container(
-                                  width: 48.h,
-                                  height: 48.w,
+                                  // width: 48.h,
+                                  // height: 48.w,
                                   decoration: BoxDecoration(
                                     color: AppColors.lightXXGray,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: getSvgImage(
-                                    method['icon'],
-                                    color: AppColors.buttonColor,
-                                    height: 30.h,
-                                    width: 30.w,
+                                  child: Padding(
+                                    padding:EdgeInsets.all(10.0.r),
+                                    child: getSvgImage(
+                                      method['image'],
+                                      // height: 30.h,
+                                      // width: 30.w,
+                                    ),
                                   ),
                                 ),
                                 Spacing.width(12),
@@ -139,13 +140,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                                 Radio<String>(
                                   value: method['title'],
-                                  groupValue: checkOutController
-                                      .selectedPaymentMethod.value,
+                                  groupValue: checkOutController.selectedPaymentMethod.value,
                                   onChanged: (value) {
-                                    setState(() {
+                                    // setState(() {
                                       checkOutController
                                           .selectedPaymentMethod.value = value!;
-                                    });
+                                    // });
                                   },
                                   activeColor: AppColors.buttonColor,
                                 ),
@@ -202,21 +202,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 // Icon Circle
                                 Spacing.width(16),
                                 Container(
-                                  width: 48.h,
-                                  height: 48.w,
+                                  // width: 48.h,
+                                  // height: 48.w,
                                   decoration: BoxDecoration(
                                     color: AppColors.lightXXGray,
                                     shape: BoxShape.circle,
                                   ),
-                                  child: Icon(
-                                    method['icon'],
-                                    color: method['iconColor'],
-                                    size: 20.sp,
+                                  child: Padding(
+                                    padding:EdgeInsets.all(14.0.r),
+                                    child: getSvgImage(method['image']),
                                   ),
                                 ),
                                 Spacing.width(12),
-
-                                // Title & Subtitle
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -236,8 +233,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     ],
                                   ),
                                 ),
-
-                                // Radio Button
                                 Radio<String>(
                                   value: method['title'],
                                   groupValue: checkOutController

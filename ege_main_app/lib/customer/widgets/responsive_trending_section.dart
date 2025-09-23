@@ -68,7 +68,7 @@ class TrendingNowSection extends StatelessWidget {
 
   Widget _buildHeader(double screenWidth) {
     bool isMobile = screenWidth <= 768;
-
+    
     if (isMobile) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,13 +87,13 @@ class TrendingNowSection extends StatelessWidget {
               ),
               SizedBox(width: 16.0),
               ArrowButton(
-                icon: Icons.arrow_back_ios_new,
+                icon: Icons.arrow_back_ios_new, 
                 color: AppColors.darkGray,
                 size: _getArrowSize(screenWidth),
               ),
               SizedBox(width: 8.0),
               ArrowButton(
-                icon: Icons.arrow_forward_ios,
+                icon: Icons.arrow_forward_ios, 
                 color: AppColors.buttonColor,
                 size: _getArrowSize(screenWidth),
               ),
@@ -117,13 +117,13 @@ class TrendingNowSection extends StatelessWidget {
         ),
         SizedBox(width: 20.0),
         ArrowButton(
-          icon: Icons.arrow_back_ios_new,
+          icon: Icons.arrow_back_ios_new, 
           color: AppColors.darkGray,
           size: _getArrowSize(screenWidth),
         ),
         SizedBox(width: 10.0),
         ArrowButton(
-          icon: Icons.arrow_forward_ios,
+          icon: Icons.arrow_forward_ios, 
           color: AppColors.buttonColor,
           size: _getArrowSize(screenWidth),
         ),
@@ -161,7 +161,7 @@ class TrendingNowSection extends StatelessWidget {
             return ShopNowCard(screenWidth: screenWidth);
           }
           return ProductCard(
-            product: products[index],
+            product: products[index], 
             screenWidth: screenWidth,
           );
         },
@@ -180,10 +180,10 @@ class ArrowButton extends StatelessWidget {
   final IconData icon;
   final Color color;
   final double size;
-
+  
   const ArrowButton({
-    super.key,
-    required this.icon,
+    super.key, 
+    required this.icon, 
     required this.color,
     this.size = 22.0,
   });
@@ -207,9 +207,9 @@ class ArrowButton extends StatelessWidget {
 class ProductCard extends StatelessWidget {
   final Map<String, String> product;
   final double screenWidth;
-
+  
   const ProductCard({
-    super.key,
+    super.key, 
     required this.product,
     required this.screenWidth,
   });
@@ -342,7 +342,7 @@ class ProductCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 4.0),
-              getSvgImage("carbon.svg",
+              getSvgImage("carbon.svg", 
                 color: AppColors.darkGreen,
                 height: _getIconSize() - 2,
                 width: _getIconSize() - 2,
@@ -474,9 +474,9 @@ class ProductCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           getSvgImage(
-            "carbon.svg",
-            color: AppColors.backGroundColor,
-            height: _getBadgeIconSize(),
+            "carbon.svg", 
+            color: AppColors.backGroundColor, 
+            height: _getBadgeIconSize(), 
             width: _getBadgeIconSize(),
           ),
           SizedBox(width: 2.0),
@@ -546,7 +546,7 @@ class ProductCard extends StatelessWidget {
 
 class ShopNowCard extends StatelessWidget {
   final double screenWidth;
-
+  
   const ShopNowCard({super.key, required this.screenWidth});
 
   @override
@@ -561,8 +561,8 @@ class ShopNowCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
-            Icons.shopping_bag_outlined,
-            size: _getIconSize(),
+            Icons.shopping_bag_outlined, 
+            size: _getIconSize(), 
             color: Colors.pinkAccent,
           ),
           SizedBox(height: _getSpacing()),
@@ -572,7 +572,7 @@ class ShopNowCard extends StatelessWidget {
               "More than you expect…",
               textAlign: TextAlign.center,
               style: TextStyle(
-                fontSize: _getDescriptionFontSize(),
+                fontSize: _getDescriptionFontSize(), 
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -588,9 +588,9 @@ class ShopNowCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.0),
             ),
             child: Text(
-              "Shop Now →",
+              "Shop Now →", 
               style: TextStyle(
-                color: AppColors.backGroundColor,
+                color: AppColors.backGroundColor, 
                 fontSize: _getButtonFontSize(),
               ),
             ),

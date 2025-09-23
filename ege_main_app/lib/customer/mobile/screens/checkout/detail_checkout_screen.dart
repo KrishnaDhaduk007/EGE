@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -26,6 +27,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
+        showGradient: true,
         // leading: getSvgImage("app_bar_logo.svg"),
         leading: InkWell(
           splashColor: Colors.transparent,
@@ -250,7 +252,8 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                   valueColor: AppColors.buttonColor,
                   labelColor: AppColors.buttonColor,
                 ),
-                Spacing.height(100),
+                Spacing.height(30),
+                TrendingNowSection(titleText: "You might also like"),
               ],
             ),
           ),
@@ -262,7 +265,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
             child: Container(
               // height: 50,
               padding: AppDimensions.paddingAllLarge,
-              color: AppColors.backGroundColor,
+              color: AppColors.transparent,
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,

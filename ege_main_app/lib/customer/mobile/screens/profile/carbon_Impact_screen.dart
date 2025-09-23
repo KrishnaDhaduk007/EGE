@@ -182,76 +182,78 @@ class CarbonImpactScreen extends StatelessWidget {
               Expanded(
                 child: Container(
                   color: AppColors.backGroundColor,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Spacing.height(80),
-                        CommonText(
-                          text: "Benefit",
-                          color: AppColors.buttonColor,
-                          fontSize: AppDimensions.fontXMedium,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        Spacing.height(16),
-                        ListView.builder(
-                          itemCount: controller.items.length,
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            final item = controller.items[index];
-                            return Column(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.all(15.r),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.backGroundColor,
-                                    borderRadius: BorderRadius.circular(12.r),
-                                    border: Border.all(
-                                      color: AppColors.lightXGray,
-                                      width: 1.5.w,
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Spacing.height(80),
+                          CommonText(
+                            text: "Benefit",
+                            color: AppColors.buttonColor,
+                            fontSize: AppDimensions.fontXMedium,
+                            fontWeight: FontWeight.w700,
+                          ),
+                          Spacing.height(16),
+                          ListView.builder(
+                            itemCount: controller.items.length,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              final item = controller.items[index];
+                              return Column(
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.all(15.r),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.backGroundColor,
+                                      borderRadius: BorderRadius.circular(12.r),
+                                      border: Border.all(
+                                        color: AppColors.lightXGray,
+                                        width: 1.5.w,
+                                      ),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          padding: EdgeInsets.all(12.r),
+                                          decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
+                                          child: getSvgImage(item['icon']),
+                                        ),
+                                        Spacing.width(10),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              CommonText(
+                                                text: "${item['title']}",
+                                                color: AppColors.buttonColor,
+                                                fontSize: AppDimensions.fontMedium,
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                              if ((item['subtitle'] as String).isNotEmpty) ...[
+                                                Spacing.height(4),
+                                                CommonText(
+                                                  text: item['subtitle'],
+                                                  color: AppColors.buttonColor,
+                                                  fontSize: AppDimensions.fontSmall - 2,
+                                                  fontWeight: FontWeight.w500,
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                        Icon(Icons.arrow_forward_ios, color: AppColors.blueLightGray, size: 16.r),
+                                      ],
                                     ),
                                   ),
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        padding: EdgeInsets.all(12.r),
-                                        decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
-                                        child: getSvgImage(item['icon']),
-                                      ),
-                                      Spacing.width(10),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            CommonText(
-                                              text: "${item['title']}",
-                                              color: AppColors.buttonColor,
-                                              fontSize: AppDimensions.fontMedium,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                            if ((item['subtitle'] as String).isNotEmpty) ...[
-                                              Spacing.height(4),
-                                              CommonText(
-                                                text: item['subtitle'],
-                                                color: AppColors.buttonColor,
-                                                fontSize: AppDimensions.fontSmall - 2,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ],
-                                          ],
-                                        ),
-                                      ),
-                                      Icon(Icons.arrow_forward_ios, color: AppColors.blueLightGray, size: 16.r),
-                                    ],
-                                  ),
-                                ),
-                                if (index != controller.items.length - 1) Spacing.height(16),
-                              ],
-                            );
-                          },
-                        )
-                      ],
+                                  if (index != controller.items.length - 1) Spacing.height(16),
+                                ],
+                              );
+                            },
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),

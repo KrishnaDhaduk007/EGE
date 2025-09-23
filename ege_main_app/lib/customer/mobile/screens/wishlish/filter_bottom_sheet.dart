@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -13,7 +14,6 @@ class FilterBottomSheet extends StatefulWidget {
 }
 
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
-  // Filter options data using List of Maps for ListView
   final List<Map<String, dynamic>> _filterOptions = [
     {
       'icon': Icons.account_balance_wallet_outlined,
@@ -21,6 +21,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       'subtitle': 'Get change to pay for shopping.',
       'isSelected': true,
       'key': 'cashback',
+      "image": "receipt_tax.svg",
     },
     {
       'icon': Icons.local_shipping_outlined,
@@ -28,6 +29,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       'subtitle': 'Enjoy special marked shop shipping discounts.',
       'isSelected': true,
       'key': 'freeShipping',
+      "image": "delivered.svg",
+
     },
     {
       'icon': Icons.discount_outlined,
@@ -35,28 +38,30 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
       'subtitle': 'Anything can be cheaper with a discount.',
       'isSelected': true,
       'key': 'discounts',
+      "image": "ticket-discount.svg",
+
     },
     {
       'icon': Icons.price_change_outlined,
       'title': 'Wholesale Price',
       'subtitle': 'Buy a lot cheaper, various shipping available.',
       'isSelected': false,
-      'key': 'wholesalePrice',
+      "image": "promotion.svg",
     },
-    {
-      'icon': Icons.flash_on_outlined,
-      'title': 'Flash Sale',
-      'subtitle': 'Limited time offers with great deals.',
-      'isSelected': false,
-      'key': 'flashSale',
-    },
-    {
-      'icon': Icons.star_outline,
-      'title': 'Top Rated',
-      'subtitle': 'Highly rated products by customers.',
-      'isSelected': false,
-      'key': 'topRated',
-    },
+    // {
+    //   'icon': Icons.flash_on_outlined,
+    //   'title': 'Flash Sale',
+    //   'subtitle': 'Limited time offers with great deals.',
+    //   'isSelected': false,
+    //   'key': 'flashSale',
+    // },
+    // {
+    //   'icon': Icons.star_outline,
+    //   'title': 'Top Rated',
+    //   'subtitle': 'Highly rated products by customers.',
+    //   'isSelected': false,
+    //   'key': 'topRated',
+    // },
   ];
 
   @override
@@ -127,7 +132,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               itemBuilder: (context, index) {
                 final option = _filterOptions[index];
                 return _buildFilterOption(
-                  icon: option['icon'],
+                  icon: option['image'],
                   title: option['title'],
                   subtitle: option['subtitle'],
                   isSelected: option['isSelected'],
@@ -140,14 +145,12 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               },
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(20),
+          Padding(padding:  EdgeInsets.all(20.r),
             child: SizedBox(
               width: double.infinity,
-              height: 56,
+              height: 56.h,
               child: ElevatedButton(
                 onPressed: () {
-                  // Create result map with selected filters
                   Map<String, bool> result = {};
                   for (var option in _filterOptions) {
                     result[option['key']] = option['isSelected'];
@@ -155,14 +158,14 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   Get.back();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1B365D),
+                  backgroundColor: AppColors.pinkMagenta,
                   foregroundColor:AppColors.backGroundColor,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(28.r),
                   ),
                   elevation: 0,
                 ),
-                child: const Text(
+                child: Text(
                   'Save',
                   style: TextStyle(
                     fontSize: 16,
@@ -179,7 +182,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   }
 
   Widget _buildFilterOption({
-    required IconData icon,
+    // required IconData icon,
+    required String icon,
     required String title,
     required String subtitle,
     required bool isSelected,
@@ -192,26 +196,23 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         onTap: () {
           setState(() {
             onChanged(isSelected = !isSelected);
-            // isSelected = !isSelected;
           });
         },
         child: Row(
           children: [
             Container(
-              width: 48,
-              height: 48,
+              // width: 48,
+              // height: 48,
               decoration: BoxDecoration(
                 color: Colors.grey[100],
-                // borderRadius: BorderRadius.circular(8),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                color: Colors.grey[600],
-                size: 24,
+              child:  Padding(
+                padding:EdgeInsets.all(10.0.r),
+                child: getSvgImage(icon,color: AppColors.buttonColor),
               ),
             ),
-            const SizedBox(width: 16),
+            SizedBox(width: 16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -221,7 +222,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                     fontSize: AppDimensions.fontMedium,
                     fontWeight: AppFontWeights.semiBold,
                   ),
-                  const SizedBox(height: 4),
+                   SizedBox(height: 4),
                   CommonText(
                     text: subtitle,
                     fontSize: 10,
@@ -238,10 +239,10 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? const Color(0xFF1B365D) : Colors.grey[300]!,
+                  color: isSelected ? AppColors.pinkMagenta : Colors.grey[300]!,
                   width: 2,
                 ),
-                color: isSelected ? const Color(0xFF1B365D) : Colors.transparent,
+                color: isSelected ? AppColors.pinkMagenta : Colors.transparent,
               ),
               child: isSelected
                   ? const Icon(

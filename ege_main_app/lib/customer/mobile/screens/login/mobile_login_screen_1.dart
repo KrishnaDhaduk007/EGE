@@ -61,19 +61,19 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                       color: AppColors.backGroundColor,
                     ),
                     Spacing.height(30),
-                    AppConfig.appFlavor == AppFlavor.customer
-                        ? CustomTextField(
-                            controller: loginController.emailController,
-                            hintText: 'Mobile Number',
-                            videoScreen: true,
-                            prefixIcon: Icons.phone,
-                            prefixIconColor: AppColors.backGroundColor,
-                            // Default color
-                            focusedPrefixIconColor: AppColors.backGroundColor,
-                            keyboardType: TextInputType.number,
-                            validator: validateMobile)
+                    // AppConfig.appFlavor == AppFlavor.customer
+                    //     ? CustomTextField(
+                    //         controller: loginController.emailController,
+                    //         hintText: 'Mobile Number',
+                    //         videoScreen: true,
+                    //         prefixIcon: Icons.phone,
+                    //         prefixIconColor: AppColors.backGroundColor,
+                    //         // Default color
+                    //         focusedPrefixIconColor: AppColors.backGroundColor,
+                    //         keyboardType: TextInputType.number,
+                    //         validator: validateMobile)
 
-                        : AppConfig.appFlavor == AppFlavor.delivery
+                        AppConfig.appFlavor == AppFlavor.delivery
                             ? CustomTextField(
                                 controller: loginController.emailController,
                                 hintText: 'Email or Mobile',
