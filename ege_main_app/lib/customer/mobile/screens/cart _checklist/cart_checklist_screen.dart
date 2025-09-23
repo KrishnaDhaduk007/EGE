@@ -248,8 +248,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                   cartCheckListController
                                       .addToFavorites(itemId);
                                   ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(
-                                        content: Text('Added to favorites!')),
+                                    SnackBar(content: Text('Added to favorites!')),
                                   );
                                 },
                                 backgroundColor: AppColors.lightXXGray,

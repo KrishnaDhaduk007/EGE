@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class     AppColors {
+class AppColors {
   static const backGroundColor = Color(0xFFFFFFFF);
   static const blackColor = Colors.black;
   static const grayColor = Colors.grey;
@@ -30,7 +30,7 @@ class     AppColors {
   static const gray = Color(0xFFFAFAFA);
   static const darkGreen = Color(0xFF2C8359);
   static const blueColor = Color(0xFF111827);
-  static const greenColor = Color(0xFF2C8359);
+  static const greenColor = Color(0xFF007E60);
   static const lightGreen = Color(0xFF86D7B0);
   static const slateGray = Color(0xFF718096);
   static const borderColor = Color(0xFFEEEFF2);
@@ -47,6 +47,7 @@ class     AppColors {
   static const Color transparent = Colors.transparent;
   static const Color grayDarkColor = Color(0xFF2A3646);
   static const Color pinkMagenta = Color(0xFFDE0C78);
+  static const Color pinkMagentaUnSelectedText = Color(0xFFF4B1D3);
   static const Color lightPinkMagenta = Color(0xFFDA78AA);
   static const Color lightGrayBorder = Color(0xFFD1D5DB);
   static const Color softPink  = Color(0xFFDA78AA);

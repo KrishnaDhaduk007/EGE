@@ -31,31 +31,18 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
+        showGradient: true,
         leading: InkWell(
           onTap: () {
             Get.back();
           },
-          child: const Icon(Icons.close, color: AppColors.buttonColor),
+          child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
         title: "Reviews",
         actions: [],
       ),
       body: Column(
         children: [
-          // Tabs
-          // Container(
-          //   margin: EdgeInsets.symmetric(horizontal: 20),
-          //   child: TabBar(
-          //     controller: _tabController,
-          //     labelColor: Colors.black,
-          //     unselectedLabelColor: Colors.grey[500],
-          //     indicatorColor: widget.reviewType.contains('CO2') ? Colors.green : Colors.orange,
-          //     tabs: [
-          //       Tab(text: 'Product Review'),
-          //       Tab(text: 'CO₂ Review'),
-          //     ],
-          //   ),
-          // ),
           Container(
             margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
             padding: EdgeInsets.all(5.r),

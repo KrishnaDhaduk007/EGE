@@ -676,6 +676,14 @@ import 'dart:ui';
 
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -699,6 +707,9 @@ class CHomeScreen extends StatefulWidget {
 }
 
 class _CHomeScreenState extends State<CHomeScreen> {
+  final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final SubscriptionController cSubscriptionController = Get.put(SubscriptionController());
+
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
   RxBool rxValue = false.obs;
@@ -724,388 +735,194 @@ class _CHomeScreenState extends State<CHomeScreen> {
       body: BackgroundContainer(
         child: SingleChildScrollView(
           child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 20.r,
-                      backgroundColor: AppColors.grayDarkColor,
-                      child: Icon(Icons.wallet, color: AppColors.backGroundColor),
-                    ),
-                  ],
-                ),
-                CommonButton(
-                    width: double.infinity,
-                    text: 'Availability "ON"',
-                    rightIcon: Padding(
-                      padding: EdgeInsets.only(left: 90.w),
-                      child: Obx(() => FlutterSwitch(
-                        value: rxValue.value,
-                        onToggle: (val) => rxValue.value = val,
-                        activeColor: AppColors.pinkMagenta,
-                        inactiveColor: AppColors.lightGray,
-                        toggleColor: AppColors.backGroundColor,
-                        width: 44.0.w,
-                        height: 24.0.h,
-                        toggleSize: 24.0,
-                        borderRadius: 30.0,
-                        padding: 2.0,
-                        showOnOff: false,
-                      )),
-                    ),
-                    onPressed: () {}),
-                Padding(
-                  padding: AppDimensions.paddingAllMedium,
-                  child: Container(
+            child: Padding(
+              padding: AppDimensions.paddingAllMedium,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Spacing.height(10),
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: AppColors.grayDarkColor,
+                        child: Icon(Icons.wallet, color: AppColors.backGroundColor),
+                      ),
+                    ],
+                  ),
+                  Spacing.height(14),
+                  CommonButton(
+                      width: double.infinity,
+                      text: 'Switch to Business',
+                      rightIcon: Padding(
+                        padding: EdgeInsets.only(left: 90.w),
+                        child: Obx(() => FlutterSwitch(
+                          value: rxValue.value,
+                          onToggle: (val) => rxValue.value = val,
+                          activeColor: AppColors.successActionGreen,
+                          inactiveColor: AppColors.lightGray,
+                          toggleColor: AppColors.backGroundColor,
+                          width: 44.0.w,
+                          height: 24.0.h,
+                          toggleSize: 24.0,
+                          borderRadius: 30.0,
+                          padding: 2.0,
+                          showOnOff: false,
+                        )),
+                      ),
+                      onPressed: () {}),
+                  Spacing.height(14),
+                  InkWell(
+                      onTap: () {
+                        Get.to(()=> SearchScreen());
+                      },
+                      child: Text("Search Screen")),
+                  Spacing.height(14),
+                  Container(
                     decoration: BoxDecoration(
-                      // color: Colors.grey[100],
+                      color: AppColors.backGroundColor,
                       border: Border.all(color: AppColors.lightGray),
                       borderRadius: BorderRadius.circular(30.r),
                     ),
                     child: TextField(
                       controller: homeController.searchController,
                       focusNode: homeController.searchFocusNode,
+                      readOnly: true,
                       decoration: InputDecoration(
                         hintText: 'Search',
-                        hintStyle: TextStyle(
-                          color: Colors.grey[500],
-                          fontSize: 16,
+                        hintStyle: TextStyle(color: Colors.grey[500], fontSize: 16,),
+                        prefixIcon: Icon(Icons.search, color: Colors.grey[600],
                         ),
-                        prefixIcon: Icon(
-                          Icons.search,
-                          color: Colors.grey[600],
-                        ),
-                        // suffixIcon: favoriteController.showClearButton.value
-                        //     ? IconButton(
-                        //   icon: Icon(
-                        //     Icons.close,
-                        //     color: Colors.grey[600],
-                        //     size: 20,
-                        //   ),
-                        //   onPressed: searchController.clearSearch,
-                        // )
-                        //     : SizedBox(),
-                        border: InputBorder.none,
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 12,
+                       border: InputBorder.none,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12,
                         ),
                       ),
                       // onSubmitted: favoriteController.onSearchSubmitted,
                       textInputAction: TextInputAction.search,
                     ),
                   ),
-                ),
-                // Spacing.height(10),
-                RewardVoucherCard(),
-                Spacing.height(24),
-                Padding(
-                  padding: AppDimensions.paddingHorizontalLarge,
-                  child: Column(
-                    children: [
-                      // getAssetImage("home_banner.png"),
-                      // Spacing.height(20),
-                      Container(
-                          height: 170.h,
-                          width: double.infinity,
-                          child: Stack(children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(16.r),
-                              child: Image.asset(
-                                "assets/images/carbon.jpg",
-                                fit: BoxFit.cover,
-                                height: 170.h,
-                                width: double.infinity,
-                              ),
-                            ),
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(16.r),
-                                gradient: LinearGradient(
-                                  colors: [
-                                    Color(0xFFDB1273).withOpacity(0.9),
-                                    Color(0xFFD60F73).withOpacity(0.6),
-                                    Color(0xFFD82F63).withOpacity(0.6),
-                                    Color(0xFFF8BBD0).withOpacity(0.5),
-                                    Color(0xFF871B40).withOpacity(0.0),
-                                    // Color(0xFF871B40).withOpacity(0.0),
-                                  ],
-                                  begin: Alignment.centerLeft,
-                                  end: Alignment.centerRight,
-                                ),
-                              ),
-                            ),
-                            Padding(
-                                padding: EdgeInsets.all(14.r),
-                                child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      CommonText(
-                                        text: "Save planet".tr,
-                                        color: AppColors.backGroundColor,
-                                        fontSize: AppDimensions.fontSmall,
-                                        fontWeight: AppFontWeights.medium,
-                                      ),
-                                      Spacing.height(4),
-                                      CommonText(
-                                        text: "Order carbon\nimpacted products".tr,
-                                        color: AppColors.backGroundColor,
-                                        fontSize: AppDimensions.fontXMedium + 2,
-                                        fontWeight: AppFontWeights.bold,
-                                      ),
-                                      Spacing.height(10),
-                                      CommonButton(
-                                          height: 40.h,
-                                          textColor: AppColors.backGroundColor,
-                                          borderRadiusGeometry:
-                                          BorderRadius.circular(30.r),
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal:
-                                              AppDimensions.paddingXMedium),
-                                          backgroundColor: AppColors.buttonColor,
-                                          fontSize: 10.sp,
-                                          text: 'Save CO₂',
-                                          onPressed: () {
-                                            // Get.back();
-                                            Get.to(BestSellersScreen());
-                                          }),
-                                    ]))
-                          ])),
-
-                      Spacing.height(18),
-                      Row(
-                        children: [
-                          Row(
-                            children: [
-                              CommonText(
-                                text: 'Flash Sale',
-                                fontSize: AppDimensions.fontXMedium,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              SizedBox(width: 8),
-                              Container(
-                                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                                decoration: BoxDecoration(
-                                  color: AppColors.buttonColor,
-                                  borderRadius: BorderRadius.circular(24),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.access_time,
-                                        size: 20, color: AppColors.darkOrange),
-                                    SizedBox(width: 4),
-                                    Obx(
-                                          () {
-                                        return CommonText(
-                                          text: homeController.currentTime.value,
-                                          fontSize: AppDimensions.fontSmall,
-                                          color: AppColors.darkOrange,
-                                          fontWeight: AppFontWeights.bold,
-                                        );
-                                      },
-                                    ),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                          Spacer(),
-                          homeController.categoryList.length > 2
-                              ? GestureDetector(
-                            onTap: () {},
-                            child: CommonText(
-                              text: "See All",
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.blueLightGray,
-                            ),
-                          )
-                              : SizedBox(),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-                Spacing.height(20),
-                Obx(
-                      () => homeController.isProductLoading.value &&
-                      homeController.productList.isEmpty
-                      ? SizedBox()
-                      : SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Padding(
-                      padding: AppDimensions.paddingLeftLarge,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: List.generate(
-                          homeController.productList.length,
-                              (index) => ProductCard(
-                            product: homeController.productList[index],
-                            addToCartToggle: (p0) {
-                              print("product id => ${p0.id}");
-
-                              cartController.postCartData(
-                                productId: p0.id ?? "",
-                                quantity: 1,
-                              );
-
-                              // cartController.putCartData(
-                              //   p0.id ?? "",
-                              //   p0.id!,
-                              //   1,
-                              // );
-                            },
-                            onFavoriteToggle: (product) {
-                              // Handle favorite toggle - you can add your logic here
-                              // print(
-                              //     'Product ${product.name} favorite status: ${product.isFavorite}');
-                              //
-                              // // Example: Save to favorites list, call API, etc.
-                              // if (product.isFavorite) {
-                              //   // Add to favorites
-                              //   homeController.addToFavorites(product);
-                              // } else {
-                              //   // Remove from favorites
-                              //   homeController.removeFromFavorites(product);
-                              // }
-                            },
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Spacing.height(25),
-                Obx(
-                      () => homeController.isLoading.value &&
-                      homeController.categoryList.isEmpty
-                      ? SizedBox()
-                      : Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: AppDimensions.paddingHorizontalLarge,
-                        child: Row(
-                          children: [
-                            CommonText(
-                              text: 'Categories',
-                              fontSize: AppDimensions.fontXMedium,
-                              fontWeight: FontWeight.bold,
-                            ),
-                            Spacer(),
-                            homeController.categoryList.length > 5
-                                ? CommonText(
-                              text: "See All",
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.blueLightGray,
-                            )
-                                : SizedBox(),
-                          ],
-                        ),
-                      ),
-                      Spacing.height(20),
-                      SizedBox(
-                        height: 95.h,
-                        child: ListView.separated(
-                          padding: AppDimensions.paddingLeftLarge,
-                          scrollDirection: Axis.horizontal,
-                          itemCount: homeController.categoryList.length,
-                          separatorBuilder: (context, index) =>
-                              Spacing.width(25),
-                          itemBuilder: (context, index) {
-                            final category =
-                            homeController.categoryList[index];
-                            return Column(
-                              children: [
-                                CircleAvatar(
-                                  radius: 33.r,
-                                  backgroundColor: Color(0xffF8FAFC),
-                                  child: getSvgImage("sprouts.svg"),
-                                ),
-                                Spacing.height(6),
-                                CommonText(
-                                  text: category.name ?? "",
-                                  fontSize: AppDimensions.fontSmall,
-                                  fontWeight: AppFontWeights.bold,
-                                )
-                              ],
-                            );
-                          },
-                        ),
-                      ),
-                      Spacing.height(25),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: AppDimensions.paddingHorizontalLarge,
-                  child: Row(
+                  Spacing.height(11),
+                  RewardVoucherCard(),
+                  Spacing.height(24),
+                  bannerCard(context),
+                  Spacing.height(18),
+                  CategoryCircles(),
+                  Spacing.height(18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: 'Recommended',
-                        fontSize: AppDimensions.fontXMedium,
-                        fontWeight: FontWeight.bold,
+                        text: "Bestsellers",
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.semiBold,
+                        color: AppColors.buttonColor,
                       ),
-                      Spacer(),
-                      getSvgImage("more.svg"),
+                      CommonText(
+                        text: "See All",
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.semiBold,
+                        color: AppColors.blueLightGray,
+                        decoration: TextDecoration.underline,
+                      ),
                     ],
                   ),
-                ),
-                Spacing.height(5),
-                Padding(
-                  padding: AppDimensions.paddingAllLarge,
-                  child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 25.w,
-                      mainAxisSpacing: 25.h,
-                      childAspectRatio: 0.62,
-                    ),
-                    itemCount: homeController.productList.length,
-                    itemBuilder: (context, index) {
-                      return RecommendedProductCard(
-                        product: homeController.productList[index],
-                        onFavoriteToggle: () {
-                          // setState(() {
-                          //   homeController.products[index].isFavorite =
-                          //   !homeController.products[index].isFavorite;
-                          // });
-                        },
-                      );
-                    },
-                  ),
-                ),
-                Spacing.height(20),
-              ],
+                  Spacing.height(16),
+                  BannerWithCategoriesSection(isShowLeftBanner: true),
+                  Spacing.height(18),
+                  TrendingNowSection(titleText: "Flash Sale"),
+                  Spacing.height(18),
+                  bannerCard(context),
+                  Spacing.height(18),
+                  ProductRecommendationsView(cWebHomeController: cWebHomeController),
+                  SubscriptionPackSection(subscriptionController: cSubscriptionController),
+                  Spacing.height(30),
+                ]  ),
             ),
           ),
         ),
       ),
     );
   }
+
+  Widget bannerCard(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isMobile = screenWidth < 600;
+
+    final cardHeight = isMobile ? screenHeight * 0.22 : screenHeight * 0.28;
+    final borderRadius = isMobile ? 16.r : 20.r;
+    final padding = isMobile ? 12.0 : 16.0;
+
+    return SizedBox(
+      height: cardHeight,
+      width: screenWidth,
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(borderRadius),
+            child: Image.asset(
+              "assets/images/carbon.jpg",
+              fit: BoxFit.cover,
+              height: cardHeight,
+              width: screenWidth,
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(borderRadius),
+              gradient: LinearGradient(
+                colors: [
+                  Color(0xFFDB1273).withOpacity(0.9),
+                  Color(0xFFD60F73).withOpacity(0.6),
+                  Color(0xFFD82F63).withOpacity(0.6),
+                  Color(0xFFF8BBD0).withOpacity(0.5),
+                  Color(0xFF871B40).withOpacity(0.0),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(padding.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(
+                  text: "Save planet".tr,
+                  color: AppColors.backGroundColor,
+                  fontSize: isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.medium,
+                ),
+                Spacing.height(isMobile ? 4.h : 6.h),
+                CommonText(
+                  text: "Order carbon\nimpacted products".tr,
+                  color: AppColors.backGroundColor,
+                  fontSize: isMobile ? AppDimensions.fontXMedium : AppDimensions.fontXLarge,
+                  fontWeight: AppFontWeights.bold,
+                ),
+                Spacing.height(isMobile ? 10.h : 14.h),
+                CommonButton(
+                  height: isMobile ? 36.h : 44.h,
+                  textColor: AppColors.backGroundColor,
+                  borderRadiusGeometry: BorderRadius.circular(30.r),
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingXMedium),
+                  backgroundColor: AppColors.buttonColor,
+                  fontSize: isMobile ? 10.sp : 12.sp,
+                  text: 'Save CO₂',
+                  onPressed: () {
+                    Get.to(BestSellersScreen());
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 class RewardVoucherCard extends StatelessWidget {
@@ -1113,82 +930,71 @@ class RewardVoucherCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isMobile = screenWidth < 600;
+
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 12.w),
+      padding: EdgeInsets.symmetric(vertical: isMobile ? 8.h : 12.h, horizontal: isMobile ? 10.w : 16.w,),
       decoration: BoxDecoration(
-          color: AppColors.backGroundColor,
-          borderRadius: BorderRadius.circular(40.r),
-          boxShadow: [
-            BoxShadow(
-                color: Colors.grey.withOpacity(0.2),
-                blurRadius: 10.r,
-                offset: Offset(0, 4))
-          ]),
+        color: AppColors.backGroundColor,
+        borderRadius: BorderRadius.circular(isMobile ? 20.r : 40.r),
+        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), blurRadius: isMobile ? 6.r : 10.r, offset:  Offset(0, 4),
+        ),
+        ],
+      ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 10.h),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 20.r,
-                    backgroundColor: AppColors.grayDarkColor,
-                    child: Icon(Icons.wallet, color: AppColors.backGroundColor),
-                  ),
-                  Spacing.width(10),
-                  Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CommonText(
-                            text: "Carbon Reward",
-                            color: AppColors.buttonColor,
-                            fontSize: AppDimensions.fontSmall - 3,
-                            fontWeight: AppFontWeights.medium),
-                        Spacing.height(4),
-                        CommonText(
-                            text: "Carbon Reward",
-                            color: AppColors.buttonColor,
-                            fontSize: AppDimensions.fontSmall - 1,
-                            fontWeight: AppFontWeights.bold)
-                      ])
-                ],
-              ),
+          Expanded(child: _buildItem(icon: Icons.wallet, title: "Carbon Reward", value: "Carbon Reward", isMobile: isMobile,),),
+          Container(height: isMobile ? 20.h : 30.h, width: 1.w, color: AppColors.buttonColor),
+          Expanded(child: _buildItem(icon: Icons.confirmation_num, title: "Vouchers", value: "234", isMobile: isMobile,),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildItem({
+    required IconData icon,
+    required String title,
+    required String value,
+    required bool isMobile,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 10.w),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: isMobile ? 16.r : 20.r,
+            backgroundColor: AppColors.grayDarkColor,
+            child: Icon(
+              icon,
+              size: isMobile ? 18.sp : 22.sp,
+              color: AppColors.backGroundColor,
             ),
           ),
-          Container(height: 30.h, width: 1.w, color: AppColors.buttonColor),
-          Spacing.width(8),
-          Expanded(
-            child: Container(
-              padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 10.h),
-              child: Row(
-                children: [
-                  CircleAvatar(
-                    radius: 20.r,
-                    backgroundColor: AppColors.grayDarkColor,
-                    child: Icon(Icons.confirmation_num,
-                        color: AppColors.backGroundColor),
-                  ),
-                  Spacing.width(10),
-                  Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CommonText(
-                            text: "Vouchers",
-                            color: AppColors.buttonColor,
-                            fontSize: AppDimensions.fontSmall - 3,
-                            fontWeight: AppFontWeights.medium),
-                        Spacing.height(4),
-                        CommonText(
-                            text: "234",
-                            color: AppColors.buttonColor,
-                            fontSize: AppDimensions.fontSmall - 1,
-                            fontWeight: AppFontWeights.bold)
-                      ])
-                ],
+          Spacing.width(isMobile ? 6 : 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CommonText(
+                text: title,
+                color: AppColors.buttonColor,
+                fontSize: isMobile
+                    ? AppDimensions.fontSmall - 4
+                    : AppDimensions.fontSmall - 2,
+                fontWeight: AppFontWeights.medium,
               ),
-            ),
+              Spacing.height(4),
+              CommonText(
+                text: value,
+                color: AppColors.buttonColor,
+                fontSize: isMobile
+                    ? AppDimensions.fontSmall - 2
+                    : AppDimensions.fontSmall,
+                fontWeight: AppFontWeights.bold,
+              ),
+            ],
           ),
         ],
       ),
@@ -1215,7 +1021,6 @@ class BestSellersScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Title Row
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

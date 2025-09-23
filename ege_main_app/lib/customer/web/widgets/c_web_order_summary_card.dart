@@ -27,15 +27,6 @@ class OrderSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if(isShowTotal)
-      Column(
-        children: [
-          Spacing.height(8),
-          Divider(color: AppColors.lightGray),
-          Spacing.height(8),
-          _summaryRow("Order Total", orderTotal??"", valueFontSize: AppDimensions.fontMedium,),
-        ],
-      );
     return Container(
       // padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
@@ -61,7 +52,16 @@ class OrderSummaryCard extends StatelessWidget {
           Spacing.height(8),
           _summaryRow("Delivery Fee", deliveryFee, valueColor: AppColors.alertRed),
           Spacing.height(8),
-          _summaryRow("Carbon Impact", carbonImpact,valueColor: AppColors.darkGreen, color: AppColors.darkGreen, icon: getSvgImage("low_carbon_green.svg", height: 34.h, width: 34.w, color: AppColors.greenColor,),),
+          _summaryRow("Carbon Impact", carbonImpact, color: AppColors.pinkMagenta, icon: getSvgImage("low_carbon_green.svg", height: 34.h, width: 34.w, color: AppColors.greenColor,),),
+          if(isShowTotal)
+            Column(
+              children: [
+                Spacing.height(8),
+                Divider(color: AppColors.lightGray),
+                Spacing.height(8),
+                _summaryRow("Order Total", orderTotal??"", valueFontSize: AppDimensions.fontMedium,),
+              ],
+            )
 
         ],
       ),

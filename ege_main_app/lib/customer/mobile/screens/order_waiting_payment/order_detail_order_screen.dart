@@ -26,6 +26,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
+        showGradient: true,
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {

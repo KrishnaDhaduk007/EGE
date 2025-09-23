@@ -20,7 +20,7 @@ class AddDebitCardScreen extends StatefulWidget {
 }
 
 class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
-  final CheckOutController checkOutController = Get.find();
+  final CheckOutController checkOutController = Get.put(CheckOutController());
   @override
   void initState() {
     // TODO: implement initState
@@ -37,6 +37,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
         // leading: getSvgImage("app_bar_logo.svg"),
+        showGradient: true,
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
@@ -166,7 +167,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                         fontWeight: AppFontWeights.bold,
                       ),
                       CommonText(
-                        text: 'View All',
+                        text: 'Add New',
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.darkOrange,
@@ -205,7 +206,8 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                                       color: AppColors.lightXXGray,
                                       shape: BoxShape.circle,
                                     ),
-                                    child: Icon(
+                                    // child: getSvgImage( method['icon']),
+                                    child:Icon(
                                       method['icon'],
                                       color: method['iconColor'],
                                       size: 20.sp,
@@ -228,6 +230,8 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                                           text: method['subtitle'],
                                           fontSize: AppDimensions.fontSmall,
                                           color: AppColors.blueLightGray,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
                                         ),
                                       ],
                                     ),

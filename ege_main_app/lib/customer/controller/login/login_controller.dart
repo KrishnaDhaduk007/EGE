@@ -11,7 +11,7 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
-import '../../widgets/common_bottom_nav.dart';
+import '../../widgets/c_common_bottom_nav.dart';
 // customer credential //
 // username: 0987154324 //
 // password: 123456 //
@@ -141,7 +141,7 @@ class LoginController extends GetxController {
           Constant().showCommonSnackBar(message: "Login Successfully");
 
           if (AppConfig.appFlavor == AppFlavor.customer) {
-            Get.offAll(() => MainScreen());
+            Get.offAll(() => CMainScreen());
           } else if (AppConfig.appFlavor == AppFlavor.delivery) {
             Get.offAll(() => DMainScreen());
           }

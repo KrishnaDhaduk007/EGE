@@ -64,6 +64,7 @@ class _CWebSettingScreenState extends State<CWebSettingScreen> {
                     title: '',
                   ),
                   Spacing.height(150),
+
                   Padding(
                     padding:  EdgeInsets.symmetric(horizontal:  50.w),
                     child: CommonWebFooter(),

@@ -21,7 +21,8 @@ class FavoriteScreen extends StatefulWidget {
 
 class _FavoriteScreenState extends State<FavoriteScreen> {
   final FavoriteController favoriteController = Get.put(FavoriteController());
-  final HomeController homeController = Get.find();
+  final HomeController homeController = Get.put(HomeController());
+
   @override
   void initState() {
     // TODO: implement initState

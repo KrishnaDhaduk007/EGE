@@ -18,13 +18,16 @@ class SelectPaymentMethodScreen extends StatefulWidget {
 }
 
 class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
-  final CheckOutController checkOutController = Get.find();
+  final CheckOutController checkOutController = Get.put(CheckOutController());
+
+  // final CheckOutController checkOutController = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
         // leading: getSvgImage("app_bar_logo.svg"),
+        showGradient: true,
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {

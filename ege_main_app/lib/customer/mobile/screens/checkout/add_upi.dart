@@ -18,7 +18,7 @@ class AddUpiScreen extends StatefulWidget {
 }
 
 class _AddUpiScreenState extends State<AddUpiScreen> {
-  final CheckOutController checkOutController = Get.find();
+  final CheckOutController checkOutController = Get.put(CheckOutController());
   @override
   void initState() {
     // TODO: implement initState
@@ -32,6 +32,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
+        showGradient: true,
         // leading: getSvgImage("app_bar_logo.svg"),
         leading: InkWell(
           splashColor: Colors.transparent,
@@ -90,7 +91,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                         ? AppColors.errorOrangeRed
                         : checkOutController.verifyUPICheck.value == true
                             ? AppColors.pinkMagenta
-                            : AppColors.buttonColor,
+                            : AppColors.pinkMagenta,
                     icon: checkOutController.upiCheck.value == true
                         ? getSvgImage("checkbox.svg")
                         : checkOutController.verifyUPICheck.value == true

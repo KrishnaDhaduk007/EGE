@@ -15,9 +15,6 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_wishList_product_bag_card.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
-import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
-import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
-
 class CWebMyOrderDetailsScreen extends StatefulWidget {
   const CWebMyOrderDetailsScreen({super.key});
 
@@ -39,55 +36,55 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
         return Scaffold(
           backgroundColor: AppColors.backGroundColor,
           body: SingleChildScrollView(
-            // padding: AppDimensions.paddingAllMedium,
+            padding: AppDimensions.paddingAllMedium,
             child: Center(
-              child: Column(
-                children: [
-                  CommonHeaderWidget(isTopBanner: true,),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
-                    child: Column(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 1200.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CommonWebAppbar(
+                      controller: searchController.searchValueController,
+                      focusNode: searchController.searchFocusNode,
+                      onChanged: searchController.onTextChanged,
+                      searchItems: searchController.performSearch(searchController.searchText.value),
+                      onSearchItemSelected: (item) {
+                        searchController.onSearchSubmitted(item.title);
+                      },
+                      bagTap: () {},
+                      notificationTap: () {},
+                      padding: EdgeInsets.zero,
+
+                    ),
+                    Spacing.height(34),
+                    CommonText(
+                      text: "Detail Order",
+                      fontSize: AppDimensions.fontXLarge32,
+                      fontWeight: AppFontWeights.bold,
+                      color: AppColors.buttonColor,
+                    ),
+                    Spacing.height(50),
+                    isTabletOrMobile
+                        ? Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CommonText(
-                          text: "Order Detail",
-                          fontSize: AppDimensions.fontXLarge26,
-                          fontWeight: AppFontWeights.bold,
-                          color: AppColors.buttonColor,
-                        ),
-                        Spacing.height(50),
-                        isTabletOrMobile
-                            ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _buildLeftSection(),
-                            Spacing.height(24),
-                            _buildRightSection(),
-                          ],
-                        )
-                            : Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: _buildLeftSection()),
-                            Spacing.width(50),
-                            Expanded(child: _buildRightSection()),
-                          ],
-                        ),
-                        Spacing.height(90),
-                        TrendingNowSection(
-                          titleText: "Recommended Products",
-                          isGridView: true,
-                          isCarbonView: false,
-                        ),
-                        Spacing.height(90),
-                        if (!isTabletOrMobile) Padding(
-                          padding: EdgeInsets.only( left:  Get.width * 0.05,right: Get.width * 0.05,bottom: Get.width * 0.01),
-                          child: CommonWebFooter(padding: EdgeInsets.zero),
-                        ),
+                        _buildLeftSection(),
+                        Spacing.height(24),
+                        _buildRightSection(),
+                      ],
+                    )
+                        : Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: _buildLeftSection()),
+                        Spacing.width(50),
+                        Expanded(child: _buildRightSection()),
                       ],
                     ),
-                  ),
-                ],
+                    Spacing.height(90),
+                    if (!isTabletOrMobile) CommonWebFooter(padding: EdgeInsets.zero),
+                  ],
+                ),
               ),
             ),
           ),

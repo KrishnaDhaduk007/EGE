@@ -569,7 +569,7 @@ class ProfileController extends GetxController {
     {
       'icon': 'setting.svg',
       'title': 'Settings',
-      'onTap': () => Get.to(SettingsScreen()),
+      'onTap': () => Get.to(CSettingsScreen()),
     },
     {
       'icon': 'question-circle-outlined.svg',
@@ -577,6 +577,61 @@ class ProfileController extends GetxController {
       'onTap': () {},
     },
   ];
+
+  final List<Map<String, dynamic>> generalMenuItems = [
+    {
+      'icon': 'person.svg',
+      'title': 'Account Setting',
+      'onTap': () {},
+    },
+    {
+      'icon': 'location.svg',
+      'title': 'Address List',
+      'onTap': () {},
+    },
+    {
+      'icon': 'card_new.svg',
+      'title': 'Manage Payment',
+      'onTap': () {},
+    },
+    {
+      'icon': 'frame.svg',
+      'title': 'Manage Subscription',
+      'onTap': () {},
+    },
+  ];
+
+  final List<Map<String, dynamic>> settingMenuItems = [
+    {
+      'icon': 'location.svg',
+      'title': 'Notifications',
+      'onTap': () {},
+    },
+    {
+      'icon': 'language.svg',
+      'title': 'Language',
+      'onTap': () {},
+    },
+  ];
+
+  final List<Map<String, dynamic>> othersMenuItems = [
+    {
+      'icon': 'question-circle-outlined.svg',
+      'title': 'Get Help',
+      'onTap': () {},
+    },
+    {
+      'icon': 'lock.svg',
+      'title': 'Privacy & Policy',
+      'onTap': () {},
+    },
+    {
+      'icon': 'star.svg',
+      'title': 'Rate Us',
+      'onTap': () {},
+    },
+  ];
+
   final reviewList = <Map<String, dynamic>>[].obs;
   int quantity = 1;
   int selectedImageIndex = 0;

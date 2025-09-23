@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -48,10 +49,8 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
       showResults = true;
     });
 
-    // Simulate API call delay
     await Future.delayed(Duration(milliseconds: 500));
 
-    // Filter promo codes based on search query
     List<String> results = availablePromoCodes.where((code) => code.toLowerCase().contains(query.toLowerCase())).toList();
 
     setState(() {
@@ -75,6 +74,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
         title: "Promo Code",
+        showGradient: true,
         leading: InkWell(
           onTap: () => Get.back(),
           child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
@@ -145,8 +145,8 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                         if (showResults)
                           CommonButton(
                             text: 'Use',
-                            width: 100,
-                            height: 50,
+                            width: 100.w,
+                            // height: 50,
                             onPressed: () {},
                           ),
                         // ElevatedButton(
@@ -237,7 +237,8 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
 
   Widget _buildPromoCard({
     required int index,
-    required IconData icon,
+    required String icon,
+    // required IconData icon,
     required String title,
     required String discount,
     required String validity,
@@ -263,15 +264,19 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
             Container(
               width: 50.w,
               height: 50.h,
-              decoration: const BoxDecoration(
-                color: Color(0xFF10B981),
+              decoration:  BoxDecoration(
+                color: AppColors.darkGreen,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                color:AppColors.backGroundColor,
-                size: 24.sp,
-              ),
+              child:Padding(
+                padding: EdgeInsets.all(12.0.r),
+                child: getSvgImage(icon),
+              )
+              // Icon(
+              //   icon,
+              //   color:AppColors.backGroundColor,
+              //   size: 24.sp,
+              // ),
             ),
             Spacing.width(16),
             Expanded(

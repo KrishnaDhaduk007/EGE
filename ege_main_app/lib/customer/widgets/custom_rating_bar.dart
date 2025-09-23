@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 // Custom Rating Bar Widget
 class CustomRatingBar extends StatefulWidget {
@@ -72,7 +73,7 @@ class _CustomRatingBarState extends State<CustomRatingBar> {
                   }
                 },
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
+            padding: EdgeInsets.symmetric(horizontal: 0.w),
             child: _buildStar(index),
           ),
         );

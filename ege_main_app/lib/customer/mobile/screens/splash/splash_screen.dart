@@ -1,7 +1,7 @@
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/onboarding/onboarding_screen.dart';
-import 'package:ege_main_app/customer/widgets/common_bottom_nav.dart';
+import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -39,7 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
         // if(GetStorageData().getLoginData() ==null) {
           Get.to(() => OnboardingScreen());
         }else{
-          Get.to(() => MainScreen());
+          Get.to(() => CMainScreen());
         }
       }
     } catch (e, stack) {

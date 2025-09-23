@@ -12,14 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class AddressScreen extends StatefulWidget {
-  AddressScreen({super.key});
+class CAddressScreen extends StatefulWidget {
+  const CAddressScreen({super.key});
 
   @override
-  State<AddressScreen> createState() => _AddressScreenState();
+  State<CAddressScreen> createState() => _CAddressScreenState();
 }
 
-class _AddressScreenState extends State<AddressScreen> {
+class _CAddressScreenState extends State<CAddressScreen> {
   final SettingsController controller = Get.put(SettingsController());
 
   @override

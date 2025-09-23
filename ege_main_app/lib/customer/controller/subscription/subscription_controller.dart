@@ -1,8 +1,5 @@
-import 'dart:ui';
-
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import '../../widgets/common_product_card_static.dart';
 
 class SubscriptionController extends GetxController {
@@ -22,6 +19,7 @@ class SubscriptionController extends GetxController {
       'price': '\$22.00',
       'color': Color(0xFFFFE1E6),
       'textColor': Color(0xFFFF6B9D),
+      'planStatus': "Cancel Plan",
     },
     {
       'id': 'vitamin_b',
@@ -31,6 +29,7 @@ class SubscriptionController extends GetxController {
       'price': '\$18.00',
       'color': Color(0xFFE1F3FF),
       'textColor': Color(0xFF4AC8FF),
+      'planStatus': "Cancel Plan",
     },
     {
       'id': 'vitamin_c',
@@ -40,6 +39,7 @@ class SubscriptionController extends GetxController {
       'price': '\$28.00',
       'color': Color(0xFFFFE8D1),
       'textColor': Color(0xFFFF8C42),
+      'planStatus': "Pause Plan",
     },
     {
       'id': 'vitamin_e',
@@ -49,6 +49,7 @@ class SubscriptionController extends GetxController {
       'price': '\$25.50',
       'color': Color(0xFFFFE1FF),
       'textColor': Color(0xFFFF6BFF),
+      'planStatus': "Cancel Plan",
     },
     {
       'id': 'vitamin_e',
@@ -58,6 +59,7 @@ class SubscriptionController extends GetxController {
       'purchased': '10k Purchased',
       'color': Color(0xFFFFF3E8),
       'textColor': Color(0xFFE6B17C),
+      'planStatus': "Pause Plan",
     },
     {
       'id': 'vitamin_e',
@@ -67,6 +69,7 @@ class SubscriptionController extends GetxController {
       'price': '\$25.50',
       'color': Color(0xFFDDFFE7),
       'textColor': Color(0xFF7EEB9F),
+      'planStatus': "Pause Plan",
     },
   ];
 
@@ -120,3 +123,55 @@ class SubscriptionController extends GetxController {
   }
 
 }
+// Obx(() {
+//   final plans = subscriptionController.subscriptionVitaminsPlans;
+//   return isMobile
+//       ? Column(
+//     children: List.generate(plans.length, (index) {
+//       final plan = plans[index];
+//       final isSelected = subscriptionController.selectedVitaminsPlans.contains(plan['id']);
+//       return Padding(
+//         padding: EdgeInsets.symmetric(vertical: 10.h),
+//         child: _buildSubscriptionVitaminsCard(
+//           price: plan['price'],
+//           bgColor: plan['color'],
+//           title: plan['title'],
+//           textColor: plan['textColor'],
+//           isFavorite: isSelected,
+//           onFavoriteTap: () {
+//             if (isSelected) {
+//               subscriptionController.selectedVitaminsPlans.remove(plan['id']);
+//             } else {
+//               subscriptionController.selectedVitaminsPlans.add(plan['id']);
+//             }
+//           },
+//         ),
+//       );
+//     }),
+//   )
+//       : Row(
+//     children: List.generate(plans.length, (index) {
+//       final plan = plans[index];
+//       final isSelected = subscriptionController.selectedVitaminsPlans.contains(plan['id']);
+//       return Expanded(
+//         child: Padding(
+//           padding: EdgeInsets.symmetric(horizontal: 6.w),
+//           child: _buildSubscriptionVitaminsCard(
+//             price: plan['price'],
+//             bgColor: plan['color'],
+//             title: plan['title'],
+//             textColor: plan['textColor'],
+//             isFavorite: isSelected,
+//             onFavoriteTap: () {
+//               if (isSelected) {
+//                 subscriptionController.selectedVitaminsPlans.remove(plan['id']);
+//               } else {
+//                 subscriptionController.selectedVitaminsPlans.add(plan['id']);
+//               }
+//             },
+//           ),
+//         ),
+//       );
+//     }),
+//   );
+// }),

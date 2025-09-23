@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_list_screen.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -9,21 +10,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class SubscriptionScreen extends StatefulWidget {
-  const SubscriptionScreen({super.key});
+class CSubscriptionScreen extends StatefulWidget {
+  const CSubscriptionScreen({super.key});
 
   @override
-  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
+  State<CSubscriptionScreen> createState() => _CSubscriptionScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen> {
+class _CSubscriptionScreenState extends State<CSubscriptionScreen> {
   final SubscriptionController controller = Get.put(SubscriptionController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        // leading: getSvgImage("app_bar_logo.svg"),
+        showGradient: true,
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
@@ -33,19 +34,37 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         ),
         title: "Subscription",
       ),
-      body: Obx(
-        () {
-          if (controller.subscriptionListCheck.value == true) {
-            return SubscriptionListScreen();
-          } else {
-            return subscriptionView();
-          }
-        },
+      body:
+      // Obx(
+        // () {
+        //   if (controller.subscriptionListCheck.value == true) {
+        //     return
+        //       SubscriptionListScreen();
+          // } else {
+          //   return
+      SingleChildScrollView(
+        child: Column(
+          children: [
+            Spacing.height(14),
+            InkWell(
+                onTap: () {
+                  Get.to(()=> SubscriptionListScreen());
+                },
+                child: Text("Subscription Vitamin")),
+            Spacing.height(14),
+            subscriptionView(),
+          ],
+        ),
       ),
+        //   }
+        // },
+      // ),
     );
   }
 
   Widget subscriptionView() {
+    List<int> weekCounts = List.filled(controller.subscriptionPlans.length, 1);
+
     return ListView.builder(
       shrinkWrap: true,
       padding: AppDimensions.paddingAllXMedium,
@@ -53,46 +72,92 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       itemBuilder: (context, index) {
         final plan = controller.subscriptionPlans[index];
         final isSelected = controller.selectedPlan.value == plan['id'];
+
+        int weekCount = weekCounts[index];
+
         return Padding(
           padding: AppDimensions.paddingBottomLarge,
-          child: InkWell(
-            onTap: () {
-              controller.subscriptionListCheck.value = true;
-              print("subscriptionListCheck====>${controller.subscriptionListCheck.value}");
-            },
-            child: Row(
-              children: [
-                // Vitamin Letter Circle
-                Container(
-                  width: 82.w,
-                  height: 88.h,
-                  decoration: BoxDecoration(
-                    color: plan['color'],
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Center(
-                    child: CommonText(
-                      text: plan['letter'],
-                      fontSize: 35.sp,
-                      fontWeight: AppFontWeights.bold,
-                      color: plan['textColor'],
-                    ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 82.w,
+                height: 88.h,
+                decoration: BoxDecoration(
+                  color: plan['color'],
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Center(
+                  child: CommonText(
+                    text: plan['letter'],
+                    fontSize: 35.sp,
+                    fontWeight: AppFontWeights.bold,
+                    color: plan['textColor'],
                   ),
                 ),
-
-                Spacing.width(16),
-
-                // Plan Details
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+              ),
+              Spacing.width(16),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonText(
+                    text: plan['title'],
+                    fontSize: AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.semiBold,
+                  ),
+                  Spacing.height(10),
+                  Row(
                     children: [
-                      CommonText(
-                        text: plan['title'],
-                        fontSize: AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.semiBold,
+                      Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              if (weekCount > 1) {
+                                setState(() {
+                                  weekCounts[index]--;
+                                });
+                              }
+                            },
+                            child: Container(
+                              width: 24.w,
+                              height: 24.h,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.lightGray),
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                              child: Icon(Icons.remove,
+                                  size: 16.sp, color: AppColors.blueLightGray),
+                            ),
+                          ),
+                          Spacing.width(5),
+                          CommonText(
+                            text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
+                            fontSize: AppDimensions.fontSmall,
+                            fontWeight: AppFontWeights.bold,
+                          ),
+                          Spacing.width(5),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                weekCounts[index]++;
+                              });
+                            },
+                            child: Container(
+                              width: 24.w,
+                              height: 24.h,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: AppColors.lightGray),
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                              child: Icon(Icons.add,
+                                  size: 16.sp, color: AppColors.blueLightGray),
+                            ),
+                          ),
+                          Spacing.width(5),
+                          getSvgImage('calendar-edit.svg', color: AppColors.buttonColor,height: 18.h),
+                        ],
                       ),
-                      Spacing.height(10),
                       CommonText(
                         text: plan['price'],
                         fontSize: AppDimensions.fontMedium,
@@ -101,24 +166,136 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       ),
                     ],
                   ),
+                ],
+              ),
+              Spacer(),
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
+                  });
+                },
+                child: isSelected
+                    ? Icon(Icons.favorite)
+                    : Icon(
+                  Icons.favorite_border,
+                  color: AppColors.blueGrey,
                 ),
-
-                GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
-                    });
-                  },
-                  child: isSelected
-                      ? Icon(Icons.favorite)
-                      : Icon(
-                          Icons.favorite_border,
-                          color: AppColors.blueGrey,
-                        ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
+          // InkWell(
+          //   onTap: () {
+          //     // controller.subscriptionListCheck.value = true;
+          //     // print("subscriptionListCheck====>${controller.subscriptionListCheck.value}");
+          //   },
+          //   child
+          //       : Row(
+          //     mainAxisAlignment: MainAxisAlignment.start,
+          //     crossAxisAlignment: CrossAxisAlignment.start,
+          //     children: [
+          //       Container(
+          //         width: 82.w,
+          //         height: 88.h,
+          //         decoration: BoxDecoration(
+          //           color: plan['color'],
+          //           borderRadius: BorderRadius.circular(12.r),
+          //         ),
+          //         child: Center(
+          //           child: CommonText(
+          //             text: plan['letter'],
+          //             fontSize: 35.sp,
+          //             fontWeight: AppFontWeights.bold,
+          //             color: plan['textColor'],
+          //           ),
+          //         ),
+          //       ),
+          //       Spacing.width(16),
+          //       Column(
+          //         crossAxisAlignment: CrossAxisAlignment.start,
+          //         children: [
+          //           CommonText(
+          //             text: plan['title'],
+          //             fontSize: AppDimensions.fontSmall,
+          //             fontWeight: AppFontWeights.semiBold,
+          //           ),
+          //           Spacing.height(10),
+          //           Row(
+          //             children: [
+          //               Row(
+          //                 children: [
+          //                   GestureDetector(
+          //                     onTap: () {
+          //                       if (weekCount > 1) {
+          //                         setState(() {
+          //                           weekCounts[index]--;
+          //                         });
+          //                       }
+          //                     },
+          //                     child: Container(
+          //                       width: 24.w,
+          //                       height: 24.h,
+          //                       decoration: BoxDecoration(
+          //                         border: Border.all(color: AppColors.lightGray),
+          //                         borderRadius: BorderRadius.circular(6.r),
+          //                       ),
+          //                       child: Icon(Icons.remove,
+          //                           size: 16.sp, color: AppColors.blueLightGray),
+          //                     ),
+          //                   ),
+          //                   Spacing.width(5),
+          //                   CommonText(
+          //                     text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
+          //                     fontSize: AppDimensions.fontSmall,
+          //                     fontWeight: AppFontWeights.bold,
+          //                   ),
+          //                   Spacing.width(5),
+          //                   GestureDetector(
+          //                     onTap: () {
+          //                       setState(() {
+          //                         weekCounts[index]++;
+          //                       });
+          //                     },
+          //                     child: Container(
+          //                       width: 24.w,
+          //                       height: 24.h,
+          //                       decoration: BoxDecoration(
+          //                         border: Border.all(color: AppColors.lightGray),
+          //                         borderRadius: BorderRadius.circular(6.r),
+          //                       ),
+          //                       child: Icon(Icons.add,
+          //                           size: 16.sp, color: AppColors.blueLightGray),
+          //                     ),
+          //                   ),
+          //                 ],
+          //               ),
+          //               CommonText(
+          //                 text: plan['price'],
+          //                 fontSize: AppDimensions.fontMedium,
+          //                 color: AppColors.buttonColor,
+          //                 fontWeight: AppFontWeights.bold,
+          //               ),
+          //             ],
+          //           ),
+          //         ],
+          //       ),
+          //       Spacer(),
+          //       GestureDetector(
+          //         onTap: () {
+          //           setState(() {
+          //             controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
+          //           });
+          //         },
+          //         child: isSelected
+          //             ? Icon(Icons.favorite)
+          //             : Icon(
+          //                 Icons.favorite_border,
+          //                 color: AppColors.blueGrey,
+          //               ),
+          //       ),
+          //     ],
+          //   ),
+          // ),
         );
       },
     );

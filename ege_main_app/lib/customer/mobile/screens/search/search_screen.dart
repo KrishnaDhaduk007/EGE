@@ -1,4 +1,6 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_list_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -86,38 +88,37 @@ class _SearchScreenState extends State<SearchScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
+        showGradient: true,
         leading: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
         title: "Search",
         actions: [
-          // Obx(
-          //   () {
-          //     return (searchController.hasSearched.value)
-          //         ? IconButton(
-          //             icon: const Icon(Icons.close, color: Colors.black),
-          //             onPressed: searchController.clearSearchResults,
-          //           )
-          //         : IconButton(
-          //             icon: getSvgImage("filter_image.svg"),
-          //             onPressed: () {
-          //               print('Filter/Settings pressed');
-          //             },
-          //           );
-          //   },
-          // ),
           IconButton(
-            icon: getSvgImage("filter_image.svg"),
-            onPressed: () {
-              _showSortBottomSheet();
-              print('Filter/Settings pressed');
-            },
+            icon: Container(
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.pinkMagenta
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(8.0),
+                child: getSvgImage("filter_image.svg", color: AppColors.backGroundColor),
+              ),
+            ),
+            onPressed: _showSortBottomSheet,
           ),
+          Spacing.width(10),
         ],
       ),
       body: Obx(
         () {
           return Column(
             children: [
-              // Search Bar
+              Spacing.height(14),
+              InkWell(
+                  onTap: () {
+                    Get.to(()=> CSubscriptionScreen());
+                  },
+                  child: Text("Subscription")),
+              Spacing.height(14),
               Padding(
                 padding: EdgeInsets.all(16.0.r),
                 child: Container(
@@ -377,7 +378,6 @@ class _SearchScreenState extends State<SearchScreen> {
         return StatefulBuilder(
           builder: (context, setModalState) {
             return Container(
-              // Add constraints to prevent overflow
               constraints: BoxConstraints(
                 maxHeight: MediaQuery.of(context).size.height * 0.8,
               ),
@@ -392,15 +392,6 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      margin: EdgeInsets.only(top: 12.h),
-                      width: 40.w,
-                      height: 4.h,
-                      decoration: BoxDecoration(
-                        color: AppColors.blueLightGray,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
                     Padding(
                       padding: EdgeInsets.all(20.r),
                       child: Row(
@@ -424,21 +415,12 @@ class _SearchScreenState extends State<SearchScreen> {
                         ],
                       ),
                     ),
-                    // Column(
-                    //   children: sortOptions.map((option) => _buildSortOption(option, setModalState)).toList(),
-                    // ),
                     Column(
                       children: [
                         for (int i = 0; i < sortOptions.length; i++) ...[
                           _buildSortOption(sortOptions[i], setModalState),
-                          if (i < sortOptions.length - 1) // Don't add divider after last item
-                            Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: AppColors.blueLightGray,
-                              indent: 20,
-                              endIndent: 20,
-                            ),
+                          if (i < sortOptions.length - 1)
+                            Divider(color: AppColors.lightXGray),
                         ]
                       ],
                     ),
@@ -475,14 +457,15 @@ class _SearchScreenState extends State<SearchScreen> {
         });
       },
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
               text: title,
-              fontSize: AppDimensions.fontXMedium,
+              fontSize: AppDimensions.fontMedium,
               fontWeight: AppFontWeights.medium,
+              color: AppColors.buttonColor,
             ),
             Container(
               width: 20.w,

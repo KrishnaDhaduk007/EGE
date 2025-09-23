@@ -155,7 +155,7 @@ class CommonWebFooter extends StatelessWidget {
               Spacer(),
               Row(
                 children:
-                    List.generate(homeController.socialIcons.length, (index) {
+                List.generate(homeController.socialIcons.length, (index) {
                   final icon = homeController.socialIcons[index];
                   return Row(
                     children: [
