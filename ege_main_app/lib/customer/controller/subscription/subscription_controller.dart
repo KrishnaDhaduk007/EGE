@@ -1,0 +1,122 @@
+import 'dart:ui';
+
+import 'package:get/get_rx/src/rx_types/rx_types.dart';
+import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+
+import '../../widgets/common_product_card_static.dart';
+
+class SubscriptionController extends GetxController {
+  RxString selectedPlan = ''.obs;
+  RxSet<String> selectedPlans = <String>{}.obs;
+
+  RxBool subscriptionListCheck = false.obs;
+
+  RxBool planCheck = false.obs;
+
+  final List<Map<String, dynamic>> subscriptionPlans = [
+    {
+      'id': 'vitamin_a',
+      'letter': 'A',
+      'title': 'Vitamin A Deficiency',
+      'purchased': '10k Purchased',
+      'price': '\$22.00',
+      'color': Color(0xFFFFE1E6),
+      'textColor': Color(0xFFFF6B9D),
+    },
+    {
+      'id': 'vitamin_b',
+      'letter': 'B',
+      'title': 'Vitamin B Deficiency',
+      'purchased': '10k Purchased',
+      'price': '\$18.00',
+      'color': Color(0xFFE1F3FF),
+      'textColor': Color(0xFF4AC8FF),
+    },
+    {
+      'id': 'vitamin_c',
+      'letter': 'C',
+      'title': 'Vitamin C Deficiency',
+      'purchased': '10k Purchased',
+      'price': '\$28.00',
+      'color': Color(0xFFFFE8D1),
+      'textColor': Color(0xFFFF8C42),
+    },
+    {
+      'id': 'vitamin_e',
+      'letter': 'E',
+      'title': 'Vitamin E Deficiency',
+      'purchased': '10k Purchased',
+      'price': '\$25.50',
+      'color': Color(0xFFFFE1FF),
+      'textColor': Color(0xFFFF6BFF),
+    },
+    {
+      'id': 'vitamin_e',
+      'letter': 'P',
+      'title': 'Vitamin E Deficiency',
+      'price': '\$25.50',
+      'purchased': '10k Purchased',
+      'color': Color(0xFFFFF3E8),
+      'textColor': Color(0xFFE6B17C),
+    },
+    {
+      'id': 'vitamin_e',
+      'letter': 'Cl',
+      'title': 'Vitamin E Deficiency',
+      'purchased': '10k Purchased',
+      'price': '\$25.50',
+      'color': Color(0xFFDDFFE7),
+      'textColor': Color(0xFF7EEB9F),
+    },
+  ];
+
+  RxList<ProductStatic> subscriptionVitaminsPlans = <ProductStatic>[
+    ProductStatic(
+      name: "Carrots",
+      price: 6.24,
+      originalPrice: 6.24,
+      quantitySold: "300kg sold",
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLex9eYC6TWsKCVJxe_Z1G0I8UT5S9Mfhblw&s",
+      isLowCarbon: true,
+      isNetworkImage: true,
+    ),
+    ProductStatic(
+      name: "Celery",
+      price: 18.10,
+      originalPrice: 18.10,
+      quantitySold: "100kg sold",
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkKRjWZsr6qiIXeWtKh5b7U1v-EJsHPJ3JuQ&s",
+      isLowCarbon: false,
+      isNetworkImage: true,
+    ),
+    ProductStatic(
+      name: "Curry Leaves",
+      price: 7.00,
+      originalPrice: 7.00,
+      quantitySold: "220kg sold",
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpKWAUVUoOErMMHuqvSIKTwobLbPydPGMEwg&s",
+      isLowCarbon: true,
+      isNetworkImage: true,
+
+    ),
+    ProductStatic(
+      name: "Indian Marrow",
+      price: 4.25,
+      originalPrice: 4.25,
+      quantitySold: "150kg sold",
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXxsXtDuZEoPBdOA_fVw5RLYJahF87iy6W3A&s",
+      isLowCarbon: false,
+      isNetworkImage: true,
+
+    ),
+  ].obs;
+
+  void addToFavorites(ProductStatic product) {
+    print('Added ${product.name} to favorites');
+  }
+
+  void removeFromFavorites(ProductStatic product) {
+    print('Removed ${product.name} from favorites');
+  }
+
+}

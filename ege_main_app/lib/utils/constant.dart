@@ -1,0 +1,401 @@
+import 'dart:io';
+
+import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/storage.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+class Constant {
+  static String assetImagePath = "assets/images/";
+  static String svgAssetImagePath = "assets/svg_image/";
+
+  /// ✅ Common SnackBar
+  showCommonSnackBar({required String message, bool isError = false}) {
+    Get.snackbar(
+      "",
+      message,
+      titleText: SizedBox(),
+      backgroundColor: isError ? Colors.redAccent : AppColors.pinkMagenta,
+      // backgroundColor:isError?Colors.redAccent: Colors.green,
+      colorText: AppColors.backGroundColor,
+      snackPosition: SnackPosition.TOP, // or SnackPosition.TOP
+      margin: const EdgeInsets.only(bottom: 30, left: 16, right: 16),
+      duration: Duration(seconds: 2),
+    );
+  }
+
+  /// Added 08/09
+  static String? activeUserId(Rx<GetProfileModel?> profileData) {
+    final profileId = profileData.value?.id;
+    if (profileId != null && profileId.isNotEmpty) {
+      return profileId;
+    }
+    return GetStorageData().getStorage("userId");
+  }
+
+  String formatDate(String isoDate) {
+    try {
+      final dateTime = DateTime.parse(isoDate);
+      return DateFormat('MMM dd, yyyy').format(dateTime);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  String formatTime(String isoDate) {
+    try {
+      final dateTime = DateTime.parse(isoDate);
+      return DateFormat('h:mm a').format(dateTime);
+    } catch (e) {
+      return "";
+    }
+  }
+}
+
+/// ✅ App Dimensions (Padding, Margin, Fonts, Icons)
+class AppDimensions {
+  // Padding
+  static double paddingSmall = 8.0;
+  static double paddingMedium = 16.0;
+  static double paddingXMedium = 20.0;
+  static double paddingLarge = 24.0;
+  static double paddingXLarge = 32.0;
+  static double paddingXLarge40 = 40.0;
+  static double paddingXLarge60 = 60.0;
+
+  static double webPaddingLarge = 80;
+
+  // Margin
+  static const double marginSmall = 8.0;
+  static const double marginMedium = 16.0;
+  static const double marginLarge = 24.0;
+  static const double marginXLarge = 32.0;
+
+  // Font Sizes
+  static double fontNenoSmall = 10.0.sp;
+  static double   fontSmall = 12.0.sp;
+  static double fontMedium = 14.0.sp;
+  static double fontXMedium = 16.0.sp;
+  static double fontLarge = 20.0.sp;
+  static double fontXLarge = 24.0.sp;
+  static double fontXLarge26 = 26.0.sp;
+  static double fontXLarge32 = 32.0.sp;
+  static double fontXLarge36 = 36.0.sp;
+
+  // Icon Sizes
+  static double iconSmall = 16.0.r;
+  static double iconMedium = 24.0.r;
+  static double iconLarge = 32.0.r;
+  static double iconXLarge = 48.0.r;
+  // static const double iconSmall = 16.0;
+  // static const double iconMedium = 24.0;
+  // static const double iconLarge = 32.0;
+  // static const double iconXLarge = 48.0;
+
+  static EdgeInsets paddingAllSmall = EdgeInsets.all(paddingSmall.r);
+  static EdgeInsets paddingAllMedium = EdgeInsets.all(paddingMedium.r);
+  static EdgeInsets paddingAllXMedium = EdgeInsets.all(paddingXMedium.r);
+  static EdgeInsets paddingAllLarge = EdgeInsets.all(paddingLarge.r);
+  static EdgeInsets paddingAllXLarge = EdgeInsets.all(paddingXLarge.r);
+
+  static EdgeInsets paddingHorizontalSmall = EdgeInsets.symmetric(horizontal: paddingSmall.w);
+  static EdgeInsets paddingHorizontalMedium = EdgeInsets.symmetric(horizontal: paddingMedium.w);
+  static EdgeInsets paddingHorizontalXMedium = EdgeInsets.symmetric(horizontal: paddingXMedium.w);
+  static EdgeInsets paddingHorizontalLarge = EdgeInsets.symmetric(horizontal: paddingLarge.w);
+  static EdgeInsets paddingHorizontalXLarge = EdgeInsets.symmetric(horizontal: paddingXLarge.w);
+
+  // web padding
+  static EdgeInsets webPaddingHorizontalXLarge = EdgeInsets.symmetric(horizontal: webPaddingLarge.w);
+  static EdgeInsets paddingVerticalSmall = EdgeInsets.symmetric(vertical: paddingSmall.h);
+  static EdgeInsets paddingVerticalMedium = EdgeInsets.symmetric(vertical: paddingMedium.h);
+  static EdgeInsets paddingVerticalLarge = EdgeInsets.symmetric(vertical: paddingLarge.h);
+  static EdgeInsets paddingVerticalXLarge = EdgeInsets.symmetric(vertical: paddingXLarge.h);
+
+  static EdgeInsets paddingTopSmall = EdgeInsets.only(top: paddingSmall.h);
+  static EdgeInsets paddingTopMedium = EdgeInsets.only(top: paddingMedium.h);
+  static EdgeInsets paddingTopLarge = EdgeInsets.only(top: paddingLarge.h);
+
+  static EdgeInsets paddingBottomSmall = EdgeInsets.only(bottom: paddingSmall.h);
+  static EdgeInsets paddingBottomMedium = EdgeInsets.only(bottom: paddingMedium.h);
+  static EdgeInsets paddingBottomLarge = EdgeInsets.only(bottom: paddingLarge.h);
+
+  static EdgeInsets paddingLeftSmall = EdgeInsets.only(left: paddingSmall.w);
+  static EdgeInsets paddingLeftMedium = EdgeInsets.only(left: paddingMedium.w);
+  static EdgeInsets paddingLeftXMedium = EdgeInsets.only(left: paddingXMedium.w);
+  static EdgeInsets paddingLeftLarge = EdgeInsets.only(left: paddingLarge.w);
+
+  static EdgeInsets paddingRightSmall = EdgeInsets.only(right: paddingSmall.w);
+  static EdgeInsets paddingRightMedium = EdgeInsets.only(right: paddingMedium.w);
+  static EdgeInsets paddingRightLarge = EdgeInsets.only(right: paddingLarge.w);
+
+  static EdgeInsets marginAllSmall = EdgeInsets.all(marginSmall.r);
+  static EdgeInsets marginAllMedium = EdgeInsets.all(marginMedium.r);
+  static EdgeInsets marginAllLarge = EdgeInsets.all(marginLarge.r);
+  static EdgeInsets marginAllXLarge = EdgeInsets.all(marginXLarge.r);
+
+  static EdgeInsets paddingHorizontalMediumVerticalSmall = EdgeInsets.symmetric(
+      horizontal: paddingMedium.w, vertical: paddingSmall.h);
+  static EdgeInsets paddingHorizontalLargeVerticalMedium = EdgeInsets.symmetric(
+      horizontal: paddingLarge.w, vertical: paddingMedium.h);
+}
+
+/// ✅ Font Weights
+class AppFontWeights {
+  // Common Font Weights
+  static const FontWeight thin = FontWeight.w100;
+  static const FontWeight extraLight = FontWeight.w200;
+  static const FontWeight light = FontWeight.w300;
+  static const FontWeight normal = FontWeight.w400;
+  static const FontWeight medium = FontWeight.w500;
+  static const FontWeight semiBold = FontWeight.w600;
+  static const FontWeight bold = FontWeight.w700;
+  static const FontWeight extraBold = FontWeight.w800;
+  static const FontWeight black = FontWeight.w900;
+  static const FontWeight originalBold = FontWeight.bold;
+  // Alternative Names (Same Values)
+  static const FontWeight regular = FontWeight.w400;
+  static const FontWeight heavy = FontWeight.w900;
+}
+
+/// ✅ Status Color Holder
+class StatusColor {
+  final Color textColor;
+  final Color bgColor;
+
+  const StatusColor({required this.textColor, required this.bgColor});
+}
+
+/// ✅ Email Validator
+bool isValidEmail(
+  String? inputString, {
+  bool isRequired = false,
+}) {
+  bool isInputStringValid = false;
+
+  if (!isRequired && (inputString == null ? true : inputString.isEmpty)) {
+    isInputStringValid = true;
+  }
+
+  if (inputString != null && inputString.isNotEmpty) {
+    const pattern =
+        r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$';
+
+    final regExp = RegExp(pattern);
+
+    isInputStringValid = regExp.hasMatch(inputString);
+  }
+
+  return isInputStringValid;
+}
+
+/// ✅ Mobile Validator
+String? validateMobile(String? phone) {
+  if (phone == null || phone.isEmpty) {
+    return 'Please enter mobile number';
+  }
+  if (phone.length != 10) {
+    return 'Mobile number must be exactly 10 digits';
+  }
+  if (!RegExp(r'^[0-9]+$').hasMatch(phone)) {
+    return 'Only digits are allowed';
+  }
+  return null;
+}
+
+/// ✅ Name Validator (only alphabets)
+String? validateName(String? name, {String fieldName = "Name"}) {
+  if (name == null || name.isEmpty) {
+    return 'Please enter $fieldName';
+  }
+  if (!RegExp(r'^[a-zA-Z]+$').hasMatch(name)) {
+    return '$fieldName should only contain alphabets';
+  }
+  return null;
+}
+
+/// ✅ Password Validator (Strong Password)
+String? validatePassword(String? value) {
+  if (value == null || value.isEmpty) {
+    return 'Please enter your password';
+  }
+  if (value.length < 8) {
+    return 'Password must be at least 8 characters';
+  }
+  if (!RegExp(r'[A-Z]').hasMatch(value)) {
+    return 'Must contain at least one uppercase letter';
+  }
+  if (!RegExp(r'[a-z]').hasMatch(value)) {
+    return 'Must contain at least one lowercase letter';
+  }
+  if (!RegExp(r'\d').hasMatch(value)) {
+    return 'Must contain at least one number';
+  }
+  if (!RegExp(r'[!@#\$&*~]').hasMatch(value)) {
+    return 'Must contain at least one special character (!@#\$&*~)';
+  }
+  return null;
+}
+
+/// ✅ Confirm Password Validator
+String? validateConfirmPassword(String? value, String password) {
+  if (value == null || value.isEmpty) {
+    return 'Please confirm your password';
+  }
+  if (value != password) {
+    return 'Passwords do not match';
+  }
+  return null;
+}
+
+/// ✅ Launch URL (External)
+Future<void> launchURL(String url) async {
+  final Uri uri = Uri.parse(url);
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    throw Exception('Could not launch $url');
+  }
+}
+
+/// Added 01/09
+String obscureEmail(String email) {
+  int atIndex = email.indexOf('@');
+
+  if (atIndex == -1) {
+    return email;
+  }
+
+  if (atIndex <= 2) {
+    return '*' * atIndex + email.substring(atIndex);
+  }
+
+  String visible = email.substring(0, 2);
+  String hidden = '*' * (atIndex - 2);
+  return visible + hidden + email.substring(atIndex);
+}
+
+String obscureMobile(String mobile) {
+  if (mobile.length == 10) {
+    return "******${mobile.substring(6)}"; // ex: ******1234
+  }
+  return mobile;
+}
+
+String? validateIfsc(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return "Please enter IFSC Code";
+  }
+  RegExp ifscRegex = RegExp(r'^[A-Z]{4}0[A-Z0-9]{6}$');
+  if (!ifscRegex.hasMatch(value.toUpperCase())) {
+    return "Enter a valid IFSC Code";
+  }
+  return null;
+}
+
+/// ✅ Account Number Validator (9–18 digits only)
+String? validateAccountNumber(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return "Please enter Account Number";
+  }
+
+  String trimmed = value.trim();
+
+  if (!RegExp(r'^[0-9]+$').hasMatch(trimmed)) {
+    return "Account number should only contain digits";
+  }
+
+  if (trimmed.length < 9 || trimmed.length > 18) {
+    return "Account number must be between 9–18 digits";
+  }
+
+  return null;
+}
+
+/// ✅ Pick Image from Gallery
+Future<File?> pickImageFromGallery() async {
+  final ImagePicker picker = ImagePicker();
+  final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+  if (pickedFile != null) {
+    return File(pickedFile.path);
+  }
+  return null;
+}
+
+/// Email or Mobile Validator
+String? validateEmailOrMobile(String? value) {
+  if (value == null || value.trim().isEmpty) {
+    return 'Please enter email or mobile number';
+  }
+
+  final input = value.trim();
+
+  if (RegExp(r'^[0-9]+$').hasMatch(input)) {
+    if (input.length != 10) {
+      return 'Mobile number must be exactly 10 digits';
+    }
+    return null;
+  }
+
+  if (!isValidEmail(input, isRequired: true)) {
+    return 'Please enter a valid email address';
+  }
+
+  return null;
+}
+
+/// Common function to share via apps
+/// Enum for share type
+enum ShareType { whatsapp, sms, email, copy }
+
+/// Common function to open apps or copy message
+Future<void> openAppWithMessage({
+  required ShareType type,
+  String? message,
+  String? phoneNumber,
+  String? subject, // for email
+}) async {
+  String url = "";
+
+  switch (type) {
+    case ShareType.whatsapp:
+      if (phoneNumber != null && phoneNumber.isNotEmpty) {
+        url = "https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message ?? "-")}";
+      } else {
+        url = "https://wa.me/?text=${Uri.encodeComponent(message ?? "-")}";
+      }
+      print("WhatsApp URL: $url");
+      break;
+
+    case ShareType.sms:
+      if (phoneNumber != null && phoneNumber.isNotEmpty) {
+        url = "sms:$phoneNumber?body=${Uri.encodeComponent(message ?? "-")}";
+      } else {
+        url = "sms:?body=${Uri.encodeComponent(message ?? "-")}";
+      }
+      print("SMS URL: $url");
+      break;
+
+    case ShareType.email:
+      url = "mailto:?subject=${Uri.encodeComponent(subject ?? "Referral Code")}&body=${Uri.encodeComponent(message ?? "-")}";
+      print("Email URL: $url");
+      break;
+
+    case ShareType.copy:
+      Clipboard.setData(ClipboardData(text: message ?? "-"));
+      Get.snackbar("Copied", "Invite code copied to clipboard", snackPosition: SnackPosition.BOTTOM,);
+      print("Copied Text: ${message ?? "-"}");
+      return;
+  }
+
+  final uri = Uri.parse(url);
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    throw Exception("Could not launch $url");
+  }
+}
+
+

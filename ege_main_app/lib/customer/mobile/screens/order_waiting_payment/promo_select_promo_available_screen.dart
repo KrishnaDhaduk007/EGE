@@ -1,0 +1,318 @@
+import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+
+class PromoCodeSelectScreen extends StatefulWidget {
+  const PromoCodeSelectScreen({super.key});
+
+  @override
+  State<PromoCodeSelectScreen> createState() => _PromoCodeSelectScreenState();
+}
+
+class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
+  final CheckOutController checkOutController = Get.put(CheckOutController());
+
+  bool isLoading = false;
+  bool showResults = false;
+  List<String> searchResults = [];
+  String? selectedPromoCode;
+
+  // Sample promo codes - Replace with your actual data source
+  List<String> availablePromoCodes = [
+    'SAVE10',
+    'DISCOUNT20',
+    'MMXX50',
+    'WELCOME25',
+    'FIRST15',
+    'SUMMER30',
+  ];
+
+  void searchPromoCodes(String query) async {
+    if (query.isEmpty) {
+      setState(() {
+        showResults = false;
+        searchResults.clear();
+      });
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+      showResults = true;
+    });
+
+    // Simulate API call delay
+    await Future.delayed(Duration(milliseconds: 500));
+
+    // Filter promo codes based on search query
+    List<String> results = availablePromoCodes.where((code) => code.toLowerCase().contains(query.toLowerCase())).toList();
+
+    setState(() {
+      isLoading = false;
+      searchResults = results;
+    });
+  }
+
+  // bool _showKeyboard = false;
+  void selectPromoCode(String promoCode) {
+    setState(() {
+      selectedPromoCode = promoCode;
+      checkOutController.promoCodeController.text = promoCode;
+      showResults = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      appBar: CommonAppBar(
+        title: "Promo Code",
+        leading: InkWell(
+          onTap: () => Get.back(),
+          child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
+        ),
+        actions: [],
+      ),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Padding(
+              padding: AppDimensions.paddingAllXMedium,
+              child: Column(
+                children: [
+                  Container(
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            height: 55,
+                            decoration: BoxDecoration(
+                              color:AppColors.backGroundColor,
+                              borderRadius: BorderRadius.circular(30),
+                              border: Border.all(
+                                color: Colors.grey.shade300,
+                                width: 1,
+                              ),
+                            ),
+                            child: TextField(
+                              controller: checkOutController.promoCodeController,
+                              keyboardType: TextInputType.text,
+                              onChanged: (value) {
+                                searchPromoCodes(value);
+                              },
+                              decoration: InputDecoration(
+                                hintText: 'Enter promo code',
+                                hintStyle: TextStyle(
+                                  color: Colors.grey.shade500,
+                                  fontSize: 16,
+                                ),
+                                border: InputBorder.none,
+                                contentPadding: EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 15,
+                                ),
+                                suffixIcon: isLoading
+                                    ? Padding(
+                                        padding: EdgeInsets.all(12),
+                                        child: SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            valueColor: AlwaysStoppedAnimation<Color>(
+                                              Colors.grey.shade600,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : Icon(
+                                        Icons.search,
+                                        color: Colors.grey.shade500,
+                                      ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 8),
+                        if (showResults)
+                          CommonButton(
+                            text: 'Use',
+                            width: 100,
+                            height: 50,
+                            onPressed: () {},
+                          ),
+                        // ElevatedButton(
+                        //   onPressed: () {},
+                        //   style: ElevatedButton.styleFrom(
+                        //     backgroundColor: const Color(0xFF1A2B4C),
+                        //     shape: RoundedRectangleBorder(
+                        //       borderRadius: BorderRadius.circular(25),
+                        //     ),
+                        //     padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                        //   ),
+                        //   child: const Text(
+                        //     'Use',
+                        //     style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                        //   ),
+                        // ),
+                      ],
+                    ),
+                  ),
+                  Spacing.height(30),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: checkOutController.promoList.length,
+                    itemBuilder: (context, index) {
+                      final promo = checkOutController.promoList[index];
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _buildPromoCard(
+                          index: index,
+                          icon: promo['icon'],
+                          title: promo['title'],
+                          discount: promo['discount'],
+                          validity: promo['validity'],
+                          isSelected: checkOutController.selectedPromoIndex == index,
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(height: MediaQuery.of(context).size.height),
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Container(
+              // height: 50,
+              padding: AppDimensions.paddingAllLarge,
+              color: AppColors.backGroundColor,
+              width: double.infinity,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CommonText(
+                        text: 'Discount',
+                        fontSize: AppDimensions.fontSmall,
+                        color: AppColors.blueLightGray,
+                      ),
+                      const SizedBox(height: 4),
+                      CommonText(
+                        text: '\$10.00',
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.bold,
+                      ),
+                    ],
+                  ),
+                  CommonButton(
+                    width: 160,
+                    height: 50,
+                    text: "Use Voucher",
+                    fontSize: 13,
+                    onPressed: () {},
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPromoCard({
+    required int index,
+    required IconData icon,
+    required String title,
+    required String discount,
+    required String validity,
+    required bool isSelected,
+  }) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          checkOutController.selectedPromoIndex = index;
+        });
+      },
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          // color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: isSelected ? AppColors.darkOrange : AppColors.lightGray,
+          ),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 50.w,
+              height: 50.h,
+              decoration: const BoxDecoration(
+                color: Color(0xFF10B981),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                icon,
+                color:AppColors.backGroundColor,
+                size: 24.sp,
+              ),
+            ),
+            Spacing.width(16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonText(
+                    text: title,
+                    fontSize: 10,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                  Spacing.height(4),
+                  CommonText(
+                    text: discount,
+                    fontSize: AppDimensions.fontXMedium,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                  Spacing.height(2),
+                  Row(
+                    children: [
+                      CommonText(
+                        text: validity,
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.medium,
+                        color: AppColors.blueLightGray,
+                      ),
+                      Spacer(),
+                      CommonText(
+                        text: "Details",
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.medium,
+                        color: AppColors.darkOrange,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

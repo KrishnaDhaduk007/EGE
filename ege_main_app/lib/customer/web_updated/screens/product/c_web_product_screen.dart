@@ -1,0 +1,764 @@
+import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../../../../utils/colors.dart';
+import '../../../../utils/constant.dart';
+import '../../../controller/profile/profile_controller.dart';
+import '../../../controller/search/search_controller.dart';
+import '../../../web/screen/subscription/c_web_subscription_screen.dart';
+import '../../../widgets/common_button_widget.dart';
+import '../../../widgets/common_text.dart';
+import '../../../widgets/common_web_appbar.dart';
+import '../../../widgets/common_web_footer.dart';
+import '../../../widgets/constant_widget.dart';
+import '../../../widgets/custom_rating_bar.dart';
+import '../../../widgets/spacing_widget.dart';
+import '../../c_web_widget/c_web_common_header_widget.dart';
+import '../../controller/home/c_web_home_controller.dart';
+
+class CWebProductScreen extends StatefulWidget {
+  const CWebProductScreen({super.key});
+
+  @override
+  State<CWebProductScreen> createState() => _CWebProductScreenState();
+}
+
+class _CWebProductScreenState extends State<CWebProductScreen> {
+  final ProductSearchController searchController =
+      Get.put(ProductSearchController());
+  final ProfileController profileController = Get.put(ProfileController());
+  final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+
+
+  bool isRating =false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: Center(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                    CommonHeaderWidget(
+                      isTopBanner: false,
+                    ),
+                  _buildDesktopLayout(),
+                  Padding(
+                    padding: EdgeInsets.symmetric(        horizontal: 70.w,),
+                    child: TrendingNowSection(titleText: "Top products in this category",isGridView: false,),
+                  ),
+                  Spacing.height(80),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 150),
+                    child: CommonWebFooter(
+                      padding: EdgeInsets.zero,
+                      onSubmit: () {
+                        Get.to(CWebSubscriptionScreen());
+                      },
+                    ),
+                  ),
+                  Spacing.height(20),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildDesktopLayout() {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: 100.w,
+      ),
+      child: Column(
+        children: [
+          Spacing.height(34),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                flex: 1,
+                child: _buildProductImagesReviewSection(),
+              ),
+              Spacing.width(50),
+              Expanded(
+                flex: 1,
+                child: _buildProductInfo(),
+              ),
+            ],
+          ),
+          Spacing.height(60),
+          _buildCustomerReviews(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProductImagesReviewSection() {
+    return Column(
+      children: [
+        Container(
+          height: 600.h,
+          width: double.infinity,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(18.r),
+            child: Image.network(
+              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnZBhMH7F0jDDfVW7pa9aa0O7i8dKhd3ZHyQ&s',
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Center(
+                  child: Icon(
+                    Icons.image,
+                    size: 100,
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+        Spacing.height(12),
+        Row(
+          children: List.generate(3, (index) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      profileController.selectedImageIndex = index;
+                    });
+                  },
+                  child: Container(
+                    height: 143.h,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18.r),
+                      border: Border.all(
+                        color: profileController.selectedImageIndex == index
+                            ? AppColors.pinkMagenta
+                            : Colors.transparent,
+                        width: 1.w,
+                      ),
+                      image: const DecorationImage(
+                        image: NetworkImage(
+                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnZBhMH7F0jDDfVW7pa9aa0O7i8dKhd3ZHyQ&s"),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProductInfo() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            CommonText(
+              text: "Home/Fresh Vegetables/",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.bold,
+              color: AppColors.buttonColor,
+            ),
+            CommonText(
+              text: "White onion",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.medium,
+              color: AppColors.buttonColor.withOpacity(0.5),
+            ),
+          ],
+        ),
+        Spacing.height(11),
+        Row(
+          children: [
+            CommonText(
+              text: "White onions",
+              fontSize: AppDimensions.fontXLarge32,
+              fontWeight: AppFontWeights.bold,
+              color: AppColors.buttonColor,
+            ),
+            Spacing.width(12),
+            Container(
+              height: 44.h,
+              padding: EdgeInsets.symmetric(
+                horizontal: AppDimensions.paddingSmall,
+              ),
+              decoration: BoxDecoration(
+                // color: AppColors.pinkMagenta,
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF0DAC5F),
+                    Color(0xFF006031),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: BorderRadius.circular(8.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  getSvgImage("carbon.svg"),
+                  Spacing.width(4),
+                  CommonText(
+                    text: "Low Carbon",
+                    fontSize: AppDimensions.fontSmall - 2,
+                    fontWeight: AppFontWeights.bold,
+                    color: AppColors.backGroundColor,
+                  ),
+                ],
+              ),
+            ),
+            Spacer(),
+            Obx(() => GestureDetector(
+                  onTap: () {
+                    profileController.toggleFavorite();
+                  },
+                  child: Container(
+                    padding: AppDimensions.paddingAllSmall,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.lightGray),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      profileController.isFavorite.value
+                          ? Icons.favorite
+                          : Icons.favorite_outline,
+                      color: profileController.isFavorite.value
+                          ? AppColors.pinkMagenta
+                          : Colors.grey[600],
+                    ),
+                  ),
+                )),
+          ],
+        ),
+        Spacing.height(15),
+        Row(
+          children: [
+            getSvgImage(
+              "low_carbon_green.svg",
+              height: 34.h,
+              width: 34.w,
+              color: AppColors.greenColor,
+            ),
+            Spacing.width(4),
+            CommonText(
+              text: "Carbon footprint rating: 3/5 leaves",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.medium,
+              color: AppColors.buttonColor,
+            ),
+          ],
+        ),
+        Spacing.height(11),
+        Row(
+          children: [
+            CommonText(
+              text: "Source location: ",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.medium,
+              color: AppColors.buttonColor,
+            ),
+            CommonText(
+              text: "Central Asia",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.bold,
+              color: AppColors.buttonColor,
+            ),
+          ],
+        ),
+        Spacing.height(11),
+        Row(
+          children: [
+            CommonText(
+              text: "Product review: ",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor,
+            ),
+            Spacing.width(6),
+            CustomRatingBar(
+              currentRating: 5,
+              // currentRating: profileController.rating2.value,
+              onRatingChanged: (rating) {
+                setState(() {
+                  profileController.rating2.value = rating;
+                });
+              },
+              allowHalfRating: true,
+              size: 23.r,
+              activeColor: AppColors.darkOrange,
+              isReadOnly: true,
+              inactiveColor: Colors.amber,
+            ),
+            Spacing.width(6),
+            CommonText(
+              text: "4.9",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor,
+            ),
+            Spacing.width(12),
+            Container(
+                height: 25.h,
+                width: 1.5.w,
+                decoration: BoxDecoration(
+                  color: AppColors.lightGray,
+                )),
+            Spacing.width(12),
+            CommonText(
+              text: "250 kg sold",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor,
+            ),
+          ],
+        ),
+        Spacing.height(14),
+        Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+        Spacing.height(14),
+        CommonText(
+          text:
+              "White onions are a versatile and flavorful ingredient, perfect for cooking and meal preparation. These premium-quality onions are carefully selected for their crisp texture and mild taste.",
+          fontSize: AppDimensions.fontXMedium,
+          fontWeight: AppFontWeights.normal,
+          color: AppColors.buttonColor,
+        ),
+        Spacing.height(18),
+        Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+        Spacing.height(12),
+        CommonText(
+          text: "Nutrition Information per 100g",
+          fontSize: AppDimensions.fontXMedium + 2,
+          fontWeight: AppFontWeights.semiBold,
+          color: AppColors.buttonColor,
+        ),
+        Spacing.height(12),
+        CommonText(
+          text:
+              "Energy (kJ)58, Protein (g)0.6, Available carbohydrate (g)2.3, - sugars (g)2.3 , Dietary Fiber (g)0.8, Sodium (mg)1",
+          fontSize: AppDimensions.fontXMedium,
+          fontWeight: AppFontWeights.normal,
+          color: AppColors.buttonColor,
+        ),
+        Spacing.height(30),
+        CommonText(
+          text: "(950-1000) g",
+          fontSize: AppDimensions.fontMedium,
+          fontWeight: AppFontWeights.semiBold,
+          color: AppColors.buttonColor,
+        ),
+        Spacing.height(8),
+        Row(
+          children: [
+            CommonText(
+              text: "₹40",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor,
+            ),
+            CommonText(
+              text: "MRP ₹48",
+              fontSize: AppDimensions.fontXMedium,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor.withOpacity(0.5),
+            ),
+            Spacing.width(5),
+            Container(
+              decoration: BoxDecoration(
+                  color: AppColors.blue,
+                  borderRadius: BorderRadius.circular(5)),
+              padding: EdgeInsets.all(4),
+              child: Center(
+                child: CommonText(
+                  text: "24% OFF",
+                  fontSize: AppDimensions.marginSmall + 2,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.backGroundColor,
+                ),
+              ),
+            )
+          ],
+        ),
+        Spacing.height(8),
+        CommonText(
+          text: "(Inclusive of all taxes)",
+          fontSize: AppDimensions.fontSmall,
+          fontWeight: AppFontWeights.semiBold,
+          color: AppColors.buttonColor,
+        ),
+        Row(
+          children: [
+            /*     Obx(() => GestureDetector(
+              onTap: () {
+                profileController.toggleStar();
+              },
+              child: Container(
+                padding: AppDimensions.paddingAllSmall,
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.lightGray),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  profileController.isStarred.value
+                      ? Icons.star
+                      : Icons.star_border,
+                  color: AppColors.buttonColor,
+                ),
+              ),
+            )),*/
+            // Spacing.width(12),
+
+            Expanded(
+              child: CommonButton(
+                text: 'Add to Bag',
+                fontSize: AppDimensions.fontMedium,
+                backgroundColor: AppColors.greenColor,
+                textColor: AppColors.backGroundColor,
+                onPressed: () {},
+              ),
+            ),
+            Spacing.width(12),
+            Container(
+              padding: AppDimensions.paddingAllMedium,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(30.r),
+                border: Border.all(color: AppColors.lightGray),
+              ),
+              child: Row(
+                children: [
+                  getSvgImage(
+                    "share_image.svg",
+                    color: AppColors.buttonColor,
+                    height: 30.h,
+                    width: 30.w,
+                  ),
+                  Spacing.width(10),
+                  CommonText(
+                    text: "Share",
+                    fontSize: AppDimensions.fontMedium,
+                    fontWeight: AppFontWeights.bold,
+                    color: AppColors.buttonColor,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildCustomerReviews() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              // mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CommonText(
+                  text: "Customer Reviews",
+                  fontSize: AppDimensions.fontXLarge32 - 2,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacing.width(5),
+                Container(height: 1.h,color: AppColors.iconGrayColor.withOpacity(0.4),width: MediaQuery.of(context).size.width/1.6,),
+                GestureDetector(onTap:() {
+                  setState(() {
+                    isRating = !isRating;
+                  });
+
+                },child: Icon( !isRating ? Icons.keyboard_arrow_up:Icons.keyboard_arrow_down ,size: 30,))
+              ],
+            ),
+
+          ],
+        ),
+        Spacing.height(30),
+        !isRating ?Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+         // mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
+            Obx(
+              () {
+                return Container(
+                  padding: AppDimensions.paddingAllLarge,
+                  decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.lightGray),
+                      borderRadius: BorderRadius.circular(16.r)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              CommonText(
+                                text: "4.9",
+                                fontSize: AppDimensions.fontXLarge32 + 2,
+                                fontWeight: AppFontWeights.bold,
+                                color: AppColors.buttonColor,
+                              ),
+                              CommonText(
+                                text: "/5",
+                                fontSize: AppDimensions.fontXMedium + 2,
+                                fontWeight: AppFontWeights.normal,
+                                color: AppColors.buttonColor,
+                              ),
+                            ],
+                          ),
+                          Spacing.height(4),
+                          CommonText(
+                            text: "23 Rating: 890 Reviews",
+                            fontSize: AppDimensions.fontXMedium,
+                            fontWeight: AppFontWeights.medium,
+                            color: AppColors.blueLightGray,
+                          ),
+                          Spacing.height(12),
+                          CustomRatingBar(
+                            currentRating: profileController.rating2.value,
+                            onRatingChanged: (rating) {
+                              setState(() {
+                                profileController.rating2.value = rating;
+                              });
+                            },
+                            allowHalfRating: true,
+                            size: 23.r,
+                            activeColor:
+                                profileController.selectedReviewTab.value ==
+                                        'product'
+                                    ? AppColors.darkOrange
+                                    : AppColors.pinkMagenta,
+                            isReadOnly: true,
+                            inactiveColor: Colors.transparent,
+                          ),
+                        ],
+                      ),
+                      Spacing.width(24),
+                      SizedBox(
+                        width: 300.w,
+                        child: Column(
+                          children: List.generate(5, (index) {
+                            return Row(
+                              children: [
+                                CommonText(
+                                  text: "${5 - index} star",
+                                  fontSize: AppDimensions.fontXMedium,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.blueLightGray,
+                                ),
+                                Spacing.width(12),
+                                Expanded(
+                                  child: LinearProgressIndicator(
+                                    value: index == 0
+                                        ? 0.8
+                                        : index == 1
+                                            ? 0.6
+                                            : 0.2,
+                                    backgroundColor: Colors.grey[200],
+                                    valueColor: AlwaysStoppedAnimation(
+                                      profileController.selectedReviewTab.value ==
+                                              'product'
+                                          ? AppColors.darkOrange
+                                          : AppColors.pinkMagenta,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            Spacer(),
+            Obx(
+                  () {
+                return Row(
+                  children: [
+                    Container(
+                      height: 63.h,
+                      decoration: BoxDecoration(
+                          color: AppColors.lightXXGray,
+                          borderRadius: BorderRadius.circular(50.r)),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: AppDimensions.paddingSmall - 2,
+                            vertical: AppDimensions.paddingSmall - 2),
+                        child: Row(
+                          children: [
+                            CommonButton(
+                              text: 'Product Reviews',
+                              fontSize: AppDimensions.fontXMedium,
+                              textStyle: TextStyle(
+                                fontWeight: AppFontWeights.bold,
+                                fontSize: AppDimensions.fontXMedium,
+                              ),
+                              backgroundColor:
+                              profileController.selectedReviewTab.value ==
+                                  'product'
+                                  ? AppColors.backGroundColor
+                                  : Colors.transparent,
+                              textColor:
+                              profileController.selectedReviewTab.value ==
+                                  'product'
+                                  ? AppColors.buttonColor
+                                  : AppColors.blueLightGray,
+                              onPressed: () {
+                                profileController.selectedReviewTab.value =
+                                'product';
+                              },
+                            ),
+                            CommonButton(
+                              text: 'CO₂ Review',
+                              fontSize: AppDimensions.fontXMedium,
+                              textStyle: TextStyle(
+                                fontWeight: AppFontWeights.medium,
+                                fontSize: AppDimensions.fontXMedium,
+                              ),
+                              backgroundColor:
+                              profileController.selectedReviewTab.value ==
+                                  'co2'
+                                  ? AppColors.backGroundColor
+                                  : Colors.transparent,
+                              textColor:
+                              profileController.selectedReviewTab.value ==
+                                  'co2'
+                                  ? AppColors.buttonColor
+                                  : AppColors.blueLightGray,
+                              onPressed: () {
+                                profileController.selectedReviewTab.value =
+                                'co2';
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            )
+          ],
+        ):SizedBox(),
+        !isRating ? Spacing.height(50):SizedBox(),
+        !isRating ?Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            CommonText(
+              text: "User Reviews",
+              fontSize: AppDimensions.fontXLarge,
+              fontWeight: AppFontWeights.bold,
+              color: AppColors.buttonColor,
+            ),
+            getSvgImage("top_bottom_arrow.svg", height: 26.h, width: 26.w),
+          ],
+        ):SizedBox(),
+        !isRating ?Spacing.height(16):SizedBox(),
+        !isRating ? Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h):SizedBox(),
+        !isRating ?Spacing.height(32):SizedBox(),
+        !isRating ? Obx(() {
+          return Column(
+            children:
+                List.generate(profileController.reviewList.length, (index) {
+              final review = profileController.reviewList[index];
+              return _buildReviewItem(
+                review['name'],
+                review['review'],
+                review['rating'].toDouble(),
+              );
+            }),
+          );
+        }):SizedBox.fromSize()
+
+      ],
+    );
+  }
+
+  Widget _buildReviewItem(String name, String review, double rating) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CommonText(
+                text: name,
+                fontSize: AppDimensions.fontXLarge - 2,
+                fontWeight: AppFontWeights.bold,
+                color: AppColors.buttonColor,
+              ),
+              Spacer(),
+              Obx(
+                () {
+                  return CustomRatingBar(
+                    currentRating: rating,
+                    onRatingChanged: (rating) {
+                      setState(() {
+                        profileController.rating2.value = rating;
+                      });
+                    },
+                    allowHalfRating: true,
+                    size: 23.r,
+                    activeColor:
+                        profileController.selectedReviewTab.value == 'product'
+                            ? AppColors.darkOrange
+                            : AppColors.pinkMagenta,
+                    isReadOnly: true,
+                    inactiveColor: Colors.transparent,
+                  );
+                },
+              )
+            ],
+          ),
+          Spacing.height(4),
+          CommonText(
+            text: "2 days ago",
+            fontSize: AppDimensions.fontXMedium,
+            fontWeight: AppFontWeights.medium,
+            color: AppColors.blueLightGray,
+          ),
+          Spacing.height(8),
+          CommonText(
+            text: review,
+            fontSize: AppDimensions.fontXMedium,
+            fontWeight: AppFontWeights.medium,
+            color: AppColors.lightXGray1,
+          ),
+          Spacing.height(25),
+          Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+        ],
+      ),
+    );
+  }
+}

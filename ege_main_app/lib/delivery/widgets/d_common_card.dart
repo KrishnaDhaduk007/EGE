@@ -1,0 +1,172 @@
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class DeliverOrderCard extends StatelessWidget {
+  final String orderName;
+  final String status;
+  final String productName;
+  final String imageUrl;
+  final int quantity;
+  final dynamic totalPrice;
+  final VoidCallback onPayNow;
+  final bool isMoreItems;
+  final bool isCarbonShowImage;
+  final String buttonText;
+
+  const DeliverOrderCard({
+    super.key,
+    required this.orderName,
+    required this.status,
+    required this.productName,
+    required this.imageUrl,
+    required this.quantity,
+    required this.totalPrice,
+    required this.onPayNow,
+     this.isMoreItems = false,
+     this.isCarbonShowImage = false,
+    this.buttonText = "Check Order",
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxWidth: double.infinity),
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal:10.w,vertical: 8.h),
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.lightGray),
+          color: AppColors.backGroundColor,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  width: 65.w,
+                  height: 75.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: Image.network(
+                      imageUrl,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                Spacing.width(16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          CommonText(
+                            text: productName,
+                            fontSize: AppDimensions.fontMedium,
+                            fontWeight: AppFontWeights.bold,
+                            color: AppColors.buttonColor,
+                          ),
+                          Spacing.width(5),
+                          isCarbonShowImage ? getSvgImage("carbon.svg", color: AppColors.pinkMagenta,height: 18.h,width: 18.w) : SizedBox.shrink(),
+                        ],
+                      ),
+                      Spacing.height(4),
+                      CommonText(
+                        text: 'Quantity: $quantity',
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.medium,
+                        color: AppColors.buttonColor,
+                      ),
+                      Spacing.height(5),
+                      Row(
+                        children: [
+                          CommonText(
+                            text: 'Total Distance: ',
+                            fontSize: AppDimensions.fontSmall,
+                            fontWeight: AppFontWeights.medium,
+                            color: AppColors.buttonColor,
+                          ),
+                          CommonText(
+                            text: '3.8km',
+                            fontSize: AppDimensions.fontSmall,
+                            fontWeight: AppFontWeights.extraBold,
+                            color: AppColors.buttonColor,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            Spacing.height(16),
+            isMoreItems ? Column(
+              children: [
+                Spacing.height(5),
+                Divider(color: AppColors.lightGray),
+                Spacing.height(8),
+                Row(
+                  children: [
+                    CommonText(
+                      text: '2 more item',
+                      fontSize: AppDimensions.fontSmall,
+                      fontWeight: AppFontWeights.medium,
+                      color: AppColors.buttonColor,
+                    ),
+                    Spacer(),
+                    Icon(
+                      Icons.arrow_forward_ios,
+                      size: 12.sp,
+                      color: AppColors.buttonColor,
+                    ),
+                  ],
+                ),
+                Spacing.height(8),
+                Divider(color: AppColors.lightGray),
+              ],
+            )
+            : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CommonText(
+                      text: 'Earning on Order',
+                      fontSize: 12.sp,
+                      color: AppColors.blueLightGray,
+                    ),
+                    Spacing.height(5),
+                    CommonText(
+                      text: '\$${totalPrice.toStringAsFixed(2)}',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ],
+                ),
+                CommonButton(
+                  text: buttonText,
+                  backgroundColor: AppColors.pinkMagenta,
+                  height: 48.h,
+                  fontSize: AppDimensions.fontSmall,
+                  onPressed: onPayNow,
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

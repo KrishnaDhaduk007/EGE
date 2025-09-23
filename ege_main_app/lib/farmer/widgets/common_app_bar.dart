@@ -1,0 +1,828 @@
+// // import 'package:ege_main_app/customer/widgets/common_text.dart';
+// // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+// // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+// // import 'package:ege_main_app/utils/colors.dart';
+// // import 'package:ege_main_app/utils/constant.dart';
+// // import 'package:ege_main_app/utils/images.dart';
+// // import 'package:flutter/material.dart';
+// // import 'package:flutter_screenutil/flutter_screenutil.dart';
+// // import 'package:get/get.dart';
+// //
+// // import '../screen/notifications/f_notifications_screen.dart';
+// //
+// // class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
+// //   final Color? textColor;
+// //   final Color? iconColor;
+// //   final Widget? leading;
+// //   final List<Widget>? actions;
+// //   final String? title;
+// //   final Color? backgroundColor;
+// //   final Color? shadowColor;
+// //   final double? fontSize;
+// //   const FCommonAppBar({
+// //     super.key,
+// //     this.textColor,
+// //     this.iconColor,
+// //     this.leading,
+// //     this.actions,
+// //     this.title,
+// //     this.backgroundColor,
+// //     this.shadowColor,
+// //     this.fontSize,
+// //   });
+// //
+// //   @override
+// //   Widget build(BuildContext context) {
+// //     return AppBar(
+// //       // backgroundColor: AppColors.pinkMagenta ?? Colors.transparent,
+// //       backgroundColor: backgroundColor ?? Colors.transparent,
+// //       shadowColor: Colors.transparent,
+// //       // shadowColor: shadowColor ?? Colors.transparent,
+// //       elevation: 1,
+// //       leading: leading ??
+// //           IconButton(
+// //             padding: EdgeInsets.only(left: 15.w),
+// //             icon: getSvgImage(
+// //               ImagePath.appLogoPinkMagenta,
+// //               // ImagePath.appLogoGreen,
+// //               height: 44,
+// //               width: 44,
+// //             ),
+// //             onPressed: () {},
+// //           ),
+// //       titleSpacing: 2,
+// //       title: CommonText(
+// //         text: title ?? 'EGE',
+// //         fontSize: fontSize ?? 16,
+// //         fontWeight: AppFontWeights.bold,
+// //         color: textColor ?? AppColors.backGroundColor,
+// //       ),
+// //       actions: actions ??
+// //           // [
+// //           //   getSvgImage('mail.svg', color: AppColors.backGroundColor),
+// //           //   Spacing.width(12),
+// //           //   InkWell(
+// //           //     onTap: () {
+// //           //       Get.to(FNotificationsScreen());
+// //           //     },
+// //           //     child: getSvgImage(
+// //           //       'notification.svg',
+// //           //       color: AppColors.backGroundColor,
+// //           //       height: 20,
+// //           //       width: 20,
+// //           //     ),
+// //           //   ),
+// //           //   Spacing.width(12),
+// //           //   InkWell(
+// //           //     child: Stack(
+// //           //       clipBehavior: Clip.none,
+// //           //       children: [
+// //           //         CircleAvatar(
+// //           //           radius: 17.r,
+// //           //           backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=3'),
+// //           //         ),
+// //           //         Positioned(
+// //           //           bottom: -6,
+// //           //           right: 0,
+// //           //           left: 0,
+// //           //           child: Container(
+// //           //             padding: EdgeInsets.all(2.r),
+// //           //             decoration: BoxDecoration(
+// //           //               color: AppColors.pinkMagenta,
+// //           //               shape: BoxShape.circle,
+// //           //             ),
+// //           //             child: Icon(
+// //           //               Icons.star,
+// //           //               size: 11,
+// //           //               color: Colors.yellow,
+// //           //             ),
+// //           //           ),
+// //           //         ),
+// //           //       ],
+// //           //     ),
+// //           //     onTap: () {},
+// //           //   ),
+// //           //   Spacing.width(12),
+// //           // ],
+// //       [
+// //         IconButton(
+// //           icon: Icon(
+// //             Icons.menu,
+// //             color: iconColor ?? AppColors.backGroundColor,
+// //           ),
+// //           onPressed: () {
+// //             // Get.to(SettingsScreen());
+// //           },
+// //         ),
+// //       ],
+// //     );
+// //   }
+// //
+// //   @override
+// //   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+// // }
+// //
+// // class FCommonAppBar1 extends StatelessWidget {
+// //   final Color? textColor;
+// //   final Color? iconColor;
+// //   final Widget? leading;
+// //   final List<Widget>? actions;
+// //   final String? title;
+// //   final Color? backgroundColor;
+// //   final double? fontSize;
+// //   final EdgeInsetsGeometry? padding;
+// //
+// //   const FCommonAppBar1({
+// //     super.key,
+// //     this.textColor,
+// //     this.iconColor,
+// //     this.leading,
+// //     this.actions,
+// //     this.title,
+// //     this.backgroundColor,
+// //     this.fontSize,
+// //     this.padding,
+// //   });
+// //
+// //   @override
+// //   Widget build(BuildContext context) {
+// //     return Container(
+// //       // color: backgroundColor ?? AppColors.backGroundColor,
+// //       // padding: padding ??
+// //       //     EdgeInsets.only(
+// //       //       top: MediaQuery.of(context).padding.top + 10.h,
+// //       //       bottom: 10.h,
+// //       //       left: 20.w,
+// //       //       // left: 16.w,
+// //       //       right: 16.w,
+// //       //       // right: 16.w,
+// //       //     ),
+// //       child: Padding(
+// //         padding: EdgeInsets.only(top: 00.0.h),
+// //         child: Row(
+// //           // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+// //           children: [
+// //             leading ??
+// //                 InkWell(
+// //                   child: getSvgImage(
+// //                     ImagePath.appLogoPinkMagenta,
+// //                     height: 44,
+// //                     width: 44,
+// //                   ),
+// //                   onTap: () {},
+// //                 ),
+// //             Expanded(
+// //               child: Center(
+// //                 child: CommonText(
+// //                   text: title ?? 'EGE',
+// //                   fontSize: fontSize ?? 16,
+// //                   fontWeight: AppFontWeights.bold,
+// //                   color: textColor ?? AppColors.backGroundColor,
+// //                 ),
+// //               ),
+// //             ),
+// //             Row(
+// //               mainAxisSize: MainAxisSize.min,
+// //               children: actions ??
+// //                   [
+// //                     Icon(
+// //                       Icons.menu,
+// //                       color: iconColor ?? AppColors.backGroundColor,
+// //                     ),
+// //                   ],
+// //             ),
+// //           ],
+// //         ),
+// //       ),
+// //     );
+// //   }
+// // }
+// import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+// import 'package:ege_main_app/customer/widgets/common_text.dart';
+// import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+// import 'package:ege_main_app/utils/colors.dart';
+// import 'package:ege_main_app/utils/constant.dart';
+// import 'package:ege_main_app/utils/images.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_screenutil/flutter_screenutil.dart';
+// import 'package:get/get.dart';
+//
+// import '../screen/notifications/f_notifications_screen.dart';
+// import '../screen/settings_menu/setting_edit_profile_screen.dart';
+//
+// // class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
+// //   final Color? textColor;
+// //   final Color? iconColor;
+// //   final Widget? leading;
+// //   final List<Widget>? actions;
+// //   final String? title;
+// //   final Color? backgroundColor;
+// //   final Color? shadowColor;
+// //   final double? fontSize;
+// //   final bool isAuth;
+// //   final bool isWhiteLogo;
+// //   final void Function()? profileOnTap;
+// //
+// //   const FCommonAppBar({
+// //     super.key,
+// //     this.textColor,
+// //     this.iconColor,
+// //     this.leading,
+// //     this.actions,
+// //     this.title,
+// //     this.backgroundColor,
+// //     this.shadowColor,
+// //     this.fontSize,
+// //     this.profileOnTap,
+// //     this.isAuth = false,
+// //     this.isWhiteLogo = false,
+// //   });
+// //
+// //   @override
+// //   Widget build(BuildContext context) {
+// //     return AppBar(
+// //       // backgroundColor: AppColors.pinkMagenta ?? Colors.transparent,
+// //       backgroundColor: backgroundColor ?? Colors.transparent,
+// //       shadowColor: Colors.transparent,
+// //       // shadowColor: shadowColor ?? Colors.transparent,
+// //       elevation: 1,
+// //       leading: leading ??
+// //           IconButton(
+// //             padding: EdgeInsets.only(left: 15.w),
+// //             icon: getSvgImage(
+// //               isWhiteLogo? ImagePath.appLogoWhite :  ImagePath.appLogoPinkMagenta,
+// //               // ImagePath.appLogoGreen,
+// //               height: 44,
+// //               width: 44,
+// //             ),
+// //             onPressed: () {},
+// //           ),
+// //       titleSpacing: 2,
+// //       title: CommonText(
+// //         text: title ?? 'EGE',
+// //         fontSize: fontSize ?? 16,
+// //         fontWeight: AppFontWeights.bold,
+// //         color: textColor ?? AppColors.backGroundColor,
+// //       ),
+// //       actions: actions ??
+// //           (isAuth == true
+// //               ? [
+// //                   IconButton(
+// //                     icon: Icon(
+// //                       Icons.menu,
+// //                       color: iconColor ?? AppColors.backGroundColor,
+// //                     ),
+// //                     onPressed: () {
+// //                       // Get.to(SettingsScreen());
+// //                     },
+// //                   ),
+// //                 ]
+// //               : [
+// //                   getSvgImage('mail.svg', color: AppColors.backGroundColor),
+// //                   Spacing.width(12),
+// //                   InkWell(
+// //                     onTap: () {
+// //                       Get.to(FNotificationsScreen());
+// //                     },
+// //                     child: getSvgImage(
+// //                       'notification.svg',
+// //                       color: AppColors.backGroundColor,
+// //                       height: 20,
+// //                       width: 20,
+// //                     ),
+// //                   ),
+// //                   Spacing.width(12),
+// //                   InkWell(
+// //                     child: Stack(
+// //                       clipBehavior: Clip.none,
+// //                       children: [
+// //                         CircleAvatar(
+// //                           radius: 17.r,
+// //                           backgroundImage:
+// //                               NetworkImage('https://i.pravatar.cc/150?img=3'),
+// //                         ),
+// //                         Positioned(
+// //                           bottom: -6,
+// //                           right: 0,
+// //                           left: 0,
+// //                           child: Container(
+// //                             padding: EdgeInsets.all(2.r),
+// //                             decoration: BoxDecoration(
+// //                               color: AppColors.pinkMagenta,
+// //                               shape: BoxShape.circle,
+// //                             ),
+// //                             child: Icon(
+// //                               Icons.star,
+// //                               size: 11,
+// //                               color: Colors.yellow,
+// //                             ),
+// //                           ),
+// //                         ),
+// //                       ],
+// //                     ),
+// //                     onTap: profileOnTap ?? () {
+// //
+// //                       Get.to(() => SettingEditProfileScreen());
+// //                     },
+// //                   ),
+// //                   Spacing.width(12),
+// //                 ]),
+// //     );
+// //   }
+// //
+// //   @override
+// //   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+// // }
+//
+// // class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
+// //   final Color? textColor;
+// //   final Color? iconColor;
+// //   final Widget? leading;
+// //   final List<Widget>? actions;
+// //   final String? title;
+// //   final Color? backgroundColor;
+// //   final Color? shadowColor;
+// //   final double? fontSize;
+// //   final bool isAuth;
+// //   final bool isWhiteLogo;
+// //   final bool showGradient;
+// //   final void Function()? profileOnTap;
+// //
+// //   const FCommonAppBar({
+// //     super.key,
+// //     this.textColor,
+// //     this.iconColor,
+// //     this.leading,
+// //     this.actions,
+// //     this.title,
+// //     this.backgroundColor,
+// //     this.shadowColor,
+// //     this.fontSize,
+// //     this.profileOnTap,
+// //     this.isAuth = false,
+// //     this.isWhiteLogo = false,
+// //     this.showGradient = false,
+// //   });
+// //
+// //   @override
+// //   Widget build(BuildContext context) {
+// //     final appBar = AppBar(
+// //       backgroundColor: showGradient ? Colors.transparent : (backgroundColor ?? Colors.transparent),
+// //       elevation: 0,
+// //       automaticallyImplyLeading: false,
+// //       leading: leading ??
+// //           IconButton(
+// //             padding: EdgeInsets.only(left: 15.w),
+// //             icon: getSvgImage(
+// //               isWhiteLogo ? ImagePath.appLogoWhite : ImagePath.appLogoPinkMagenta,
+// //               height: 44,
+// //               width: 44,
+// //             ),
+// //             onPressed: () {},
+// //           ),
+// //       titleSpacing: 2,
+// //       title: CommonText(
+// //         text: title ?? 'EGE',
+// //         fontSize: fontSize ?? 16,
+// //         fontWeight: AppFontWeights.bold,
+// //         color: textColor ?? AppColors.backGroundColor,
+// //       ),
+// //       actions: actions ??
+// //           (isAuth
+// //               ? [
+// //             IconButton(
+// //               icon: Icon(Icons.menu, color: iconColor ?? AppColors.backGroundColor),
+// //               onPressed: () {},
+// //             ),
+// //           ]
+// //               : [
+// //             getSvgImage('mail.svg', color: AppColors.backGroundColor),
+// //             Spacing.width(12),
+// //             InkWell(
+// //               onTap: () => Get.to(FNotificationsScreen()),
+// //               child: getSvgImage(
+// //                 'notification.svg',
+// //                 color: AppColors.backGroundColor,
+// //                 height: 20,
+// //                 width: 20,
+// //               ),
+// //             ),
+// //             Spacing.width(12),
+// //             InkWell(
+// //               onTap: profileOnTap ?? () => Get.to(() => SettingEditProfileScreen()),
+// //               child: Stack(
+// //                 clipBehavior: Clip.none,
+// //                 children: [
+// //                   CircleAvatar(
+// //                     radius: 17.r,
+// //                     backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=3'),
+// //                   ),
+// //                   Positioned(
+// //                     bottom: -6,
+// //                     right: 0,
+// //                     left: 0,
+// //                     child: Container(
+// //                       padding: EdgeInsets.all(2.r),
+// //                       decoration: BoxDecoration(
+// //                         color: AppColors.pinkMagenta,
+// //                         shape: BoxShape.circle,
+// //                       ),
+// //                       child: Icon(Icons.star, size: 11, color: Colors.yellow),
+// //                     ),
+// //                   ),
+// //                 ],
+// //               ),
+// //             ),
+// //             Spacing.width(12),
+// //           ]),
+// //     );
+// //
+// //     return showGradient
+// //         ? PreferredSize(
+// //       preferredSize: const Size.fromHeight(kToolbarHeight),
+// //       child: Container(
+// //         decoration: BoxDecoration(
+// //           gradient: LinearGradient(
+// //             colors: [
+// //               Color(0xFFE54296),
+// //               Color(0xFFEE85BB),
+// //               AppColors.backGroundColor],
+// //             begin: Alignment.topCenter,
+// //             end: Alignment.bottomCenter,
+// //           ),
+// //         ),
+// //         child: appBar,
+// //       ),
+// //     )
+// //         : appBar;
+// //   }
+// //
+// //   @override
+// //   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+// // }
+// class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
+//   final Color? textColor;
+//   final Color? iconColor;
+//   final Widget? leading;
+//   final List<Widget>? actions;
+//   final String? title;
+//   final Color? backgroundColor;
+//   final Color? shadowColor;
+//   final double? fontSize;
+//   final bool isAuth;
+//   final bool isWhiteLogo;
+//   final bool showGradient;
+//   final void Function()? profileOnTap;
+//
+//    FCommonAppBar({
+//     super.key,
+//     this.textColor,
+//     this.iconColor,
+//     this.leading,
+//     this.actions,
+//     this.title,
+//     this.backgroundColor,
+//     this.shadowColor,
+//     this.fontSize,
+//     this.profileOnTap,
+//     this.isAuth = false,
+//     this.isWhiteLogo = false,
+//     this.showGradient = false,
+//   });
+//
+//   final ProfileController profileController = ProfileController();
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final appBar = AppBar(
+//       backgroundColor: showGradient ? Colors.transparent : (backgroundColor ?? Colors.transparent),
+//       elevation: 0,
+//       automaticallyImplyLeading: false,
+//       leading: leading ??
+//           InkWell(
+//             onTap: () {},
+//             borderRadius: BorderRadius.circular(8.r),
+//             child: Padding(
+//               padding: EdgeInsets.only(left: 0.w),
+//               child: getSvgImage(
+//                 isWhiteLogo ? ImagePath.egeLogoNew : ImagePath.egeLogoNew,
+//                 // isWhiteLogo ? ImagePath.appLogoWhite : ImagePath.egeLogoNew,
+//                 height: isWhiteLogo ? 60 : 55,
+//                 width: isWhiteLogo ? 60 : 55,
+//               ),
+//             ),
+//           ),
+//       titleSpacing: 2,
+//       title: CommonText(
+//         text: title ?? '',
+//         fontSize: fontSize ?? 16,
+//         fontWeight: AppFontWeights.bold,
+//         color: textColor ?? AppColors.backGroundColor,
+//       ),
+//       actions: actions ??
+//           (isAuth
+//               ? [
+//             // IconButton(
+//             //   icon: Icon(Icons.menu, color:showGradient ? AppColors.buttonColor :( iconColor ?? AppColors.backGroundColor)),
+//             //   onPressed: () {},
+//             // ),
+//           ]
+//               : [
+//             getSvgImage('mail.svg', color:showGradient ? AppColors.buttonColor : AppColors.backGroundColor),
+//             Spacing.width(12),
+//             InkWell(
+//               onTap: () => Get.to(FNotificationsScreen()),
+//               child: getSvgImage(
+//                 'notification.svg',
+//                 color: showGradient ? AppColors.buttonColor : AppColors.backGroundColor,
+//                 height: 20,
+//                 width: 20,
+//               ),
+//             ),
+//             Spacing.width(12),
+//             InkWell(
+//               onTap: profileOnTap ?? () => Get.to(() => SettingEditProfileScreen()),
+//               child: Stack(
+//                 clipBehavior: Clip.none,
+//                 children: [
+//                   Obx(() {
+//                     // Decide the image provider (File, Network, or null)
+//                     ImageProvider? imageProvider;
+//
+//                     if (profileController.profileImageFile.value != null) {
+//                       imageProvider = FileImage(profileController.profileImageFile.value!);
+//                     } else if (profileController.profileData.value?.profileImage != null &&
+//                         profileController.profileData.value!.profileImage!.isNotEmpty) {
+//                       imageProvider = NetworkImage(profileController.profileData.value!.profileImage!);
+//                     }
+//                     return CircleAvatar(
+//                       radius: 17.r,
+//                       backgroundColor: AppColors.gray,
+//                       backgroundImage: imageProvider,
+//                       child: imageProvider == null
+//                           ? Icon(Icons.person, size: 18, color: AppColors.pinkMagenta) : null,
+//                     );
+//                   }),
+//                   Positioned(
+//                     bottom: -6,
+//                     right: 0,
+//                     left: 0,
+//                     child: Container(
+//                       padding: EdgeInsets.all(2.r),
+//                       decoration: BoxDecoration(
+//                         color: AppColors.pinkMagenta,
+//                         shape: BoxShape.circle,
+//                       ),
+//                       child: Icon(Icons.star, size: 11, color: Colors.yellow),
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//             // InkWell(
+//             //   onTap: profileOnTap ?? () => Get.to(() => SettingEditProfileScreen()),
+//             //   child: Stack(
+//             //     clipBehavior: Clip.none,
+//             //     children: [
+//             //       CircleAvatar(
+//             //         radius: 17.r,
+//             //         backgroundImage: NetworkImage('https://i.pravatar.cc/150?img=3'),
+//             //       ),
+//             //       Positioned(
+//             //         bottom: -6,
+//             //         right: 0,
+//             //         left: 0,
+//             //         child: Container(
+//             //           padding: EdgeInsets.all(2.r),
+//             //           decoration: BoxDecoration(
+//             //             color: AppColors.pinkMagenta,
+//             //             shape: BoxShape.circle,
+//             //           ),
+//             //           child: Icon(Icons.star, size: 11, color: Colors.yellow),
+//             //         ),
+//             //       ),
+//             //     ],
+//             //   ),
+//             // ),
+//             Spacing.width(12),
+//           ]),
+//     );
+//
+//     return showGradient
+//         ? PreferredSize(
+//       preferredSize: const Size.fromHeight(kToolbarHeight),
+//       child: Container(
+//         decoration: BoxDecoration(
+//           gradient: LinearGradient(
+//             colors: [
+//               Color(0xFFE54296),
+//               Color(0xFFEE85BB),
+//               AppColors.backGroundColor],
+//             begin: Alignment.topCenter,
+//             end: Alignment.bottomCenter,
+//           ),
+//         ),
+//         child: appBar,
+//       ),
+//     )
+//         : appBar;
+//   }
+//
+//   @override
+//   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+// }
+
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import '../screen/notifications/f_notifications_screen.dart';
+import '../screen/settings_menu/setting_edit_profile_screen.dart';
+
+class FCommonAppBar extends StatefulWidget implements PreferredSizeWidget {
+  final Color? textColor;
+  final Color? iconColor;
+  final Widget? leading;
+  final List<Widget>? actions;
+  final String? title;
+  final Color? backgroundColor;
+  final Color? shadowColor;
+  final double? fontSize;
+  final bool isAuth;
+  final bool isAuthSection;
+  final bool isWhiteLogo;
+  final bool showGradient;
+  final void Function()? profileOnTap;
+
+  const FCommonAppBar({
+    super.key,
+    this.textColor,
+    this.iconColor,
+    this.leading,
+    this.actions,
+    this.title,
+    this.backgroundColor,
+    this.shadowColor,
+    this.fontSize,
+    this.profileOnTap,
+    this.isAuth = false,
+    this.isAuthSection = false,
+    this.isWhiteLogo = false,
+    this.showGradient = false,
+  });
+
+  @override
+  State<FCommonAppBar> createState() => _FCommonAppBarState();
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
+
+class _FCommonAppBarState extends State<FCommonAppBar> {
+
+  final ProfileController profileController = ProfileController();
+  // final ProfileController profileController = Get.put(ProfileController());
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(!widget.isAuthSection){
+      profileController.getProfileData();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final appBar = AppBar(
+      backgroundColor: widget.showGradient
+          ? Colors.transparent
+          : (widget.backgroundColor ?? Colors.transparent),
+      elevation: 0,
+      automaticallyImplyLeading: false,
+      leading: widget.leading ??
+          InkWell(
+            onTap: () {},
+            borderRadius: BorderRadius.circular(8.r),
+            child: Padding(
+              padding: EdgeInsets.only(left: 0.w),
+              child: getSvgImage(
+                widget.isWhiteLogo
+                    ? ImagePath.egeLogoNew
+                    : ImagePath.egeLogoNew,
+                height: widget.isWhiteLogo ? 60 : 55,
+                width: widget.isWhiteLogo ? 60 : 55,
+              ),
+            ),
+          ),
+      titleSpacing: 2,
+      title: CommonText(
+        text: widget.title ?? '',
+        fontSize: widget.fontSize ?? 16,
+        fontWeight: AppFontWeights.bold,
+        color: widget.textColor ?? AppColors.backGroundColor,
+      ),
+      actions: widget.actions ??
+          (widget.isAuth
+              ? []
+              : [
+            getSvgImage('mail.svg',
+                color: widget.showGradient
+                    ? AppColors.buttonColor
+                    : AppColors.backGroundColor),
+            Spacing.width(12),
+            InkWell(
+              onTap: () => Get.to(FNotificationsScreen()),
+              child: getSvgImage(
+                'notification.svg',
+                color: widget.showGradient
+                    ? AppColors.buttonColor
+                    : AppColors.backGroundColor,
+                height: 20,
+                width: 20,
+              ),
+            ),
+            Spacing.width(12),
+            InkWell(
+              onTap: widget.profileOnTap ??
+                      () => Get.to(() => SettingEditProfileScreen()),
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Obx(() {
+                    String? profileImageUrl = profileController.profileData.value?.profileImage;
+
+                    if (profileController.profileImageFile.value != null) {
+                      return CircleAvatar(
+                        radius: 17.r,
+                        backgroundColor: AppColors.gray,
+                        backgroundImage: FileImage(profileController.profileImageFile.value!),
+                      );
+                    } else if (profileImageUrl != null &&
+                        profileImageUrl.isNotEmpty) {
+                      return CircleAvatar(
+                        radius: 17.r,
+                        backgroundColor: AppColors.gray,
+                        backgroundImage: NetworkImage(profileImageUrl),
+                      );
+                    } else {
+                      return CircleAvatar(
+                        radius: 17.r,
+                        backgroundColor: AppColors.gray,
+                        child: Icon(
+                          Icons.person,
+                          size: 18,
+                          color: AppColors.pinkMagenta,
+                        ),
+                      );
+                    }
+                  }),
+                  Positioned(
+                    bottom: -6,
+                    right: 0,
+                    left: 0,
+                    child: Container(
+                      padding: EdgeInsets.all(2.r),
+                      decoration: BoxDecoration(
+                        color: AppColors.pinkMagenta,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(Icons.star,
+                          size: 11, color: Colors.yellow),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Spacing.width(12),
+          ]),
+    );
+
+    return widget.showGradient
+        ? PreferredSize(
+      preferredSize: const Size.fromHeight(kToolbarHeight),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              const Color(0xFFE54296),
+              const Color(0xFFEE85BB),
+              AppColors.backGroundColor
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: appBar,
+      ),
+    )
+        : appBar;
+  }
+}

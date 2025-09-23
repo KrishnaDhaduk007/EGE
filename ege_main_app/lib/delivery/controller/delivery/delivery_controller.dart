@@ -1,0 +1,47 @@
+import 'dart:io';
+import 'package:ege_main_app/apiservice/api_client.dart';
+import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:get/get.dart' hide MultipartFile;
+import 'package:dio/dio.dart';
+
+class DeliveryController extends GetxController {
+  RxBool isReviewLoading = false.obs;
+
+
+  void submitDeliveryReview({
+    required String orderId,
+    required String review,
+    File? photo,
+  }) async {
+    isReviewLoading(true);
+    final fields = {
+      "review": review,
+    };
+
+    MultipartFile? photoMultipart;
+    if (photo != null) {
+      photoMultipart = await ApiClient().createMultipartFile(photo.path);
+    }
+
+    ApiClient().patchMultipartRequest(
+      url: ApiConstant.orderReviewUrl(orderId),
+      fields: fields,
+      photo: photoMultipart,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isReviewLoading(false);
+          final response = data as Map<String, dynamic>?;
+          final message = response?['message'] ?? 'Operation successful';
+
+          Constant().showCommonSnackBar(message: message);
+        },
+        onErrorCallback: (message, code) {
+          isReviewLoading(false);
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
+}

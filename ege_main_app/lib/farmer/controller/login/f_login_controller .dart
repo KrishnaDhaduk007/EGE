@@ -1,0 +1,320 @@
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+//
+// import '../../../config.dart';
+// import '../../../customer/apiservice/api_client.dart';
+// import '../../../customer/apiservice/api_const.dart';
+// import '../../../customer/apiservice/api_listener.dart';
+// import '../../../customer/apiservice/api_params.dart';
+// import '../../../customer/mobile/screens/home/mobile_home_screen.dart';
+// import '../../../delivery/screen/home/d_home_screen.dart';
+// import '../../../utils/constant.dart';
+// import '../../screen/home/f_home_screen.dart';
+// import '../../screen/login/f_enter_new_password_screen.dart';
+// import '../../tell_us_about_your_self/tell_us_about_your_self_screen.dart';
+//
+// class FLoginController extends GetxController {
+//   // final TextEditingController emailController = TextEditingController(text: "0987654321");
+//   // final TextEditingController passwordController = TextEditingController(text: "123456");
+//   final TextEditingController emailController = TextEditingController();
+//   final TextEditingController passwordController = TextEditingController();
+//   final TextEditingController webMobileNumberController = TextEditingController();
+//   final TextEditingController newPasswordController = TextEditingController();
+//   final TextEditingController confirmPasswordController = TextEditingController();
+//   final TextEditingController mobileController = TextEditingController();
+//   final FocusNode mobileFocusNode = FocusNode();
+//
+//   RxBool rememberMe = false.obs;
+//   var isLoginEnabled = false.obs;
+//   var isLoading = false.obs;
+//   RxBool isMobileValid = false.obs;
+//
+//   void updateLoginEnabled() {
+//     final isMobileValid = emailController.text.length == 10 &&
+//         RegExp(r'^[0-9]+$').hasMatch(emailController.text);
+//
+//     final password = passwordController.text;
+//     final isPasswordValid =
+//         password.isNotEmpty &&
+//             password.length >= 6 &&
+//             RegExp(r'[A-Z]').hasMatch(password) &&
+//             RegExp(r'[a-z]').hasMatch(password) &&
+//             RegExp(r'\d').hasMatch(password) &&
+//             RegExp(r'[!@#\$&*~]').hasMatch(password);
+//
+//     isLoginEnabled.value = isMobileValid && isPasswordValid;
+//   }
+//
+//
+//
+//   // login(BuildContext context) {
+//   //   update();
+//   //   // Get.to(FHomeScreen());
+//   //   isLoading(true);
+//   //   ApiClient().postRequest(
+//   //       url: ApiConstant.fLoginUrl,
+//   //       body: {
+//   //         ApiParams.mobile: emailController.text,
+//   //         ApiParams.password: passwordController.text,
+//   //       },
+//   //       listener: CommonApiResponseListener(
+//   //         onSuccessCallback: (data) {
+//   //           isLoading(false);
+//   //
+//   //           Get.to(FHomeScreen());
+//   //         },
+//   //         onErrorCallback: (p0, p1) {
+//   //           isLoading(false);
+//   //         },
+//   //       ));
+//   // }
+//
+//   login(BuildContext context) {
+//     update();
+//     isLoading(true);
+//
+//     ApiClient().postRequest(
+//       url: ApiConstant.fLoginUrl,
+//       body: {
+//         ApiParams.mobile: emailController.text,
+//         ApiParams.password: passwordController.text,
+//       },
+//       listener: CommonApiResponseListener<Map<String, dynamic>>(
+//         onSuccessCallback: (data) {
+//           isLoading(false);
+//
+//           try {
+//             print("data=====> $data");
+//
+//             final userData = data['user'];
+//             print("userData=====> $userData");
+//
+//             final role = userData['role'];
+//
+//             if (role == "farmer") {
+//               AppConfig.appFlavor = AppFlavor.farmer;
+//               Get.to(FHomeScreen());
+//             } else if (role == "customer") {
+//               AppConfig.appFlavor = AppFlavor.customer;
+//               Get.to(MobileHomeScreen());
+//             } else if (role == "delivery") {
+//               AppConfig.appFlavor = AppFlavor.delivery;
+//               Get.to(DHomeScreen());
+//             } else {
+//               Constant().showCommonSnackBar(message: "Invalid role selected");
+//             }
+//
+//           } catch (e) {
+//             print("Exception while parsing login response: $e");
+//             Constant().showCommonSnackBar(
+//               message: "Something went wrong during login",
+//               isError: true,
+//             );
+//           }
+//         },
+//         onErrorCallback: (message, statusCode) {
+//           isLoading(false);
+//         },
+//       ),
+//     );
+//   }
+//
+//
+//
+//   forgotPassword(String mobile) {
+//     ApiClient().postRequest(
+//         url: ApiConstant.fForgotPassword,
+//         body: {
+//           ApiParams.mobile: mobile,
+//         },
+//         listener: CommonApiResponseListener(
+//           onSuccessCallback: (data) {
+//             Constant().showCommonSnackBar(message: "$data");
+//             Get.to(FEnterNewPasswordScreen());
+//           },
+//
+//         ));
+//   }
+//
+// }
+//
+// extension on Object? {
+//   operator [](String other) {}
+// }
+import 'package:ege_main_app/config.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/models/login/login_response_model.dart';
+import 'package:ege_main_app/delivery/widgets/d_common_bottom_nav.dart';
+import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/login/f_enter_new_password_screen.dart';
+import 'package:ege_main_app/farmer/screen/sign_up/f_success_state_screen.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/storage.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:ege_main_app/apiservice/api_client.dart';
+import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
+
+
+class FLoginController extends GetxController {
+  // final TextEditingController emailController = TextEditingController(text: "9913342602");
+  // final TextEditingController passwordController = TextEditingController(text: "123456");
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController webMobileNumberController = TextEditingController();
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController mobileController = TextEditingController();
+  final FocusNode mobileFocusNode = FocusNode();
+
+  RxBool rememberMe = false.obs;
+  var isLoginEnabled = false.obs;
+  var isLoading = false.obs;
+  var isForgotPassLoading = false.obs;
+  RxBool isMobileValid = false.obs;
+  var isPasswordValid = false.obs;
+  RxBool isResetEnabled = false.obs;
+
+  void checkResetEnabled() {
+    isResetEnabled.value = validatePassword(newPasswordController.text) == null &&
+        newPasswordController.text == confirmPasswordController.text;
+  }
+
+  void updateMobileValidation(String phone) {
+    final error = validateMobile(phone);
+    isMobileValid.value = error == null;
+  }
+
+  void updateLoginEnabled() {
+    isMobileValid.value = emailController.text.length == 10 &&
+        RegExp(r'^[0-9]+$').hasMatch(emailController.text);
+
+    final password = passwordController.text;
+    final isPasswordValid = password.isNotEmpty &&
+        password.length >= 6 &&
+        RegExp(r'[A-Z]').hasMatch(password) &&
+        RegExp(r'[a-z]').hasMatch(password) &&
+        RegExp(r'\d').hasMatch(password) &&
+        RegExp(r'[!@#\$&*~]').hasMatch(password);
+
+    // Now properly set the loginEnabled state
+    isLoginEnabled.value = isMobileValid.value && isPasswordValid;
+  }
+
+  login(BuildContext context) {
+    update();
+    isLoading(true);
+
+    ApiClient().postRequest(
+      url: ApiConstant.fLoginUrl,
+      body: {
+        ApiParams.mobile: emailController.text,
+        ApiParams.password: passwordController.text,
+      },
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isLoading(false);
+
+          try {
+            LoginResponseModel loginResponseModel = LoginResponseModel.fromJson(data);
+
+            /// Added 27/08
+            GetStorageData().saveStorage(GetStorageData.userData,loginResponseModel);
+            GetStorageData().saveStorage(GetStorageData.authToken,loginResponseModel.token);
+            GetStorageData().saveStorage("userPassword", passwordController.text.trim());
+
+            if (loginResponseModel.user?.id != null) {
+              GetStorageData().saveStorage("userId", loginResponseModel.user!.id);
+              print("User ID saved: ${loginResponseModel.user!.id}");
+            }
+
+            Constant().showCommonSnackBar(message: "Login Successfully");
+            print("data=====> $data");
+
+            final userData = data['user'];
+            print("userData=====> $userData");
+
+            final role = userData['role'];
+
+            if (role == "farmer") {
+              AppConfig.appFlavor = AppFlavor.farmer;
+              // Get.to(FHomeScreen());
+              Get.offAll(FHomeScreen());
+            } else if (role == "customer") {
+              AppConfig.appFlavor = AppFlavor.customer;
+              // Get.to(MobileHomeScreen());
+              Get.offAll(CHomeScreen());
+            } else if (role == "delivery") {
+              AppConfig.appFlavor = AppFlavor.delivery;
+              // Get.to(DHomeScreen());
+              Get.offAll(DMainScreen());
+
+            } else {
+              Constant().showCommonSnackBar(message: "Invalid role selected");
+            }
+
+          } catch (e) {
+            print("Exception while parsing login response: $e");
+            Constant().showCommonSnackBar(
+              message: "Something went wrong during login",
+              isError: true,
+            );
+          }
+        },
+        onErrorCallback: (message, statusCode) {
+          isLoading(false);
+        },
+      ),
+    );
+  }
+
+  forgotPassword(String mobile) {
+    isForgotPassLoading(true);
+
+    ApiClient().postRequest(
+        url: ApiConstant.fForgotPassword,
+        body: {
+          ApiParams.mobile: mobile,
+        },
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            isForgotPassLoading(false);
+            Constant().showCommonSnackBar(message: "$data");
+            Get.to(FEnterNewPasswordScreen());
+            mobileController.clear();
+          },
+          onErrorCallback: (message, statusCode) {
+            isForgotPassLoading(false);
+            Constant().showCommonSnackBar(message: message, isError: true);
+          },
+
+        ));
+  }
+
+  void resetPassword() {
+    if (!isResetEnabled.value) return;
+
+    final newPassword = newPasswordController.text;
+
+    ApiClient().postRequest(
+      url: ApiConstant.resetPasswordUrl,
+      body: {
+        'newPassword': newPassword,
+      },
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          final response = data as Map<String, dynamic>;
+          Constant().showCommonSnackBar(message: "${response['message']}");
+          Get.to(FSuccessStateScreen());
+        },
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true,);
+        },
+      ),
+    );
+  }
+
+}
+

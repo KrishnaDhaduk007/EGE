@@ -1,0 +1,370 @@
+import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/delivery/controller/home/d_home_controller.dart';
+import 'package:ege_main_app/delivery/widgets/d_common_card.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/delivery/widgets/d_performance_card.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_switch/flutter_switch.dart';
+import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
+import '../../../farmer/background_container_screen.dart';
+
+class DHomeScreen extends StatefulWidget {
+  const DHomeScreen({super.key});
+
+  @override
+  State<DHomeScreen> createState() => _DHomeScreenState();
+}
+
+class _DHomeScreenState extends State<DHomeScreen> {
+  final DHomeController dHomeController = Get.put(DHomeController());
+
+  @override
+  void initState() {
+    super.initState();
+    initData();
+  }
+
+  initData() {
+    dHomeController.getDeliveryStatistics();
+    dHomeController.getDailyCapacity();
+    dHomeController.getDeliveryOrders(status: "Today Assigned");
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      body: BackgroundContainer(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Spacing.height(30),
+              _availabilityButton(),
+               _statisticsSection(),
+              _dailyDeliveriesCap(),
+              Spacing.height(10),
+              _deliveryTabs(),
+              _deliverySectionList(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _availabilityButton() {
+    return Padding(
+      padding: AppDimensions.paddingAllMedium,
+      child: CommonButton(
+        width: double.infinity,
+        text: 'Availability "ON"',
+        rightIcon: Padding(
+          padding: EdgeInsets.only(left: 90.w),
+          child: Obx(() => FlutterSwitch(
+              value: dHomeController.isAvailable.value,
+              onToggle: dHomeController.toggleAvailability,
+              activeColor: AppColors.successActionGreen,
+              inactiveColor: AppColors.lightGray,
+              toggleColor: AppColors.backGroundColor,
+              width: 44.w, height: 24.h,
+              toggleSize: 24, borderRadius: 30, padding: 2,
+            ),
+          ),
+        ),
+        onPressed: () {},
+      ),
+    );
+  }
+
+  Widget _statisticsSection() {
+    return Obx(() {
+      final isLoading = dHomeController.isStatisticsLoading.value;
+      final getStatisticsData = dHomeController.getStatisticsData.value;
+
+      if (isLoading) {
+        return _statisticsShimmer();
+      }
+
+      return Padding(
+        padding: AppDimensions.paddingAllSmall,
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CommonText(
+                  text: 'Statistics',
+                  fontSize: AppDimensions.fontXMedium,
+                  color: AppColors.backGroundColor,
+                  fontWeight: AppFontWeights.bold,
+                ),
+                getSvgImage(
+                  'more_filter.svg',
+                  color: AppColors.backGroundColor,
+                  width: 24.w,
+                  height: 24.h,
+                ),
+              ],
+            ),
+            Spacing.height(16),
+            Row(
+              children: [
+                Expanded(
+                  child: PerformanceCard(
+                    title: "Net Income",
+                    value: "₹${getStatisticsData?.netIncome ?? '-'}",
+                    // value: "\$8,245.00",
+                    change: 0,
+                    changeColor: AppColors.pinkMagenta,
+                    image: "dollar_circle_image.svg",
+                  ),
+                ),
+                Spacing.width(15),
+                Expanded(
+                  child: PerformanceCard(
+                    title: "Total deliveries",
+                    value: "₹${getStatisticsData?.totalDeliveries ?? '-'}",
+                    change: 0,
+                    changeColor: AppColors.primaryPink,
+                    image: "shopping_image.svg",
+                  ),
+                ),
+              ],
+            ),
+            Spacing.height(16),
+            Row(
+              children: [
+                Expanded(
+                  child: PerformanceCard(
+                    title: "Pending",
+                    value: "₹${getStatisticsData?.pendingDeliveries ?? '-'}",
+                    change: 0,
+                    changeColor: AppColors.pinkMagenta,
+                    image: "ticket_icon.svg",
+                  ),
+                ),
+                Spacing.width(15),
+                Expanded(
+                  child: PerformanceCard(
+                    title: "Completed",
+                    value: "₹${getStatisticsData?.completedDeliveries ?? '-'}",//value: "12",
+                    change: 0,
+                    changeColor: AppColors.primaryPink,
+                    image: "completed_icon.svg",
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },);
+  }
+
+  Widget _dailyDeliveriesCap() {
+    return Obx(() => Padding(
+        padding: AppDimensions.paddingAllMedium,
+        child: Container(
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDimensions.paddingLarge - 2,
+            vertical: AppDimensions.paddingMedium,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30.r),
+            gradient: LinearGradient(
+              colors: [
+                Color(0xffF8C9E1),
+                Color(0xffF9D7E9),
+                Color(0xffFCECF5),
+                Color(0xffFFFDFE),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
+          child: Row(
+            children: [
+              CommonText(
+                text: "Daily Deliveries Capacity",
+                color: AppColors.pinkMagenta,
+                fontWeight: AppFontWeights.bold,
+                fontSize: AppDimensions.fontMedium,
+              ),
+              const Spacer(),
+              Row(
+                children: [
+                  _capacityButton(Icons.remove, dHomeController.decrementCapacity),
+                  Spacing.width(12),
+                  CommonText(
+                    text: "${dHomeController.getStatisticsData.value?.dailyDeliveryCapacity ?? "${dHomeController.dailyCapacity.value}"}",
+                    // text: "${dHomeController.dailyCapacity.value}",
+                    color: AppColors.buttonColor,
+                    fontWeight: FontWeight.bold,
+                    fontSize: AppDimensions.fontXMedium,
+                  ),
+                  Spacing.width(12),
+                  _capacityButton(Icons.add, dHomeController.incrementCapacity),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _capacityButton(IconData icon, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 26.w,
+        height: 26.h,
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.countingBorderColor),
+          borderRadius: BorderRadius.circular(6.r),
+        ),
+        child: Icon(icon, size: 16.sp, color: AppColors.pinkMagenta),
+      ),
+    );
+  }
+
+  Widget _deliveryTabs() {
+    return Obx(() => CommonTabsFilterBar(
+      tabs: dHomeController.deliveryHeaderList,
+      selectedIndex: dHomeController.selectStatusIndex.value,
+      onTap: (index) {
+        dHomeController.selectItem(index);
+        final status = dHomeController.deliveryHeaderList[index].toLowerCase();
+        dHomeController.getDeliveryOrders(status: status);
+      },
+      // onTap: (index) => dHomeController.selectItem(index),
+    ));
+  }
+
+  Widget _deliverySectionList() {
+    return Obx(() {
+      if (dHomeController.isOrdersLoading.value) {
+        return Padding(
+          padding:EdgeInsets.only(top: 40.0.h),
+          child: CommonLoader(),
+        );
+      }
+
+      if (dHomeController.deliveryOrders.isEmpty) {
+        return Padding(
+          padding:EdgeInsets.only(top: 40.0.h),
+          child:NoDataFound(message:"No orders found")
+        );
+      }
+
+      return ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: dHomeController.deliveryOrders.length,
+        itemBuilder: (context, index) {
+          final order = dHomeController.deliveryOrders[index];
+          final product = order.products.isNotEmpty ? order.products[0].product : null;
+
+          return DeliverOrderCard(
+            orderName: "Order #${order.id}",
+            status: order.trackingStatus,
+            productName: product?.name ?? "Unknown",
+            imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
+            quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
+            totalPrice: order.totalAmount,
+            isMoreItems: false,
+            // isMoreItems: order.products.length > 1,
+            onPayNow: () {
+              Get.to(() => CancelOrderScreen());
+            },
+          );
+        },
+      );
+    });
+  }
+}
+
+Widget _statisticsShimmer() {
+  return Padding(
+    padding: AppDimensions.paddingAllSmall,
+    child: Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Shimmer.fromColors(
+              baseColor: Colors.grey[50]!,
+              highlightColor: Colors.grey[50]!,
+              child: Container(
+                width: 100.w,
+                height: 20.h,
+                color: AppColors.backGroundColor,
+              ),
+            ),
+            Shimmer.fromColors(
+              baseColor: Colors.grey[50]!,
+              highlightColor: Colors.grey[50]!,
+              child: Container(
+                width: 24.w,
+                height: 24.h,
+                color: AppColors.backGroundColor,
+              ),
+            ),
+          ],
+        ),
+        Spacing.height(16),
+        Row(
+          children: List.generate(2, (index) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(right: index == 0 ? 15.w : 0),
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey[50]!,
+                  highlightColor: Colors.grey[50]!,
+                  child: Container(
+                    height: 100.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.backGroundColor,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+        Spacing.height(16),
+        Row(
+          children: List.generate(2, (index) {
+            return Expanded(
+              child: Padding(
+                padding: EdgeInsets.only(right: index == 0 ? 15.w : 0),
+                child: Shimmer.fromColors(
+                  baseColor: Colors.grey[50]!,
+                  highlightColor: Colors.grey[50]!,
+                  child: Container(
+                    height: 100.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.backGroundColor,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }),
+        ),
+      ],
+    ),
+  );
+}

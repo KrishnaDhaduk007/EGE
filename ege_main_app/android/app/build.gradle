@@ -1,0 +1,74 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.ege_main_app"
+//    targetSdk 35      // ✅ This is valid
+//    compileSdk 35     // ✅ This must go inside `android {}`, not inside `defaultConfig`
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = "com.example.ege_main_app"
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+//        minSdk = 21
+//        targetSdk =  flutter.targetSdkVersion
+//        compileSdkVersion 34
+        minSdk 24
+        targetSdk 35
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    // Define a flavor dimension and three product flavors to match Dart entrypoints
+    flavorDimensions "app"
+    productFlavors {
+        customer {
+            dimension "app"
+            applicationIdSuffix ".customer"
+            // You can also set a per-flavor app name via resValue if Manifest uses @string/app_name
+            // resValue "string", "app_name", "EGE Customer"
+        }
+        farmer {
+            dimension "app"
+            applicationIdSuffix ".farmer"
+            // resValue "string", "app_name", "EGE Farmer"
+        }
+        delivery {
+            dimension "app"
+            applicationIdSuffix ".delivery"
+            // resValue "string", "app_name", "EGE Delivery"
+        }
+    }
+
+    buildTypes {
+        release {
+            // TODO: Add your own signing config for the release build.
+            // Signing with the debug keys for now, so `flutter run --release` works.
+            signingConfig = signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+

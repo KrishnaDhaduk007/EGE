@@ -1,0 +1,107 @@
+class ApiConstant {
+
+  /// Base Url :-
+  static const String baseUrl = "https://ege-platform.onrender.com/api/";
+
+  /// Image Path :-
+  static const String imageUrlPath = "https://ege-platform.onrender.com/uploads/";
+
+  /// Privacy Policy :-
+  static const String privacyUrl = "https://www.egeorganic.com/privacy";
+
+  /// Terms of Service :-
+  static const String termsOfServiceUrl = "https://www.egeorganic.com/terms";
+
+  /// About :-
+  static const String aboutUrl = "https://www.egeorganic.com/about";
+
+  /// Auth Section :-
+  static const String fLoginUrl = "${baseUrl}auth/login";
+  static const String fSignUpUrl = "${baseUrl}auth/register";
+  static const String fVerifyOtp = "${baseUrl}auth/verify-otp";
+  static const String fResendOtp = "${baseUrl}auth/resend-otp";
+  static const String fForgotPassword = "${baseUrl}auth/forgot-password";
+  static const String loginUrl = "${baseUrl}admin_login";
+
+  /// Onboarding Step :-
+  static const String fOnboardingStep1 = "${ApiConstant.baseUrl}profile/onboarding-step-1";
+  static const String fOnboardingStep2 = "${ApiConstant.baseUrl}profile/onboarding-step-2";
+
+  static const String categoryUrl = "${baseUrl}categories";
+  static const String productsUrl = "${baseUrl}products";
+
+  ///  Profile Section :-
+  static const String profile = "${ApiConstant.baseUrl}profile";
+  static const String updateProfile = "${ApiConstant.baseUrl}profile/update-profile";
+
+  /// N. 30/06
+  static const String fDashboardUrl = "${baseUrl}dashboard";
+  static const String cartUrl = "${baseUrl}cart";
+
+  /// N. 22/07
+  static const String farmerAccountUrl = "${baseUrl}farmer-account";
+  static const String farmerGeneralSetting = "${baseUrl}general-setting";
+  static const String farmerTaxesDutiesUrl = '${baseUrl}farmer-account/taxes-duties';
+  static const String withdrawalUrl = "${baseUrl}withdrawal";
+
+  /// Added 02/08
+  static const String ratingUrl = "$baseUrl/rating";
+  static const userLocationUrl = "$baseUrl/user-location";
+
+  /// Added 15/08
+  static const String helpSectionUrl = "${baseUrl}help-section";
+  static const String logOutUrl = "${baseUrl}auth/logout";
+  static const String notificationSettingsUrl = "${baseUrl}notification-settings";
+
+  /// Added 27/08
+  static const String resetPasswordUrl = "${baseUrl}auth/reset-password";
+  static const String setProfileRatingUrl = "${baseUrl}profile/set-profile-rating";
+
+  /// Added 29/08
+  static const String notificationsUrl = "${baseUrl}notifications";
+
+  /// Added 05/09
+  static const String referralsUrl = "${baseUrl}farmer-account/referrals/total-earnings";
+  static const String addBankUrl = "${baseUrl}delivery-partner/bank-account";
+  static const String dailyDeliveryCapacityUrl = "${baseUrl}delivery-partner/daily-delivery-capacity";
+  static const String deliveryStatisticsUrl = "${baseUrl}orders/delivery-partner/statistics";
+  static const String deliveryEarningsUrl = "${baseUrl}orders/delivery-partner/earnings";
+
+  /// Added 08/09
+  static const String farmerProductsUrl = "${baseUrl}products/farmer/products";
+
+  /// Added 08/09
+  static const String ordersUrl = "${baseUrl}orders";
+
+  /// Added 10/09
+  static const String deliveryZoneUrl = "${baseUrl}delivery-partner/delivery-zone";
+
+  /// Added 15/09
+  static const String deliveryPartnerAvailabilityUrl = "${baseUrl}orders/delivery-partner/availability";
+
+  /// Added 16/09
+  static const String farmerOrderStatsUrl = "${baseUrl}orders/farmer/order-stats";
+  static const String deliveryPartnerOrdersUrl = "${baseUrl}orders/delivery-partner/orders";
+  static const String vehicleRegisterUrl = "${baseUrl}vehicle/partner/register";
+  static const String getVehiclePartnerUrl = "${baseUrl}vehicle/partner";
+
+  /// Added 17/09
+  static const String adminOrdersUrl = "$ordersUrl/farmer/admin-orders";
+
+  static String orderReviewUrl(String orderId) {
+    return "${baseUrl}orders/$orderId/review";
+  }
+
+   /// Added 18-09
+  static const String referralShareUrls = "${baseUrl}referral/share-urls";
+  static const String referralInfoUrl = "${baseUrl}referral/info";
+  static const String referralRequestPayoutUrl = "${baseUrl}referral/request-payout";
+  static const String addReferrerUrl = "${baseUrl}referral/add-referrer";
+
+  static String addNotifyUrl(String orderId) {
+    return "${baseUrl}farmer-responses/request/$orderId";
+  }
+
+  /// Added 19-09
+  static const String fProductEditRequestsUrl = "${baseUrl}farmer-product-edit-requests";
+}
