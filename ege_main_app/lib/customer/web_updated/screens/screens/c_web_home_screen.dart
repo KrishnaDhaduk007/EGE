@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-
 class WebUpdatedHomeScreen extends StatefulWidget {
   const WebUpdatedHomeScreen({super.key});
 
@@ -22,49 +21,64 @@ class WebUpdatedHomeScreen extends StatefulWidget {
 }
 
 class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
-
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            CommonHeaderWidget(isTopBanner: true,),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
-              child: Column(
-                children: [
-                  Spacing.height(24),
-                  CWebOfferBannerView(),
-                  Spacing.height(15),
-                  CategoryCircles(),
-                  Spacing.height(20),
-                  TrendingNowSection(isGridView: true,isCarbonView: true,isHeader:true,titleText: "Trending right now",),
-                  Spacing.height(15),
-                  Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-                  Spacing.height(15),
-                  BannerWithCategoriesSection(),
-                  Spacing.height(15),
-                  Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-                  Spacing.height(15),
-                  OfferCardsListView(),
-                  Spacing.height(35),
-                  ProductRecommendationsView(cWebHomeController: cWebHomeController),
-                  Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-                  Spacing.height(15),
-                  CommonWebFooter(),
-                ],
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.pinkMagenta,
+              AppColors.pinkMagenta.withOpacity(0.2),
+              AppColors.pinkMagenta,
+            ],
+          ),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CommonHeaderWidget(isTopBanner: true),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+                child: Column(
+                  children: [
+                    Spacing.height(24),
+                    CWebOfferBannerView(),
+                    Spacing.height(15),
+                    CategoryCircles(),
+                    Spacing.height(20),
+                    TrendingNowSection(
+                      isGridView: true,
+                      isCarbonView: true,
+                      isHeader: true,
+                      titleText: "Trending right now",
+                    ),
+                    Spacing.height(15),
+                    Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
+                    Spacing.height(15),
+                    BannerWithCategoriesSection(),
+                    Spacing.height(15),
+                    Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
+                    Spacing.height(15),
+                    OfferCardsListView(),
+                    Spacing.height(35),
+                    ProductRecommendationsView(
+                        cWebHomeController: cWebHomeController),
+                    Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
+                    Spacing.height(15),
+                  ],
+                ),
               ),
-            ),
-          ],
+              CommonWebFooter(),
+            ],
+          ),
         ),
       ),
     );
   }
-
-
 }
