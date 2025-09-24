@@ -353,7 +353,7 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
                     child: SizedBox(
-                      height: 480,
+                      height: 625,
                       child: Row(
                         children: [
                           Expanded(
@@ -441,7 +441,7 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                       ),
                     ),
                   ),
-                  Spacing.height(20),
+                  Spacing.height(60),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 100.w),
                     child: SubscriptionPackSection(

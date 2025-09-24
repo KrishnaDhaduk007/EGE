@@ -80,8 +80,8 @@ class CWebOfferBannerView extends StatelessWidget {
             ],
           ),
           Container(
-            width: Get.width * 0.09,
-            height: Get.width * 0.09,
+            width: Get.width * 0.12,
+            height: Get.width * 0.12,
             decoration: BoxDecoration(
               color:  Color(0xffFED700),
               shape: BoxShape.circle,

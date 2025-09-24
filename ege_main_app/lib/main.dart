@@ -30,7 +30,6 @@ import 'package:ege_main_app/customer/states/payment_%20success_widget.dart';
 import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
 import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_vitamins_details_screen.dart';
 import 'package:ege_main_app/customer/web/screen/web_customer_home_screen.dart';
-import 'package:ege_main_app/customer/web_updated/screens/c_web_home_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/screen/bank/d_add_bank_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.dart';

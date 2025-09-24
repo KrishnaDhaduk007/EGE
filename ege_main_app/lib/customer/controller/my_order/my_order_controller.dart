@@ -45,6 +45,43 @@ class MyOrderController extends GetxController {
       imageUrl: 'assets/corn.jpg',
       status: 'Buy Again',
     ),
+    OrderItem(
+      id: '1',
+      storeName: 'EGE Warehouse',
+      productName: 'Mushrooms',
+      quantity: '1 kg',
+      price: 48.56,
+      imageUrl: 'assets/mushrooms.jpg',
+      status: 'Add Review',
+    ),
+    OrderItem(
+      id: '2',
+      storeName: 'EGE Warehouse',
+      productName: 'Sweet corn',
+      quantity: '2 kg',
+      price: 12.89,
+      imageUrl: 'assets/corn.jpg',
+      status: 'Buy Again',
+    ),
+    OrderItem(
+      id: '1',
+      storeName: 'EGE Warehouse',
+      productName: 'Mushrooms',
+      quantity: '1 kg',
+      price: 48.56,
+      imageUrl: 'assets/mushrooms.jpg',
+      status: 'Add Review',
+    ),
+    OrderItem(
+      id: '2',
+      storeName: 'EGE Warehouse',
+      productName: 'Sweet corn',
+      quantity: '2 kg',
+      price: 12.89,
+      imageUrl: 'assets/corn.jpg',
+      status: 'Buy Again',
+    ),
+
   ];
 
   final List<WebMyOrderItemModel> webMyOrdersList = [

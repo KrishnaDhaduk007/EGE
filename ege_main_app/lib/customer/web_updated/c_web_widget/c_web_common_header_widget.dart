@@ -694,7 +694,7 @@
 //   }
 // }
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
-import 'package:ege_main_app/customer/web_updated/screens/c_web_product_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/product/c_web_product_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -925,18 +925,18 @@ class CommonHeaderWidget extends StatelessWidget {
           _buildCategoryDropdown(),
           SizedBox(width: Get.width * 0.05),
           Obx(() => Row(
-            children: [
-              for (int i = 0; i < cWebHomeController.navItems.length; i++)
-                GestureDetector(
-                  onTap: () {
-                    cWebHomeController.changeNavIndex(i);
-                  },
-                  child: _buildNavItem(cWebHomeController.navItems[i], cWebHomeController.selectedNavItemsIndex.value == i),
-                ),
-            ],
+              children: [
+                for (int i = 0; i < cWebHomeController.navItems.length; i++)
+                  GestureDetector(
+                    onTap: () {
+                      cWebHomeController.changeNavIndex(i);
+                    },
+                    child: _buildNavItem(cWebHomeController.navItems[i], cWebHomeController.selectedNavItemsIndex.value == i),
+                  ),
+              ],
+            ),
           ),
-          ),
-          Spacer(),
+           Spacer(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -6,13 +6,13 @@ import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_offer_banne
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../widgets/common_web_footer.dart';
 
 class WebUpdatedHomeScreen extends StatefulWidget {
   const WebUpdatedHomeScreen({super.key});

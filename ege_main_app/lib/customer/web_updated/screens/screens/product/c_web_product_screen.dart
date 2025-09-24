@@ -1,25 +1,24 @@
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
+import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 
-import '../../../../utils/colors.dart';
-import '../../../../utils/constant.dart';
-import '../../../controller/profile/profile_controller.dart';
-import '../../../controller/search/search_controller.dart';
-import '../../../web/screen/subscription/c_web_subscription_screen.dart';
-import '../../../widgets/common_button_widget.dart';
-import '../../../widgets/common_text.dart';
-import '../../../widgets/common_web_appbar.dart';
-import '../../../widgets/common_web_footer.dart';
-import '../../../widgets/constant_widget.dart';
-import '../../../widgets/custom_rating_bar.dart';
-import '../../../widgets/spacing_widget.dart';
-import '../../c_web_widget/c_web_common_header_widget.dart';
-import '../../controller/home/c_web_home_controller.dart';
 
 class CWebProductScreen extends StatefulWidget {
   const CWebProductScreen({super.key});
@@ -487,7 +486,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                   color: AppColors.buttonColor,
                 ),
                 Spacing.width(5),
-                Container(height: 1.h,color: AppColors.iconGrayColor.withOpacity(0.4),width: MediaQuery.of(context).size.width/1.6,),
+                Container(height: 1.h,color: AppColors.iconGrayColor.withOpacity(0.4),width: MediaQuery.of(context).size.width/1.8,),
                 GestureDetector(onTap:() {
                   setState(() {
                     isRating = !isRating;
