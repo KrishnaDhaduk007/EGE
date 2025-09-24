@@ -925,18 +925,18 @@ class CommonHeaderWidget extends StatelessWidget {
           _buildCategoryDropdown(),
           SizedBox(width: Get.width * 0.05),
           Obx(() => Row(
-            children: [
-              for (int i = 0; i < cWebHomeController.navItems.length; i++)
-                GestureDetector(
-                  onTap: () {
-                    cWebHomeController.changeNavIndex(i);
-                  },
-                  child: _buildNavItem(cWebHomeController.navItems[i], cWebHomeController.selectedNavItemsIndex.value == i),
-                ),
-            ],
+              children: [
+                for (int i = 0; i < cWebHomeController.navItems.length; i++)
+                  GestureDetector(
+                    onTap: () {
+                      cWebHomeController.changeNavIndex(i);
+                    },
+                    child: _buildNavItem(cWebHomeController.navItems[i], cWebHomeController.selectedNavItemsIndex.value == i),
+                  ),
+              ],
+            ),
           ),
-          ),
-          Spacer(),
+           Spacer(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

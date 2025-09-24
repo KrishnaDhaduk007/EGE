@@ -486,7 +486,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                   color: AppColors.buttonColor,
                 ),
                 Spacing.width(5),
-                Container(height: 1.h,color: AppColors.iconGrayColor.withOpacity(0.4),width: MediaQuery.of(context).size.width/1.6,),
+                Container(height: 1.h,color: AppColors.iconGrayColor.withOpacity(0.4),width: MediaQuery.of(context).size.width/1.8,),
                 GestureDetector(onTap:() {
                   setState(() {
                     isRating = !isRating;

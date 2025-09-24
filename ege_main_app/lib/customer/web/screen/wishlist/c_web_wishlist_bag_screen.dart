@@ -796,6 +796,8 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
+import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../widgets/constant_widget.dart';
 
 class CWishlistBagScreen extends StatefulWidget {
@@ -812,7 +814,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
   // final checkOutController = Get.find<CheckOutController>();
   final ProfileController profileController = Get.put(ProfileController());
   final ProductSearchController searchController =
-      Get.put(ProductSearchController());
+  Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
   final CheckOutController checkOutController = Get.put(CheckOutController());
 
@@ -824,70 +826,90 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
         return Scaffold(
           backgroundColor: AppColors.backGroundColor,
           body: SingleChildScrollView(
-            padding: AppDimensions.paddingAllMedium,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 1200.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // CommonWebAppbar(
-                    //   controller: searchController.searchValueController,
-                    //   focusNode: searchController.searchFocusNode,
-                    //   padding: EdgeInsets.zero,
-                    //   onChanged: (val) {},
-                    // ),
-                    CommonWebAppbar(
-                      controller: searchController.searchValueController,
-                      focusNode: searchController.searchFocusNode,
-                      onChanged: searchController.onTextChanged,
-                      searchItems: searchController.performSearch(searchController.searchText.value),
-                      onSearchItemSelected: (item) {
-                        searchController.onSearchSubmitted(item.title);
-                      },
-                      padding: EdgeInsets.zero,
-                      bagTap: () {},
-                      notificationTap: () {},
-                    ),
-                    Spacing.height(34),
-                    CommonWishlistFilterBar1(
-                      title: 'Wishlist',
-                      selectedSort: wishListController.selectedSort,
-                      selectedCategory: wishListController.selectedCategory,
-                      selectedDiscount: wishListController.selectedDiscount,
-                      sortOptions: wishListController.sortOptions,
-                      discountOptions: wishListController.discountOptions,
-                      categoryOptions: wishListController.categoryOptions,
-                      onSortChanged: (val) =>
-                          wishListController.selectedSort.value = val,
-                      onCategoryChanged: (val) =>
-                          wishListController.selectedCategory.value = val,
-                      onDiscountChanged: (val) =>
-                          wishListController.selectedDiscount.value = val,
-                    ),
-                    Spacing.height(50),
-                    isTabletOrMobile
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildLeftSection(),
-                              Spacing.height(24),
-                              _buildRightSection(),
-                            ],
-                          )
-                        : Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(child: _buildLeftSection()),
-                              Spacing.width(50),
-                              Expanded(child: _buildRightSection()),
-                            ],
-                          ),
-                    Spacing.height(90),
-                    CommonWebFooter(padding: EdgeInsets.zero),
-                  ],
+            // padding: AppDimensions.paddingAllMedium,
+            child: Column(
+              children: [
+                CommonHeaderWidget(
+                  isTopBanner: true,
                 ),
-              ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // CommonWebAppbar(
+                      //   controller: searchController.searchValueController,
+                      //   focusNode: searchController.searchFocusNode,
+                      //   padding: EdgeInsets.zero,
+                      //   onChanged: (val) {},
+                      // ),
+                      // CommonWebAppbar(
+                      //   controller: searchController.searchValueController,
+                      //   focusNode: searchController.searchFocusNode,
+                      //   onChanged: searchController.onTextChanged,
+                      //   searchItems: searchController.performSearch(searchController.searchText.value),
+                      //   onSearchItemSelected: (item) {
+                      //     searchController.onSearchSubmitted(item.title);
+                      //   },
+                      //   padding: EdgeInsets.zero,
+                      //   bagTap: () {},
+                      //   notificationTap: () {},
+                      // ),
+                      Spacing.height(34),
+                      isTabletOrMobile
+                          ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+
+                          _buildLeftSection(),
+                          Spacing.height(24),
+                          _buildRightSection(),
+                        ],
+                      )
+                          : Padding(
+                        padding:
+                        const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CommonText(
+                              text: "Bag",
+                              fontSize: AppDimensions.fontMedium,
+                              color: AppColors.buttonColor,
+                              fontWeight: AppFontWeights.bold,
+                            ),
+                            Spacing.height(20),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _buildLeftSection()),
+                                Spacing.width(50),
+                                Expanded(
+                                    child: Column(
+                                      children: [
+                                        _buildRightSection(),
+                                      ],
+                                    )),
+                              ],
+                            ),
+                            Spacing.height(20),
+                            TrendingNowSection(
+                              titleText: "Recommended Products",
+                              isGridView: true,
+                              isCarbonView: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Spacing.height(90),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+                        child: CommonWebFooter(padding: EdgeInsets.zero),
+                      ),
+                      Spacing.height(20),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         );
@@ -897,7 +919,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
 
   Widget _buildLeftSection() {
     return // In parent widget
-      Obx(() => WishListProductListCard(
+      WishListProductListCard(
         products: wishListController.products,
         // products: wishListController.products.value,
         quantities: wishListController.quantities,
@@ -910,15 +932,13 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
           wishListController.quantities.removeAt(index);
           wishListController.favorites.removeAt(index);
         },
-      ));
-
+      );
   }
 
   Widget _buildRightSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _carbonSavingInfo(),
         Spacing.height(18),
         // Obx(
         //   () {
@@ -1155,7 +1175,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                   return GestureDetector(
                     onTap: () {
                       checkOutController.selectedPaymentMethod.value =
-                          method['title'];
+                      method['title'];
                     },
                     child: Container(
                       margin: EdgeInsets.only(bottom: 15.h),
@@ -1202,13 +1222,13 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                             ),
                           ),
                           Obx(
-                            () => Radio<String>(
+                                () => Radio<String>(
                               value: method['title'],
                               groupValue: checkOutController
                                   .selectedPaymentMethod.value,
                               onChanged: (value) {
                                 checkOutController.selectedPaymentMethod.value =
-                                    value!;
+                                value!;
                               },
                               activeColor: AppColors.buttonColor,
                             ),
@@ -1245,13 +1265,13 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                     return GestureDetector(
                       onTap: () {
                         checkOutController.selectedBillingAddress.value =
-                            method['title'];
+                        method['title'];
                       },
                       child: Container(
                         margin: EdgeInsets.only(bottom: 15.h),
                         padding: EdgeInsets.symmetric(vertical: 16.h),
                         decoration: BoxDecoration(
-                          color:AppColors.backGroundColor,
+                          color: AppColors.backGroundColor,
                           borderRadius: BorderRadius.circular(12.r),
                           border: Border.all(
                             color: AppColors.lightGray,
@@ -1309,11 +1329,12 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                   });
                 }),
               ),
-              Spacing.height(5),
-              _voucherSection(),
+
             ],
           );
         }),
+        Spacing.height(20),
+        _carbonSavingInfo(),
         Spacing.height(20),
         OrderSummaryCard(
           orderSummaryTitle: 'Order Summary',
@@ -1423,8 +1444,8 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            AppColors.pinkMagenta,
-            AppColors.pinkMagenta.withOpacity(0.7),
+            AppColors.darkGreen,
+            AppColors.darkGreen.withOpacity(0.7),
           ],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,

@@ -94,12 +94,13 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                   Spacing.height(20),
                   CategoryCircles(),
                   Spacing.height(20),
-                  Row(
+                  Row(crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         flex: 3,
                         child: ProductFilterWidget(),
                       ),
+                      Spacing.width(20),
                       Expanded(
                           flex: 7,
                           child: Column(
@@ -111,7 +112,7 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                                 isHeader: true,
                                 titleText: "Buy Fresh Vegetables",
                               ),
-                              Row(mainAxisAlignment: MainAxisAlignment.start,
+                              Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
                                 // crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(flex: 3,
