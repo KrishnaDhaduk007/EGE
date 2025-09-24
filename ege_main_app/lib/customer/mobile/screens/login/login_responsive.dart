@@ -7,8 +7,11 @@ import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_bag_scr
 import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_screen.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/store/c_web_store_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/transaction/c_web_transaction_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import '../../../web/screen/order/c_web_order_screen.dart';
+import '../../../web/screen/setting/c_web_setting_screen.dart';
 import 'login_web.dart';
 
 class LoginResponsive extends StatelessWidget {
@@ -27,6 +30,9 @@ class LoginResponsive extends StatelessWidget {
 
       mobile: (context) => const MobileLoginScreen1(),
       desktop: (context) => const WebUpdatedHomeScreen(),
+      // desktop: (context) => const CWebMyOrderScreen(),
+      // desktop: (context) => const CWebSettingScreen(),
+      // desktop: (context) =>  CWebTransactionScreen(),
       // desktop: (context) => const CWebSubscriptionScreen(),
       // desktop: (context) => const CWebMyOrderDetailsScreen(),
       // desktop: (context) => const CWebInvoiceScreen(),//pen
