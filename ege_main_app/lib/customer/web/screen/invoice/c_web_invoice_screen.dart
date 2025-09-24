@@ -33,59 +33,56 @@ class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final isTabletOrMobile = constraints.maxWidth < 900;
-        return Scaffold(
-          backgroundColor: AppColors.backGroundColor,
-          body: SingleChildScrollView(
-            padding: AppDimensions.paddingAllMedium,
-            child: Center(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: 1200.w),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CommonWebAppbar(
-                      controller: searchController.searchValueController,
-                      focusNode: searchController.searchFocusNode,
-                      onChanged: searchController.onTextChanged,
-                      searchItems: searchController.performSearch(searchController.searchText.value),
-                      onSearchItemSelected: (item) {
-                        searchController.onSearchSubmitted(item.title);
-                      },
-                      bagTap: () {},
-                      notificationTap: () {},
-                      padding: EdgeInsets.zero,
+        return SingleChildScrollView(
+          padding: AppDimensions.paddingAllMedium,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 1200.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonWebAppbar(
+                    controller: searchController.searchValueController,
+                    focusNode: searchController.searchFocusNode,
+                    onChanged: searchController.onTextChanged,
+                    searchItems: searchController.performSearch(searchController.searchText.value),
+                    onSearchItemSelected: (item) {
+                      searchController.onSearchSubmitted(item.title);
+                    },
+                    bagTap: () {},
+                    notificationTap: () {},
+                    padding: EdgeInsets.zero,
 
-                    ),
-                    Spacing.height(34),
-                    CommonText(
-                      text: "Invoice",
-                      fontSize: AppDimensions.fontXLarge32,
-                      fontWeight: AppFontWeights.bold,
-                      color: AppColors.buttonColor,
-                    ),
-                    Spacing.height(50),
-                    isTabletOrMobile
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _buildLeftSection(),
-                              Spacing.height(24),
-                              _buildRightSection(),
-                            ],
-                          )
-                        : Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(child: _buildLeftSection()),
-                              Spacing.width(50),
-                              Expanded(child: _buildRightSection()),
-                            ],
-                          ),
-                    Spacing.height(90),
-                    if (!isTabletOrMobile)
-                      CommonWebFooter(padding: EdgeInsets.zero),
-                  ],
-                ),
+                  ),
+                  Spacing.height(34),
+                  CommonText(
+                    text: "Invoice",
+                    fontSize: AppDimensions.fontXLarge32,
+                    fontWeight: AppFontWeights.bold,
+                    color: AppColors.buttonColor,
+                  ),
+                  Spacing.height(50),
+                  isTabletOrMobile
+                      ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildLeftSection(),
+                      Spacing.height(24),
+                      _buildRightSection(),
+                    ],
+                  )
+                      : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _buildLeftSection()),
+                      Spacing.width(50),
+                      Expanded(child: _buildRightSection()),
+                    ],
+                  ),
+                  Spacing.height(90),
+                  if (!isTabletOrMobile)
+                    CommonWebFooter(padding: EdgeInsets.zero),
+                ],
               ),
             ),
           ),

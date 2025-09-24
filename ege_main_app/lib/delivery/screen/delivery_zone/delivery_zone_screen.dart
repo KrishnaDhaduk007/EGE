@@ -57,22 +57,22 @@ class DeliveryZoneScreen extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(12.r),
                 child: Obx(
-                  () => GoogleMap(
-                    initialCameraPosition: CameraPosition(
-                      target: deliveryZoneController.currentPosition.value ?? deliveryZoneController.defaultCenter,
-                      zoom: 15,
-                    ),
-                    onMapCreated: deliveryZoneController.setMapController,
-                    markers: deliveryZoneController.markers,
-                    polygons: deliveryZoneController.polygons,
-                    onTap: deliveryZoneController.onMapTapped,
-                    zoomControlsEnabled: true,
-                    myLocationButtonEnabled: true,
-                    myLocationEnabled: true,
-                    mapToolbarEnabled: true,
-                    compassEnabled: true,
+                    () => GoogleMap(
+                      initialCameraPosition: CameraPosition(
+                        target: deliveryZoneController.currentPosition.value ?? deliveryZoneController.defaultCenter,
+                        zoom: 15,
+                      ),
+                      onMapCreated: deliveryZoneController.setMapController,
+                      markers: deliveryZoneController.markers,
+                      polygons: deliveryZoneController.polygons,
+                      onTap: deliveryZoneController.onMapTapped,
+                      zoomControlsEnabled: true,
+                      myLocationButtonEnabled: true,
+                      myLocationEnabled: true,
+                      mapToolbarEnabled: true,
+                      compassEnabled: true,
 
-                  ),
+                    ),
                 ),
               ),
             ),

@@ -232,6 +232,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../widgets/constant_widget.dart';
+
 class CWebAddressScreen extends StatelessWidget {
   final ProductSearchController searchController = Get.put(ProductSearchController());
   final AddressController controller = Get.put(AddressController());
@@ -241,70 +243,105 @@ class CWebAddressScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: AppDimensions.paddingAllMedium,
-      child:Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Spacing.height(34),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-          //     CommonText(
-          //       text: "Address",
-          //       // text: "Address",
-          //       color: AppColors.buttonColor,
-          //       fontSize: AppDimensions.fontXLarge32,
-          //       fontWeight: AppFontWeights.bold,
-          //     ),
-          //     CommonButton(
-          //       text: 'New Address',
-          //       backgroundColor: Colors.transparent,
-          //       textColor: AppColors.buttonColor,
-          //       borderColor: AppColors.buttonColor,
-          //       onPressed: () {
-          //         // Add new address logic here
-          //       },
-          //     ),
-          //   ],
-          // ),
-          // Spacing.height(30),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.6,
-            ),
-            itemCount: controller.addressList.length,
-            itemBuilder: (context, index) {
-              final address = controller.addressList[index];
-              return Obx(() => GestureDetector(
-                onTap: () {
-                  controller.selectAddress(index);
-                  // showDialog(
-                  //   context: context,
-                  //   builder: (context) {
-                  //     return Dialog(
-                  //       insetPadding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 24.h),
-                  //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-                  //       child: SizedBox(
-                  //         width: 600,
-                  //         child: CancelOrderScreen(isCancelOrderDialog: true),
-                  //       ),
-                  //     );
-                  //   },
-                  // );
-                },
-                child: CWebAddressCard(
-                  addressData: address,
-                  isSelected: controller.selectedIndex.value == index,
+      // padding: AppDimensions.paddingAllMedium,
+      child:Container(
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.borderColor),
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+        ),
+        child: Padding(
+          padding: AppDimensions.paddingAllMedium,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment:
+                MainAxisAlignment.spaceBetween,
+                children: [
+                  CommonText(
+                    text: "Select Language",
+                    color: AppColors.buttonColor,
+                    fontSize:
+                    AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                  CommonButton(height: 40,
+                    text: 'Edit',
+                    backgroundColor:
+                    Colors.transparent,
+                    textColor: AppColors.darkOrange,
+                    borderColor: AppColors.darkOrange,
+                    icon: getSvgImage("edit.svg",
+                        color: AppColors.darkOrange),
+                    onPressed: () {
+                      // Add new address logic here
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              // Row(
+              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              //   children: [
+              //     CommonText(
+              //       text: "Address",
+              //       // text: "Address",
+              //       color: AppColors.buttonColor,
+              //       fontSize: AppDimensions.fontXLarge32,
+              //       fontWeight: AppFontWeights.bold,
+              //     ),
+              //     CommonButton(
+              //       text: 'New Address',
+              //       backgroundColor: Colors.transparent,
+              //       textColor: AppColors.buttonColor,
+              //       borderColor: AppColors.buttonColor,
+              //       onPressed: () {
+              //         // Add new address logic here
+              //       },
+              //     ),
+              //   ],
+              // ),
+              // Spacing.height(30),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.6,
                 ),
-              ));
-            },
+                itemCount: controller.addressList.length,
+                itemBuilder: (context, index) {
+                  final address = controller.addressList[index];
+                  return Obx(() => GestureDetector(
+                    onTap: () {
+                      controller.selectAddress(index);
+                      // showDialog(
+                      //   context: context,
+                      //   builder: (context) {
+                      //     return Dialog(
+                      //       insetPadding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 24.h),
+                      //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+                      //       child: SizedBox(
+                      //         width: 600,
+                      //         child: CancelOrderScreen(isCancelOrderDialog: true),
+                      //       ),
+                      //     );
+                      //   },
+                      // );
+                    },
+                    child: CWebAddressCard(
+                      addressData: address,
+                      isSelected: controller.selectedIndex.value == index,
+                    ),
+                  ));
+                },
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
