@@ -1,3 +1,4 @@
+import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/customer/controller/onboarding/onboarding_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/lets_get_started/lets_get_started_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -6,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -125,16 +127,22 @@ class OnboardingScreen extends StatelessWidget {
             TextSpan(
               text: 'terms of service',
               style: TextStyle(color: AppColors.darkOrange),
+              recognizer: TapGestureRecognizer()
+                ..onTap = () {
+                  launchURL(ApiConstant.termsOfServiceUrl);},
             ),
             TextSpan(text: ' and '),
             TextSpan(
               text: 'privacy policy.',
               style: TextStyle(color: AppColors.darkOrange),
+              recognizer: TapGestureRecognizer()
+                ..onTap = () {
+                  launchURL(ApiConstant.privacyUrl);
+                },
             ),
           ],
         ),
         textAlign: TextAlign.center,
       ),
     );
-  }
-}
+  }}

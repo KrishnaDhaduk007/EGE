@@ -354,13 +354,14 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               items: categories.map((item) {
                                 return DropdownMenuItem<String>(
                                   value: item['id'],
-                                  child: Text(
-                                    item['name']!,
-                                    style: TextStyle(fontSize: AppDimensions.fontXMedium),
+                                  child: CommonText(
+                                    text: item['name']!,
+                                    fontSize: AppDimensions.fontSmall,
+                                    fontWeight: AppFontWeights.extraBold,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 );
                               }).toList(),
-
                               value: productsController.selectedFarmerCategory.value,
                               onChanged: (value) {
                                 if (value != null) {

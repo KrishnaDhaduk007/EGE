@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/web_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
@@ -9,7 +9,7 @@ class HomeResponsive extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenTypeLayout.builder(
-      mobile: (context) => const CHomeScreen(),
+      mobile: (context) => const CustomerHomeScreen(),
       desktop: (context) => const WebHomeScreen(),
       tablet: (context) => const WebHomeScreen(),
     );

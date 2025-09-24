@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/mobile/screens/checkout/add_upi.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/c_live_tracking_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
@@ -45,84 +46,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sizer/sizer.dart';
 import 'delivery/widgets/d_common_bottom_nav.dart';
 
-// void main() {
-//   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-//     statusBarColor: Colors.transparent,
-//     statusBarIconBrightness: Brightness.dark,
-//   ));
-//   runApp(const MyApp());
-// }
-//
-// class MyApp extends StatelessWidget {
-//   const MyApp({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return ScreenUtilInit(
-//       designSize: kIsWeb ? const Size(1440, 1024) : const Size(375, 812),
-//       builder: (context, child) => GetMaterialApp(
-//         debugShowCheckedModeBanner: false,
-//         title: 'EGE App',
-//         theme: ThemeData(
-//           primarySwatch: Colors.green,
-//         ),
-//         home: kIsWeb ? const LoginResponsive() : const SplashScreen(),
-//         // home: MainScreen(),
-//       ),
-//     );
-//   }
-// }
-
-/// todo : new add code
-// import 'package:flutter/material.dart';
-// import 'package:flutter/foundation.dart'; // for kIsWeb
-// import 'package:flutter/services.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:get/get.dart';
-// import 'widgets/c_common_bottom_nav.dart';
-//
-// void main() {
-//   // Ensure Flutter bindings are initialized
-//   WidgetsFlutterBinding.ensureInitialized();
-//
-//   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-//     statusBarColor: Colors.transparent,
-//     statusBarIconBrightness: Brightness.dark,
-//   ));
-//
-//   runApp(const MyApp());
-// }
-//
-// class MyApp extends StatelessWidget {
-//   const MyApp({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return ScreenUtilInit(
-//       designSize: kIsWeb ? const Size(1440, 1024) : const Size(375, 812),
-//       minTextAdapt: true,
-//       splitScreenMode: true,
-//       useInheritedMediaQuery: true,
-//       ensureScreenSize: true,
-//       builder: (context, child) {
-//         return GetMaterialApp(
-//           debugShowCheckedModeBanner: false,
-//           title: 'EGE App',
-//           // theme: ThemeData(
-//           //   primarySwatch: Colors.green,
-//           //   // Add material design version for consistency
-//           //   useMaterial3: false,
-//           // ),
-//           builder: (context, widget) {
-//             ScreenUtil.init(context);
-//             return widget!;
-//           },
-//           home: MainScreen(),
-//         );
-//       },
-//     );
-//   }
-// }
+/// Map Key
+// AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -143,48 +68,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget home;
-    /// Map Key
-    // AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw
+
     switch (AppConfig.appFlavor) {
       case AppFlavor.customer:
         home = const SplashScreen();
-        // home = const CWebHomeScreen();
-        // home = CWebWishlistScreen();
-        // home = const CWebWishlistDetailsScreen();
-        // home =  CWebSubscriptionScreen();
-        // home =  CWebSubscriptionVitaminsScreen();
-        // home =  CWishlistBagScreen();
-        // home =  PaymentSuccessWidget();
-        // home =  CWebMyOrderScreen();
-        // home =  CWebMyOrderDetailsScreen();
-        // home =  CWebInvoiceScreen();
-        // home =  CWebAddressScreen();
-        // home =  CWebProfileScreen();
-        // home =  VeggieShopHomePage();
         break;
       case AppFlavor.farmer:
-        // home = const ProductsScreen();
-        // home = const SettingsMenuScreen();
-        // home = const ProductsAddNewScreen();
-        // home = const ProductDetailsScreen();
-        // home = const SettingTaxesDutiesScreen();
-        // home = const CartChecklistScreen();
-        // home = const FSuccessStateScreen();
-        // home = const FNotificationsScreen();
-        home = const LoginScreen();
-        // home = const CartChecklistScreen();
-        // home =  SignInPage();
-        // home = const FHomeScreen();
+         // home = const FarmerHomeScreen();
+         home = const LoginScreen();
         break;
       case AppFlavor.delivery:
-        // home = const ForgotPasswordScreen();
-        // home =  DeliveryHistoryScreen();
-        // home =  DeliveryHistoryScreen();
-        // home =  DeliveryZonePage();
-        // home =  DMainScreen();
-        // home =  DHomeScreen();
-        // home = DeliveryZoneScreen();
-        // home = AddBankScreen();
         home = const SplashScreen();
         break;
     }
@@ -203,7 +96,8 @@ class MyApp extends StatelessWidget {
               primarySwatch: Colors.green,
             ),
             // home: kIsWeb ? const WebUpdatedHomeScreen() : PromoCodeSelectScreen(),
-            home: kIsWeb ? const LoginResponsive() : CMainScreen(),
+            home: kIsWeb ? LoginResponsive() : home,
+            // home: kIsWeb ? LoginResponsive() : home,
             // home: kIsWeb ? const CWebSubscriptionScreen() : home,
             // home: kIsWeb ?  WebCustomerHomeScreen() : home,
             // home: kIsWeb ? const LoginResponsive() : home,

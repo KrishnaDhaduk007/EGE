@@ -2262,14 +2262,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class FHomeScreen extends StatefulWidget {
-  const FHomeScreen({super.key});
+class FarmerHomeScreen extends StatefulWidget {
+  const FarmerHomeScreen({super.key});
 
   @override
-  State<FHomeScreen> createState() => _FHomeScreenState();
+  State<FarmerHomeScreen> createState() => _FarmerHomeScreenState();
 }
 
-class _FHomeScreenState extends State<FHomeScreen> {
+class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
   final FHomeController fHomeController = Get.put(FHomeController());
   final ProfileController profileController = ProfileController();
 

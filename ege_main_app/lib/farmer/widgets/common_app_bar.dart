@@ -733,11 +733,11 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
           (widget.isAuth
               ? []
               : [
-            getSvgImage('mail.svg',
-                color: widget.showGradient
-                    ? AppColors.buttonColor
-                    : AppColors.backGroundColor),
-            Spacing.width(12),
+            // getSvgImage('mail.svg',
+            //     color: widget.showGradient
+            //         ? AppColors.buttonColor
+            //         : AppColors.backGroundColor),
+            // Spacing.width(12),
             InkWell(
               onTap: () => Get.to(FNotificationsScreen()),
               child: getSvgImage(

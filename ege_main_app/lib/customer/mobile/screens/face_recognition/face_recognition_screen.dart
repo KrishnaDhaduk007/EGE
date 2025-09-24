@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -84,7 +84,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             Spacer(),
             Spacing.height(16),
             CommonButton(width: double.infinity, text: 'Face Verification', onPressed: () {
-              Get.to(CHomeScreen());
+              Get.to(CustomerHomeScreen());
             }),
             Spacing.height(30),
           ],

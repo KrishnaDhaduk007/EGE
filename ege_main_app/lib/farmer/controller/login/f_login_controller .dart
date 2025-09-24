@@ -6,7 +6,7 @@
 // import '../../../customer/apiservice/api_const.dart';
 // import '../../../customer/apiservice/api_listener.dart';
 // import '../../../customer/apiservice/api_params.dart';
-// import '../../../customer/mobile/screens/home/mobile_home_screen.dart';
+// import '../../../customer/mobile/screens/home/customer_home_screen.dart';
 // import '../../../delivery/screen/home/d_home_screen.dart';
 // import '../../../utils/constant.dart';
 // import '../../screen/home/f_home_screen.dart';
@@ -142,7 +142,7 @@
 //   operator [](String other) {}
 // }
 import 'package:ege_main_app/config.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/delivery/widgets/d_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
@@ -241,11 +241,11 @@ class FLoginController extends GetxController {
             if (role == "farmer") {
               AppConfig.appFlavor = AppFlavor.farmer;
               // Get.to(FHomeScreen());
-              Get.offAll(FHomeScreen());
+              Get.offAll(FarmerHomeScreen());
             } else if (role == "customer") {
               AppConfig.appFlavor = AppFlavor.customer;
               // Get.to(MobileHomeScreen());
-              Get.offAll(CHomeScreen());
+              Get.offAll(CustomerHomeScreen());
             } else if (role == "delivery") {
               AppConfig.appFlavor = AppFlavor.delivery;
               // Get.to(DHomeScreen());

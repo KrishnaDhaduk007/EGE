@@ -35,12 +35,10 @@ class TrendingNowSection extends StatelessWidget {
               final products = cWebHomeController.products;
 
               if (isGridView) {
-                // Grid View
                 final products = cWebHomeController.products;
-                final showPromoAtEnd = true; // set as needed
-                final totalCount = showPromoAtEnd ? products.length + 1 : products.length;
-
-                final itemHeight = isMobile ? 300.0 : (isDesktop ? 340.0 : 300.0);
+                final showPromoAtEnd = true;
+                final totalCount = isMobile ? (products.length >= 5 ? 5 : products.length) : (showPromoAtEnd ? products.length + 1 : products.length);
+                final itemHeight = isMobile ? 170.0.h : (isDesktop ? 340.0 : 300.0);
 
                 return GridView.builder(
                   shrinkWrap: true,
@@ -53,8 +51,8 @@ class TrendingNowSection extends StatelessWidget {
                     crossAxisSpacing: isMobile ? 8.w : 12.w,
                   ),
                   itemBuilder: (context, index) {
-                    if (showPromoAtEnd && index == products.length) {
-                      return ShopNowCard(isMobile: isMobile); // same height because of mainAxisExtent
+                    if (!isMobile && showPromoAtEnd && index == products.length) {
+                      return ShopNowCard(isMobile: isMobile);
                     }
                     return ProductCard(
                       product: products[index],
@@ -143,7 +141,7 @@ class ProductCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
-        color: AppColors.backGroundColor,
+        // color: AppColors.backGroundColor,
       ),
       child: SingleChildScrollView(
         physics: NeverScrollableScrollPhysics(),

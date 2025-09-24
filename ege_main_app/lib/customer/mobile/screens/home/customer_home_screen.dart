@@ -1,0 +1,536 @@
+import 'dart:async';
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/farmer/background_container_screen.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_switch/flutter_switch.dart';
+import 'package:get/get.dart';
+
+class CustomerHomeScreen extends StatefulWidget {
+  const CustomerHomeScreen({super.key});
+
+  @override
+  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+}
+
+class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+  final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final SubscriptionController cSubscriptionController = Get.put(SubscriptionController());
+  final HomeController homeController = Get.put(HomeController());
+  final CartController cartController = Get.put(CartController());
+  RxBool rxValue = false.obs;
+
+  @override
+  void initState() {
+    super.initState();
+    homeController.initData();
+    homeController.updateTime();
+    homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
+  }
+
+  @override
+  void dispose() {
+    homeController.timer.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      body: BackgroundContainer(
+        child: SingleChildScrollView(
+          child: SafeArea(
+            child: Padding(
+              padding: AppDimensions.paddingAllMedium,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Spacing.height(10),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CircleAvatar(
+                        radius: 20.r,
+                        backgroundColor: AppColors.grayDarkColor,
+                        child:getSvgImage("user_logo.svg",color: AppColors.backGroundColor),
+                      ),
+                     Column(
+                       children: [
+                         CommonText(
+                           text: "Hi, John Doe",
+                           fontSize: AppDimensions.fontXMedium,
+                           fontWeight: AppFontWeights.bold,
+                           color: AppColors.backGroundColor,
+                         ),
+                         Row(
+                           children: [
+                             Icon(Icons.location_on,color: AppColors.backGroundColor,size: 16.sp,),
+                             CommonText(
+                               text: "Nikol, Ahmedabad,",
+                               fontSize: AppDimensions.fontSmall - 2.sp,
+                               fontWeight: AppFontWeights.medium,
+                               color: AppColors.backGroundColor,
+                             ),
+                             Icon(Icons.keyboard_arrow_down_outlined,color: AppColors.backGroundColor,size: 16.sp),
+                           ],
+                         ),
+                       ],
+                     ),
+                     Row(
+                       children: [
+                         InkWell(
+                           onTap:  () {
+                             Get.to(() => CartChecklistScreen());
+                           },
+                           child: Stack(
+                             clipBehavior: Clip.none,
+                             children: [
+                               CircleAvatar(
+                                 radius: 20.r,
+                                 backgroundColor: AppColors.backGroundColor,
+                                 child:getSvgImage("bag_image.svg",color: AppColors.buttonColor),
+                               ),
+                               Positioned(top: -4.h, right: -4.h,
+                                 child: Obx(() {
+                                   final count = cartController.getCartList.length;
+                                   if (count == 0) return SizedBox.shrink();
+                                   return Container(
+                                     padding: EdgeInsets.all(4.r),
+                                     constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                                     decoration: BoxDecoration(
+                                       color: AppColors.alertRed,
+                                       shape: BoxShape.circle,
+                                     ),
+                                     alignment: Alignment.center,
+                                     child: Text(
+                                       '$count',
+                                       style: TextStyle(
+                                         color: AppColors.backGroundColor,
+                                         fontSize: AppDimensions.fontSmall,
+                                         fontWeight: AppFontWeights.bold,
+                                       ),
+                                     ),
+                                   );
+                                 }),
+                               ),
+                             ],
+                           ),
+                         ),
+                         Spacing.width(8),
+                         CircleAvatar(
+                           radius: 20.r,
+                           backgroundColor: AppColors.backGroundColor,
+                           child:getSvgImage("notification.svg",color: AppColors.buttonColor),
+                         ),
+                       ],
+                     )
+                    ],
+                  ),
+                  Spacing.height(14),
+                  CommonButton(
+                      width: double.infinity,
+                      text: 'Switch to Business',
+                      rightIcon: Padding(
+                        padding: EdgeInsets.only(left: 90.w),
+                        child: Obx(() => FlutterSwitch(
+                          value: rxValue.value,
+                          onToggle: (val) => rxValue.value = val,
+                          activeColor: AppColors.successActionGreen,
+                          inactiveColor: AppColors.lightGray,
+                          toggleColor: AppColors.backGroundColor,
+                          width: 46.0.w,
+                          height: 26.0.h,
+                          toggleSize: 24.0,
+                          borderRadius: 30.0,
+                          padding: 2.0,
+                          showOnOff: false,
+                        )),
+                      ),
+                      onPressed: () {}),
+                  Spacing.height(14),
+                  InkWell(onTap: () {Get.to(()=> SearchScreen());}, child: Text("Search Screen")),
+                  Spacing.height(14),
+                  Container(
+                    padding: EdgeInsets.all(5.r),
+                    decoration: BoxDecoration(
+                      color: AppColors.backGroundColor,
+                      border: Border.all(color: AppColors.lightGray),
+                      borderRadius: BorderRadius.circular(30.r),
+                    ),
+                    child: TextField(
+                      controller: homeController.searchController,
+                      focusNode: homeController.searchFocusNode,
+                      decoration: InputDecoration(
+                        hintText: 'Search',
+                        hintStyle: TextStyle(color: Colors.grey[500], fontSize: 16,),
+                        prefixIcon: Icon(Icons.search, color: Colors.grey[600],
+                        ),
+                       border: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h,
+                        ),
+                      ),
+                      // onSubmitted: favoriteController.onSearchSubmitted,
+                      textInputAction: TextInputAction.search,
+                    ),
+                  ),
+                  Spacing.height(11),
+                  RewardVoucherCard(),
+                  Spacing.height(24),
+                  bannerCard(context),
+                  Spacing.height(18),
+                  CategoryCircles(),
+                  Spacing.height(18),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CommonText(
+                        text: "Bestsellers",
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.semiBold,
+                        color: AppColors.buttonColor,
+                      ),
+                      CommonText(
+                        text: "See All",
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.semiBold,
+                        color: AppColors.blueLightGray,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ],
+                  ),
+                  Spacing.height(16),
+                  BannerWithCategoriesSection(isShowLeftBanner: true),
+                  Spacing.height(18),
+                  TrendingNowSection(titleText: "Flash Sale"),
+                  Spacing.height(18),
+                  bannerCard(context),
+                  Spacing.height(18),
+                  ProductRecommendationsView(cWebHomeController: cWebHomeController),
+                  SubscriptionPackSection(subscriptionController: cSubscriptionController),
+                  Spacing.height(30),
+                ]  ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget bannerCard(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isMobile = screenWidth < 600;
+
+    final cardHeight = isMobile ? screenHeight * 0.22 : screenHeight * 0.28;
+    final borderRadius = isMobile ? 16.r : 20.r;
+    final padding = isMobile ? 12.0 : 16.0;
+
+    return SizedBox(
+      height: cardHeight,
+      width: screenWidth,
+      child: Stack(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(borderRadius),
+            child: Image.asset(
+              "assets/images/carbon.jpg",
+              fit: BoxFit.cover,
+              height: cardHeight,
+              width: screenWidth,
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(borderRadius),
+              gradient: LinearGradient(
+                colors: [
+                  Color(0xFFDB1273).withOpacity(0.9),
+                  Color(0xFFD60F73).withOpacity(0.6),
+                  Color(0xFFD82F63).withOpacity(0.6),
+                  Color(0xFFF8BBD0).withOpacity(0.5),
+                  Color(0xFF871B40).withOpacity(0.0),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(padding.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CommonText(
+                  text: "Save planet".tr,
+                  color: AppColors.backGroundColor,
+                  fontSize: isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.medium,
+                ),
+                Spacing.height(isMobile ? 4.h : 6.h),
+                CommonText(
+                  text: "Order carbon\nimpacted products".tr,
+                  color: AppColors.backGroundColor,
+                  fontSize: isMobile ? AppDimensions.fontXMedium : AppDimensions.fontXLarge,
+                  fontWeight: AppFontWeights.bold,
+                ),
+                Spacing.height(isMobile ? 10.h : 14.h),
+                CommonButton(
+                  height: isMobile ? 36.h : 44.h,
+                  textColor: AppColors.backGroundColor,
+                  borderRadiusGeometry: BorderRadius.circular(30.r),
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingXMedium),
+                  backgroundColor: AppColors.buttonColor,
+                  fontSize: isMobile ? 10.sp : 12.sp,
+                  text: 'Save CO₂',
+                  onPressed: () {
+                    Get.to(BestSellersScreen());
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+}
+
+class RewardVoucherCard extends StatelessWidget {
+  const RewardVoucherCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isMobile = screenWidth < 600;
+
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: isMobile ? 8.h : 12.h, horizontal: isMobile ? 10.w : 16.w,),
+      decoration: BoxDecoration(
+        color: AppColors.backGroundColor,
+        borderRadius: BorderRadius.circular(isMobile ? 70.r : 40.r),
+        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), blurRadius: isMobile ? 6.r : 10.r, offset:  Offset(0, 4),
+        ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(child: _buildItem(icon: Icons.wallet, title: "Carbon Reward", value: "Carbon Reward", isMobile: isMobile,),),
+          Container(height: isMobile ? 20.h : 30.h, width: 1.w, color: AppColors.buttonColor),
+          Expanded(child: _buildItem(icon: Icons.confirmation_num, title: "Vouchers", value: "234", isMobile: isMobile,),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildItem({
+    required IconData icon,
+    required String title,
+    required String value,
+    required bool isMobile,
+  }) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 10.w),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: isMobile ? 16.r : 20.r,
+            backgroundColor: AppColors.grayDarkColor,
+            child: Icon(
+              icon,
+              size: isMobile ? 18.sp : 22.sp,
+              color: AppColors.backGroundColor,
+            ),
+          ),
+          Spacing.width(isMobile ? 6 : 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CommonText(
+                text: title,
+                color: AppColors.buttonColor,
+                fontSize: isMobile
+                    ? AppDimensions.fontSmall - 4
+                    : AppDimensions.fontSmall - 2,
+                fontWeight: AppFontWeights.medium,
+              ),
+              Spacing.height(2),
+              CommonText(
+                text: value,
+                color: AppColors.buttonColor,
+                fontSize: isMobile
+                    ? AppDimensions.fontSmall - 2
+                    : AppDimensions.fontSmall,
+                fontWeight: AppFontWeights.bold,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class BestSellersScreen extends StatelessWidget {
+  final List<CategoryModel> categories = [
+    CategoryModel("Fresh Vegetables", ["veg1.png", "veg2.png", "veg3.png", "veg4.png"]),
+    CategoryModel("Mangoes & Melons", ["mango1.png", "mango2.png", "mango3.png", "mango4.png"]),
+    CategoryModel("Fresh Fruits", ["fruit1.png", "fruit2.png", "fruit3.png", "fruit4.png"]),
+    CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      bottomNavigationBar: _buildBottomNavBar(),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Bestsellers',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                  Text(
+                    'See All',
+                    style: TextStyle(color: Colors.blue, fontSize: 14),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              // Grid View
+              Expanded(
+                child: GridView.builder(
+                  itemCount: categories.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: 0.85,
+                    crossAxisSpacing: 15,
+                    mainAxisSpacing: 15,
+                  ),
+                  itemBuilder: (context, index) {
+                    final cat = categories[index];
+                    return _buildCategoryCard(cat);
+                  },
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCategoryCard(CategoryModel category) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        color: AppColors.backGroundColor,
+        boxShadow: [
+          BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)
+        ],
+      ),
+      padding: EdgeInsets.all(10),
+      child: Column(
+        children: [
+          Expanded(
+            child: GridView.builder(
+              physics: NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              itemCount: category.images.length > 4 ? 4 : category.images.length,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 6,
+                crossAxisSpacing: 6,
+              ),
+              itemBuilder: (context, i) => ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.network(
+                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW357WkqIvNWu2t-VUu6gnDufxz7wIk37afA&s",
+                  // "assets/images/${category.images[i]}",
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            category.title,
+            style: TextStyle(fontWeight: FontWeight.bold),
+            textAlign: TextAlign.center,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBottomNavBar() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      decoration: BoxDecoration(
+        color: Color(0xFFFEEFF6),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _buildNavItem(Icons.home, "Home", true),
+          _buildNavItem(Icons.search, "Search", false),
+          _buildNavItem(Icons.dashboard_customize, "Category", false),
+          _buildNavItem(Icons.subscriptions, "Subscription", false),
+          _buildNavItem(Icons.favorite_border, "Wishlist", false),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildNavItem(IconData icon, String label, bool selected) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: selected ? Colors.pink : Colors.grey),
+        SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(
+            color: selected ? Colors.pink : Colors.grey,
+            fontSize: 12,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CategoryModel {
+  final String title;
+  final List<String> images;
+
+  CategoryModel(this.title, this.images);
+}

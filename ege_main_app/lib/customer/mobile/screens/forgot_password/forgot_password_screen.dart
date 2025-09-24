@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/enter_new_password_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -88,11 +89,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                           color: loginController.isEmailSelected.value == index ? AppColors.buttonColor : AppColors.lightXGray,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: Icon(
-                                          index == 0 ? Icons.email_outlined : Icons.call,
-                                          color: loginController.isEmailSelected.value == index ?AppColors.backGroundColor : AppColors.buttonColor,
-                                          size: AppDimensions.iconSmall,
+                                        child: Padding(
+                                          padding:EdgeInsets.all(4.0.r),
+                                          child: getSvgImage(index == 0 ? "mail.svg" : "call.svg",color:loginController.isEmailSelected.value == index ?AppColors.backGroundColor : AppColors.buttonColor ),
                                         ),
+                                        // Icon(
+                                        //   index == 0 ? Icons.email_outlined : Icons.call,
+                                        //   color: loginController.isEmailSelected.value == index ?AppColors.backGroundColor : AppColors.buttonColor,
+                                        //   size: AppDimensions.iconSmall,
+                                        // ),
                                       ),
                                       Spacing.height(16),
                                       CommonText(

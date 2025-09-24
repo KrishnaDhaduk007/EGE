@@ -209,6 +209,14 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           Divider(color: AppColors.borderColor),
                                           Spacing.height(10),
                                           Obx(() {
+                                            String initials = '';
+                                            if (profileController.fFirstNameController.text.isNotEmpty) {
+                                              initials += profileController.fFirstNameController.text[0].toUpperCase();
+                                            }
+                                            if (profileController.fLastNameController.text.isNotEmpty) {
+                                              initials += profileController.fLastNameController.text[0].toUpperCase();
+                                            }
+
                                             return Center(
                                               child: Container(
                                                 width: 100.w,
@@ -217,30 +225,56 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                   shape: BoxShape.circle,
                                                   border: Border.all(color: AppColors.pinkMagenta, width: 5.w),
                                                   image: profileController.profileImageFile.value != null
-                                                      ? DecorationImage(
-                                                    image: FileImage(profileController.profileImageFile.value!),
-                                                    fit: BoxFit.cover,
-                                                  )
+                                                      ? DecorationImage(image: FileImage(profileController.profileImageFile.value!), fit: BoxFit.cover)
                                                       : (profileController.profileImageUrl.value.isNotEmpty)
-                                                      ? DecorationImage(
-                                                    image: NetworkImage(profileController.profileImageUrl.value),
-                                                    fit: BoxFit.cover,
-                                                  )
-                                                      : null,
+                                                      ? DecorationImage(image: NetworkImage(profileController.profileImageUrl.value), fit: BoxFit.cover) : null,
+                                                  color: AppColors.backGroundColor,
                                                 ),
-                                                child: (profileController.profileImageFile.value == null &&
-                                                    profileController.profileImageUrl.value.isEmpty)
+                                                child: (profileController.profileImageFile.value == null && profileController.profileImageUrl.value.isEmpty)
                                                     ? Center(
-                                                  child: Icon(
-                                                    Icons.person,
-                                                    size: 50.sp,
+                                                  child:  CommonText(
+                                                    text: initials.isNotEmpty ? initials : '👤..',
+                                                    fontSize: AppDimensions.fontXLarge32,
+                                                    fontWeight: AppFontWeights.extraBold,
                                                     color: AppColors.pinkMagenta,
                                                   ),
-                                                )
-                                                    : null,
+                                                ) : null,
                                               ),
                                             );
                                           }),
+                                          // Obx(() {
+                                          //   return Center(
+                                          //     child: Container(
+                                          //       width: 100.w,
+                                          //       height: 100.h,
+                                          //       decoration: BoxDecoration(
+                                          //         shape: BoxShape.circle,
+                                          //         border: Border.all(color: AppColors.pinkMagenta, width: 5.w),
+                                          //         image: profileController.profileImageFile.value != null
+                                          //             ? DecorationImage(
+                                          //           image: FileImage(profileController.profileImageFile.value!),
+                                          //           fit: BoxFit.cover,
+                                          //         )
+                                          //             : (profileController.profileImageUrl.value.isNotEmpty)
+                                          //             ? DecorationImage(
+                                          //           image: NetworkImage(profileController.profileImageUrl.value),
+                                          //           fit: BoxFit.cover,
+                                          //         )
+                                          //             : null,
+                                          //       ),
+                                          //       child: (profileController.profileImageFile.value == null &&
+                                          //           profileController.profileImageUrl.value.isEmpty)
+                                          //           ? Center(
+                                          //         child: Icon(
+                                          //           Icons.person,
+                                          //           size: 50.sp,
+                                          //           color: AppColors.pinkMagenta,
+                                          //         ),
+                                          //       )
+                                          //           : null,
+                                          //     ),
+                                          //   );
+                                          // }),
                                           Spacing.height(24),
                                           Center(
                                             child: CommonText(
@@ -259,9 +293,9 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                 fontSize: 13,
                                                 backgroundColor: AppColors.pinkMagenta,
                                                 onPressed: () {
-                                                  if (profileController.isEditMode.value) {
+                                                  // if (profileController.isEditMode.value) {
                                                     profileController.pickProfileImage();
-                                                  }
+                                                  // }
                                                 },
                                               ),
                                               Spacer(),

@@ -1,7 +1,7 @@
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/forgot_password_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/mobile_sign_up_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';
@@ -152,8 +152,8 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                             if (_formKey.currentState!.validate()) {
                               loginController.login(context);
                             }
-
-                            Get.to(() => CHomeScreen());
+                            /// for testing
+                            Get.to(() => CustomerHomeScreen());
                           }),
                     ),
                     Spacing.height(30),

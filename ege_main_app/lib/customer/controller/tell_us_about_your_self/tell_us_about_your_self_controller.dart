@@ -66,8 +66,14 @@ class TellUsAboutYourSelfController extends GetxController {
 
   final List<String> postalCodes = ['Please choose one', '10001', '90210', '33101', '39495'];
 
+  var isOnboardingStep1 = false.obs;
+  var isOnboardingStep2 = false.obs;
+
+
   /// N. 04/07
   void submitOnboardingStep1(BuildContext context, VoidCallback onSuccessNextStep) {
+    isOnboardingStep1(true);
+
     ApiClient().postRequest(
       url: ApiConstant.fOnboardingStep1,
       body: {
@@ -78,10 +84,12 @@ class TellUsAboutYourSelfController extends GetxController {
       },
       listener: CommonApiResponseListener(
         onErrorCallback: (error, code) {
+          isOnboardingStep1(false);
           print("Step 1 API Error: $error");
           Constant().showCommonSnackBar(message: error);
         },
         onSuccessCallback: (data) {
+          isOnboardingStep1(false);
           print("Step 1 API Success: $data");
 
           String message = "";
@@ -99,6 +107,8 @@ class TellUsAboutYourSelfController extends GetxController {
   }
 
   void submitOnboardingStep2(BuildContext context, VoidCallback onSuccessNextStep) {
+    isOnboardingStep2(true);
+
     ApiClient().postRequest(
       url: "${ApiConstant.baseUrl}profile/onboarding-step-2",
       body: {
@@ -120,10 +130,14 @@ class TellUsAboutYourSelfController extends GetxController {
       },
       listener: CommonApiResponseListener(
         onErrorCallback: (error, code) {
+          isOnboardingStep2(false);
+
           print("Step 2 API Error: $error");
           Constant().showCommonSnackBar(message: error);
         },
         onSuccessCallback: (data) {
+          isOnboardingStep2(false);
+
           print("Step 2 API Success: $data");
 
           String message = "";

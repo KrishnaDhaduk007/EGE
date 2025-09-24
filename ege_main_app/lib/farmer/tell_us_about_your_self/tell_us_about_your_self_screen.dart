@@ -744,7 +744,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/controller/tell_us_about_your_self/tell_us_about_your_self_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/mobile_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/d_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_controller.dart';
@@ -980,14 +980,19 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                 ),
                 Spacing.width(16),
                 Expanded(
-                  child: CommonButton(
-                    text: 'Continue',
-                    backgroundColor: AppColors.pinkMagenta,
-                    onPressed: () {
-                      controller.submitOnboardingStep1(context,goToNextStep);
+                  child: Obx(
+                    () {
+                      return CommonButton(
+                        text: 'Continue',
+                        backgroundColor: AppColors.pinkMagenta,
+                        isLoading:controller.isOnboardingStep1.value,
+                        onPressed: () {
+                          controller.submitOnboardingStep1(context,goToNextStep);
+                        },
+                        // onPressed: goToNextStep,
+                      );
                     },
-                    // onPressed: goToNextStep,
-                  ),
+                  )
                 )
               ],
             ),
@@ -1272,27 +1277,30 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                 ),
                 Spacing.width(16),
                 Expanded(
-                  child: CommonButton(
-                    // width: 160.w,
-                    // padding: AppDimensions.paddingHorizontalLarge,
-                    text: 'Continue',
-                    backgroundColor: AppColors.pinkMagenta,
-                    onPressed: () {
-                      controller.submitOnboardingStep2(context, () {
-                        /// Added 28/08
-                        // signUpController.showVerificationDialog(context);
-                        if (signUpController.selectedFlavor.value == AppFlavor.farmer) {
-                          Get.offAll(FHomeScreen());
-                        } else if (signUpController.selectedFlavor.value == AppFlavor.customer) {
-                          Get.offAll(CHomeScreen());
-                        } else if (signUpController.selectedFlavor.value == AppFlavor.delivery) {
-                          Get.offAll(DHomeScreen());
-                        } else {
-                          Constant().showCommonSnackBar(message: "Invalid role selected");
-                        }
-                      });
-                    },
-                  ),
+                  child: Obx(() {
+                    return CommonButton(
+                      // width: 160.w,
+                      // padding: AppDimensions.paddingHorizontalLarge,
+                      text: 'Continue',
+                      isLoading:controller.isOnboardingStep2.value ,
+                      backgroundColor: AppColors.pinkMagenta,
+                      onPressed: () {
+                        controller.submitOnboardingStep2(context, () {
+                          /// Added 28/08
+                          // signUpController.showVerificationDialog(context);
+                          if (signUpController.selectedFlavor.value == AppFlavor.farmer) {
+                            Get.offAll(FarmerHomeScreen());
+                          } else if (signUpController.selectedFlavor.value == AppFlavor.customer) {
+                            Get.offAll(CustomerHomeScreen());
+                          } else if (signUpController.selectedFlavor.value == AppFlavor.delivery) {
+                            Get.offAll(DHomeScreen());
+                          } else {
+                            Constant().showCommonSnackBar(message: "Invalid role selected");
+                          }
+                        });
+                      },
+                    );
+                  },),
                 )
               ],
             ),
