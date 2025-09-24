@@ -26,11 +26,11 @@ class LoginResponsive extends StatelessWidget {
       // desktop: (context) => const CWebMyOrderDetailsScreen(),
 
       mobile: (context) => const MobileLoginScreen1(),
-      // desktop: (context) => const WebUpdatedHomeScreen(),
+      desktop: (context) => const WebUpdatedHomeScreen(),
       // desktop: (context) => const CWebSubscriptionScreen(),
       // desktop: (context) => const CWebMyOrderDetailsScreen(),
       // desktop: (context) => const CWebInvoiceScreen(),//pen
-      desktop: (context) => const CWebWishlistScreen(),
+      // desktop: (context) => const CWebWishlistScreen(),
       tablet: (context) => const LoginWeb(),
       // desktop: (context) => const LoginWeb(),
       // tablet: (context) => const LoginWeb(),
