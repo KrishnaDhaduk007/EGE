@@ -694,7 +694,7 @@
 //   }
 // }
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
-import 'package:ege_main_app/customer/web_updated/screens/c_web_product_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/product/c_web_product_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';

@@ -1,4 +1,7 @@
+import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/customer/widgets/cpmmon_filtersSidebar.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
@@ -13,9 +16,6 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-import '../../../../utils/constant.dart';
-import '../../../widgets/common_text.dart';
-import '../../../widgets/common_web_footer.dart';
 
 class CWebStoreScreen extends StatefulWidget {
   const CWebStoreScreen({super.key});

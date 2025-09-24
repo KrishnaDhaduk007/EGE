@@ -1,5 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
-import 'package:ege_main_app/customer/web_updated/screens/c_web_home_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
 import 'login_web.dart';
