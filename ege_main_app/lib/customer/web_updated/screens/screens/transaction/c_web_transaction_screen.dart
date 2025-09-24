@@ -86,270 +86,254 @@ class CWebTransactionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
+        child: Column(
+          children: [
+            CommonHeaderWidget(isTopBanner: true,),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+              child: Column(
+                children: [
+                  // Header row
+                  Spacing.height(50),
 
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
-                child: Column(
-                  children: [
-                    CommonWebAppbar(
-                      controller: searchController.searchValueController,
-                      focusNode: searchController.searchFocusNode,
-                      onChanged: searchController.onTextChanged,
-                      searchItems: searchController
-                          .performSearch(searchController.searchText.value),
-                      onSearchItemSelected: (item) {
-                        searchController.onSearchSubmitted(item.title);
-                      },
-                      padding: EdgeInsets.zero,
-                      bagTap: () {},
-                      notificationTap: () {},
-                    ),
-                    // Header row
-                    Spacing.height(50),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      CommonText(
+                        text: 'Transactions',
+                        fontSize: AppDimensions.fontXMedium,
+                        fontWeight: AppFontWeights.originalBold,
+                      ),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        CommonText(
-                          text: 'Transactions',
-                          fontSize: AppDimensions.fontXMedium,
-                          fontWeight: AppFontWeights.originalBold,
+                      // Right pill with Total Spend
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 8),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF0A0F2C),
+                          // dark navy background
+                          borderRadius: BorderRadius.circular(8),
                         ),
-        
-                        // Right pill with Total Spend
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 8),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFF0A0F2C),
-                            // dark navy background
-                            borderRadius: BorderRadius.circular(8),
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            CommonText(
+                              text: 'Total Spend ',
+                              fontSize: AppDimensions.fontNenoSmall - 4,
+                              color: AppColors.blueLightGray,
+                              fontWeight: AppFontWeights.normal,
+                            ),
+                            Spacing.width(4),
+                            CommonText(
+                              text: '\$1,245.00',
+                              fontSize: AppDimensions.fontXMedium,
+                              color: AppColors.backGroundColor,
+                              fontWeight: AppFontWeights.originalBold,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Spacing.height(100),
+
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
                           child: Row(
-                            mainAxisSize: MainAxisSize.min,
                             children: [
                               CommonText(
-                                text: 'Total Spend ',
-                                fontSize: AppDimensions.fontNenoSmall - 4,
-                                color: AppColors.blueLightGray,
-                                fontWeight: AppFontWeights.normal,
-                              ),
-                              Spacing.width(4),
-                              CommonText(
-                                text: '\$1,245.00',
-                                fontSize: AppDimensions.fontXMedium,
-                                color: AppColors.backGroundColor,
+                                text: 'Product Info',
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.slateGray,
                                 fontWeight: AppFontWeights.originalBold,
                               ),
+                              Spacing.width(4),
+                              getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: 'Transaction Date',
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.slateGray,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),
+                              Spacing.width(4),
+                              getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: 'Transaction Type',
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.slateGray,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),
+                              Spacing.width(4),
+                              getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: 'Transaction Price',
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.slateGray,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),
+                              Spacing.width(4),
+                              getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          flex: 1,
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: 'Status',
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.slateGray,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),
+                              Spacing.width(4),
+                              getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
                             ],
                           ),
                         ),
                       ],
                     ),
-                    Spacing.height(100),
-        
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                  ),
+                  const Divider(),
+                  // Table rows
+                  ...transactions.map((txn) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
                       child: Row(
                         children: [
+                          Expanded(flex: 2, child: Row(
+                            children: [
+                              getSvgImage("arrow-bar-up.svg", height: 22.h, width: 22.w),
+                              Spacing.width(10),
+                              CommonText(
+                                text: txn["order"],
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.blackColor,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),
+                            ],
+                          )),
+                          Expanded(flex: 2, child:  CommonText(
+                            text: txn["date"],
+                            fontSize: AppDimensions.fontNenoSmall,
+                            color: AppColors.blackColor,
+                            fontWeight: AppFontWeights.originalBold,
+                          ),),
+                          Expanded(flex: 2, child:  CommonText(
+                            text: txn["type"],
+                            fontSize: AppDimensions.fontNenoSmall,
+                            color: AppColors.blackColor,
+                            fontWeight: AppFontWeights.originalBold,
+                          ),),
                           Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                CommonText(
-                                  text: 'Product Info',
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.slateGray,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                                Spacing.width(4),
-                                getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                CommonText(
-                                  text: 'Transaction Date',
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.slateGray,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                                Spacing.width(4),
-                                getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                CommonText(
-                                  text: 'Transaction Type',
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.slateGray,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                                Spacing.width(4),
-                                getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
-                              ],
-                            ),
-                          ),
-                          Expanded(
-                            flex: 2,
-                            child: Row(
-                              children: [
-                                CommonText(
-                                  text: 'Transaction Price',
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.slateGray,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                                Spacing.width(4),
-                                getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
-                              ],
-                            ),
-                          ),
+                              flex: 2,
+                              child:  CommonText(
+                                text: txn["price"],
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: AppColors.blackColor,
+                                fontWeight: AppFontWeights.originalBold,
+                              ),),
                           Expanded(
                             flex: 1,
-                            child: Row(
-                              children: [
-                                CommonText(
-                                  text: 'Status',
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.slateGray,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                                Spacing.width(4),
-                                getSvgImage("arrows_sort.svg", height: 20.h, width: 20.w),
-                              ],
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: _statusColor(txn["status"]),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child:  CommonText(
+                                text: txn["status"],
+                                fontSize: AppDimensions.fontNenoSmall,
+                                color: _statusTextColor(txn["status"]),
+                                fontWeight: AppFontWeights.originalBold,
+                                textAlign: TextAlign.center,
+                              ),
                             ),
                           ),
                         ],
                       ),
-                    ),
-                    const Divider(),
-                    // Table rows
-                    ...transactions.map((txn) {
-                      return Container(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        child: Row(
-                          children: [
-                            Expanded(flex: 2, child: Row(
-                              children: [
-                                getSvgImage("arrow-bar-up.svg", height: 22.h, width: 22.w),
-                                Spacing.width(10),
-                                CommonText(
-                                  text: txn["order"],
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.blackColor,
-                                  fontWeight: AppFontWeights.originalBold,
-                                ),
-                              ],
-                            )),
-                            Expanded(flex: 2, child:  CommonText(
-                              text: txn["date"],
-                              fontSize: AppDimensions.fontNenoSmall,
-                              color: AppColors.blackColor,
-                              fontWeight: AppFontWeights.originalBold,
-                            ),),
-                            Expanded(flex: 2, child:  CommonText(
-                              text: txn["type"],
-                              fontSize: AppDimensions.fontNenoSmall,
-                              color: AppColors.blackColor,
-                              fontWeight: AppFontWeights.originalBold,
-                            ),),
-                            Expanded(
-                                flex: 2,
+                    );
+                  }).toList(),
+                  const SizedBox(height: 20),
+                  // Pagination row
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      DropdownButtonHideUnderline(
+                        child: DropdownButton<int>(
+                          value: 5,
+                          items: [5, 10, 20]
+                              .map((e) => DropdownMenuItem<int>(
+                                  value: e, child:  CommonText(
+                            text: "Show result:        $e",
+                            fontSize: AppDimensions.fontNenoSmall,
+                            color: AppColors.slateGray,
+                            fontWeight: AppFontWeights.originalBold,
+                          )))
+                              .toList(),dropdownColor: AppColors.backGroundColor,
+                          onChanged: (_) {},icon: Icon(Icons.keyboard_arrow_down_rounded),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          IconButton(
+                              icon:  Icon(Icons.chevron_left,color: AppColors.blackColor.withOpacity(0.2)),
+                              onPressed: () {}),
+                          for (var i = 1; i <= 5; i++)
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 4),
+                              child: CircleAvatar(
+                                backgroundColor: i == 2
+                                    ? Colors.green.withOpacity(0.2)
+                                    : Colors.grey.shade200,
                                 child:  CommonText(
-                                  text: txn["price"],
+                                  text: "$i",
                                   fontSize: AppDimensions.fontNenoSmall,
-                                  color: AppColors.blackColor,
+                                  color: i==2 ? AppColors.greenColor :AppColors.blackColor.withOpacity(0.2),
                                   fontWeight: AppFontWeights.originalBold,
-                                ),),
-                            Expanded(
-                              flex: 1,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: _statusColor(txn["status"]),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                child:  CommonText(
-                                  text: txn["status"],
-                                  fontSize: AppDimensions.fontNenoSmall,
-                                  color: _statusTextColor(txn["status"]),
-                                  fontWeight: AppFontWeights.originalBold,
-                                  textAlign: TextAlign.center,
                                 ),
                               ),
                             ),
-                          ],
-                        ),
-                      );
-                    }).toList(),
-                    const SizedBox(height: 20),
-                    // Pagination row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        DropdownButtonHideUnderline(
-                          child: DropdownButton<int>(
-                            value: 5,
-                            items: [5, 10, 20]
-                                .map((e) => DropdownMenuItem<int>(
-                                    value: e, child:  CommonText(
-                              text: "Show result:        $e",
-                              fontSize: AppDimensions.fontNenoSmall,
-                              color: AppColors.slateGray,
-                              fontWeight: AppFontWeights.originalBold,
-                            )))
-                                .toList(),dropdownColor: AppColors.backGroundColor,
-                            onChanged: (_) {},icon: Icon(Icons.keyboard_arrow_down_rounded),
-                          ),
-                        ),
-                        Row(
-                          children: [
-                            IconButton(
-                                icon:  Icon(Icons.chevron_left,color: AppColors.blackColor.withOpacity(0.2)),
-                                onPressed: () {}),
-                            for (var i = 1; i <= 5; i++)
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 4),
-                                child: CircleAvatar(
-                                  backgroundColor: i == 2
-                                      ? Colors.green.withOpacity(0.2)
-                                      : Colors.grey.shade200,
-                                  child:  CommonText(
-                                    text: "$i",
-                                    fontSize: AppDimensions.fontNenoSmall,
-                                    color: i==2 ? AppColors.greenColor :AppColors.blackColor.withOpacity(0.2),
-                                    fontWeight: AppFontWeights.originalBold,
-                                  ),
-                                ),
-                              ),
-                            IconButton(
-                                icon:  Icon(Icons.chevron_right,color: AppColors.blackColor.withOpacity(0.2),),
-                                onPressed: () {}),
-                          ],
-                        )
-                      ],
-                    ),
-                    Spacing.height(100),
-                    CommonWebFooter(padding: EdgeInsets.zero),
-                  ],
-                ),
+                          IconButton(
+                              icon:  Icon(Icons.chevron_right,color: AppColors.blackColor.withOpacity(0.2),),
+                              onPressed: () {}),
+                        ],
+                      )
+                    ],
+                  ),
+                  Spacing.height(100),
+                  CommonWebFooter(padding: EdgeInsets.zero),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

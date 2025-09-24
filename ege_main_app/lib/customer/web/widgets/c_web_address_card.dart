@@ -21,7 +21,7 @@ class CWebAddressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: AppDimensions.paddingAllXMedium,
+      padding: AppDimensions.paddingAllSmall,
       decoration: BoxDecoration(
         color: AppColors.backGroundColor,
         borderRadius: BorderRadius.circular(16.r),
@@ -63,8 +63,10 @@ class CWebAddressCard extends StatelessWidget {
                     CommonText(
                       text: addressData.address,
                       color: AppColors.buttonColor,
-                      fontSize: AppDimensions.fontSmall - 2,
+                      fontSize: AppDimensions.fontSmall - 4,
                       fontWeight: FontWeight.w500,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
                     ),
                     Spacing.height(4),
                     CommonText(
@@ -72,6 +74,7 @@ class CWebAddressCard extends StatelessWidget {
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontSmall - 2,
                       fontWeight: FontWeight.w500,
+                      overflow: TextOverflow.ellipsis,
                     ),
                     Spacing.height(8),
                     CommonText(

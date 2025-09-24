@@ -296,6 +296,7 @@
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/web/screen/address/c_web_address_screen.dart';
+import 'package:ege_main_app/customer/web/screen/invoice/c_web_invoice_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_menu_Item_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_profile_edit_widget.dart';
@@ -313,8 +314,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../mobile/screens/settings/notification/push_notification_screen.dart';
+
 class CWebProfileScreen extends StatefulWidget {
-  const CWebProfileScreen({super.key});
+  const CWebProfileScreen({super.key, this.onTap});
+
+  final void Function()? onTap;
 
   @override
   State<CWebProfileScreen> createState() => _CWebProfileScreenState();
@@ -322,8 +327,10 @@ class CWebProfileScreen extends StatefulWidget {
 
 class _CWebProfileScreenState extends State<CWebProfileScreen> {
   final ProfileController profileController = Get.put(ProfileController());
-  final ProductSearchController searchController = Get.put(ProductSearchController());
+  final ProductSearchController searchController =
+      Get.put(ProductSearchController());
   bool isEditMode = false;
+  String? _selectedMenuTitle = "Address List";
 
   String userName = 'Jackson Carter';
   String userEmail = 'jackson.carter@email.com';
@@ -347,61 +354,77 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CommonText(
-                        text: 'Profile',
+                        text: 'Profile & Settings',
                         fontSize: AppDimensions.fontXLarge,
                         fontWeight: FontWeight.bold,
                       ),
+                      Spacing.height(50),
                       isTabletOrMobile
                           ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildLeftSection(),
-                          Spacing.height(24),
-                          _buildRightSection(),
-                        ],
-                      )
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _buildLeftSection(onTap: (title) {
+                                }),
+                                Spacing.height(24),
+                                _buildRightSection(),
+                              ],
+                            )
                           : Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 2, child: _buildLeftSection()),
-                          Spacing.width(50),
-                          Expanded(flex: 3, child: Column(
-                            children: [
-                              Spacing.height(34),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  CommonText(
-                                    text: "Select Language",
-                                    color: AppColors.buttonColor,
-                                    fontSize: AppDimensions.fontXLarge32,
-                                    fontWeight: AppFontWeights.bold,
-                                  ),
-                                  CommonButton(
-                                    text: 'Edit',
-                                    backgroundColor: Colors.transparent,
-                                    textColor: AppColors.darkOrange,
-                                    borderColor: AppColors.darkOrange,
-                                    icon: getSvgImage("edit.svg",color: AppColors.darkOrange),
-                                    onPressed: () {
-                                      // Add new address logic here
-                                    },
-                                  ),
-                                ],
-                              ),
-                              Spacing.height(30),
-                              LanguageSelectionWidget(
-                                onLanguageSelected: (p0) {
-
-                                },
-                              ),
-                              Spacing.height(30),
-                              CWebAddressScreen(),
-                            ],
-                          )),
-                          // Expanded(flex: 3, child: _buildRightSection()),
-                        ],
-                      ),
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                    flex: 2,
+                                    child:
+                                        _buildLeftSection(onTap: (title) {
+                                          setState(() => _selectedMenuTitle = title);
+                                          print('sadfAdfa  $title');
+                                        },settingOnTap: (title){
+                                          setState(() => _selectedMenuTitle = title);
+                                          print('sadfAdfa  $title');
+                                        },
+                                        generalOnTap: (title){
+                                          setState(() => _selectedMenuTitle = title);
+                                          print('sadfAdfa  $title');
+                                        })),
+                                Spacing.width(50),
+                                Expanded(
+                                    flex: 3,
+                                    child: Column(
+                                      children: [
+                                        _selectedMenuTitle == "Language" ? LanguageSelectionWidget(
+                                          onLanguageSelected: (p0) {},
+                                        ) : SizedBox(),
+                                        Spacing.height(30),
+                                        _selectedMenuTitle ==  "Address List" ?CWebAddressScreen():SizedBox(),
+                                        Spacing.height(30),
+                                        _selectedMenuTitle == "Notifications" ? PushNotificationScreen():SizedBox(),
+                                        _selectedMenuTitle == "Transaction" ?                                 _buildRightSection():SizedBox(),
+                                        _selectedMenuTitle == "Account Setting" ?                                 ProfileEditWidget(
+                                          initialName: userName,
+                                          initialEmail: userEmail,
+                                          initialPhone: userPhone,
+                                          initialAddress: userAddress,
+                                          onSave: (updatedData) {
+                                            setState(() {
+                                              userName = updatedData['name']!;
+                                              userEmail = updatedData['email']!;
+                                              userPhone = updatedData['phone']!;
+                                              userAddress = updatedData['address']!;
+                                              isEditMode = false;
+                                            });
+                                          },
+                                          onCancel: () {
+                                            setState(() {
+                                              isEditMode = false;
+                                            });
+                                          },
+                                          isShowAddress: false,
+                                        ):SizedBox(),
+                                      ],
+                                    )),
+                                // Expanded(flex: 3, child: _buildRightSection()),
+                              ],
+                            ),
                       Spacing.height(80),
                       CommonWebFooter(
                         padding: EdgeInsets.zero,
@@ -417,7 +440,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
     );
   }
 
-  Widget _buildLeftSection() {
+  Widget _buildLeftSection({void Function(String title)? onTap,void Function(String generalTitle)? generalOnTap ,void Function(String settingtitle)? settingOnTap}) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
@@ -500,7 +523,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: List.generate(
                     profileController.quickActions.length,
-                        (index) => ProfileQuickActionItem(
+                    (index) => ProfileQuickActionItem(
                       image: profileController.quickActions[index]['icon']!,
                       label: profileController.quickActions[index]['label']!,
                     ),
@@ -527,13 +550,18 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
               children: [
                 ...List.generate(
                   profileController.profileMenuItems.length,
-                      (index) => ProfileMenuItem(
-                    image: profileController.profileMenuItems[index]['icon'],
-                    title: profileController.profileMenuItems[index]['title'],
-                    onTap: profileController.profileMenuItems[index]['onTap'],
-                    isLast:
-                    index == profileController.profileMenuItems.length - 1,
-                  ),
+                  (index) {
+                    final String title = profileController
+                        .profileMenuItems[index]['title'] as String;
+
+                    return ProfileMenuItem(
+                      image: profileController.profileMenuItems[index]['icon'],
+                      title: title,
+                      onTap: () => onTap?.call(title),
+                      isLast: index ==
+                          profileController.profileMenuItems.length - 1,
+                    );
+                  },
                 ),
               ],
             ),
@@ -562,16 +590,20 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                   color: AppColors.blueLightGray,
                 ),
                 Spacing.height(12),
-
                 ...List.generate(
                   profileController.generalMenuItems.length,
-                      (index) => ProfileMenuItem(
-                    image: profileController.generalMenuItems[index]['icon'],
-                    title: profileController.generalMenuItems[index]['title'],
-                    onTap: profileController.generalMenuItems[index]['onTap'],
-                    isLast:
-                    index == profileController.generalMenuItems.length - 1,
-                  ),
+                      (index) {
+                    final String generalTitle = profileController.generalMenuItems[index]['title'] as String;
+
+                    return ProfileMenuItem(
+                      image: profileController.generalMenuItems[index]['icon'],
+                      title: generalTitle,
+                      // onTap: profileController.generalMenuItems[index]['onTap'],
+                      onTap:   () => generalOnTap?.call(generalTitle),
+                      isLast:
+                      index == profileController.generalMenuItems.length - 1,
+                    );
+                  },
                 ),
               ],
             ),
@@ -603,13 +635,18 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
 
                 ...List.generate(
                   profileController.settingMenuItems.length,
-                      (index) => ProfileMenuItem(
-                    image: profileController.settingMenuItems[index]['icon'],
-                    title: profileController.settingMenuItems[index]['title'],
-                    onTap: profileController.settingMenuItems[index]['onTap'],
-                    isLast:
-                    index == profileController.settingMenuItems.length - 1,
-                  ),
+                      (index) {
+                    final String settingtitle = profileController.settingMenuItems[index]['title'] as String;
+
+                    return ProfileMenuItem(
+                      image: profileController.settingMenuItems[index]['icon'],
+                      title: settingtitle,
+                      // onTap: profileController.generalMenuItems[index]['onTap'],
+                      onTap:   () => settingOnTap?.call(settingtitle),
+                      isLast:
+                      index == profileController.settingMenuItems.length - 1,
+                    );
+                  },
                 ),
               ],
             ),
@@ -640,12 +677,12 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                 Spacing.height(12),
                 ...List.generate(
                   profileController.othersMenuItems.length,
-                      (index) => ProfileMenuItem(
+                  (index) => ProfileMenuItem(
                     image: profileController.othersMenuItems[index]['icon'],
                     title: profileController.othersMenuItems[index]['title'],
                     onTap: profileController.othersMenuItems[index]['onTap'],
                     isLast:
-                    index == profileController.othersMenuItems.length - 1,
+                        index == profileController.othersMenuItems.length - 1,
                   ),
                 ),
               ],
@@ -659,54 +696,54 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
   Widget _buildRightSection() {
     return isEditMode
         ? ProfileEditWidget(
-      initialName: userName,
-      initialEmail: userEmail,
-      initialPhone: userPhone,
-      initialAddress: userAddress,
-      onSave: (updatedData) {
-        setState(() {
-          userName = updatedData['name']!;
-          userEmail = updatedData['email']!;
-          userPhone = updatedData['phone']!;
-          userAddress = updatedData['address']!;
-          isEditMode = false;
-        });
-      },
-      onCancel: () {
-        setState(() {
-          isEditMode = false;
-        });
-      },
-      isShowAddress: false,
-    )
+            initialName: userName,
+            initialEmail: userEmail,
+            initialPhone: userPhone,
+            initialAddress: userAddress,
+            onSave: (updatedData) {
+              setState(() {
+                userName = updatedData['name']!;
+                userEmail = updatedData['email']!;
+                userPhone = updatedData['phone']!;
+                userAddress = updatedData['address']!;
+                isEditMode = false;
+              });
+            },
+            onCancel: () {
+              setState(() {
+                isEditMode = false;
+              });
+            },
+            isShowAddress: false,
+          )
         : ProfileDetailsWidget(
-      invoiceNumber: '#220615V5UTVXJ',
-      totalPayment: '\$79.97',
-      purchaseTime: '20 July 2026',
-      purchasedItems: [
-        {
-          'name': 'Celery',
-          'quantity': 'Quantity: 4 kg',
-          'price': '\$72.40',
-          'hasLowCarbonIcon': true,
-        },
-        {
-          'name': 'Broad Beans',
-          'quantity': 'Quantity: 1 kg',
-          'price': '\$4.36',
-          'hasLowCarbonIcon': false,
-        },
-      ],
-      paymentMethod: 'random@upi',
-      orderSummary: {
-        'Subtotal': '\$84.97',
-        'Discount': '-\$10.00',
-        'Subscription Benefit': '\$0.00',
-        'Delivery Fee': 'Free',
-        'Carbon Impact': '-\$5.00',
-      },
-      orderTotal: '\$79.97',
-    );
+            invoiceNumber: '#220615V5UTVXJ',
+            totalPayment: '\$79.97',
+            purchaseTime: '20 July 2026',
+            purchasedItems: [
+              {
+                'name': 'Celery',
+                'quantity': 'Quantity: 4 kg',
+                'price': '\$72.40',
+                'hasLowCarbonIcon': true,
+              },
+              {
+                'name': 'Broad Beans',
+                'quantity': 'Quantity: 1 kg',
+                'price': '\$4.36',
+                'hasLowCarbonIcon': false,
+              },
+            ],
+            paymentMethod: 'random@upi',
+            orderSummary: {
+              'Subtotal': '\$84.97',
+              'Discount': '-\$10.00',
+              'Subscription Benefit': '\$0.00',
+              'Delivery Fee': 'Free',
+              'Carbon Impact': '-\$5.00',
+            },
+            orderTotal: '\$79.97',
+          );
   }
 }
 
@@ -719,7 +756,8 @@ class LanguageSelectionWidget extends StatefulWidget {
   });
 
   @override
-  State<LanguageSelectionWidget> createState() => _LanguageSelectionWidgetState();
+  State<LanguageSelectionWidget> createState() =>
+      _LanguageSelectionWidgetState();
 }
 
 class _LanguageSelectionWidgetState extends State<LanguageSelectionWidget> {
@@ -742,7 +780,7 @@ class _LanguageSelectionWidgetState extends State<LanguageSelectionWidget> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        border: Border.all(color: Colors.blueAccent.shade100),
+        border: Border.all(color: AppColors.borderColor),
         borderRadius: BorderRadius.circular(12),
         color: Colors.white,
       ),

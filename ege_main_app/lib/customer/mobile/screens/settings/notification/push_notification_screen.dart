@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -13,69 +14,77 @@ import 'package:get/get.dart';
 /// add new N. 01/06
 class PushNotificationScreen extends StatelessWidget {
   PushNotificationScreen({super.key});
+
   final SettingsController controller = Get.put(SettingsController());
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backGroundColor,
-      appBar: CommonAppBar(
-        title: "Push Notification",
-        leading: InkWell(
-          onTap: () => Get.back(),
-          child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
-        ),
-        actions: [
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Row(
             children: [
-              InkWell(
-                onTap: () {},
-                child: getSvgImage("alert-circle.svg", color: AppColors.buttonColor, height: 24.h, width: 24.w),
+              const Text(
+                "Notifications settings",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
               ),
-              Spacing.width(24),
+              Spacing.width(10),
+              getSvgImage("alert-circle.svg")
             ],
           ),
+          Spacing.height(50),
+          CommonText(
+            text: "Activity",
+            color: AppColors.blueLightGray,
+            fontSize: AppDimensions.fontXMedium,
+            fontWeight: FontWeight.w700,
+          ),
+          Spacing.height(24),
+          _notificationTile('Order Status', controller.orderStatus),
+          _notificationTile('Offers', controller.offers),
+          _notificationTile('New Updates', controller.newUpdates),
+          _notificationTile('Subscriptions', controller.subscriptions),
+          _notificationTile('Login Alerts', controller.loginAlerts,
+              isLast: true),
+          CommonText(
+            text: "Promo",
+            color: AppColors.blueLightGray,
+            fontSize: AppDimensions.fontXMedium,
+            fontWeight: FontWeight.w700,
+          ),
+          Spacing.height(24),
+          _notificationTile(
+            'Recommendations',
+            controller.recommendations,
+            isLast: true,
+            subTitle: "Enjoy special marked shop shipping discounts.",
+            isSubText: true,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              CommonButton(
+                text: "Save Changes",padding: EdgeInsets.symmetric(horizontal: 30),
+                fontSize: 10,height: 35,
+                textColor: AppColors.backGroundColor,
+                backgroundColor: AppColors.buttonColor,
+                onPressed: () {},
+              )
+            ],
+          )
         ],
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Spacing.height(8),
-            CommonText(
-              text: "Activity",
-              color: AppColors.blueLightGray,
-              fontSize: AppDimensions.fontXMedium,
-              fontWeight: FontWeight.w700,
-            ),
-            Spacing.height(24),
-            _notificationTile('Order Status', controller.orderStatus),
-            _notificationTile('Offers', controller.offers),
-            _notificationTile('New Updates', controller.newUpdates),
-            _notificationTile('Subscriptions', controller.subscriptions),
-            _notificationTile('Login Alerts', controller.loginAlerts, isLast: true),
-            CommonText(
-              text: "Promo",
-              color: AppColors.blueLightGray,
-              fontSize: AppDimensions.fontXMedium,
-              fontWeight: FontWeight.w700,
-            ),
-            Spacing.height(24),
-            _notificationTile(
-              'Recommendations',
-              controller.recommendations,
-              isLast: true,
-              subTitle: "Enjoy special marked shop shipping discounts.",
-              isSubText: true,
-            ),
-          ],
-        ),
       ),
     );
   }
 
-  Widget _notificationTile(String title, RxBool rxValue, {String subTitle = "", bool isLast = false, bool isSubText = false}) {
+  Widget _notificationTile(String title, RxBool rxValue,
+      {String subTitle = "", bool isLast = false, bool isSubText = false}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -93,7 +102,8 @@ class PushNotificationScreen extends StatelessWidget {
                   ),
                   if (isSubText)
                     Padding(
-                      padding: EdgeInsets.only(top: AppDimensions.paddingSmall - 6),
+                      padding:
+                          EdgeInsets.only(top: AppDimensions.paddingSmall - 6),
                       child: CommonText(
                         text: subTitle,
                         color: AppColors.blueLightGray,
@@ -120,7 +130,8 @@ class PushNotificationScreen extends StatelessWidget {
           ],
         ),
         Spacing.height(18),
-        if (!isLast) Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+        if (!isLast)
+          Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
         Spacing.height(18),
       ],
     );
