@@ -25,9 +25,9 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
 
   @override
   void dispose() {
-    for (var node in focusNodes) {
-      node.dispose();
-    }
+    // for (var node in focusNodes) {
+    //   node.dispose();
+    // }
     super.dispose();
   }
 
@@ -107,7 +107,7 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
                       ),
                       child: Center(
                         child: TextField(
-                          focusNode: focusNodes[index],
+                          // focusNode: focusNodes[index],
                           textAlign: TextAlign.center,
                           keyboardType: TextInputType.number,
                           maxLength: 1,
@@ -146,33 +146,26 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
                   ),
                 ),
                 Spacer(),
-                CommonButton(
-                  width: double.infinity,
-                  text: 'Confirm',
-                  textColor: AppColors.buttonColor,
-                  videoScreenCheck: true,
-                  onPressed: () {
-                    /// Added 05/09
-                    String fullCode = verificationCode.join();
-                    if (fullCode.length == 4) {
-                      dSignUpController.verifyOtp(fullCode);
-                    } else {
-                      Constant().showCommonSnackBar(message: "Please enter the 4-digit code", isError: true,);
-                    }
-                    // Get.to(FingerprintEnableScreen());
-                  },
-                  // onPressed: verificationCode.every((code) => code.isNotEmpty)
-                  //     ? () {
-                  //         // Handle confirmation
-                  //         String fullCode = verificationCode.join();
-                  //         print('Verification code: $fullCode');
-                  //         ScaffoldMessenger.of(context).showSnackBar(
-                  //           SnackBar(content: Text('Account activated!')),
-                  //         );
-                  //       }
-                  //     : null,
-                ),
-                SizedBox(height: 40),
+                Obx(() {
+                  return CommonButton(
+                    width: double.infinity,
+                    text: 'Confirm',
+                    textColor: AppColors.buttonColor,
+                    isLoading:dSignUpController.isVerifying.value,
+                    videoScreenCheck: true,
+                    onPressed: () {
+                      /// Added 05/09
+                      String fullCode = verificationCode.join();
+                      if (fullCode.length == 4) {
+                        dSignUpController.verifyOtp(fullCode);
+                      } else {
+                        Constant().showCommonSnackBar(message: "Please enter the 4-digit code", isError: true,);
+                      }
+                      // Get.to(FingerprintEnableScreen());
+                    },
+                  );
+                },),
+                Spacing.height(40),
               ],
             ),
           ),

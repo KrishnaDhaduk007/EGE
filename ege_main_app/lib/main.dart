@@ -7,7 +7,7 @@ import 'package:ege_main_app/customer/mobile/screens/checkout/add_upi.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/c_live_tracking_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
@@ -74,7 +74,6 @@ class MyApp extends StatelessWidget {
         home = const SplashScreen();
         break;
       case AppFlavor.farmer:
-         // home = const FarmerHomeScreen();
          home = const LoginScreen();
         break;
       case AppFlavor.delivery:
@@ -97,7 +96,8 @@ class MyApp extends StatelessWidget {
             ),
             // home: kIsWeb ? const WebUpdatedHomeScreen() : PromoCodeSelectScreen(),
             // home: kIsWeb ? LoginResponsive() : CustomerMobileHomeScreen(),
-            home: kIsWeb ? LoginResponsive() : home,
+            home: kIsWeb ? LoginResponsive(): CustomerMobileHomeScreen(),
+            // home: kIsWeb ? LoginResponsive() : home,
             // home: kIsWeb ? const CWebSubscriptionScreen() : home,
             // home: kIsWeb ?  WebCustomerHomeScreen() : home,
             // home: kIsWeb ? const LoginResponsive() : home,
