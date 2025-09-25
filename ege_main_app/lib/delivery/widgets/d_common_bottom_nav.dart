@@ -74,7 +74,7 @@ class _DeliveryMainScreenState extends State<DeliveryMainScreen> {
     DeliveryScreen(),
     DeliveryEarningsScreen(),
     DeliveryVehicleScreen(),
-    DProfileScreen(),
+    DeliveryProfileScreen(),
   ];
 
   void _onNavTapped(int index) {
