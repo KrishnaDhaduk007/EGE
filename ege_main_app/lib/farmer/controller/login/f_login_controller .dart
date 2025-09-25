@@ -187,7 +187,7 @@ class FLoginController extends GetxController {
     isMobileValid.value = error == null;
   }
 
-  void updateLoginEnabled() {
+  void  updateLoginEnabled() {
     isMobileValid.value = emailController.text.length == 10 &&
         RegExp(r'^[0-9]+$').hasMatch(emailController.text);
 
@@ -208,7 +208,7 @@ class FLoginController extends GetxController {
     isLoading(true);
 
     ApiClient().postRequest(
-      url: ApiConstant.fLoginUrl,
+      url: ApiConstant.login,
       body: {
         ApiParams.mobile: emailController.text,
         ApiParams.password: passwordController.text,
