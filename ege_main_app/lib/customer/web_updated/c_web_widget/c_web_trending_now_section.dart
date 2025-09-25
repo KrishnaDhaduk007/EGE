@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,9 +15,12 @@ class TrendingNowSection extends StatelessWidget {
   final bool isGridView;
   final bool? isCarbonView;
   final bool? isHeader;
+  final bool? isDurationWidget;
+  final bool isGradient;
   final bool? lastRow;
 
   TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.lastRow});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, });
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -41,29 +46,52 @@ class TrendingNowSection extends StatelessWidget {
                 final totalCount = isMobile ? (products.length >= 5 ? 5 : products.length) : (showPromoAtEnd ? products.length + 1 : products.length);
                 final itemHeight = isMobile ? 170.0.h : (isDesktop ? 260.0 : 300.0);
 
-                return GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: totalCount,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
-                    mainAxisExtent: itemHeight,
-                    mainAxisSpacing: isMobile ? 8.h : 12.h,
-                    crossAxisSpacing: isMobile ? 8.w : 12.w,
+                return Container(
+                  padding:EdgeInsets.only(left: AppDimensions.paddingMedium.w,right:AppDimensions.paddingMedium.w,top: AppDimensions.paddingMedium.h ),
+                  decoration: BoxDecoration(
+                    gradient: isGradient
+                        ? LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xffFF815A),
+                        Color(0xffFF815A),
+                        Color(0xffFF916E),
+                        Color(0xffFF916E),
+                        Color(0xffFF916E),
+                        Color(0xffFFC4B1),
+                        Color(0xffFFD4C7),
+                        Color(0xffFFD4C7),
+                        Color(0xffFFE4DC),
+                        Color(0xffFFFEFE),
+                        Color(0xffFFFEFE),
+                      ],
+                    ) : null,
                   ),
-                  itemBuilder: (context, index) {
-                    if (!isMobile && showPromoAtEnd && index == products.length) {
-                      return Padding(
+                  child: GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: totalCount,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
+                      mainAxisExtent: itemHeight,
+                      mainAxisSpacing: isMobile ? 8.h : 12.h,
+                      crossAxisSpacing: isMobile ? 8.w : 12.w,
+                    ),
+                    itemBuilder: (context, index) {
+                      if (!isMobile && showPromoAtEnd && index == products.length) {
+                        return Padding(
                         padding: const EdgeInsets.only(bottom: 0),
                         child: LastShopCardView( lastRow: lastRow,),
                       );
-                    }
-                    return ProductCard(
-                      product: products[index],
-                      isShowCarbonProduct: isCarbonView,
-                      isMobile: isMobile,
-                    );
-                  },
+                      }
+                      return ProductCard(
+                        product: products[index],
+                        isShowCarbonProduct: isCarbonView,
+                        isMobile: isMobile,
+                      );
+                    },
+                  ),
                 );
               } else {
                 // Horizontal List View
@@ -91,24 +119,29 @@ class TrendingNowSection extends StatelessWidget {
 
   Widget _buildHeader(bool isMobile, String? titleText) {
     return isMobile
-        ? Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        CommonText(
-          text: titleText ?? "",
-          fontSize: 10.sp,
-          fontWeight: AppFontWeights.extraBold,
-          color: AppColors.buttonColor,
-        ),
-        CommonText(
-          text: "See All",
-          fontSize: 12.sp,
-          fontWeight: AppFontWeights.semiBold,
-          color: AppColors.blueLightGray,
-          decoration: TextDecoration.underline,
-        ),
-      ],
-    )
+        ? Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+          child: Row(
+                children: [
+          CommonText(
+            text: titleText ?? "",
+            fontSize: 10.sp,
+            fontWeight: AppFontWeights.extraBold,
+            color: AppColors.buttonColor,
+          ),
+          Spacing.width(8),
+          isDurationWidget == true ? DurationWidget() : SizedBox.shrink(),
+          Spacer(),
+          CommonText(
+            text: "See All",
+            fontSize: 12.sp,
+            fontWeight: AppFontWeights.semiBold,
+            color: AppColors.blueLightGray,
+            decoration: TextDecoration.underline,
+          ),
+                ],
+              ),
+        )
         : Row(
       children: [
         CommonText(
@@ -502,6 +535,71 @@ class ArrowButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Icon(icon, size: 22.r, color: color),
+      ),
+    );
+  }
+}
+
+
+class DurationWidget extends StatefulWidget {
+  const DurationWidget({Key? key}) : super(key: key);
+
+  @override
+  State<DurationWidget> createState() => _DurationWidgetState();
+}
+
+class _DurationWidgetState extends State<DurationWidget> {
+  Duration duration = Duration.zero;
+  Timer? timer;
+
+  @override
+  void initState() {
+    super.initState();
+    startTimer();
+  }
+
+  void startTimer() {
+    timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      setState(() {
+        duration += const Duration(seconds: 1);
+      });
+    });
+  }
+
+  String twoDigits(int n) => n.toString().padLeft(2, "0");
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hours = twoDigits(duration.inHours);
+    final minutes = twoDigits(duration.inMinutes.remainder(60));
+    final seconds = twoDigits(duration.inSeconds.remainder(60));
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.buttonColor,
+        borderRadius: BorderRadius.circular(30.r),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10.0.r, vertical: 8.r),
+        child: Row(
+          children: [
+            Icon(Icons.watch_later_outlined,
+                color: AppColors.darkOrange, size: 18.sp),
+            Spacing.width(4),
+            CommonText(
+              text: "$hours:$minutes:$seconds",
+              fontSize: AppDimensions.fontSmall - 2.sp,
+              fontWeight: AppFontWeights.bold,
+              color: AppColors.darkOrange,
+            ),
+          ],
+        ),
       ),
     );
   }

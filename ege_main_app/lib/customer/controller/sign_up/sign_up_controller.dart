@@ -67,6 +67,7 @@ import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/mobile/screens/verification_code/verification_code_screen_1.dart';
+import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
@@ -92,7 +93,9 @@ class DSignUpController extends GetxController {
   var isVerifying = false.obs;
 
   void validateSignUpFields() {
-    isLoginEnabled.value = fullNameController.text.isNotEmpty && emailOrMobileController.text.isNotEmpty && passwordController.text.isNotEmpty;
+    isLoginEnabled.value = fullNameController.text.isNotEmpty &&
+        emailOrMobileController.text.isNotEmpty &&
+        passwordController.text.isNotEmpty;
   }
 
   @override
@@ -103,7 +106,8 @@ class DSignUpController extends GetxController {
 
   void updateSignUpEnabled() {
     final mobile = mobileNumberController.text;
-    final isMobileValid = mobile.length == 10 && RegExp(r'^[0-9]+$').hasMatch(mobile);
+    final isMobileValid =
+        mobile.length == 10 && RegExp(r'^[0-9]+$').hasMatch(mobile);
 
     final password = passwordController.text;
     final isPasswordValid = password.isNotEmpty &&
@@ -116,9 +120,9 @@ class DSignUpController extends GetxController {
     final isFirstNameValid = firstNameController.text.isNotEmpty;
     final isLastNameValid = lastNameController.text.isNotEmpty;
 
-    isLoginEnabled.value = isMobileValid && isPasswordValid && isFirstNameValid && isLastNameValid;
+    isLoginEnabled.value =
+        isMobileValid && isPasswordValid && isFirstNameValid && isLastNameValid;
   }
-
 
   /// Added 05/09
   signUp(BuildContext context) {
@@ -131,7 +135,9 @@ class DSignUpController extends GetxController {
       ApiParams.firstName: fullNameController.text,
       ApiParams.lastName: kIsWeb ? lastNameController.text : "demo",
       ApiParams.password: passwordController.text,
-      ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery ? ApiParams.roleDeliveryPartner : ApiParams.roleCustomer,
+      ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery
+          ? ApiParams.roleDeliveryPartner
+          : ApiParams.roleCustomer,
       // ApiParams.role: ApiParams.roleDeliveryPartner,
     };
 
@@ -149,15 +155,17 @@ class DSignUpController extends GetxController {
           issSgnUpLogin(false);
 
           if (data is Map<String, dynamic>) {
-            GetStorageData().saveStorage(GetStorageData.authToken, data["token"]);
-            GetStorageData().saveStorage("userPassword", passwordController.text.trim());
+            GetStorageData()
+                .saveStorage(GetStorageData.authToken, data["token"]);
+            GetStorageData()
+                .saveStorage("userPassword", passwordController.text.trim());
           }
 
           Get.to(() => VerificationCodeScreen1(
-            email: isEmail ? input : null,
-            mobile: !isEmail ? input : null,
-            // email: emailController.text.trim(),
-          ));
+                email: isEmail ? input : null,
+                mobile: !isEmail ? input : null,
+                // email: emailController.text.trim(),
+              ));
         },
         onErrorCallback: (message, statusCode) {
           issSgnUpLogin(false);
@@ -171,7 +179,7 @@ class DSignUpController extends GetxController {
   verifyOtp(String otp) {
     isVerifying.value = true;
 
-    final Map<String, dynamic> body = { ApiParams.otp: otp};
+    final Map<String, dynamic> body = {ApiParams.otp: otp};
 
     String input = emailOrMobileController.text.trim();
     bool isEmail = isValidEmail(input, isRequired: true);
@@ -184,14 +192,16 @@ class DSignUpController extends GetxController {
 
     ApiClient().postRequest(
         url: ApiConstant.fVerifyOtp,
-        body:body,
+        body: body,
         listener: CommonApiResponseListener(
           onSuccessCallback: (data) {
             isVerifying.value = false;
             Constant().showCommonSnackBar(message: "$data");
-            Get.to(AvailabilityToggleScreen());
-
-            // CMainScreen
+            if (AppConfig.appFlavor == AppFlavor.delivery) {
+              Get.to(AvailabilityToggleScreen());
+            } else if (AppConfig.appFlavor == AppFlavor.customer) {
+              Get.to(CMainScreen());
+            }
           },
           onErrorCallback: (message, statusCode) {
             isVerifying.value = false;

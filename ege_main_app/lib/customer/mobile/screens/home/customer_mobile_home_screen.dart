@@ -57,13 +57,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
       body: BackgroundContainer(
         child: SingleChildScrollView(
           child: SafeArea(
-            child: Padding(
-              padding: AppDimensions.paddingAllMedium,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Spacing.height(10),
-                  Row(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Spacing.height(10),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CircleAvatar(
@@ -143,8 +143,11 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                      )
                     ],
                   ),
-                  Spacing.height(14),
-                  CommonButton(
+                ),
+                Spacing.height(14),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: CommonButton(
                       width: double.infinity,
                       text: 'Switch to Business',
                       rightIcon: Padding(
@@ -164,10 +167,16 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         )),
                       ),
                       onPressed: () {}),
-                  Spacing.height(14),
-                  InkWell(onTap: () {Get.to(()=> SearchScreen());}, child: Text("Search Screen")),
-                  Spacing.height(14),
-                  Container(
+                ),
+                Spacing.height(14),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: InkWell(onTap: () {Get.to(()=> SearchScreen());}, child: Text("Search Screen")),
+                ),
+                Spacing.height(14),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: Container(
                     padding: EdgeInsets.all(5.r),
                     decoration: BoxDecoration(
                       color: AppColors.backGroundColor,
@@ -190,14 +199,26 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       textInputAction: TextInputAction.search,
                     ),
                   ),
-                  Spacing.height(11),
-                  RewardVoucherCard(),
-                  Spacing.height(24),
-                  bannerCard(context),
-                  Spacing.height(18),
-                  CategoryCircles(),
-                  Spacing.height(18),
-                  Row(
+                ),
+                Spacing.height(11),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: RewardVoucherCard(),
+                ),
+                Spacing.height(24),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context),
+                ),
+                Spacing.height(18),
+                Padding(
+                  padding: EdgeInsets.only(left: AppDimensions.paddingMedium.h),
+                  child: CategoryCircles(),
+                ),
+                Spacing.height(18),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
@@ -215,18 +236,30 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       ),
                     ],
                   ),
-                  Spacing.height(16),
-                  BannerWithCategoriesSection(isShowLeftBanner: true),
-                  Spacing.height(18),
-                  TrendingNowSection(titleText: "Flash Sale"),
-                  Spacing.height(18),
-                  bannerCard(context),
-                  Spacing.height(18),
-                  ProductRecommendationsView(cWebHomeController: cWebHomeController),
-                  SubscriptionPackSection(subscriptionController: cSubscriptionController),
-                  Spacing.height(30),
-                ]  ),
-            ),
+                ),
+                Spacing.height(16),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: BannerWithCategoriesSection(isShowLeftBanner: true),
+                ),
+                Spacing.height(18),
+                TrendingNowSection(titleText: "Flash Sale",isDurationWidget: true,isGradient: true),
+                Spacing.height(18),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context),
+                ),
+                Spacing.height(18),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: ProductRecommendationsView(cWebHomeController: cWebHomeController),
+                ),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: SubscriptionPackSection(subscriptionController: cSubscriptionController),
+                ),
+                Spacing.height(30),
+              ]  ),
           ),
         ),
       ),

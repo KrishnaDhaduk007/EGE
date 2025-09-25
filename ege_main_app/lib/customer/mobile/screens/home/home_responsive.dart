@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/web_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';

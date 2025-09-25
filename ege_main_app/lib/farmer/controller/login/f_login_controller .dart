@@ -6,7 +6,7 @@
 // import '../../../customer/apiservice/api_const.dart';
 // import '../../../customer/apiservice/api_listener.dart';
 // import '../../../customer/apiservice/api_params.dart';
-// import '../../../customer/mobile/screens/home/customer_home_screen.dart';
+// import '../../../customer/mobile/screens/home/customer_mobile_home_screen.dart';
 // import '../../../delivery/screen/home/d_home_screen.dart';
 // import '../../../utils/constant.dart';
 // import '../../screen/home/f_home_screen.dart';
@@ -142,7 +142,7 @@
 //   operator [](String other) {}
 // }
 import 'package:ege_main_app/config.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/delivery/widgets/d_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
@@ -249,7 +249,7 @@ class FLoginController extends GetxController {
             } else if (role == "delivery") {
               AppConfig.appFlavor = AppFlavor.delivery;
               // Get.to(DHomeScreen());
-              Get.offAll(DMainScreen());
+              Get.offAll(DeliveryMainScreen());
 
             } else {
               Constant().showCommonSnackBar(message: "Invalid role selected");

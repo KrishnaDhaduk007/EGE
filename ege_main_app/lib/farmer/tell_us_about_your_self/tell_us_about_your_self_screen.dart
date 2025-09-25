@@ -744,7 +744,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/controller/tell_us_about_your_self/tell_us_about_your_self_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/d_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_controller.dart';
@@ -1293,7 +1293,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                           } else if (signUpController.selectedFlavor.value == AppFlavor.customer) {
                             Get.offAll(CustomerMobileHomeScreen());
                           } else if (signUpController.selectedFlavor.value == AppFlavor.delivery) {
-                            Get.offAll(DHomeScreen());
+                            Get.offAll(DeliveryHomeScreen());
                           } else {
                             Constant().showCommonSnackBar(message: "Invalid role selected");
                           }

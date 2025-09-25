@@ -143,7 +143,7 @@ class LoginController extends GetxController {
           if (AppConfig.appFlavor == AppFlavor.customer) {
             Get.offAll(() => CMainScreen());
           } else if (AppConfig.appFlavor == AppFlavor.delivery) {
-            Get.offAll(() => DMainScreen());
+            Get.offAll(() => DeliveryMainScreen());
           }
         },
         onErrorCallback: (message, statusCode) {

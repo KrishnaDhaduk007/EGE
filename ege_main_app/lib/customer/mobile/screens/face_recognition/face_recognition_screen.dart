@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/mobile/screens/home/customer_home_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';

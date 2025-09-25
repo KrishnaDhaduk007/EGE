@@ -14,8 +14,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 /// Added 03/09
-class DProfileScreen extends StatelessWidget {
-  const DProfileScreen({super.key});
+class DeliveryProfileScreen extends StatelessWidget {
+  const DeliveryProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
