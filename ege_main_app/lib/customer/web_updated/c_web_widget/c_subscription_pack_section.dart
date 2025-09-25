@@ -129,11 +129,12 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 class SubscriptionPackSection extends StatelessWidget {
   final String? title;
   final SubscriptionController subscriptionController;
+  final bool? showLastWidget;
+  final String? cardTitle;
+  final String? buttonName;
 
-  const SubscriptionPackSection({
-    super.key,
-    required this.subscriptionController,this.title
-  });
+  const SubscriptionPackSection(
+      {super.key, required this.subscriptionController, this.title,   this.showLastWidget, this.cardTitle, this.buttonName});
 
   @override
   Widget build(BuildContext context) {
@@ -141,6 +142,10 @@ class SubscriptionPackSection extends StatelessWidget {
     final isMobile = screenWidth < 600;
     final plans = subscriptionController.subscriptionPlans;
 
+    final listHeight = 300.h; // section height
+    final cardWidth = showLastWidget??false ?  MediaQuery.of(context).size.width * 0.135 :MediaQuery.of(context).size.width * 0.128;
+
+    final rightWidth = MediaQuery.of(context).size.width * 0.10;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,65 +155,102 @@ class SubscriptionPackSection extends StatelessWidget {
           children: [
             CommonText(
               text: title ?? "Subscription pack",
-              fontSize: isMobile ? AppDimensions.fontMedium : AppDimensions.fontXLarge,
+              fontSize: isMobile
+                  ? AppDimensions.fontMedium
+                  : AppDimensions.fontSmall,
               fontWeight: AppFontWeights.extraBold,
               color: AppColors.buttonColor,
             ),
             isMobile
                 ? CommonText(
-              text: "See All",
-              fontSize: 12.sp,
-              fontWeight: AppFontWeights.semiBold,
-              color: AppColors.blueLightGray,
-              decoration: TextDecoration.underline,
-            )
+                    text: "See All",
+                    fontSize: 12.sp,
+                    fontWeight: AppFontWeights.semiBold,
+                    color: AppColors.blueLightGray,
+                    decoration: TextDecoration.underline,
+                  )
                 : SizedBox.shrink(),
           ],
         ),
         Spacing.height(isMobile ? 16.h : 32.h),
         // Obx(() {
 
-          isMobile ?
-           SizedBox(
-              height: MediaQuery.of(context).size.height * 0.28,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: plans.length,
-                itemBuilder: (context, index) {
-                  final plan = plans[index];
-                  final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
+        isMobile
+            ? SizedBox(
+                height: MediaQuery.of(context).size.height * 0.28,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: plans.length,
+                  itemBuilder: (context, index) {
+                    final plan = plans[index];
+                    final isSelected = subscriptionController.selectedPlans
+                        .contains(plan['id']);
 
-                  return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w), // reduce horizontal spacing
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.45, // reduce card width from 0.6 → 0.45
-                      child: _buildSubscriptionCard(
-                        plan: plan,
-                        isSelected: isSelected,
-                        isMobile: true,
+                    return Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 6.w),
+                      child: SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.45,
+                        child: _buildSubscriptionCard(
+                          plan: plan,
+                          isSelected: isSelected,
+                          isMobile: true,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              )
+            : // inside build()
+
+            SizedBox(
+                height: listHeight,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // LEFT: make it scrollable to avoid overflow
+                    Expanded(
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        padding: EdgeInsets.symmetric(horizontal: 6.w),
+                        itemCount: plans.length,
+                        itemBuilder: (context, index) {
+                          final plan = plans[index];
+                          final isSelected = subscriptionController
+                              .selectedPlans
+                              .contains(plan['id']);
+                          return Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 6.w),
+                            child: SizedBox(
+                              width: cardWidth,
+                              child: _buildSubscriptionCard(
+                                plan: plan,
+                                isSelected: isSelected,
+                                isMobile: false,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                     ),
-                  );
-                },
-              ),
-            ) :
 
-             Row(
-              children: List.generate(plans.length, (index) {
-                final plan = plans[index];
-                final isSelected = subscriptionController.selectedPlans.contains(plan['id']);
-                return Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 6.w),
-                    child: _buildSubscriptionCard(
-                      plan: plan,
-                      isSelected: isSelected,
-                      isMobile: false,
+                    if(showLastWidget??false)
+                      SizedBox(width: 4.w),
+
+                    if(showLastWidget??false)
+                    Padding(
+                      padding: EdgeInsets.only(left:  8.w,right: 8.w,bottom: 20),
+                      child: SizedBox(
+                        width: rightWidth,
+                        height: listHeight,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16.r),
+                          child: LastShopCardView(title: cardTitle,buttonName: buttonName,),
+                        ),
+                      ),
                     ),
-                  ),
-                );
-              }),
-            ),
+                  ],
+                ),
+              )
 
         // }),
       ],
@@ -222,15 +264,18 @@ class SubscriptionPackSection extends StatelessWidget {
   }) {
     double containerHeight = isMobile ? 160.h : 220.h;
     double letterFontSize = isMobile ? 50.sp : 80.sp;
-    double titleFontSize = isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium;
-    double priceFontSize = isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium;
+    double titleFontSize =
+        isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
+    double priceFontSize =
+        isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
           height: containerHeight,
-          padding: EdgeInsets.all(isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
+          padding: EdgeInsets.all(
+              isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
           decoration: BoxDecoration(
             color: plan['color'],
             borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
@@ -264,6 +309,7 @@ class SubscriptionPackSection extends StatelessWidget {
             CommonText(
               text: "${plan['purchased']}",
               fontSize: priceFontSize,
+              overflow: TextOverflow.ellipsis,
               fontWeight: AppFontWeights.medium,
               color: AppColors.blueLightGray,
             ),

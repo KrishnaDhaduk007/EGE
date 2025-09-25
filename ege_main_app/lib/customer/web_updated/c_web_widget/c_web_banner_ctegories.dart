@@ -377,7 +377,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       );
                     },
                   ),
-                  if (!isMobile && categories.length > 8)
+                  if (isMobile && categories.length > 8)
                     Padding(
                       padding: EdgeInsets.only(top: 12.h),
                       child: ElevatedButton(

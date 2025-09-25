@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_offer_List_view.dart';
@@ -13,6 +14,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/constant.dart';
+import '../../../controller/subscription/subscription_controller.dart';
+import '../../../widgets/common_text.dart';
+
 class WebUpdatedHomeScreen extends StatefulWidget {
   const WebUpdatedHomeScreen({super.key});
 
@@ -22,6 +27,8 @@ class WebUpdatedHomeScreen extends StatefulWidget {
 
 class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final SubscriptionController subscriptionController =
+  Get.put(SubscriptionController());
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +42,8 @@ class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Spacing.height(24),
                   CWebOfferBannerView(),
@@ -46,6 +55,7 @@ class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
                     isCarbonView: true,
                     isHeader: true,
                     titleText: "Trending right now",
+                    lastRow: false,
                   ),
                   Spacing.height(15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
@@ -57,9 +67,29 @@ class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
                   OfferCardsListView(),
                   Spacing.height(35),
                   ProductRecommendationsView(
-                      cWebHomeController: cWebHomeController),
-                  Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
+                    showHeader: true,
+                      cWebHomeController: cWebHomeController,showLastWidget: true,),
                   Spacing.height(15),
+                  SubscriptionPackSection(subscriptionController: subscriptionController,showLastWidget: true,buttonName: "Select Products",cardTitle: "Subscribe your \nown list",),
+                  Spacing.height(40),
+                  CommonText(
+                    text:  "Recent View",
+                    fontSize: AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.buttonColor,
+                  ),
+                  ProductRecommendationsView(
+                    cWebHomeController: cWebHomeController,showLastWidget: true,),
+                  Spacing.height(40),
+                  CommonText(
+                    text:  "Wishlist Products",
+                    fontSize: AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.buttonColor,
+                  ),
+
+                  ProductRecommendationsView(
+                    cWebHomeController: cWebHomeController,showLastWidget: true,),
                 ],
               ),
             ),

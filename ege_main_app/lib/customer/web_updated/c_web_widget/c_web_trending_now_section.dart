@@ -13,8 +13,9 @@ class TrendingNowSection extends StatelessWidget {
   final bool isGridView;
   final bool? isCarbonView;
   final bool? isHeader;
+  final bool? lastRow;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.lastRow});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -38,7 +39,7 @@ class TrendingNowSection extends StatelessWidget {
                 final products = cWebHomeController.products;
                 final showPromoAtEnd = true;
                 final totalCount = isMobile ? (products.length >= 5 ? 5 : products.length) : (showPromoAtEnd ? products.length + 1 : products.length);
-                final itemHeight = isMobile ? 170.0.h : (isDesktop ? 340.0 : 300.0);
+                final itemHeight = isMobile ? 170.0.h : (isDesktop ? 260.0 : 300.0);
 
                 return GridView.builder(
                   shrinkWrap: true,
@@ -52,7 +53,10 @@ class TrendingNowSection extends StatelessWidget {
                   ),
                   itemBuilder: (context, index) {
                     if (!isMobile && showPromoAtEnd && index == products.length) {
-                      return ShopNowCard(isMobile: isMobile);
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 0),
+                        child: LastShopCardView( lastRow: lastRow,),
+                      );
                     }
                     return ProductCard(
                       product: products[index],
@@ -277,7 +281,7 @@ class ProductCard extends StatelessWidget {
       child: Center(
         child: CommonText(
           text: "Add to Bag",
-          fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall,
+          fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall-3,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,
         ),
@@ -293,14 +297,14 @@ class ProductCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
         gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
       ),
-      child: Row(mainAxisAlignment: MainAxisAlignment.center,
+      child:  Row(mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           getSvgImage("carbon.svg", color: AppColors.backGroundColor, height: isMobile! ? 14.h : 18.h, width: isMobile! ? 14.w : 18.w),
           Spacing.width(2),
           CommonText(
             text: "Low Carbon Product",
-            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 4,
+            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 8,
             fontWeight: AppFontWeights.semiBold,
             color: AppColors.backGroundColor,
           ),
@@ -321,6 +325,122 @@ class ProductCard extends StatelessWidget {
         fontSize: isMobile! ? 8.sp : AppDimensions.fontSmall,
         fontWeight: AppFontWeights.extraBold,
         color: AppColors.backGroundColor,
+      ),
+    );
+  }
+}
+
+class LastShopCardView extends StatefulWidget {
+  const LastShopCardView({super.key, this.title, this.buttonName, this.lastRow});
+  final String?  title;
+  final String?  buttonName;
+  final bool?  lastRow;
+
+  @override
+  State<LastShopCardView> createState() => _LastShopCardViewState();
+}
+
+class _LastShopCardViewState extends State<LastShopCardView> {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.r),
+        // border: Border.all(color: AppColors.lightGray),
+      ),
+      // padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 0),
+      child: Column(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Row(
+              children: [
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+              ],
+            ),
+          ),
+          // SizedBox(height: 1.h),
+          Expanded(
+            flex: 2,
+            child: Row(
+              children: [
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
+                )),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+              ],
+            ),
+          ),
+          if(widget.lastRow??true)
+          Expanded(
+            flex: 2,
+            child: Row(
+              children: [
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+              ],
+            ),
+          ),
+          SizedBox(height: 6.h),
+          CommonText(
+            text: widget.title ?? "More than you \nexpect...",
+            fontSize:  8.sp,
+            fontWeight: AppFontWeights.bold,
+            color: AppColors.buttonColor,
+            textAlign: TextAlign.center,
+            overflow:  TextOverflow.ellipsis,
+          ),
+          SizedBox(height: 4.h),
+          Padding(
+            padding:  EdgeInsets.symmetric(horizontal: 20.r),
+            child: ElevatedButton.icon(
+              onPressed: () {},
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.blue,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30.r),
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal:  12.w,
+                  vertical:  6.h,
+                ),
+              ),
+              label: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CommonText(
+                    text: widget.buttonName ?? "Check Now",
+                    fontSize:  7.sp,
+                    color: AppColors.backGroundColor,
+                    fontWeight: AppFontWeights.medium,
+                  ),
+                  SizedBox(width: 4.w),
+                  Icon(Icons.arrow_forward,
+                      size:  14.sp,
+                      color: AppColors.backGroundColor),
+                ],
+              ),
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+  Widget _imageBox(String url) {
+    return Padding(
+      padding:  EdgeInsets.all(4.r),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(10.r),
+          image: DecorationImage(
+            image: NetworkImage(url),
+            fit: BoxFit.cover,
+          ),
+        ),
       ),
     );
   }

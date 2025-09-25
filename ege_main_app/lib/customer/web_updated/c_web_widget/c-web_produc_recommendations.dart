@@ -79,7 +79,9 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController cWebHomeController;
-  const ProductRecommendationsView({super.key, required this.cWebHomeController});
+  const ProductRecommendationsView({super.key, required this.cWebHomeController,  this.showLastWidget, this.showHeader});
+  final bool? showLastWidget;
+  final bool? showHeader;
 
   @override
   Widget build(BuildContext context) {
@@ -90,11 +92,12 @@ class ProductRecommendationsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if(showHeader??false)
         _recommendationsHeaderBar(isMobile),
         Spacing.height(isMobile ? 16.h : 32.h),
         isMobile
             ? _mobileGridView()
-            : _recommendationsListView(isTablet, isDesktop),
+            : _recommendationsListView(isTablet, isDesktop,showLastWidget??false),
       ],
     );
   }
@@ -122,29 +125,49 @@ class ProductRecommendationsView extends StatelessWidget {
     );
   }
 
-  Widget _recommendationsListView(bool isTablet, bool isDesktop) {
+  Widget _recommendationsListView(bool isTablet, bool isDesktop,bool showLastWidget) {
     return Obx(() {
-      final products = cWebHomeController.products;
+      final products   = cWebHomeController.products;
+      final listHeight = Get.height * 0.30;
+      final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12; // <- same everywhere
+
       return SizedBox(
-        height: Get.height * 0.35,
-        child: ListView.builder(
-          scrollDirection: Axis.horizontal,
-          itemCount: products.length + 1,
-          itemBuilder: (context, index) {
-            if (index == products.length) return ShopNowCard();
-            final product = products[index];
-            return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
+        height: listHeight,
+        child: Row(
+          children: [
+            Expanded(
+              child: ListView.builder(
+                scrollDirection: Axis.horizontal,
+                itemCount: products.length,
+                itemBuilder: (context, index) {
+                  final product = products[index];
+                  return Padding(
+                    padding: EdgeInsets.only(left:  12.w,right: 12.w,bottom: 15),
+                    child: SizedBox(
+                      width: cardWidth,
+                      child: ProductCard(
+                        product: product,
+                        isShowCarbonProduct: true,
+                        isMobile: false,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+            if(showLastWidget)
+            Padding(
+              padding: EdgeInsets.only(left:  8.w,right: 8.w,bottom: 20),
               child: SizedBox(
-                width: isTablet ? Get.width * 0.18 : Get.width * 0.12,
-                child: ProductCard(
-                  product: product,
-                  isShowCarbonProduct: true,
-                  isMobile: false,
+                width: cardWidth,
+                height: listHeight,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16.r),
+                  child: LastShopCardView(),
                 ),
               ),
-            );
-          },
+            ),
+          ],
         ),
       );
     });
