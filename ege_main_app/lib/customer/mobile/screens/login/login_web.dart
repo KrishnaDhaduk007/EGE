@@ -545,16 +545,19 @@ class _LoginWebState extends State<LoginWeb> {
                   backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
                   // backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightGreen,
                   onPressed: loginController.isMobileValid.value
-                      ? () {
-                          if (loginController.webResetPassCheck.value == true) {
-                            Get.back();
-                          } else if (loginController.webNewPassCheck.value == true) {
-                            loginController.webResetPassCheck.value = true;
-                            print("webResetPassCheck===>${loginController.webResetPassCheck.value}");
-                          } else {
-                            loginController.webNewPassCheck.value = true;
-                            print("webNewPassCheck===>${loginController.webNewPassCheck.value}");
-                          }
+                      ? () async {
+                    await loginController.forgotPassword(loginController.mobileController.text);
+                    // loginController.forgotPassword(loginController.mobileController.text);
+                    //       if (loginController.webResetPassCheck.value == true) {
+                    //        await loginController.forgotPassword(loginController.mobileController.text);
+                    //         Get.back();
+                    //       } else if (loginController.webNewPassCheck.value == true) {
+                    //         loginController.webResetPassCheck.value = true;
+                    //         print("webResetPassCheck===>${loginController.webResetPassCheck.value}");
+                    //       } else {
+                    //         loginController.webNewPassCheck.value = true;
+                    //         print("webNewPassCheck===>${loginController.webNewPassCheck.value}");
+                    //       }
                         }
                       : null,
                 )),

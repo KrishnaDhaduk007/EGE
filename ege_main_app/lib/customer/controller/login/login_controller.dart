@@ -153,6 +153,31 @@ class LoginController extends GetxController {
       ),
     );
   }
+  forgotPassword(String mobile) {
+    isLoading(true);
+
+    ApiClient().postRequest(
+        url: ApiConstant.fForgotPassword,
+        body: {
+          ApiParams.mobile: mobile,
+        },
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            isLoading(false);
+
+            Constant().showCommonSnackBar(message: "$data");
+            // Get.to(FEnterNewPasswordScreen());
+            mobileController.clear();
+            webNewPassCheck.value =true;
+          },
+          onErrorCallback: (message, statusCode) {
+            isLoading(false);
+
+            Constant().showCommonSnackBar(message: message, isError: true);
+          },
+
+        ));
+  }
 
 // login(BuildContext context) {
   //   if (AppConfig.appFlavor != AppFlavor.delivery) {
