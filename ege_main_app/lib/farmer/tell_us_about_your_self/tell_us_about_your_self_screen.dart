@@ -1291,7 +1291,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                           if (signUpController.selectedFlavor.value == AppFlavor.farmer) {
                             Get.offAll(FarmerHomeScreen());
                           } else if (signUpController.selectedFlavor.value == AppFlavor.customer) {
-                            Get.offAll(CustomerHomeScreen());
+                            Get.offAll(CustomerMobileHomeScreen());
                           } else if (signUpController.selectedFlavor.value == AppFlavor.delivery) {
                             Get.offAll(DHomeScreen());
                           } else {

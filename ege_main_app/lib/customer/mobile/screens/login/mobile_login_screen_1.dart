@@ -153,7 +153,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                               loginController.login(context);
                             }
                             /// for testing
-                            Get.to(() => CustomerHomeScreen());
+                            Get.to(() => CustomerMobileHomeScreen());
                           }),
                     ),
                     Spacing.height(30),

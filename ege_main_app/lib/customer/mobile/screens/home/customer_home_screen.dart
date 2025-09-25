@@ -22,14 +22,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
-class CustomerHomeScreen extends StatefulWidget {
-  const CustomerHomeScreen({super.key});
+class CustomerMobileHomeScreen extends StatefulWidget {
+  const CustomerMobileHomeScreen({super.key});
 
   @override
-  State<CustomerHomeScreen> createState() => _CustomerHomeScreenState();
+  State<CustomerMobileHomeScreen> createState() => _CustomerMobileHomeScreenState();
 }
 
-class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
+class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
   final SubscriptionController cSubscriptionController = Get.put(SubscriptionController());
   final HomeController homeController = Get.put(HomeController());

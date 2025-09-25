@@ -9,7 +9,7 @@ class HomeResponsive extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenTypeLayout.builder(
-      mobile: (context) => const CustomerHomeScreen(),
+      mobile: (context) => const CustomerMobileHomeScreen(),
       desktop: (context) => const WebHomeScreen(),
       tablet: (context) => const WebHomeScreen(),
     );

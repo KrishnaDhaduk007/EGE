@@ -65,6 +65,7 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/mobile/screens/verification_code/verification_code_screen_1.dart';
 import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -129,7 +130,8 @@ class DSignUpController extends GetxController {
       ApiParams.firstName: fullNameController.text,
       ApiParams.lastName: lastNameController.text,
       ApiParams.password: passwordController.text,
-      ApiParams.role: ApiParams.roleDelivery,
+      ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery ? ApiParams.roleDeliveryPartner : ApiParams.roleCustomer,
+      // ApiParams.role: ApiParams.roleDeliveryPartner,
     };
 
     if (isEmail) {

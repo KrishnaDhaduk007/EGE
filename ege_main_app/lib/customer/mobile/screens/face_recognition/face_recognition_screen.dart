@@ -84,7 +84,7 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             Spacer(),
             Spacing.height(16),
             CommonButton(width: double.infinity, text: 'Face Verification', onPressed: () {
-              Get.to(CustomerHomeScreen());
+              Get.to(CustomerMobileHomeScreen());
             }),
             Spacing.height(30),
           ],
