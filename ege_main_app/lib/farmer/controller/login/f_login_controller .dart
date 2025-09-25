@@ -245,7 +245,7 @@ class FLoginController extends GetxController {
             } else if (role == "customer") {
               AppConfig.appFlavor = AppFlavor.customer;
               // Get.to(MobileHomeScreen());
-              Get.offAll(CustomerHomeScreen());
+              Get.offAll(CustomerMobileHomeScreen());
             } else if (role == "delivery") {
               AppConfig.appFlavor = AppFlavor.delivery;
               // Get.to(DHomeScreen());

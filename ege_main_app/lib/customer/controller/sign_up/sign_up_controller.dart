@@ -70,6 +70,7 @@ import 'package:ege_main_app/customer/mobile/screens/verification_code/verificat
 import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -128,7 +129,7 @@ class DSignUpController extends GetxController {
 
     final body = {
       ApiParams.firstName: fullNameController.text,
-      ApiParams.lastName: lastNameController.text,
+      ApiParams.lastName: kIsWeb ? lastNameController.text : "demo",
       ApiParams.password: passwordController.text,
       ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery ? ApiParams.roleDeliveryPartner : ApiParams.roleCustomer,
       // ApiParams.role: ApiParams.roleDeliveryPartner,
