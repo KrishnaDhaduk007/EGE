@@ -19,7 +19,7 @@ import '../../widgets/c_common_bottom_nav.dart';
 class LoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController webMobileNumberController = TextEditingController();
+  // final TextEditingController webMobileNumberController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
   final TextEditingController confirmPasswordController = TextEditingController();
   final TextEditingController mobileController = TextEditingController();
@@ -48,7 +48,7 @@ class LoginController extends GetxController {
   ];
 
   void validateLoginFields() {
-    isLoginEnabled.value = webMobileNumberController.text.isNotEmpty &&
+    isLoginEnabled.value = emailController.text.isNotEmpty &&
         passwordController.text.isNotEmpty;
   }
 
@@ -87,7 +87,7 @@ class LoginController extends GetxController {
 
   @override
   void onInit() {
-    webMobileNumberController.addListener(validateLoginFields);
+    emailController.addListener(validateLoginFields);
     passwordController.addListener(validateLoginFields);
     mobileController.addListener(() {
       isMobileValid.value = mobileController.text.trim().isNotEmpty;
@@ -122,7 +122,7 @@ class LoginController extends GetxController {
     body[ApiParams.password] = passwordController.text;
 
     ApiClient().postRequest(
-      url: ApiConstant.fLoginUrl,
+      url: ApiConstant.login,
       body: body,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {

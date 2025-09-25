@@ -20,7 +20,7 @@ class _WebOnboardingScreenState extends State<WebOnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: const Color(0xFF2D8B57),
+      color:AppColors.pinkMagenta,
       padding: const EdgeInsets.all(60),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

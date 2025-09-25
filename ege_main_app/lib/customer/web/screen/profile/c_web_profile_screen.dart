@@ -363,8 +363,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                           ? Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                _buildLeftSection(onTap: (title) {
-                                }),
+                                _buildLeftSection(onTap: (title) {}),
                                 Spacing.height(24),
                                 _buildRightSection(),
                               ],
@@ -374,52 +373,67 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                               children: [
                                 Expanded(
                                     flex: 2,
-                                    child:
-                                        _buildLeftSection(onTap: (title) {
-                                          setState(() => _selectedMenuTitle = title);
-                                          print('sadfAdfa  $title');
-                                        },settingOnTap: (title){
-                                          setState(() => _selectedMenuTitle = title);
-                                          print('sadfAdfa  $title');
-                                        },
-                                        generalOnTap: (title){
-                                          setState(() => _selectedMenuTitle = title);
-                                          print('sadfAdfa  $title');
-                                        })),
+                                    child: _buildLeftSection(onTap: (title) {
+                                      setState(
+                                          () => _selectedMenuTitle = title);
+                                      print('sadfAdfa  $title');
+                                    }, settingOnTap: (title) {
+                                      setState(
+                                          () => _selectedMenuTitle = title);
+                                      print('sadfAdfa  $title');
+                                    }, generalOnTap: (title) {
+                                      setState(
+                                          () => _selectedMenuTitle = title);
+                                      print('sadfAdfa  $title');
+                                    })),
                                 Spacing.width(50),
                                 Expanded(
                                     flex: 3,
                                     child: Column(
                                       children: [
-                                        _selectedMenuTitle == "Language" ? LanguageSelectionWidget(
-                                          onLanguageSelected: (p0) {},
-                                        ) : SizedBox(),
+                                        _selectedMenuTitle == "Language"
+                                            ? LanguageSelectionWidget(
+                                                onLanguageSelected: (p0) {},
+                                              )
+                                            : SizedBox(),
                                         Spacing.height(30),
-                                        _selectedMenuTitle ==  "Address List" ?CWebAddressScreen():SizedBox(),
+                                        _selectedMenuTitle == "Address List"
+                                            ? CWebAddressScreen()
+                                            : SizedBox(),
                                         Spacing.height(30),
-                                        _selectedMenuTitle == "Notifications" ? PushNotificationScreen():SizedBox(),
-                                        _selectedMenuTitle == "Transaction" ?                                 _buildRightSection():SizedBox(),
-                                        _selectedMenuTitle == "Account Setting" ?                                 ProfileEditWidget(
-                                          initialName: userName,
-                                          initialEmail: userEmail,
-                                          initialPhone: userPhone,
-                                          initialAddress: userAddress,
-                                          onSave: (updatedData) {
-                                            setState(() {
-                                              userName = updatedData['name']!;
-                                              userEmail = updatedData['email']!;
-                                              userPhone = updatedData['phone']!;
-                                              userAddress = updatedData['address']!;
-                                              isEditMode = false;
-                                            });
-                                          },
-                                          onCancel: () {
-                                            setState(() {
-                                              isEditMode = false;
-                                            });
-                                          },
-                                          isShowAddress: false,
-                                        ):SizedBox(),
+                                        _selectedMenuTitle == "Notifications"
+                                            ? PushNotificationScreen()
+                                            : SizedBox(),
+                                        _selectedMenuTitle == "Transaction"
+                                            ? _buildRightSection()
+                                            : SizedBox(),
+                                        _selectedMenuTitle == "Account Setting"
+                                            ? ProfileEditWidget(
+                                                initialName: userName,
+                                                initialEmail: userEmail,
+                                                initialPhone: userPhone,
+                                                initialAddress: userAddress,
+                                                onSave: (updatedData) {
+                                                  setState(() {
+                                                    userName =
+                                                        updatedData['name']!;
+                                                    userEmail =
+                                                        updatedData['email']!;
+                                                    userPhone =
+                                                        updatedData['phone']!;
+                                                    userAddress =
+                                                        updatedData['address']!;
+                                                    isEditMode = false;
+                                                  });
+                                                },
+                                                onCancel: () {
+                                                  setState(() {
+                                                    isEditMode = false;
+                                                  });
+                                                },
+                                                isShowAddress: false,
+                                              )
+                                            : SizedBox(),
                                       ],
                                     )),
                                 // Expanded(flex: 3, child: _buildRightSection()),
@@ -440,7 +454,10 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
     );
   }
 
-  Widget _buildLeftSection({void Function(String title)? onTap,void Function(String generalTitle)? generalOnTap ,void Function(String settingtitle)? settingOnTap}) {
+  Widget _buildLeftSection(
+      {void Function(String title)? onTap,
+      void Function(String generalTitle)? generalOnTap,
+      void Function(String settingtitle)? settingOnTap}) {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16.r),
@@ -592,16 +609,17 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                 Spacing.height(12),
                 ...List.generate(
                   profileController.generalMenuItems.length,
-                      (index) {
-                    final String generalTitle = profileController.generalMenuItems[index]['title'] as String;
+                  (index) {
+                    final String generalTitle = profileController
+                        .generalMenuItems[index]['title'] as String;
 
                     return ProfileMenuItem(
                       image: profileController.generalMenuItems[index]['icon'],
                       title: generalTitle,
                       // onTap: profileController.generalMenuItems[index]['onTap'],
-                      onTap:   () => generalOnTap?.call(generalTitle),
-                      isLast:
-                      index == profileController.generalMenuItems.length - 1,
+                      onTap: () => generalOnTap?.call(generalTitle),
+                      isLast: index ==
+                          profileController.generalMenuItems.length - 1,
                     );
                   },
                 ),
@@ -632,19 +650,19 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                   color: AppColors.blueLightGray,
                 ),
                 Spacing.height(12),
-
                 ...List.generate(
                   profileController.settingMenuItems.length,
-                      (index) {
-                    final String settingtitle = profileController.settingMenuItems[index]['title'] as String;
+                  (index) {
+                    final String settingtitle = profileController
+                        .settingMenuItems[index]['title'] as String;
 
                     return ProfileMenuItem(
                       image: profileController.settingMenuItems[index]['icon'],
                       title: settingtitle,
                       // onTap: profileController.generalMenuItems[index]['onTap'],
-                      onTap:   () => settingOnTap?.call(settingtitle),
-                      isLast:
-                      index == profileController.settingMenuItems.length - 1,
+                      onTap: () => settingOnTap?.call(settingtitle),
+                      isLast: index ==
+                          profileController.settingMenuItems.length - 1,
                     );
                   },
                 ),
@@ -828,7 +846,14 @@ class _LanguageSelectionWidgetState extends State<LanguageSelectionWidget> {
                   ),
                   child: Row(
                     children: [
-                      Text(lang["flag"]!, style: const TextStyle(fontSize: 20)),
+                      Container(
+                        height: 48,
+                        width: 48,
+                        decoration: BoxDecoration(
+                            color: AppColors.lightXGray,
+                            shape: BoxShape.circle),
+                        child: getSvgImage("us_falg.svg"),
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(

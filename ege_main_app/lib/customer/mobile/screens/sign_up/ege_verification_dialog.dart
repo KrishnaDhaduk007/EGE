@@ -130,7 +130,7 @@ class _EgeVerificationDialogState extends State<EgeVerificationDialog> {
                     right: index < 5 ? 12 : 0,
                   ),
                   child: SizedBox(
-                    width: 53.w,
+                    width: 48.w,
                     height: 75.h,
                     child: RawKeyboardListener(
                       focusNode: FocusNode(),

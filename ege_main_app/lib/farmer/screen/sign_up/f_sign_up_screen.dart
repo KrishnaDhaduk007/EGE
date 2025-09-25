@@ -149,7 +149,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                             signUpController.updateSignUpEnabled();
                             // _formKey.currentState!.validate();
                           },
-                          validator: validatePassword,
+                            validator: validatePassword,
                           // validator: (value) {
                           //   if (value == null || value.isEmpty) {
                           //     return 'Please enter your password';

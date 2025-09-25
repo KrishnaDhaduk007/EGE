@@ -99,6 +99,25 @@ class DSignUpController extends GetxController {
     super.onInit();
   }
 
+  void updateSignUpEnabled() {
+    final mobile = mobileNumberController.text;
+    final isMobileValid = mobile.length == 10 && RegExp(r'^[0-9]+$').hasMatch(mobile);
+
+    final password = passwordController.text;
+    final isPasswordValid = password.isNotEmpty &&
+        password.length >= 6 &&
+        RegExp(r'[A-Z]').hasMatch(password) &&
+        RegExp(r'[a-z]').hasMatch(password) &&
+        RegExp(r'\d').hasMatch(password) &&
+        RegExp(r'[!@#\$&*~]').hasMatch(password);
+
+    final isFirstNameValid = firstNameController.text.isNotEmpty;
+    final isLastNameValid = lastNameController.text.isNotEmpty;
+
+    isLoginEnabled.value = isMobileValid && isPasswordValid && isFirstNameValid && isLastNameValid;
+  }
+
+
   /// Added 05/09
   signUp(BuildContext context) {
     issSgnUpLogin(true);
@@ -108,7 +127,7 @@ class DSignUpController extends GetxController {
 
     final body = {
       ApiParams.firstName: fullNameController.text,
-      ApiParams.lastName: "demo",
+      ApiParams.lastName: lastNameController.text,
       ApiParams.password: passwordController.text,
       ApiParams.role: ApiParams.roleDelivery,
     };

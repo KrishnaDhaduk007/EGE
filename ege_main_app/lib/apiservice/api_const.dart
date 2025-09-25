@@ -16,7 +16,7 @@ class ApiConstant {
   static const String aboutUrl = "https://www.egeorganic.com/about";
 
   /// Auth Section :-
-  static const String fLoginUrl = "${baseUrl}auth/login";
+  static const String login = "${baseUrl}auth/login";
   static const String fSignUpUrl = "${baseUrl}auth/register";
   static const String fVerifyOtp = "${baseUrl}auth/verify-otp";
   static const String fResendOtp = "${baseUrl}auth/resend-otp";
