@@ -249,7 +249,7 @@ class FLoginController extends GetxController {
             } else if (role == "delivery") {
               AppConfig.appFlavor = AppFlavor.delivery;
               // Get.to(DHomeScreen());
-              Get.offAll(DMainScreen());
+              Get.offAll(DeliveryMainScreen());
 
             } else {
               Constant().showCommonSnackBar(message: "Invalid role selected");

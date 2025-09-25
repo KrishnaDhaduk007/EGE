@@ -18,14 +18,14 @@ import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../farmer/background_container_screen.dart';
 
-class DHomeScreen extends StatefulWidget {
-  const DHomeScreen({super.key});
+class DeliveryHomeScreen extends StatefulWidget {
+  const DeliveryHomeScreen({super.key});
 
   @override
-  State<DHomeScreen> createState() => _DHomeScreenState();
+  State<DeliveryHomeScreen> createState() => _DeliveryHomeScreenState();
 }
 
-class _DHomeScreenState extends State<DHomeScreen> {
+class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   final DHomeController dHomeController = Get.put(DHomeController());
 
   @override
@@ -122,7 +122,7 @@ class _DHomeScreenState extends State<DHomeScreen> {
                 Expanded(
                   child: PerformanceCard(
                     title: "Net Income",
-                    value: "₹${getStatisticsData?.netIncome ?? '-'}",
+                    value: "₹${getStatisticsData?.netIncome ?? '0'}",
                     // value: "\$8,245.00",
                     change: 0,
                     changeColor: AppColors.pinkMagenta,
@@ -133,7 +133,7 @@ class _DHomeScreenState extends State<DHomeScreen> {
                 Expanded(
                   child: PerformanceCard(
                     title: "Total deliveries",
-                    value: "₹${getStatisticsData?.totalDeliveries ?? '-'}",
+                    value: "₹${getStatisticsData?.totalDeliveries ?? '0'}",
                     change: 0,
                     changeColor: AppColors.primaryPink,
                     image: "shopping_image.svg",
@@ -147,7 +147,7 @@ class _DHomeScreenState extends State<DHomeScreen> {
                 Expanded(
                   child: PerformanceCard(
                     title: "Pending",
-                    value: "₹${getStatisticsData?.pendingDeliveries ?? '-'}",
+                    value: "₹${getStatisticsData?.pendingDeliveries ?? '0'}",
                     change: 0,
                     changeColor: AppColors.pinkMagenta,
                     image: "ticket_icon.svg",
@@ -157,7 +157,7 @@ class _DHomeScreenState extends State<DHomeScreen> {
                 Expanded(
                   child: PerformanceCard(
                     title: "Completed",
-                    value: "₹${getStatisticsData?.completedDeliveries ?? '-'}",//value: "12",
+                    value: "₹${getStatisticsData?.completedDeliveries ?? '0'}",//value: "12",
                     change: 0,
                     changeColor: AppColors.primaryPink,
                     image: "completed_icon.svg",

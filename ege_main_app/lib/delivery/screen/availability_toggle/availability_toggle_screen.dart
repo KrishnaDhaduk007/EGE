@@ -76,7 +76,7 @@ class _AvailabilityToggleScreenState extends State<AvailabilityToggleScreen> {
                   ),
                   onPressed: () {
                     /// Added 05/09
-                    Get.offAll(DHomeScreen());
+                    Get.offAll(DeliveryHomeScreen());
                     // Get.to(LoginResponsive());
                   }),
             ),

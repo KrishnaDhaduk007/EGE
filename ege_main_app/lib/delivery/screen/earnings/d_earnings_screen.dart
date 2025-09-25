@@ -10,14 +10,14 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class EarningsScreen extends StatefulWidget {
-   EarningsScreen({super.key});
+class DeliveryEarningsScreen extends StatefulWidget {
+   const DeliveryEarningsScreen({super.key});
 
   @override
-  State<EarningsScreen> createState() => _EarningsScreenState();
+  State<DeliveryEarningsScreen> createState() => _DeliveryEarningsScreenState();
 }
 
-class _EarningsScreenState extends State<EarningsScreen> {
+class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
   final DEarningsController dEarningsController = Get.put(DEarningsController());
 
   @override

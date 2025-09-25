@@ -7,11 +7,11 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:flutter/material.dart';
 
-class DCommonBottomNav extends StatelessWidget {
+class DeliveryCommonBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const DCommonBottomNav({
+  const DeliveryCommonBottomNav({
     super.key,
     required this.currentIndex,
     required this.onTap,
@@ -59,21 +59,21 @@ class DCommonBottomNav extends StatelessWidget {
   }
 }
 
-class DMainScreen extends StatefulWidget {
-  const DMainScreen({super.key});
+class DeliveryMainScreen extends StatefulWidget {
+  const DeliveryMainScreen({super.key});
 
   @override
-  _DMainScreenState createState() => _DMainScreenState();
+  _DeliveryMainScreenState createState() => _DeliveryMainScreenState();
 }
 
-class _DMainScreenState extends State<DMainScreen> {
+class _DeliveryMainScreenState extends State<DeliveryMainScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [
-    DHomeScreen(),
+    DeliveryHomeScreen(),
     DeliveryScreen(),
-    EarningsScreen(),
-    DVehicleScreen(),
+    DeliveryEarningsScreen(),
+    DeliveryVehicleScreen(),
     DProfileScreen(),
   ];
 
@@ -88,7 +88,7 @@ class _DMainScreenState extends State<DMainScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       body: _pages[_selectedIndex],
-      bottomNavigationBar: DCommonBottomNav(
+      bottomNavigationBar: DeliveryCommonBottomNav(
         currentIndex: _selectedIndex,
         onTap: _onNavTapped,
       ),

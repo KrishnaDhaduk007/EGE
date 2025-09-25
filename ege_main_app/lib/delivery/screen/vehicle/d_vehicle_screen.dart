@@ -12,14 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 /// Added 01/09
-class DVehicleScreen extends StatefulWidget {
-   DVehicleScreen({super.key});
+class DeliveryVehicleScreen extends StatefulWidget {
+   const DeliveryVehicleScreen({super.key});
 
   @override
-  State<DVehicleScreen> createState() => _DVehicleScreenState();
+  State<DeliveryVehicleScreen> createState() => _DeliveryVehicleScreenState();
 }
 
-class _DVehicleScreenState extends State<DVehicleScreen> {
+class _DeliveryVehicleScreenState extends State<DeliveryVehicleScreen> {
   final DVehicleController dVehicleController = Get.put(DVehicleController());
 
   @override

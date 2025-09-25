@@ -1293,7 +1293,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                           } else if (signUpController.selectedFlavor.value == AppFlavor.customer) {
                             Get.offAll(CustomerMobileHomeScreen());
                           } else if (signUpController.selectedFlavor.value == AppFlavor.delivery) {
-                            Get.offAll(DHomeScreen());
+                            Get.offAll(DeliveryHomeScreen());
                           } else {
                             Constant().showCommonSnackBar(message: "Invalid role selected");
                           }
