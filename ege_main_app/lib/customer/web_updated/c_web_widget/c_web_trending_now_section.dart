@@ -19,8 +19,7 @@ class TrendingNowSection extends StatelessWidget {
   final bool isGradient;
   final bool? lastRow;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.lastRow});
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, });
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, });
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
