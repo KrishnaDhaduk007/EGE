@@ -78,8 +78,7 @@ class MyApp extends StatelessWidget {
          home = const LoginScreen();
         break;
       case AppFlavor.delivery:
-        home = const DeliveryProfileScreen();
-        // home = const SplashScreen();
+        home = const SplashScreen();
         break;
     }
 
