@@ -756,8 +756,47 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
               child: Stack(
                 clipBehavior: Clip.none,
                 children: [
+                  // Obx(() {
+                  //   String? profileImageUrl = profileController.profileData.value?.profileImage;
+                  //
+                  //   if (profileController.profileImageFile.value != null) {
+                  //     return CircleAvatar(
+                  //       radius: 17.r,
+                  //       backgroundColor: AppColors.gray,
+                  //       backgroundImage: FileImage(profileController.profileImageFile.value!),
+                  //     );
+                  //   } else if (profileImageUrl != null &&
+                  //       profileImageUrl.isNotEmpty) {
+                  //     return CircleAvatar(
+                  //       radius: 17.r,
+                  //       backgroundColor: AppColors.gray,
+                  //       backgroundImage: NetworkImage(profileImageUrl),
+                  //     );
+                  //   } else {
+                  //     return CircleAvatar(
+                  //       radius: 17.r,
+                  //       backgroundColor: AppColors.gray,
+                  //       child: Icon(
+                  //         Icons.person,
+                  //         size: 18,
+                  //         color: AppColors.pinkMagenta,
+                  //       ),
+                  //     );
+                  //   }
+                  // }),
                   Obx(() {
                     String? profileImageUrl = profileController.profileData.value?.profileImage;
+
+                    String initials = '';
+                    final firstName = profileController.fFirstNameController.text.trim();
+                    final lastName = profileController.fLastNameController.text.trim();
+                    final email = profileController.fEmailController.text.trim();
+
+                    if (firstName.isNotEmpty) initials += firstName[0].toUpperCase();
+                    if (lastName.isNotEmpty) initials += lastName[0].toUpperCase();
+                    if (initials.isEmpty && email.isNotEmpty) {
+                      initials = email[0].toUpperCase();
+                    }
 
                     if (profileController.profileImageFile.value != null) {
                       return CircleAvatar(
@@ -765,8 +804,7 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
                         backgroundColor: AppColors.gray,
                         backgroundImage: FileImage(profileController.profileImageFile.value!),
                       );
-                    } else if (profileImageUrl != null &&
-                        profileImageUrl.isNotEmpty) {
+                    } else if (profileImageUrl != null && profileImageUrl.isNotEmpty) {
                       return CircleAvatar(
                         radius: 17.r,
                         backgroundColor: AppColors.gray,
@@ -776,10 +814,13 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
                       return CircleAvatar(
                         radius: 17.r,
                         backgroundColor: AppColors.gray,
-                        child: Icon(
-                          Icons.person,
-                          size: 18,
-                          color: AppColors.pinkMagenta,
+                        child: Text(
+                          initials,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.pinkMagenta,
+                          ),
                         ),
                       );
                     }

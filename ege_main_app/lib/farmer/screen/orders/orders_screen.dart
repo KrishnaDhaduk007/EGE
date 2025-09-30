@@ -1868,7 +1868,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CommonText(
-                        text: 'Orders',
+                        text: 'Order Details',
                         fontSize: AppDimensions.fontLarge,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.backGroundColor),

@@ -955,7 +955,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CommonText(
-                text: 'Products',
+                text: 'Transactions',
                 fontSize: AppDimensions.fontLarge,
                 fontWeight: AppFontWeights.bold,
                 color: AppColors.backGroundColor,

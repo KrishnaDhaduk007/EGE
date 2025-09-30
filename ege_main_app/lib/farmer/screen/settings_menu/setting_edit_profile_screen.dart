@@ -230,10 +230,15 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                       ? DecorationImage(image: NetworkImage(profileController.profileImageUrl.value), fit: BoxFit.cover) : null,
                                                   color: AppColors.backGroundColor,
                                                 ),
-                                                child: (profileController.profileImageFile.value == null && profileController.profileImageUrl.value.isEmpty)
+                                                child: (profileController.profileImageFile.value == null && profileController.profileImageUrl.value.isEmpty )
                                                     ? Center(
                                                   child:  CommonText(
-                                                    text: initials.isNotEmpty ? initials : '👤..',
+                                                    text: initials.isNotEmpty
+                                                        ? initials
+                                                        : (profileController.fEmailController.text.isNotEmpty
+                                                        ? profileController.fEmailController.text[0].toUpperCase()
+                                                        : ''),
+                                                    // text: initials.isNotEmpty ? initials : '👤..',
                                                     fontSize: AppDimensions.fontXLarge32,
                                                     fontWeight: AppFontWeights.extraBold,
                                                     color: AppColors.pinkMagenta,
@@ -461,9 +466,9 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             ),
                                             child: CountryCodePicker(
                                               onChanged: (country) {
-                                                setState(() {
-                                                  profileController.countryName = country.name ?? 'Unknown';
-                                                });
+                                                final name = country.name ?? 'Unknown';
+                                                profileController.onCountrySelected(name);
+                                                setState(() {});
                                               },
                                               initialSelection: profileController.countryName,
                                               favorite: ['+91', 'IN'],
@@ -500,22 +505,58 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             color: AppColors.slateGray,
                                           ),
                                           Spacing.height(8),
-                                          FCustomTextField(
-                                            readOnly: !profileController.isEditMode.value,
-                                            controller: profileController.fCityController,
-                                            hintText: 'City',
-                                            fillColor: AppColors.gray,
-                                            fillColorCheck: true,
-                                            focusedPrefixIconColor: AppColors.buttonColor,
-                                            focusedBorderColor: Colors.transparent,
-                                            keyboardType: TextInputType.name,
-                                            validator: (value) {
-                                              if (value == null || value.isEmpty) {
-                                                return 'Please enter city';
-                                              }
-                                              return null;
-                                            },
-                                          ),
+                                          Obx(() {
+                                            final cities = profileController.availableCities;
+                                            final isEnabled = cities.isNotEmpty;
+                                            final selected = profileController.selectedCity.value.isNotEmpty
+                                                ? profileController.selectedCity.value
+                                                : null;
+
+                                            return Container(
+                                              width: double.infinity,
+                                              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+                                              decoration: BoxDecoration(
+                                                color: AppColors.gray,
+                                                borderRadius: BorderRadius.circular(8),
+                                              ),
+                                              child: DropdownButtonFormField<String>(
+                                                value: selected,
+                                                isExpanded: true,
+                                                menuMaxHeight: 320,
+                                                items: cities
+                                                    .map((c) => DropdownMenuItem<String>(
+                                                          value: c,
+                                                          child: CommonText(
+                                                            text: c,
+                                                            fontSize: AppDimensions.fontMedium,
+                                                            fontWeight: AppFontWeights.medium,
+                                                            color: AppColors.slateGray,
+                                                          ),
+                                                        ))
+                                                    .toList(),
+                                                onChanged: isEnabled
+                                                    ? (val) {
+                                                        if (val != null) {
+                                                          profileController.selectedCity.value = val;
+                                                          profileController.fCityController.text = val;
+                                                        }
+                                                      }
+                                                    : null,
+                                                decoration: const InputDecoration(
+                                                  border: InputBorder.none,
+                                                  enabledBorder: InputBorder.none,
+                                                  focusedBorder: InputBorder.none,
+                                                  contentPadding: EdgeInsets.zero,
+                                                ),
+                                                hint: CommonText(
+                                                  text: isEnabled ? 'Select city' : 'No cities available',
+                                                  fontSize: AppDimensions.fontSmall,
+                                                  fontWeight: AppFontWeights.medium,
+                                                  color: AppColors.slateGray,
+                                                ),
+                                              ),
+                                            );
+                                          }),
                                           Spacing.height(20),
                                           CommonText(
                                             text: 'Address',

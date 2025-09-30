@@ -816,7 +816,8 @@ class _TransactionScreenState extends State<TransactionScreen> with SingleTicker
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonText(
-                  text: 'Products',
+                  text: 'Transactions',
+                  // text: 'Products',
                   fontSize: AppDimensions.fontLarge,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.backGroundColor,

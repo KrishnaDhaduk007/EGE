@@ -178,7 +178,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                     shape: BoxShape.circle,
                                     color: signUpController
                                             .termsAndConditionsCheck.value
-                                        ? AppColors.backGroundColor
+                                        ? AppColors.pinkMagenta
                                         : Colors.transparent,
                                     border: Border.all(
                                       color: signUpController
@@ -193,7 +193,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                       ? Center(
                                           child: Icon(
                                             Icons.check,
-                                            size: 10,
+                                            size: 15.sp,
                                             color: AppColors.backGroundColor,
                                           ),
                                         )
@@ -236,64 +236,64 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                         }),
                         Spacing.height(20),
                         /// N. 02/07
-                        Obx(() {
-                          return Column(
-                            children: signUpController.flavorOptions.map((option) {
-                              final isSelected = signUpController.selectedFlavor.value == option['value'];
-
-                              return GestureDetector(
-                                onTap: () {
-                                    signUpController.selectedFlavor.value = option['value'];
-                                    print("role====${signUpController.selectedFlavor.value}");
-                                },
-                                child: Padding(
-                                  padding: EdgeInsets.only(top: 8.0.h),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Container(
-                                        width: 20.w,
-                                        height: 20.h,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: isSelected
-                                              ? AppColors.backGroundColor
-                                              : Colors.transparent,
-                                          border: Border.all(
-                                            color: AppColors.buttonColor,
-                                            // color: isSelected ? AppColors.pinkMagenta : AppColors.buttonColor,
-                                            width: 2,
-                                          ),
-                                        ),
-                                        child: isSelected
-                                            ? Center(
-                                                child: Icon(
-                                                  Icons.check,
-                                                  size: 15,
-                                                  color: AppColors.buttonColor,
-                                                ),
-                                              )
-                                            : null,
-                                      ),
-                                      Spacing.width(8),
-                                      Text(
-                                        option['label'],
-                                        style: TextStyle(
-                                          fontFamily: "GeneralSans",
-                                          color: AppColors.buttonColor,
-                                          fontSize: 16.sp,
-                                          fontWeight: AppFontWeights.medium,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          );
-                        }),
-                        Spacing.height(40),
+                        // Obx(() {
+                        //   return Column(
+                        //     children: signUpController.flavorOptions.map((option) {
+                        //       final isSelected = signUpController.selectedFlavor.value == option['value'];
+                        //
+                        //       return GestureDetector(
+                        //         onTap: () {
+                        //             signUpController.selectedFlavor.value = option['value'];
+                        //             print("role====${signUpController.selectedFlavor.value}");
+                        //         },
+                        //         child: Padding(
+                        //           padding: EdgeInsets.only(top: 8.0.h),
+                        //           child: Row(
+                        //             crossAxisAlignment:
+                        //                 CrossAxisAlignment.center,
+                        //             children: [
+                        //               Container(
+                        //                 width: 20.w,
+                        //                 height: 20.h,
+                        //                 decoration: BoxDecoration(
+                        //                   shape: BoxShape.circle,
+                        //                   color: isSelected
+                        //                       ? AppColors.backGroundColor
+                        //                       : Colors.transparent,
+                        //                   border: Border.all(
+                        //                     color: AppColors.buttonColor,
+                        //                     // color: isSelected ? AppColors.pinkMagenta : AppColors.buttonColor,
+                        //                     width: 2,
+                        //                   ),
+                        //                 ),
+                        //                 child: isSelected
+                        //                     ? Center(
+                        //                         child: Icon(
+                        //                           Icons.check,
+                        //                           size: 15,
+                        //                           color: AppColors.buttonColor,
+                        //                         ),
+                        //                       )
+                        //                     : null,
+                        //               ),
+                        //               Spacing.width(8),
+                        //               Text(
+                        //                 option['label'],
+                        //                 style: TextStyle(
+                        //                   fontFamily: "GeneralSans",
+                        //                   color: AppColors.buttonColor,
+                        //                   fontSize: 16.sp,
+                        //                   fontWeight: AppFontWeights.medium,
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //         ),
+                        //       );
+                        //     }).toList(),
+                        //   );
+                        // }),
+                        // Spacing.height(40),
                         Obx(() {
                           return CommonButton(
                             width: double.infinity,
