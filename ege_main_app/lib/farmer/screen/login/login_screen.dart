@@ -422,6 +422,7 @@
 // }
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
+import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -453,270 +454,263 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
       appBar: FCommonAppBar(
         fontSize: 18,
+        shadowColor: AppColors.transparent,
+        backgroundColor: AppColors.pinkMagenta,
         isAuth: true,
         isAuthSection: true,
       ),
-      extendBodyBehindAppBar: true,
-      body: Stack(
-        children: [
-          AssetVideoPlayer(),
-          Positioned(
-            top: 85.h,
-            left: 0.w,
-            right: 0.w,
-            child: Divider(
-              color: AppColors.backGroundColor,
-            ),
-          ),
-          SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Spacing.height(85),
-                Divider(
-                  color: AppColors.backGroundColor,
-                ),
-                Padding(
-                  padding: AppDimensions.paddingAllXMedium,
-                  child: Form(
-                    key: _formKey,
-                    autovalidateMode: AutovalidateMode.onUserInteraction,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CommonText(
-                          text: 'Login to your account',
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.backGroundColor,
-                        ),
-                        Spacing.height(20),
-                        FCustomTextField(
-                          controller: loginController.emailController,
-                          hintText: 'Mobile Number',
-                          keyboardType: TextInputType.number,
-                          maxLength: 10,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
-                          onChanged: (value) {
-                            loginController.updateLoginEnabled();
-                            _formKey.currentState!.validate();
-                          },
-                          validator: (phone) {
-                            if (phone == null || phone.isEmpty) {
-                              return 'Please enter mobile number';
-                            }
-                            if (phone.length < 10) {
-                              return 'Please enter valid mobile number';
-                            }
-                            return null;
-                          },
-                        ),
-                        Spacing.height(10),
-                        FCustomTextField(
-                          controller: loginController.passwordController,
-                          hintText: 'Password',
-                          isPassword: true,
-                          onChanged: (value) {
-                            loginController.updateLoginEnabled();
-                            _formKey.currentState!.validate();
-                          },
-                          /// for testing
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
-                            }
-                            if (value.length < 6) {
-                              return 'Password must be at least 6 characters';
-                            }
-                            if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                              return 'Password must contain at least one uppercase letter';
-                            }
-                            if (!RegExp(r'[a-z]').hasMatch(value)) {
-                              return 'Password must contain at least one lowercase letter';
-                            }
-                            if (!RegExp(r'\d').hasMatch(value)) {
-                              return 'Password must contain at least one number';
-                            }
-                            if (!RegExp(r'[!@#\$&*~]').hasMatch(value)) {
-                              return 'Password must contain at least one special character (!@#\$&*~)';
-                            }
-                            return null;
-                          },
-                        ),
-                        Spacing.height(24),
-                        Obx(
-                              () {
-                            return Row(
+      // extendBodyBehindAppBar: true,
+      body: BackgroundContainer(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: AppDimensions.paddingAllXMedium,
+            child: Form(
+              key: _formKey,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CommonText(
+                      text: 'Login to your account',
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.backGroundColor,
+                  ),
+                  Spacing.height(20),
+                  FCustomTextField(
+                    controller: loginController.emailController,
+                    hintText: 'Mobile Number',
+                    keyboardType: TextInputType.number,
+                    maxLength: 10,
+                    fillColor: AppColors.gray,
+                    fillColorCheck: true,
+                    focusedBorderColor: AppColors.pinkMagenta,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                    ],
+                    onChanged: (value) {
+                      loginController.updateLoginEnabled();
+                      _formKey.currentState!.validate();
+                    },
+                    validator: (phone) {
+                      if (phone == null || phone.isEmpty) {
+                        return 'Please enter mobile number';
+                      }
+                      if (phone.length < 10) {
+                        return 'Please enter valid mobile number';
+                      }
+                      return null;
+                    },
+                  ),
+                  Spacing.height(10),
+                  FCustomTextField(
+                    controller: loginController.passwordController,
+                    hintText: 'Password',
+                    fillColor: AppColors.gray,
+                    fillColorCheck: true,
+                    focusedBorderColor: AppColors.pinkMagenta,
+                    isPassword: true,
+                    onChanged: (value) {
+                      loginController.updateLoginEnabled();
+                      _formKey.currentState!.validate();
+                    },
+                    /// for testing
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter your password';
+                      }
+                      if (value.length < 6) {
+                        return 'Password must be at least 6 characters';
+                      }
+                      if (!RegExp(r'[A-Z]').hasMatch(value)) {
+                        return 'Password must contain at least one uppercase letter';
+                      }
+                      if (!RegExp(r'[a-z]').hasMatch(value)) {
+                        return 'Password must contain at least one lowercase letter';
+                      }
+                      if (!RegExp(r'\d').hasMatch(value)) {
+                        return 'Password must contain at least one number';
+                      }
+                      if (!RegExp(r'[!@#\$&*~]').hasMatch(value)) {
+                        return 'Password must contain at least one special character (!@#\$&*~)';
+                      }
+                      return null;
+                    },
+                  ),
+                  Spacing.height(24),
+                  Obx(
+                        () {
+                      return Row(
+                        children: [
+                          GestureDetector(
+                            onTap: () {
+                              loginController.rememberMe.value = !loginController.rememberMe.value;
+                            },
+                            child: Row(
                               children: [
-                                GestureDetector(
-                                  onTap: () {
-                                    loginController.rememberMe.value = !loginController.rememberMe.value;
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 20.w,
-                                        height: 20.h,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.transparent,
-                                          border: Border.all(
-                                            color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.lightGray,
-                                            width: 2,
-                                          ),
-                                        ),
-                                        child: loginController.rememberMe.value
-                                            ? Center(
-                                          child: Icon(
-                                            Icons.check,
-                                            size: 15.sp,
-                                            color: AppColors.backGroundColor,
-                                          ),
-                                        )
-                                            : null,
-                                      ),
-                                      Spacing.width(8),
-                                      CommonText(
-                                        text: "Remember me",
-                                        fontSize: 14,
-                                        color: AppColors.backGroundColor,
-                                      ),
-                                    ],
+                                Container(
+                                  width: 20.w,
+                                  height: 20.h,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.transparent,
+                                    border: Border.all(
+                                      color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.blackColor,//gray,
+                                      width: 0.9,
+                                    ),
                                   ),
+                                  child: loginController.rememberMe.value
+                                      ? Center(
+                                    child: Icon(
+                                      Icons.check,
+                                      size: 15.sp,
+                                      color: AppColors.backGroundColor,
+                                    ),
+                                  )
+                                      : null,
                                 ),
-                                const Spacer(),
-                                GestureDetector(
-                                  onTap: () {
-                                    _showResetPasswordDialog(context);
-                                    print('Forgot Password tapped');
-                                  },
-                                  child: CommonText(
-                                    text: "Forgot Password?",
-                                    color: AppColors.backGroundColor,
-                                    fontSize: AppDimensions.fontMedium,
-                                  ),
+                                Spacing.width(8),
+                                CommonText(
+                                  text: "Remember me",
+                                  fontSize: AppDimensions.fontMedium,
+                                  fontWeight: AppFontWeights.semiBold,
+                                  color: AppColors.buttonColor,//backGroundColor,
                                 ),
                               ],
-                            );
-                          },
-                        ),
-                        Spacing.height(30),
-                        Obx(() {
-                          return CommonButton(
-                            width: double.infinity,
-                            text: 'Sign in',//with email',
-                            isLoading:loginController.isLoading.value,
-                            backgroundColor: loginController.isLoginEnabled.value
-                                ? AppColors.pinkMagenta
-                                : AppColors.lightPinkMagenta,
-                            onPressed: () {
-                              if (_formKey.currentState!.validate()) {
-                                loginController.login(context);
-                              }
-                              // if (loginController.isLoginEnabled.value) {
-                              //   // Get.to(FHomeScreen());
-                              // }
+                            ),
+                          ),
+                          const Spacer(),
+                          GestureDetector(
+                            onTap: () {
+                              _showResetPasswordDialog(context);
+                              print('Forgot Password tapped');
                             },
-                          );
-                        }),
-                        Spacing.height(32),
-                        // Row(
-                        //   children: [
-                        //     Expanded(
-                        //       child: Container(
-                        //         height: 1,
-                        //         color: AppColors.backGroundColor,
-                        //       ),
-                        //     ),
-                        //     Container(
-                        //       padding: EdgeInsets.symmetric(
-                        //           horizontal: AppDimensions.paddingMedium),
-                        //       child: CommonText(
-                        //         text: "Or login with",
-                        //         fontSize: 14,
-                        //         color: AppColors.slateGray,
-                        //       ),
-                        //     ),
-                        //     Expanded(
-                        //       child: Container(
-                        //         height: 1,
-                        //         color: AppColors.backGroundColor,
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
-                        // Spacing.height(27),
-                        // Row(
-                        //   children: [
-                        //     Expanded(
-                        //       child: CommonButton(
-                        //         text: 'Google',
-                        //         backgroundColor: Colors.transparent,
-                        //         textColor: AppColors.backGroundColor,
-                        //         borderColor: AppColors.lightGray,
-                        //         icon: getSvgImage("google_icons.svg",
-                        //             height: 30.h, width: 30.w),
-                        //         onPressed: () async {
-                        //           print('Continue with Google');
-                        //           await _handleGoogleSignIn();
-                        //         },
-                        //       ),
-                        //     ),
-                        //     Spacing.width(12),
-                        //     Expanded(
-                        //       child: CommonButton(
-                        //         text: 'Apple',
-                        //         backgroundColor: Colors.transparent,
-                        //         textColor: AppColors.backGroundColor,
-                        //         borderColor: AppColors.lightGray,
-                        //         icon: Icon(
-                        //           Icons.apple,
-                        //           color: AppColors.backGroundColor,
-                        //           size: 26.h,
-                        //         ),
-                        //         onPressed: () async {
-                        //           print('Continue with Apple');
-                        //           await _handleAppleSignIn();
-                        //
-                        //         },
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
-                        // Spacing.height(30),
-                        Row(
-                          children: [
-                            CommonText(
-                              text: 'Don\'t have an account? ',
-                              fontSize: 14,
-                              color: AppColors.slateGray,
+                            child: CommonText(
+                              text: "Forgot Password?",
+                              color: AppColors.buttonColor,//backGroundColor,
+                              fontSize: AppDimensions.fontMedium,
+                              fontWeight: AppFontWeights.bold,
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                print('Sign up');
-                                Get.to(FSignUpScreen());
-                              },
-                              child: CommonText(
-                                text: 'Get Started',
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                videoScreenCheck: true,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
-                ),
-              ],
+                  Spacing.height(30),
+                  Obx(() {
+                    return CommonButton(
+                      width: double.infinity,
+                      text: 'Sign in',//with email',
+                      isLoading:loginController.isLoading.value,
+                      backgroundColor: loginController.isLoginEnabled.value
+                          ? AppColors.pinkMagenta
+                          : AppColors.lightPinkMagenta,
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          loginController.login(context);
+                        }
+                        // if (loginController.isLoginEnabled.value) {
+                        //   // Get.to(FHomeScreen());
+                        // }
+                      },
+                    );
+                  }),
+                  Spacing.height(32),
+                  // Row(
+                  //   children: [
+                  //     Expanded(
+                  //       child: Container(
+                  //         height: 1,
+                  //         color: AppColors.backGroundColor,
+                  //       ),
+                  //     ),
+                  //     Container(
+                  //       padding: EdgeInsets.symmetric(
+                  //           horizontal: AppDimensions.paddingMedium),
+                  //       child: CommonText(
+                  //         text: "Or login with",
+                  //         fontSize: 14,
+                  //         color: AppColors.slateGray,
+                  //       ),
+                  //     ),
+                  //     Expanded(
+                  //       child: Container(
+                  //         height: 1,
+                  //         color: AppColors.backGroundColor,
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  // Spacing.height(27),
+                  // Row(
+                  //   children: [
+                  //     Expanded(
+                  //       child: CommonButton(
+                  //         text: 'Google',
+                  //         backgroundColor: Colors.transparent,
+                  //         textColor: AppColors.backGroundColor,
+                  //         borderColor: AppColors.lightGray,
+                  //         icon: getSvgImage("google_icons.svg",
+                  //             height: 30.h, width: 30.w),
+                  //         onPressed: () async {
+                  //           print('Continue with Google');
+                  //           await _handleGoogleSignIn();
+                  //         },
+                  //       ),
+                  //     ),
+                  //     Spacing.width(12),
+                  //     Expanded(
+                  //       child: CommonButton(
+                  //         text: 'Apple',
+                  //         backgroundColor: Colors.transparent,
+                  //         textColor: AppColors.backGroundColor,
+                  //         borderColor: AppColors.lightGray,
+                  //         icon: Icon(
+                  //           Icons.apple,
+                  //           color: AppColors.backGroundColor,
+                  //           size: 26.h,
+                  //         ),
+                  //         onPressed: () async {
+                  //           print('Continue with Apple');
+                  //           await _handleAppleSignIn();
+                  //
+                  //         },
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  // Spacing.height(30),
+                  Row(
+                    children: [
+                      CommonText(
+                        text: 'Don\'t have an account? ',
+                        fontSize: AppDimensions.fontMedium,
+                        color: AppColors.slateGray,
+                        fontWeight: AppFontWeights.semiBold,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          print('Sign up');
+                          Get.to(FSignUpScreen());
+                        },
+                        child: CommonText(
+                          text: 'Get Started',
+                          fontSize: AppDimensions.fontMedium,
+                          color:  AppColors.buttonColor,
+                          fontWeight: AppFontWeights.semiBold,
+                          // videoScreenCheck: true,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
-        ],
+        ),
       ),
     );
   }

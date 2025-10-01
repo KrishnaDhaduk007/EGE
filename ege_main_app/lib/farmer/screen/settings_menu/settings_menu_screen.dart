@@ -57,9 +57,9 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
         ),
 
         title: '',
-        profileOnTap: () {
-          _showMenuDialog(context);
-        },
+        // profileOnTap: () {
+        //   _showMenuDialog(context);
+        // },
         // actions: [
         //   getSvgImage('mail.svg', color: AppColors.backGroundColor),
         //   Spacing.width(12),
@@ -171,154 +171,9 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
     );
   }
 
-  RxBool rxValue = false.obs;
-  void _showMenuDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (BuildContext context) {
-        return Dialog(
-          alignment: Alignment.topRight,
-          insetPadding: EdgeInsets.only(left: 80.w, right: 20.w, top: 50.h),
-          backgroundColor: Colors.transparent,
-          child: Container(
-            // width: MediaQuery.of(context).size.width * 0.8,
-            decoration: BoxDecoration(
-              color: AppColors.backGroundColor,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  padding: EdgeInsets.all(14.r),
-                  decoration: BoxDecoration(
-                    color: AppColors.backGroundColor,//Color(0xffF9FAFB),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(12.r),
-                      topRight: Radius.circular(12.r),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.account_circle_outlined,
-                        color: AppColors.buttonColor,
-                      ),
-                      Spacing.width(10),
-                      CommonText(
-                        text: 'My Profile',
-                        fontSize: AppDimensions.fontMedium,
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding:EdgeInsets.symmetric(horizontal: 16.w),
-                  child: Column(
-                    children: [
-                      _buildDialogItem(
-                        icon: Icons.store_outlined,
-                        title: 'Manage Store',
-                        onTap: () {
-                          Navigator.pop(context);
-                        },
-                      ),
-                      // _buildDialogItem(
-                      //   icon: Icons.dark_mode_outlined,
-                      //   title: 'Dark Mode',
-                      //   onTap: () {
-                      //     // Handle dark mode toggle
-                      //   },
-                      //   trailing: Obx(() => FlutterSwitch(
-                      //         value: rxValue.value,
-                      //         onToggle: (val) => rxValue.value = val,
-                      //         activeColor: AppColors.darkOrange,
-                      //         inactiveColor: AppColors.lightGray,
-                      //         toggleColor: AppColors.backGroundColor,
-                      //         width: 44.0.w,
-                      //         height: 24.0.h,
-                      //         toggleSize: 24.0,
-                      //         borderRadius: 30.0,
-                      //         padding: 2.0,
-                      //         showOnOff: false,
-                      //       )),
-                      // ),
-                      _buildDialogItem(
-                        icon: Icons.logout,
-                        title: 'Log Out',
-                        onTap: () {
-                          Navigator.pop(context);
-                          fSettingController.logoutUser();
-                          // _showLogoutConfirmation(context);
-                        },
-                        titleColor: Colors.red,
-                      ),
-                      const Divider(height: 20),
-                      _buildDialogItem(
-                        icon: Icons.privacy_tip_outlined,
-                        title: 'Privacy Policy',
-                        onTap: () {
-                          launchURL(ApiConstant.privacyUrl);
-                        },
-                      ),
-                      _buildDialogItem(
-                        icon: Icons.info_outline,
-                        title: 'About',
-                        onTap: () {
-                          launchURL(ApiConstant.aboutUrl);
-                          },
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 
-  Widget _buildDialogItem({
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-    Color? titleColor,
-    Widget? trailing,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 12.h),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              size: 20,
-              color: titleColor ?? AppColors.slateGray,
-            ),
-            Spacing.width(12),
-            Expanded(
-              child: CommonText(
-                text: title,
-                fontSize: AppDimensions.fontMedium,
-                color: titleColor ?? AppColors.slateGray,
-              ),
-            ),
-            if (trailing != null) trailing,
-          ],
-        ),
-      ),
-    );
-  }
+
+
 }
 
 class SettingsItem extends StatelessWidget {

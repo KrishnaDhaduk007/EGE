@@ -2251,6 +2251,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/home/f_home_controller.dart';
+import 'package:ege_main_app/farmer/screen/orders/orders_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -2359,14 +2360,17 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
                             ),
                             Spacing.width(15),
                             Expanded(
-                              child: _buildStatCard(
+                              child: GestureDetector(
+                                onTap: () {
+                                  Get.to(() => OrdersScreen());
+                               }, child:_buildStatCard(
                                 title: "Total Order",
                                 value: fHomeController.dashboardData.value?.totalOrders == 0 ? "00" //"256"
                                     : fHomeController.dashboardData.value?.totalOrders.toString() ?? "00", //"256",
                                 subtitle: "", change:dashboard?.ordersChange ?? 0.0, changeColor: AppColors.pinkMagenta,
                                 image: "shopping_image.svg"
                               ),
-                            ),
+                            )),
                           ],
                         );
                       }),
