@@ -512,6 +512,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     fillColor: AppColors.gray,
                     fillColorCheck: true,
                     focusedBorderColor: AppColors.pinkMagenta,
+                    suffixIconColor: AppColors.blueLightGray,
                     isPassword: true,
                     onChanged: (value) {
                       loginController.updateLoginEnabled();
@@ -591,7 +592,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: CommonText(
                               text: "Forgot Password?",
                               color: AppColors.buttonColor,//backGroundColor,
-                              fontSize: AppDimensions.fontMedium,
+                              fontSize: AppDimensions.fontSmall,
                               fontWeight: AppFontWeights.bold,
                             ),
                           ),
@@ -698,7 +699,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         child: CommonText(
                           text: 'Get Started',
-                          fontSize: AppDimensions.fontMedium,
+                          fontSize: AppDimensions.fontSmall,
                           color:  AppColors.buttonColor,
                           fontWeight: AppFontWeights.semiBold,
                           // videoScreenCheck: true,
