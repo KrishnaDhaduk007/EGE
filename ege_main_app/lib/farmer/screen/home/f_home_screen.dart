@@ -1922,16 +1922,18 @@
 //                                   ),
 //                                 ],
 //                               ),
-//                               Container(
-//                                 padding: EdgeInsets.symmetric(
-//                                   horizontal: 7.w,
-//                                   vertical: 7.h,
-//                                 ),
+//                                Container(
+//                                  key: _rangeAnchorKey,
+//                                  padding: EdgeInsets.symmetric(
+//                                    horizontal: 7.w,
+//                                    vertical: 7.h,
+//                                  ),
 //                                 decoration: BoxDecoration(
 //                                   border: Border.all(color: AppColors.borderColor),
 //                                   borderRadius: BorderRadius.circular(8),
 //                                 ),
 //                                 child: Row(
+// {{ ... }}
 //                                   children: [
 //                                     CommonText(
 //                                       text: 'Last 7 month',
@@ -2273,6 +2275,34 @@ class FarmerHomeScreen extends StatefulWidget {
 class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
   final FHomeController fHomeController = Get.put(FHomeController());
   final ProfileController profileController = ProfileController();
+  final GlobalKey _rangeAnchorKey = GlobalKey();
+  
+  Future<void> _openRangeMenu([TapDownDetails? details]) async {
+    final OverlayState? overlayState = Overlay.maybeOf(context) ?? Navigator.of(context).overlay;
+    final RenderBox overlay = overlayState!.context.findRenderObject() as RenderBox;
+
+    RelativeRect position;
+    final BuildContext? anchorCtx = _rangeAnchorKey.currentContext;
+    if (anchorCtx != null && anchorCtx.findRenderObject() is RenderBox) {
+      final RenderBox box = anchorCtx.findRenderObject() as RenderBox;
+      final Offset topLeft = box.localToGlobal(Offset.zero);
+      final Size size = box.size;
+      position = RelativeRect.fromLTRB(topLeft.dx, topLeft.dy + size.height, overlay.size.width - (topLeft.dx + size.width), overlay.size.height - (topLeft.dy + size.height),);
+    } else {
+      final dx = details?.globalPosition.dx ?? 0;
+      final dy = details?.globalPosition.dy ?? 0;
+      position = RelativeRect.fromLTRB(dx, dy, overlay.size.width - dx, overlay.size.height - dy,);
+    }
+
+    final selected = await showMenu<String>(
+      context: context,
+      position: position,
+      items: fHomeController.rangeLabels.map((label) => PopupMenuItem<String>(value: label, child: Text(label))).toList(),
+    );
+    if (selected != null) {
+      fHomeController.getDashboardData(rangeLabel: selected);
+    }
+  }
 
   @override
   void initState() {
@@ -2515,29 +2545,29 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
                                     ),
                                   ],
                                 ),
-                                Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 7.w,
-                                    vertical: 7.h,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    border:
-                                        Border.all(color: AppColors.borderColor),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      CommonText(
-                                        text: 'Last 7 month',
-                                        fontSize: AppDimensions.fontSmall - 2,
-                                        color: AppColors.buttonColor,
-                                        fontWeight: AppFontWeights.medium,
-                                      ),
-                                      Spacing.width(4),
-                                      Icon(Icons.calendar_month,
-                                          size: 14.sp,
-                                          color: AppColors.slateGray),
-                                    ],
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: _openRangeMenu,
+                                  child: Container(
+                                    key: _rangeAnchorKey,
+                                    padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 7.h,),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: AppColors.borderColor),
+                                      borderRadius: BorderRadius.circular(8.r),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Obx(() => CommonText(
+                                              text: fHomeController.selectedRangeLabel.value,
+                                              fontSize: AppDimensions.fontSmall - 2,
+                                              color: AppColors.buttonColor,
+                                              fontWeight: AppFontWeights.medium,
+                                            )),
+                                        Spacing.width(4),
+                                        Icon(Icons.calendar_month, size: 14.sp, color: AppColors.slateGray),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ],
@@ -2555,25 +2585,35 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
 
                                 return LineChart(
                                   LineChartData(
+                                    minX: 0,
+                                    maxX: (fHomeController.months.length - 1).toDouble(),
+                                    minY: 0,
+                                    maxY: 60000,
                                     gridData: FlGridData(show: false),
                                     titlesData: FlTitlesData(
                                       leftTitles: AxisTitles(
                                         sideTitles: SideTitles(
                                           showTitles: true,
                                           reservedSize: 40,
+                                          interval: 10000,
                                           getTitlesWidget: (value, meta) {
-                                            return Text(
-                                              '${value.toInt()}',
-                                              style: TextStyle(
-                                                  color: Colors.grey[600],
-                                                  fontSize: 12),
-                                            );
+                                            final v = value.toInt();
+                                            if (v % 10000 == 0 && v >= 0 && v <= 60000) {
+                                              return Text(
+                                                '${(v / 1000).toStringAsFixed(0)}k',
+                                                style: TextStyle(
+                                                    color: Colors.grey[600],
+                                                    fontSize: 12),
+                                              );
+                                            }
+                                            return const SizedBox.shrink();
                                           },
                                         ),
                                       ),
                                       bottomTitles: AxisTitles(
                                         sideTitles: SideTitles(
                                           showTitles: true,
+                                          interval: fHomeController.selectedRangeLabel.value == "Month" ? 2:1,
                                           getTitlesWidget: (value, meta) {
                                             if (value.toInt() <
                                                 fHomeController.months.length) {
