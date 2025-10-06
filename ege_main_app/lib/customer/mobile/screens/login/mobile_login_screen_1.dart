@@ -50,14 +50,14 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                     Spacing.height(25),
                     CommonText(
                       text: 'Welcome back!',
-                      fontSize: 24,
+                      fontSize: AppDimensions.fontXLarge,
                       fontWeight: FontWeight.bold,
                       color: AppColors.backGroundColor,
                     ),
                     Spacing.height(5),
                     CommonText(
                       text: 'Please enter your details.',
-                      fontSize: 14,
+                      fontSize: AppDimensions.fontMedium,
                       color: AppColors.backGroundColor,
                     ),
                     Spacing.height(30),
@@ -134,7 +134,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                         },
                         child: CommonText(
                           text: 'Forgot Password?',
-                          fontSize: 14,
+                          fontSize: AppDimensions.fontMedium,
                           color: AppColors.darkOrange,
                           fontWeight: FontWeight.w700,
                         ),
@@ -152,95 +152,94 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                             if (_formKey.currentState!.validate()) {
                               loginController.login(context);
                             }
-                            /// for testing
-                            Get.to(() => CustomerMobileHomeScreen());
                           }),
                     ),
+                    /// Hide Social Option
                     Spacing.height(30),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Container(
-                            height: 2,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  Colors.transparent,
-                                  Colors.white.withValues(alpha: 0.3),
-                                  Colors.white.withValues(alpha: 0.6),
-                                  // Colors.white.withOpacity(0.3),
-                                  // Colors.white.withOpacity(0.6),
-                                  AppColors.backGroundColor,
-                                ],
-                                stops: const [0.0, 0.3, 0.7, 1.0],
-                              ),
-                            ),
-                          ),
-                        ),
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: AppDimensions.paddingMedium),
-                          child: CommonText(
-                            text: "Or sign in with",
-                            videoScreenCheck: true,
-                            fontSize: 14,
-                          ),
-                        ),
-                        Expanded(
-                          child: Container(
-                            height: 2,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [
-                                  AppColors.backGroundColor,
-                                  Colors.white.withValues(alpha: 0.3),
-                                  Colors.white.withValues(alpha: 0.6),
-                                  Colors.transparent,
-                                ],
-                                stops: const [0.0, 0.3, 0.7, 1.0],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    Spacing.height(27),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CommonButton(
-                            text: 'Google',
-                            backgroundColor: Colors.transparent,
-                            textColor: AppColors.backGroundColor,
-                            borderColor: AppColors.lightGray,
-                            icon: getSvgImage("google_icons.svg",
-                                height: 23.h, width: 23.w),
-                            onPressed: () {
-                              print('Continue with Google');
-                              Get.to(AvailabilityToggleScreen());
-                            },
-                          ),
-                        ),
-                        Spacing.width(12),
-                        Expanded(
-                          child: CommonButton(
-                            text: 'Apple',
-                            backgroundColor: Colors.transparent,
-                            textColor: AppColors.backGroundColor,
-                            borderColor: AppColors.lightGray,
-                            icon: Icon(
-                              Icons.apple,
-                              color: Colors.black,
-                              size: 26,
-                            ),
-                            onPressed: () {
-                              print('Continue with Apple');
-                            },
-                          ),
-                        ),
-                      ],
-                    ),
-                    Spacing.height(100),
+                    // Row(
+                    //   children: [
+                    //     Expanded(
+                    //       child: Container(
+                    //         height: 2,
+                    //         decoration: BoxDecoration(
+                    //           gradient: LinearGradient(
+                    //             colors: [
+                    //               Colors.transparent,
+                    //               Colors.white.withValues(alpha: 0.3),
+                    //               Colors.white.withValues(alpha: 0.6),
+                    //               // Colors.white.withOpacity(0.3),
+                    //               // Colors.white.withOpacity(0.6),
+                    //               AppColors.backGroundColor,
+                    //             ],
+                    //             stops: const [0.0, 0.3, 0.7, 1.0],
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //     Container(
+                    //       padding: EdgeInsets.symmetric(
+                    //           horizontal: AppDimensions.paddingMedium),
+                    //       child: CommonText(
+                    //         text: "Or sign in with",
+                    //         videoScreenCheck: true,
+                    //         fontSize: 14,
+                    //       ),
+                    //     ),
+                    //     Expanded(
+                    //       child: Container(
+                    //         height: 2,
+                    //         decoration: BoxDecoration(
+                    //           gradient: LinearGradient(
+                    //             colors: [
+                    //               AppColors.backGroundColor,
+                    //               Colors.white.withValues(alpha: 0.3),
+                    //               Colors.white.withValues(alpha: 0.6),
+                    //               Colors.transparent,
+                    //             ],
+                    //             stops: const [0.0, 0.3, 0.7, 1.0],
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    // Spacing.height(27),
+                    // Row(
+                    //   children: [
+                    //     Expanded(
+                    //       child: CommonButton(
+                    //         text: 'Google',
+                    //         backgroundColor: Colors.transparent,
+                    //         textColor: AppColors.backGroundColor,
+                    //         borderColor: AppColors.lightGray,
+                    //         icon: getSvgImage("google_icons.svg",
+                    //             height: 23.h, width: 23.w),
+                    //         onPressed: () {
+                    //           print('Continue with Google');
+                    //           Get.to(AvailabilityToggleScreen());
+                    //         },
+                    //       ),
+                    //     ),
+                    //     Spacing.width(12),
+                    //     Expanded(
+                    //       child: CommonButton(
+                    //         text: 'Apple',
+                    //         backgroundColor: Colors.transparent,
+                    //         textColor: AppColors.backGroundColor,
+                    //         borderColor: AppColors.lightGray,
+                    //         icon: Icon(
+                    //           Icons.apple,
+                    //           color: Colors.black,
+                    //           size: 26,
+                    //         ),
+                    //         onPressed: () {
+                    //           print('Continue with Apple');
+                    //         },
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
+                    // Spacing.height(100),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

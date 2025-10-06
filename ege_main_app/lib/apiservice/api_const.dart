@@ -34,6 +34,9 @@ class ApiConstant {
   static const String profile = "${ApiConstant.baseUrl}profile";
   static const String updateProfile = "${ApiConstant.baseUrl}profile/update-profile";
 
+  /// Upload Government ID
+  static const String uploadGovernmentIdUrl = "${ApiConstant.baseUrl}profile/upload-government-id";
+
   /// N. 30/06
   static const String fDashboardUrl = "${baseUrl}dashboard";
   static const String cartUrl = "${baseUrl}cart";

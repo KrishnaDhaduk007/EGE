@@ -155,6 +155,56 @@ class _MobileEditProfileScreenState extends State<MobileEditProfileScreen> {
                       },
                     ),
                     Spacing.height(24),
+                    // if ((controller.profileData.value?.role.toLowerCase() ?? '').contains('delivery')) ...[
+                      CommonText(
+                        text: 'Government ID',
+                        color: AppColors.blueLightGray,
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      Spacing.height(12),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        height: 60.h,
+                        decoration: BoxDecoration(
+                          color: AppColors.backGroundColor,
+                          borderRadius: BorderRadius.circular(30.r),
+                          border: Border.all(color: AppColors.lightGray, width: 1.5.w),
+                        ),
+                        child: Obx(() {
+                          final file = controller.governmentIdImage.value;
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  if (file != null)
+                                    Image.file(
+                                      file,
+                                      width: 50.w,
+                                      height: 35.h,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (c, e, s) => Icon(Icons.broken_image, color: AppColors.alertRed),
+                                    ),
+                                  if (file != null) Spacing.width(8),
+                                  CommonText(
+                                    text: file != null ? 'Aadhar Card(Verified)' : 'Upload Government ID',
+                                    color: AppColors.buttonColor,
+                                    fontSize: AppDimensions.fontMedium,
+                                    fontWeight: AppFontWeights.medium,
+                                  ),
+                                ],
+                              ),
+                              IconButton(
+                                onPressed: controller.pickGovernmentIdImage,
+                                icon: Icon(Icons.camera_alt, color: AppColors.slateGrayDark),
+                              )
+                            ],
+                          );
+                        }),
+                      ),
+                    Spacing.height(24),
+
                   ],
                 ),
               ),

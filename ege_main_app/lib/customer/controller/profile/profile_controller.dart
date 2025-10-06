@@ -438,6 +438,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import '../../../farmer/screen/transaction/transaction_screen.dart';
 
 class ProfileController extends GetxController {
@@ -676,6 +677,9 @@ class ProfileController extends GetxController {
 
   Rx<GetProfileModel?> profileData = Rx<GetProfileModel?>(null);
   RxBool isProfileLoading = false.obs;
+  /// Government ID upload state
+  Rx<File?> governmentIdImage = Rx<File?>(null);
+  RxBool isGovIdUploading = false.obs;
 
   /// N. 04/07
   TextEditingController fFirstNameController = TextEditingController();
@@ -788,6 +792,75 @@ class ProfileController extends GetxController {
     final picked = await picker.pickImage(source: ImageSource.gallery);
     if (picked != null) {
       profileImageFile.value = File(picked.path);
+    }
+  }
+
+  Future<void> pickGovernmentIdImage() async {
+    if (isGovIdUploading.value) return;
+    try {
+      // Request camera permission explicitly to avoid OEM-specific crashes
+      final status = await Permission.camera.request();
+      if (!status.isGranted) {
+        if (status.isPermanentlyDenied) {
+          Constant().showCommonSnackBar(
+              message: "Camera permission permanently denied. Enable it in Settings.",
+              isError: true);
+          await openAppSettings();
+        } else {
+          Constant().showCommonSnackBar(
+              message: "Camera permission is required to take a photo.",
+              isError: true);
+        }
+        return;
+      }
+
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(
+        source: ImageSource.camera,
+        preferredCameraDevice: CameraDevice.rear,
+        maxWidth: 2048,
+        maxHeight: 2048,
+        imageQuality: 85,
+      );
+      if (picked == null) return;
+      governmentIdImage.value = File(picked.path);
+      await uploadGovernmentId();
+    } catch (e, st) {
+      isGovIdUploading(false);
+      debugPrint("pickGovernmentIdImage error: $e\n$st");
+      Constant().showCommonSnackBar(message: "Camera error: $e", isError: true);
+    }
+  }
+
+  Future<void> uploadGovernmentId() async {
+    final file = governmentIdImage.value;
+    if (file == null) {
+      Constant().showCommonSnackBar(message: "Please select Government ID image", isError: true);
+      return;
+    }
+    isGovIdUploading(true);
+    try {
+      final multipart = await ApiClient().createMultipartFile(file.path);
+      await ApiClient().postMultipartSingleFile(
+        url: ApiConstant.uploadGovernmentIdUrl,
+        fieldName: 'governmentIdImage',
+        file: multipart,
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) async {
+            Constant().showCommonSnackBar(message: "Government ID uploaded successfully");
+            governmentIdImage.value = null;
+            await Future.delayed(const Duration(milliseconds: 200));
+            // getProfileData();
+          },
+          onErrorCallback: (error, code) {
+            Constant().showCommonSnackBar(message: error, isError: true);
+          },
+        ),
+      );
+    } catch (e) {
+      Constant().showCommonSnackBar(message: "Failed to upload Government ID: $e", isError: true);
+    } finally {
+      isGovIdUploading(false);
     }
   }
 

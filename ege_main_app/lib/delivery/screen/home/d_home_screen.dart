@@ -172,7 +172,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   }
 
   Widget _dailyDeliveriesCap() {
-    return Obx(() => Padding(
+    return Padding(
         padding: AppDimensions.paddingAllMedium,
         child: Container(
           padding: EdgeInsets.symmetric(
@@ -205,13 +205,12 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                 children: [
                   _capacityButton(Icons.remove, dHomeController.decrementCapacity),
                   Spacing.width(12),
-                  CommonText(
-                    text: "${dHomeController.getStatisticsData.value?.dailyDeliveryCapacity ?? "${dHomeController.dailyCapacity.value}"}",
-                    // text: "${dHomeController.dailyCapacity.value}",
+                  Obx(() => CommonText(
+                    text: "${dHomeController.dailyCapacity.value}",
                     color: AppColors.buttonColor,
                     fontWeight: FontWeight.bold,
                     fontSize: AppDimensions.fontXMedium,
-                  ),
+                  )),
                   Spacing.width(12),
                   _capacityButton(Icons.add, dHomeController.incrementCapacity),
                 ],
@@ -219,8 +218,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             ],
           ),
         ),
-      ),
-    );
+      );
   }
 
   Widget _capacityButton(IconData icon, VoidCallback onTap) {

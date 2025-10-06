@@ -1,4 +1,5 @@
 import 'package:ege_main_app/delivery/screen/home/d_home_screen.dart';
+import 'package:ege_main_app/delivery/controller/home/d_home_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -19,6 +20,7 @@ class AvailabilityToggleScreen extends StatefulWidget {
 
 class _AvailabilityToggleScreenState extends State<AvailabilityToggleScreen> {
   RxBool rxValue = false.obs;
+  final DHomeController dHomeController = Get.put(DHomeController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,7 +64,11 @@ class _AvailabilityToggleScreenState extends State<AvailabilityToggleScreen> {
                     padding: EdgeInsets.only(left: 40.w),
                     child: Obx(() => FlutterSwitch(
                           value: rxValue.value,
-                          onToggle: (val) => rxValue.value = val,
+                          onToggle: (val) {
+                            rxValue.value = val;
+                            dHomeController.toggleAvailability(val);
+                            Get.offAll(DeliveryHomeScreen());
+                          },
                           activeColor: AppColors.successActionGreen,
                           inactiveColor: AppColors.lightGray,
                           toggleColor: AppColors.backGroundColor,
@@ -75,9 +81,8 @@ class _AvailabilityToggleScreenState extends State<AvailabilityToggleScreen> {
                         )),
                   ),
                   onPressed: () {
-                    /// Added 05/09
+                    dHomeController.toggleAvailability(rxValue.value);
                     Get.offAll(DeliveryHomeScreen());
-                    // Get.to(LoginResponsive());
                   }),
             ),
           ],

@@ -342,7 +342,6 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                         },
                         validator: validateEmailOrMobile,
                       ),
-
                       Spacing.height(15),
                       CustomTextField(
                         controller: dSignUpController.passwordController,
@@ -358,24 +357,26 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                         },
                       ),
                       Spacing.height(30),
-                      CommonButton(
-                          width: double.infinity,
-                          text: 'Sign Up',
-                          videoScreenCheck: true,
-                          textColor: AppColors.buttonColor,
-                          isLoading: dSignUpController.issSgnUpLogin.value,
-                          onPressed: () {
-                            /// Added 01/09
-                            /// for testing
-                            if (_formKey.currentState!.validate()) {
-                              dSignUpController.signUp(context);
-                            }
-                            // Get.to(() => VerificationCodeScreen1(
-                            //   email: "isEmail@gmail.com" ,
-                            //   mobile: "9987654323",
-                            //   // email: emailController.text.trim(),
-                            // ));
-                          }),
+                      Obx(() {
+                        return CommonButton(
+                            width: double.infinity,
+                            text: 'Sign Up',
+                            videoScreenCheck: true,
+                            textColor: AppColors.buttonColor,
+                            isLoading: dSignUpController.issSgnUpLogin.value,
+                            onPressed: () {
+                              /// Added 01/09
+                              /// for testing
+                              if (_formKey.currentState!.validate()) {
+                                dSignUpController.signUp(context);
+                              }
+                              // Get.to(() => VerificationCodeScreen1(
+                              //   email: "isEmail@gmail.com" ,
+                              //   mobile: "9987654323",
+                              //   // email: emailController.text.trim(),
+                              // ));
+                            });
+                      },),
                       Spacing.height(30),
                       Row(
                         children: [
