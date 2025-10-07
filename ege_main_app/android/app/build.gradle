@@ -36,6 +36,27 @@ android {
         versionName = flutter.versionName
     }
 
+    // Define a flavor dimension and three product flavors to match Dart entrypoints
+//    flavorDimensions "app"
+//    productFlavors {
+//        customer {
+//            dimension "app"
+//            applicationIdSuffix ".customer"
+//            // You can also set a per-flavor app name via resValue if Manifest uses @string/app_name
+//            // resValue "string", "app_name", "EGE Customer"
+//        }
+//        farmer {
+//            dimension "app"
+//            applicationIdSuffix ".farmer"
+//            // resValue "string", "app_name", "EGE Farmer"
+//        }
+//        delivery {
+//            dimension "app"
+//            applicationIdSuffix ".delivery"
+//            // resValue "string", "app_name", "EGE Delivery"
+//        }
+//    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
