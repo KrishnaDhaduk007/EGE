@@ -294,11 +294,11 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               borderRadius: BorderRadius.circular(borderRadius),
               gradient: LinearGradient(
                 colors: [
-                  Color(0xFFDB1273).withOpacity(0.9),
-                  Color(0xFFD60F73).withOpacity(0.6),
-                  Color(0xFFD82F63).withOpacity(0.6),
-                  Color(0xFFF8BBD0).withOpacity(0.5),
-                  Color(0xFF871B40).withOpacity(0.0),
+                  AppColors.primaryGreen.withOpacity(0.9),
+                  AppColors.greenColor.withOpacity(0.6),
+                  AppColors.lightGreen.withOpacity(0.6),
+                  AppColors.softPinkBackground.withOpacity(0.5),
+                  AppColors.lightXGreen.withOpacity(0.0),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,

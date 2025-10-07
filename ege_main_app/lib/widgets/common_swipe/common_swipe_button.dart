@@ -28,12 +28,12 @@ class _SwipeToStartButtonState extends State<SwipeToStartButton> {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color(0xffE32185),
-            Color(0xffE94097),
-            Color(0xffEF59A6),
-            Color(0xffF36FB3),
-            Color(0xffF576B8),
-            Color(0xffFB92C8),
+            Color(0xFF009637),
+            Color(0xFF00A86B),
+            Color(0xFF34D399),
+            Color(0xFF6EE7B7),
+            Color(0xFFA7F3D0),
+            Color(0xFFD1FAE5),
           ],
         ),
         borderRadius: BorderRadius.circular(40.r),

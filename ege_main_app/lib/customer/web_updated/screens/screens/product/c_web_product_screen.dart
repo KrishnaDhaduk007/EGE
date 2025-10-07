@@ -49,6 +49,9 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                 children: [
                     CommonHeaderWidget(
                       isTopBanner: false,
+                      onPressed: (){
+                        Get.to(CWebSubscriptionScreen());
+                      },
                     ),
                   _buildDesktopLayout(),
                   Padding(

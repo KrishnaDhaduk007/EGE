@@ -296,7 +296,7 @@ class SubscriptionPackSection extends StatelessWidget {
           fontWeight: AppFontWeights.bold,
           color: AppColors.buttonColor,
         ),
-        Spacing.height(4.h),
+        Spacing.height(3.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [

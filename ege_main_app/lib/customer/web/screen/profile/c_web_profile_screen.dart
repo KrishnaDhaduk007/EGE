@@ -297,6 +297,7 @@ import 'package:ege_main_app/customer/controller/profile/profile_controller.dart
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/web/screen/address/c_web_address_screen.dart';
 import 'package:ege_main_app/customer/web/screen/invoice/c_web_invoice_screen.dart';
+import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_menu_Item_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_profile_edit_widget.dart';
@@ -315,6 +316,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../mobile/screens/settings/notification/push_notification_screen.dart';
+import '../../../mobile/screens/subscription/c_manage_subscription_screen.dart';
+import '../setting/c_web_setting_screen.dart';
 
 class CWebProfileScreen extends StatefulWidget {
   const CWebProfileScreen({super.key, this.onTap});
@@ -347,7 +350,10 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
           body: SingleChildScrollView(
             child: Column(
               children: [
-                CommonHeaderWidget(),
+                CommonHeaderWidget(onPressed: (){
+                  Get.to(CWebSettingScreen());
+
+                },),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
                   child: Column(

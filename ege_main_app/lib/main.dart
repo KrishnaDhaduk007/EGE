@@ -33,6 +33,7 @@ import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription
 import 'package:ege_main_app/customer/web/screen/web_customer_home_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/screen/bank/d_add_bank_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/d_delivery_history_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.dart';
 import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';

@@ -799,6 +799,7 @@ import 'package:get/get.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../widgets/constant_widget.dart';
+import '../order/c_web_order_details_screen.dart';
 
 class CWishlistBagScreen extends StatefulWidget {
   const CWishlistBagScreen({super.key});
@@ -831,6 +832,10 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
               children: [
                 CommonHeaderWidget(
                   isTopBanner: true,
+                  onPressed: (){
+                    Get.to(CWebMyOrderDetailsScreen());
+
+                  },
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),

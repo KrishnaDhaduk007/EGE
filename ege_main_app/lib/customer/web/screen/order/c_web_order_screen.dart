@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
+import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -32,7 +33,10 @@ class _CWebMyOrderScreenState extends State<CWebMyOrderScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CommonHeaderWidget(isTopBanner: true,),
+            CommonHeaderWidget(isTopBanner: true,onPressed: (){
+              Get.to(CWebProfileScreen());
+
+            },),
 
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
@@ -48,7 +52,7 @@ class _CWebMyOrderScreenState extends State<CWebMyOrderScreen> {
                         fontWeight: AppFontWeights.bold,
                       ),
                       Spacing.height(20),
-                      SizedBox(width:  Get.width/2.8),
+                      SizedBox(width:  Get.width/2.9),
                       ...myOrderController.filters.asMap().entries.map((entry) {
                         int index = entry.key;
                         var filter = entry.value;
@@ -232,12 +236,12 @@ class OrderCard extends StatelessWidget {
           Obx(
                 () {
               return myOrderController.selectedFilterIndex.value == 0
-                  ? SizedBox()
+                  ? SizedBox.shrink()
                   : Column(
                 children: [
                   Spacing.height(5),
                   Divider(color: AppColors.lightGray),
-                  Spacing.height(8),
+                  Spacing.height(5),
                   myOrderController.selectedFilterIndex.value == 0
                       ? SizedBox()
                       : Row(
@@ -247,7 +251,7 @@ class OrderCard extends StatelessWidget {
                         fontSize: 10,
                         fontWeight: AppFontWeights.medium,
                       ),
-                      Spacer(),
+                      // Spacer(),
                       Icon(
                         Icons.arrow_forward_ios,
                         size: 10.sp,
@@ -255,13 +259,13 @@ class OrderCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Spacing.height(8),
+                  Spacing.height(5),
                   Divider(color: AppColors.lightGray),
                 ],
               );
             },
           ),
-          Spacing.height(15),
+          // Spacing.height(15),
           // Order Total and Pay Button
           Obx(
                 () {

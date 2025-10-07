@@ -49,7 +49,8 @@ class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
           children: [
             Spacing.height(100),
             /// Added 01/09
-            getSvgImage("password_updated.svg"),
+            getSvgImage("password_upsated.svg"),
+            // getSvgImage("password_updated.svg"),
             CommonText(
               text: 'Password Updated!',
               fontSize: AppDimensions.fontXLarge,

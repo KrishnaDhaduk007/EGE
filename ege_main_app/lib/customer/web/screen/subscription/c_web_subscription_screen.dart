@@ -197,6 +197,7 @@ import 'package:get/get.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
+import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import '../../../widgets/common_button_widget.dart';
 
 class CWebSubscriptionScreen extends StatefulWidget {
@@ -228,6 +229,9 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                 children: [
                   CommonHeaderWidget(
                     isTopBanner: false,
+                    onPressed: (){
+                      Get.to(CWebStoreScreen());
+                    },
                   ),
                   Spacing.height(20),
                   Padding(
@@ -353,7 +357,7 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                     padding:
                         EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
                     child: SizedBox(
-                      height: 625,
+                      height: 640,
                       child: Row(
                         children: [
                           Expanded(
@@ -453,7 +457,7 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 100.w),
                     child: Container(
-                      height: 266,
+                      // height: 266,
                       width: Get.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),

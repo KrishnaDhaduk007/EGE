@@ -461,7 +461,7 @@ class _CommonWebAppbarState extends State<CommonWebAppbar> {
   Widget _buildLogoSection() {
     return Row(
       children: [
-        getSvgImage(ImagePath.appLogoPinkMagenta, height: 44.h, width: 4.w),
+        getSvgImage(ImagePath.appLogoGreenMagenta, height: 44.h, width: 4.w),
         Spacing.width(8),
         CommonText(
           text: 'EGE',

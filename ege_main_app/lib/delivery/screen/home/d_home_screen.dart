@@ -183,10 +183,10 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             borderRadius: BorderRadius.circular(30.r),
             gradient: LinearGradient(
               colors: [
-                Color(0xffF8C9E1),
-                Color(0xffF9D7E9),
-                Color(0xffFCECF5),
-                Color(0xffFFFDFE),
+                const Color(0xFFB7F5D2),
+                const Color(0xFFD2F7E4),
+                const Color(0xFFE7F9EF),
+                const Color(0xFFFFFFFF),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,

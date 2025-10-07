@@ -708,8 +708,9 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
 class CommonHeaderWidget extends StatelessWidget {
-  CommonHeaderWidget({super.key, this.isTopBanner});
+  CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed});
   final bool? isTopBanner;
+  final void Function()? onPressed;
 
   final cWebHomeController = Get.put(CWebHomeController());
 
@@ -787,8 +788,7 @@ class CommonHeaderWidget extends StatelessWidget {
             backgroundColor: AppColors.buttonColor,
             fontSize: AppDimensions.fontMedium,
             text: 'Sign In',
-            onPressed: () {
-
+            onPressed: onPressed??() {
               Get.to(CWebProductScreen());
             }),
       ],

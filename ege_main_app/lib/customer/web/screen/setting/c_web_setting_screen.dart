@@ -8,6 +8,7 @@ import '../../../../utils/constant.dart';
 import '../../../controller/subscription/subscription_controller.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
+import '../../../web_updated/screens/screens/transaction/c_web_transaction_screen.dart';
 import '../../../widgets/common_button_widget.dart';
 import '../../../widgets/common_text.dart';
 import '../../../widgets/common_web_footer.dart';
@@ -32,6 +33,9 @@ class _CWebSettingScreenState extends State<CWebSettingScreen> {
           children: [
             CommonHeaderWidget(
               isTopBanner: false,
+              onPressed: (){
+                Get.to(CWebTransactionScreen());
+              },
             ),
             Padding(
               padding:  EdgeInsets.symmetric(horizontal:  100.w),

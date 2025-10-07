@@ -78,7 +78,7 @@ class DeliveryHistoryScreen extends StatelessWidget {
                         isCompleted ? "bag.svg" : "bag-cross.svg",
                         color: isCompleted
                             ? AppColors.primaryGreen
-                            : AppColors.pinkMagenta,
+                            : AppColors.alertRed,
                         height: 26.h,
                         width: 26.w)),
                 Spacing.width(16),
@@ -116,7 +116,7 @@ class DeliveryHistoryScreen extends StatelessWidget {
                       text: isCompleted ? "Completed" : "Canceled",
                       fontSize: AppDimensions.fontSmall-2,
                       fontWeight: AppFontWeights.medium,
-                      color: isCompleted ? AppColors.primaryGreen : AppColors.pinkMagenta,
+                      color: isCompleted ? AppColors.primaryGreen : AppColors.alertRed,
                     )
                   ]
                 )

@@ -18,6 +18,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../web/screen/order/c_web_order_screen.dart';
+
 class LoginWeb extends StatefulWidget {
   const LoginWeb({super.key});
 
@@ -87,7 +89,7 @@ class _LoginWebState extends State<LoginWeb> {
               Spacing.height(60),
               Row(
                 children: [
-                  getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
+                  getSvgImage(ImagePath.appLogoGreenMagenta, height: 44, width: 44),
                   Spacing.width(12),
                   CommonText(
                     text: 'EGE',
@@ -336,7 +338,7 @@ class _LoginWebState extends State<LoginWeb> {
                     onTap: () {
                       print('Sign up');
                       // Get.to(WebCustomerHomeScreen());
-                      Get.to(WebUpdatedHomeScreen());
+                      Get.to(CWebMyOrderScreen());
                     },
                     child: CommonText(
                       text: 'Guest User',
@@ -476,7 +478,7 @@ class _LoginWebState extends State<LoginWeb> {
                       Spacing.height(10),
                       Row(
                         children: [
-                          getSvgImage(ImagePath.appLogoPinkMagenta, height: 40, width: 40),
+                          getSvgImage(ImagePath.appLogoGreenMagenta, height: 40, width: 40),
                           Spacing.width(12),
                           CommonText(
                             text: 'EGE',

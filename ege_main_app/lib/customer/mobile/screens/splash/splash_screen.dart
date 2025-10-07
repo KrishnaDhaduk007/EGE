@@ -53,7 +53,7 @@ class _SplashScreenState extends State<SplashScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       body: Center(
-        child: getSvgImage(ImagePath.appLogoPinkMagenta, height: 80, width: 80),
+        child: getSvgImage(ImagePath.appLogoGreenMagenta, height: 80, width: 80),
       ),
     );
   }
