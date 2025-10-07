@@ -19,6 +19,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../web/screen/order/c_web_order_screen.dart';
+import '../../../web/screen/web_customer_home_screen.dart';
 
 class LoginWeb extends StatefulWidget {
   const LoginWeb({super.key});
@@ -338,7 +339,7 @@ class _LoginWebState extends State<LoginWeb> {
                     onTap: () {
                       print('Sign up');
                       // Get.to(WebCustomerHomeScreen());
-                      Get.to(CWebMyOrderScreen());
+                      Get.to(WebUpdatedHomeScreen());
                     },
                     child: CommonText(
                       text: 'Guest User',
