@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_map.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -34,7 +35,10 @@ class _CWebCarbonImpactScreenState extends State<CWebCarbonImpactScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CommonHeaderWidget(isTopBanner: true,),
+            CommonHeaderWidget(isTopBanner: true,
+              onPressed: (){
+                Get.to(CWebMap());
+              },),
 
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),

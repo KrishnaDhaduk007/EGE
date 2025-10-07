@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
+import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -32,7 +33,10 @@ class _CWebMyOrderScreenState extends State<CWebMyOrderScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CommonHeaderWidget(isTopBanner: true,),
+            CommonHeaderWidget(isTopBanner: true,onPressed: (){
+              Get.to(CWebProfileScreen());
+
+            },),
 
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),

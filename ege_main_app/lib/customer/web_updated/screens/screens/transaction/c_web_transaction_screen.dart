@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/carbon_impact/c_web_carbon_impact_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
@@ -88,7 +89,9 @@ class CWebTransactionScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CommonHeaderWidget(isTopBanner: true,),
+            CommonHeaderWidget(isTopBanner: true, onPressed: (){
+              Get.to(CWebCarbonImpactScreen());
+            },),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
               child: Column(

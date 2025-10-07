@@ -197,6 +197,7 @@ import 'package:get/get.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
+import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import '../../../widgets/common_button_widget.dart';
 
 class CWebSubscriptionScreen extends StatefulWidget {
@@ -228,6 +229,9 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                 children: [
                   CommonHeaderWidget(
                     isTopBanner: false,
+                    onPressed: (){
+                      Get.to(CWebStoreScreen());
+                    },
                   ),
                   Spacing.height(20),
                   Padding(
