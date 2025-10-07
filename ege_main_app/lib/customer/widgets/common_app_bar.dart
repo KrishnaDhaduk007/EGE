@@ -239,8 +239,8 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              Color(0xFFE54296),
-              Color(0xFFEE85BB),
+              AppColors.primaryGreen,
+              AppColors.lightGreen,
               AppColors.backGroundColor,
             ],
             begin: Alignment.topCenter,

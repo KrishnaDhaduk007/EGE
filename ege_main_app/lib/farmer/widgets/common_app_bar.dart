@@ -845,9 +845,7 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
                   ),
                 ],
               ),
-            ),
-            Spacing.width(12),
-          ]),
+            )]),
     );
 
     return widget.showGradient
@@ -857,8 +855,8 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: [
-              const Color(0xFFE54296),
-              const Color(0xFFEE85BB),
+              AppColors.primaryGreen,
+              AppColors.lightGreen,
               AppColors.backGroundColor
             ],
             begin: Alignment.topCenter,
@@ -870,8 +868,6 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
     )
         : appBar;
   }
-
-  RxBool rxValue = false.obs;
   void _showMenuDialog(BuildContext context) {
     showDialog(
       context: context,
