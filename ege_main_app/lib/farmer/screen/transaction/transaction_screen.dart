@@ -1,731 +1,266 @@
+// import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+// import 'package:ege_main_app/utils/colors.dart';
+// import 'package:ege_main_app/utils/constant.dart';
+// import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
-// import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
-// import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
-// import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
-// import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
-// import 'package:ege_main_app/utils/colors.dart';
-// import 'package:ege_main_app/utils/constant.dart';
 // import 'package:flutter/material.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get.dart';
 //
+// /// add new N
 // class TransactionScreen extends StatefulWidget {
-//   const TransactionScreen({super.key});
+//   TransactionScreen({super.key});
 //
 //   @override
 //   State<TransactionScreen> createState() => _TransactionScreenState();
 // }
 //
-// class _TransactionScreenState extends State<TransactionScreen> with SingleTickerProviderStateMixin {
-//   int selectedIndex = 0;
-//   List<String> values = ['All Transactions', 'Paid', 'Unpaid'];
+// class _TransactionScreenState extends State<TransactionScreen> {
+//   final ProfileController controller = Get.put(ProfileController());
 //
-//   // List of GlobalKeys to measure each text size
-//   List<GlobalKey> keys = [];
+//   // Tabs for filter
+//   final List<String> values = ['All Transactions', 'Paid', 'Unpaid'];
+//   int selectedIndex = 0; // 0: All, 1: Paid, 2: Unpaid
 //
-//   // Store widths of each text
-//   List<double> widths = [];
-//   final TextEditingController searchController = TextEditingController();
-//   String selectedTimeFilter = 'All Time';
-//   int selectedPage = 2;
-//   int showResultCount = 4;
-//   @override
-//   void initState() {
-//     super.initState();
-//     keys = List.generate(values.length, (_) => GlobalKey());
-//     widths = List.filled(values.length, 0.0);
-//
-//     // WidgetsBinding to measure after build
-//     WidgetsBinding.instance.addPostFrameCallback((_) => _measureWidths());
+//   bool _isPaid(Map<String, dynamic> order) {
+//     // Prefer explicit paymentStatus if present
+//     final ps = (order['paymentStatus'] ?? '').toString().toLowerCase();
+//     if (ps.isNotEmpty) {
+//       return ps == 'succeeded' || ps == 'success' || ps == 'paid';
+//     }
+//     // Fallback to generic status mapping
+//     final status = (order['status'] ?? '').toString().toLowerCase();
+//     return status == 'completed' || status == 'success' || status == 'paid';
 //   }
 //
-//   void _measureWidths() {
-//     bool needsUpdate = false;
-//     for (int i = 0; i < keys.length; i++) {
-//       final context = keys[i].currentContext;
-//       if (context != null) {
-//         final RenderBox box = context.findRenderObject() as RenderBox;
-//         final w = box.size.width;
-//         if (w != widths[i]) {
-//           widths[i] = w;
-//           needsUpdate = true;
-//         }
+//   bool _showInCurrentFilter(Map<String, dynamic> order) {
+//     if (selectedIndex == 0) return true; // All Transactions
+//     final isPaid = _isPaid(order);
+//     if (selectedIndex == 1) return isPaid; // Paid
+//     // Unpaid: consider pending/failed/canceled/refunded/not completed
+//     if (selectedIndex == 2) {
+//       if (order.containsKey('paymentStatus')) {
+//         final ps = (order['paymentStatus'] ?? '').toString().toLowerCase();
+//         return ps == 'pending' || ps == 'failed' || ps == 'canceled' || ps == 'cancelled';
 //       }
+//       final st = (order['status'] ?? '').toString().toLowerCase();
+//       return st == 'pending' || st == 'failed' || st == 'canceled' || st == 'cancelled' || st == 'refunded' || st.isEmpty || !_isPaid(order);
 //     }
-//     if (needsUpdate) {
-//       setState(() {}); // redraw to apply widths to line containers
-//     }
+//     return true;
 //   }
 //
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-//       backgroundColor: AppColors.gray,
-//       appBar: FCommonAppBar(
-//         shadowColor: AppColors.borderColor,
-//         backgroundColor: AppColors.backGroundColor,
-//         leading: Builder(
-//           builder: (context) => IconButton(
-//             icon: Icon(
-//               Icons.menu,
-//               color: AppColors.buttonColor,
-//             ),
-//             onPressed: () {
-//               Scaffold.of(context).openDrawer();
-//             },
+//       backgroundColor: AppColors.buttonColor,
+//       appBar: CommonAppBar(
+//         forceMaterialTransparency: true,
+//         iconColor: AppColors.backGroundColor,
+//         textColor: AppColors.backGroundColor,
+//         title: "Transaction",
+//         leading: InkWell(
+//           onTap: () {
+//             Get.back();
+//           },
+//           child: const Icon(
+//             Icons.arrow_back,
+//             color: AppColors.backGroundColor,
 //           ),
 //         ),
-//         title: '',
 //         actions: [
-//           getSvgImage('mail.svg', color: AppColors.buttonColor),
-//           Spacing.width(12),
-//           InkWell(
-//             onTap: () {
-//               Get.to(FNotificationsScreen());
-//             },
-//             child: getSvgImage(
-//               'notification.svg',
-//               color: AppColors.buttonColor,
-//               height: 20,
-//               width: 20,
+//           IconButton(
+//             icon: getSvgImage(
+//               "question-circle-outlined.svg",
+//               color: AppColors.backGroundColor,
 //             ),
+//             onPressed: () {},
 //           ),
-//           Spacing.width(12),
-//           InkWell(
-//             child: getAssetImage("avatar.png", height: 35, width: 35),
-//             onTap: () {},
+//           IconButton(
+//             icon: getSvgImage(
+//               "setting.svg",
+//               color: AppColors.backGroundColor,
+//             ),
+//             onPressed: () {},
 //           ),
-//           Spacing.width(12),
 //         ],
 //       ),
-//       drawer: const CommonDrawer(),
-//       body: Padding(
-//         padding: AppDimensions.paddingAllXMedium,
-//         child: SingleChildScrollView(
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
+//       body: Column(
+//         children: [
+//           Column(
 //             children: [
+//               Spacing.height(40),
 //               CommonText(
-//                 text: 'Products',
-//                 fontSize: AppDimensions.fontLarge,
-//                 fontWeight: AppFontWeights.bold,
+//                 text: 'Total Spend',
+//                 color: AppColors.blueLightGray,
+//                 fontSize: AppDimensions.fontSmall,
+//                 fontWeight: FontWeight.w500,
 //               ),
-//               Spacing.height(20),
-//               Container(
-//                 // padding: const EdgeInsets.all(16),
-//                 decoration: BoxDecoration(
-//                   color: AppColors.backGroundColor,
-//                   borderRadius: BorderRadius.circular(12),
-//                 ),
+//               Spacing.height(8),
+//               CommonText(
+//                 text: '\$1,245.00',
+//                 color: AppColors.backGroundColor,
+//                 fontSize: AppDimensions.fontLarge + 20,
+//                 fontWeight: FontWeight.w700,
+//               ),
+//               Spacing.height(32),
+//             ],
+//           ),
+//           Expanded(
+//             child: Container(
+//               decoration: BoxDecoration(
+//                 color: AppColors.backGroundColor,
+//               ),
+//               child: Padding(
+//                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
 //                 child: Column(
 //                   crossAxisAlignment: CrossAxisAlignment.start,
 //                   children: [
-//                     Spacing.height(20),
+//                     Spacing.height(24),
+//                     CommonText(
+//                       text: 'Transactions',
+//                       color: AppColors.buttonColor,
+//                       fontSize: AppDimensions.fontXMedium,
+//                       fontWeight: FontWeight.w700,
+//                     ),
+//                     Spacing.height(16),
+//                     // Filter tabs: All Transactions | Paid | Unpaid
 //                     Row(
-//                       mainAxisAlignment: MainAxisAlignment.spaceAround,
+//                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
 //                       children: List.generate(values.length, (index) {
-//                         bool isSelected = index == selectedIndex;
-//                         return GestureDetector(
-//                           onTap: () {
-//                             setState(() {
-//                               selectedIndex = index;
-//                             });
-//                           },
-//                           child: Column(
-//                             mainAxisSize: MainAxisSize.min,
-//                             children: [
-//                               // Key assign to measure size
-//                               Container(
-//                                 key: keys[index],
+//                         final isSelected = index == selectedIndex;
+//                         return Expanded(
+//                           child: GestureDetector(
+//                             onTap: () {
+//                               setState(() {
+//                                 selectedIndex = index;
+//                               });
+//                             },
+//                             child: Container(
+//                               margin: EdgeInsets.symmetric(horizontal: 6.w),
+//                               padding: EdgeInsets.symmetric(vertical: 10.h),
+//                               decoration: BoxDecoration(
+//                                 color: isSelected ? AppColors.buttonColor : AppColors.lightXXGray,
+//                                 borderRadius: BorderRadius.circular(8.r),
+//                               ),
+//                               child: Center(
 //                                 child: CommonText(
 //                                   text: values[index],
-//                                   color: isSelected ? AppColors.pinkMagenta : AppColors.buttonColor,
-//                                   fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+//                                   color: isSelected ? AppColors.backGroundColor : AppColors.buttonColor,
+//                                   fontSize: AppDimensions.fontSmall,
+//                                   fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
 //                                 ),
 //                               ),
-//                               SizedBox(height: 4),
-//                               Container(
-//                                 height: 2,
-//                                 width: widths[index] > 0 ? widths[index] : null, // set measured width
-//                                 color: isSelected ? AppColors.pinkMagenta : Colors.transparent,
-//                               ),
-//                             ],
+//                             ),
 //                           ),
 //                         );
 //                       }),
 //                     ),
-//                     Container(
-//                       height: 1,
-//                       width: double.infinity, // set measured width
-//                       color: AppColors.borderColor,
-//                     ),
 //                     Spacing.height(16),
-//                     Column(
-//                       children: [
-//                         Padding(
-//                           padding: AppDimensions.paddingAllMedium,
-//                           child: Column(
+//                     Expanded(
+//                       child: ListView.builder(
+//                         itemCount: controller.transactions.length,
+//                         itemBuilder: (context, index) {
+//                           final section = controller.transactions[index];
+//                           // Filter orders in this section per selected tab
+//                           final List<dynamic> filteredOrders = (section['orders'] as List<dynamic>)
+//                               .whereType<Map<String, dynamic>>()
+//                               .where(_showInCurrentFilter)
+//                               .toList();
+//
+//                           if (filteredOrders.isEmpty) {
+//                             return const SizedBox.shrink();
+//                           }
+//
+//                           return Column(
 //                             crossAxisAlignment: CrossAxisAlignment.start,
 //                             children: [
-//                               Row(
-//                                 children: [
-//                                   getSvgImage("shopping_image.svg", color: AppColors.closeColor),
-//                                   Spacing.width(8),
-//                                   CommonText(
-//                                     text: 'Orders Overview',
-//                                     fontSize: 18,
-//                                     fontWeight: FontWeight.bold,
-//                                   ),
-//                                 ],
-//                               ),
-//                               Spacing.height(16),
-//                               Row(
-//                                 children: [
-//                                   Expanded(
-//                                     child: FCustomTextField(
-//                                       controller: searchController,
-//                                       hintText: 'Search...',
-//                                       fillColor: AppColors.gray,
-//                                       prefixIcon: Icons.search_sharp,
-//                                       fillColorCheck: true,
-//                                       focusedPrefixIconColor: AppColors.buttonColor,
-//                                       focusedBorderColor: Colors.transparent,
-//                                       keyboardType: TextInputType.name,
-//                                     ),
-//                                   ),
-//                                   Spacing.width(10),
-//                                   Container(
-//                                     height: 56.h,
-//                                     width: 56.w,
-//                                     decoration: BoxDecoration(
-//                                       color: AppColors.gray,
-//                                       borderRadius: BorderRadius.circular(8),
-//                                     ),
-//                                     child: Padding(
-//                                       padding: const EdgeInsets.all(17.0),
-//                                       child: getSvgImage("filter_image.svg", color: AppColors.closeColor),
-//                                     ),
-//                                   )
-//                                 ],
-//                               ),
-//                               Spacing.height(16),
-//                               Row(
-//                                 children: [
-//                                   Expanded(
-//                                     child: Container(
-//                                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
-//                                       decoration: BoxDecoration(
-//                                         color: AppColors.gray,
-//                                         borderRadius: BorderRadius.circular(8),
-//                                       ),
-//                                       child: Row(
-//                                         children: [
-//                                           Icon(
-//                                             Icons.calendar_month,
-//                                             color: AppColors.slateGray,
-//                                             size: 16,
-//                                           ),
-//                                           Spacing.width(4),
-//                                           CommonText(
-//                                             text: "April 11 - April 24",
-//                                             fontSize: 12,
-//                                             fontWeight: AppFontWeights.medium,
-//                                             color: AppColors.slateGray,
-//                                           )
-//                                         ],
-//                                       ),
-//                                     ),
-//                                   ),
-//                                   Spacing.width(16),
-//                                   Expanded(
-//                                     child: Container(
-//                                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-//                                       decoration: BoxDecoration(
-//                                         color: AppColors.gray,
-//                                         borderRadius: BorderRadius.circular(8),
-//                                       ),
-//                                       child: Row(
-//                                         children: [
-//                                           Icon(
-//                                             Icons.save_alt,
-//                                             color: AppColors.slateGray,
-//                                             size: 18,
-//                                           ),
-//                                           Spacing.width(4),
-//                                           CommonText(
-//                                             text: "Download",
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                             color: AppColors.slateGray,
-//                                           )
-//                                         ],
-//                                       ),
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Divider(color: AppColors.lightGray),
-//                         Padding(
-//                           padding: AppDimensions.paddingAllMedium,
-//                           child: Row(
-//                             children: [
-//                               Container(
-//                                 height: 20.h,
-//                                 width: 20.w,
-//                                 decoration: BoxDecoration(
-//                                   shape: BoxShape.circle,
-//                                   border: Border.all(
-//                                     color: Color(0xffCBD5E0),
-//                                   ),
-//                                 ),
-//                               ),
-//                               Spacing.width(16),
 //                               CommonText(
-//                                 text: 'Orders',
-//                                 color: AppColors.slateGray,
-//                                 fontSize: AppDimensions.fontXMedium,
-//                                 fontWeight: AppFontWeights.medium,
+//                                 text: section['date'],
+//                                 color: AppColors.blueLightGray,
+//                                 fontSize: AppDimensions.fontSmall,
+//                                 fontWeight: FontWeight.w700,
 //                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Divider(color: AppColors.lightGray),
-//                         Padding(
-//                           padding: AppDimensions.paddingAllMedium,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Row(
-//                                 children: [
-//                                   Container(
-//                                     height: 20.h,
-//                                     width: 20.w,
-//                                     decoration: BoxDecoration(
-//                                       shape: BoxShape.circle,
-//                                       border: Border.all(
-//                                         color: Color(0xffCBD5E0),
-//                                       ),
-//                                     ),
-//                                   ),
-//                                   Spacing.width(16),
-//                                   Column(
-//                                     crossAxisAlignment: CrossAxisAlignment.start,
-//                                     children: [
-//                                       CommonText(
-//                                         text: 'Tomatoes',
-//                                         fontSize: AppDimensions.fontMedium,
-//                                         fontWeight: AppFontWeights.semiBold,
-//                                       ),
-//                                       Row(
-//                                         children: [
-//                                           CommonText(
-//                                             text: '#32568547  ',
-//                                             color: AppColors.slateGray,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                           ),
-//                                           CommonText(
-//                                             text: 'View Barcode',
-//                                             color: AppColors.pinkMagenta,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                             decoration: TextDecoration.underline,
-//                                             decorationColor: AppColors.pinkMagenta,
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     ],
-//                                   ),
-//                                 ],
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Price',
-//                                 value: '£10.10/kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Stock',
-//                                 value: '234kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Total Billing',
-//                                 value: '£2,663.40',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Date',
-//                                 value: 'Apr 24, 2025',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Payment',
-//                                 valueCheck: true,
-//                                 value: 'Paid',
-//                                 valueColor: AppColors.pinkMagenta,
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Status',
-//                                 valueCheck: true,
-//                                 value: 'Collected',
-//                                 valueColor: AppColors.pinkMagenta,
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Divider(color: AppColors.lightGray),
-//                         Padding(
-//                           padding: AppDimensions.paddingAllMedium,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Row(
-//                                 children: [
-//                                   Container(
-//                                     height: 20.h,
-//                                     width: 20.w,
-//                                     decoration: BoxDecoration(
-//                                       shape: BoxShape.circle,
-//                                       border: Border.all(
-//                                         color: Color(0xffCBD5E0),
-//                                       ),
-//                                     ),
-//                                   ),
-//                                   Spacing.width(16),
-//                                   Column(
-//                                     crossAxisAlignment: CrossAxisAlignment.start,
-//                                     children: [
-//                                       CommonText(
-//                                         text: 'Tomatoes',
-//                                         fontSize: AppDimensions.fontMedium,
-//                                         fontWeight: AppFontWeights.semiBold,
-//                                       ),
-//                                       Row(
-//                                         children: [
-//                                           CommonText(
-//                                             text: '#32568547  ',
-//                                             color: AppColors.slateGray,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                           ),
-//                                           CommonText(
-//                                             text: 'View Barcode',
-//                                             color: AppColors.pinkMagenta,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                             decoration: TextDecoration.underline,
-//                                             decorationColor: AppColors.pinkMagenta,
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     ],
-//                                   ),
-//                                 ],
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Price',
-//                                 value: '£10.10/kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Stock',
-//                                 value: '234kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Total Billing',
-//                                 value: '£2,663.40',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Date',
-//                                 value: 'Apr 24, 2025',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Payment',
-//                                 valueCheck: true,
-//                                 value: 'Paid',
-//                                 valueColor: AppColors.pinkMagenta,
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Status',
-//                                 valueCheck: true,
-//                                 value: 'Will be collected',
-//                                 valueColor: AppColors.mediumOrange,
-//                                 valueBoxColor: Color(0xffFFF0E6),
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Divider(color: AppColors.lightGray),
-//                         Padding(
-//                           padding: AppDimensions.paddingAllMedium,
-//                           child: Column(
-//                             crossAxisAlignment: CrossAxisAlignment.start,
-//                             children: [
-//                               Row(
-//                                 children: [
-//                                   Container(
-//                                     height: 20.h,
-//                                     width: 20.w,
-//                                     decoration: BoxDecoration(
-//                                       shape: BoxShape.circle,
-//                                       border: Border.all(
-//                                         color: Color(0xffCBD5E0),
-//                                       ),
-//                                     ),
-//                                   ),
-//                                   Spacing.width(16),
-//                                   Column(
-//                                     crossAxisAlignment: CrossAxisAlignment.start,
-//                                     children: [
-//                                       CommonText(
-//                                         text: 'Tomatoes',
-//                                         fontSize: AppDimensions.fontMedium,
-//                                         fontWeight: AppFontWeights.semiBold,
-//                                       ),
-//                                       Row(
-//                                         children: [
-//                                           CommonText(
-//                                             text: '#32568547  ',
-//                                             color: AppColors.slateGray,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                           ),
-//                                           CommonText(
-//                                             text: 'View Barcode',
-//                                             color: AppColors.pinkMagenta,
-//                                             fontSize: AppDimensions.fontMedium,
-//                                             fontWeight: AppFontWeights.medium,
-//                                             decoration: TextDecoration.underline,
-//                                             decorationColor: AppColors.pinkMagenta,
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     ],
-//                                   ),
-//                                 ],
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Price',
-//                                 value: '£10.10/kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Stock',
-//                                 value: '234kg',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Total Billing',
-//                                 value: '£2,663.40',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Date',
-//                                 value: 'Apr 24, 2025',
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Payment',
-//                                 valueCheck: true,
-//                                 value: 'Paid',
-//                                 valueColor: AppColors.pinkMagenta,
-//                               ),
-//                               Spacing.height(16),
-//                               OrderSummaryRow(
-//                                 label: 'Status',
-//                                 valueCheck: true,
-//                                 value: 'Collected',
-//                                 valueColor: AppColors.pinkMagenta,
-//                               ),
-//                             ],
-//                           ),
-//                         ),
-//                         Divider(color: AppColors.lightGray),
-//                         Spacing.height(16),
-//                         Container(
-//                           // color: Colors.grey[50],
-//                           child: Column(
-//                             children: [
-//                               // Pagination Row
-//                               Row(
-//                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                                 children: [
-//                                   // Left Arrow
-//                                   InkWell(
-//                                     onTap: () {
-//                                       if (selectedPage > 1) {
-//                                         setState(() {
-//                                           selectedPage--;
-//                                         });
-//                                       }
-//                                     },
-//                                     child: Container(
-//                                       padding: const EdgeInsets.all(8),
-//                                       child: Icon(
-//                                         Icons.chevron_left,
-//                                         color: Colors.grey[600],
-//                                         size: 20,
-//                                       ),
-//                                     ),
-//                                   ),
-//
-//                                   const SizedBox(width: 8),
-//
-//                                   // Page Numbers
-//                                   _buildPageButton(1, false),
-//                                   const SizedBox(width: 8),
-//                                   _buildPageButton(2, true), // Selected page
-//                                   const SizedBox(width: 8),
-//                                   _buildPageButton(3, false),
-//                                   const SizedBox(width: 8),
-//                                   _buildPageButton(4, false),
-//                                   const SizedBox(width: 16),
-//
-//                                   // Dots
-//                                   Text(
-//                                     '...',
-//                                     style: TextStyle(
-//                                       color: Colors.grey[600],
-//                                       fontSize: 16,
-//                                     ),
-//                                   ),
-//
-//                                   const SizedBox(width: 16),
-//
-//                                   // Last page (50)
-//                                   _buildPageButton(50, false),
-//
-//                                   const SizedBox(width: 8),
-//
-//                                   // Right Arrow
-//                                   InkWell(
-//                                     onTap: () {
-//                                       setState(() {
-//                                         selectedPage++;
-//                                       });
-//                                     },
-//                                     child: Container(
-//                                       padding: const EdgeInsets.all(8),
-//                                       child: Icon(
-//                                         Icons.chevron_right,
-//                                         color: Colors.grey[600],
-//                                         size: 20,
-//                                       ),
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//
-//                               Padding(
-//                                 padding: AppDimensions.paddingAllMedium,
-//                                 child: Row(
-//                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                                   children: [
-//                                     Text(
-//                                       'Show result:',
-//                                       style: TextStyle(
-//                                         color: Colors.grey[600],
-//                                         fontSize: 14,
-//                                       ),
-//                                     ),
-//
-//                                     // Dropdown
-//                                     Container(
-//                                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-//                                       decoration: BoxDecoration(
-//                                         color: AppColors.backGroundColor,
-//                                         border: Border.all(color: Colors.grey[300]!),
-//                                         borderRadius: BorderRadius.circular(4),
-//                                       ),
-//                                       child: DropdownButtonHideUnderline(
-//                                         child: DropdownButton<int>(
-//                                           value: showResultCount,
-//                                           isDense: true,
-//                                           icon: Icon(
-//                                             Icons.keyboard_arrow_down,
-//                                             color: Colors.grey[600],
-//                                             size: 18,
-//                                           ),
-//                                           style: const TextStyle(
-//                                             color: Colors.black,
-//                                             fontSize: 14,
-//                                           ),
-//                                           items: [4, 8, 12, 16, 20].map((int value) {
-//                                             return DropdownMenuItem<int>(
-//                                               value: value,
-//                                               child: Text(value.toString()),
-//                                             );
-//                                           }).toList(),
-//                                           onChanged: (int? newValue) {
-//                                             setState(() {
-//                                               showResultCount = newValue!;
-//                                             });
-//                                           },
+//                               Spacing.height(25),
+//                               ListView.separated(
+//                                 itemCount: filteredOrders.length,
+//                                 physics: NeverScrollableScrollPhysics(),
+//                                 shrinkWrap: true,
+//                                 separatorBuilder: (_, __) => SizedBox.shrink(),
+//                                 itemBuilder: (context, idx) {
+//                                   final order = filteredOrders[idx];
+//                                   return Padding(
+//                                     padding: AppDimensions.paddingBottomLarge,
+//                                     child: Row(
+//                                       crossAxisAlignment: CrossAxisAlignment.start,
+//                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                                       children: [
+//                                         Container(
+//                                           padding: EdgeInsets.all(16.r),
+//                                           decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
+//                                           child: getSvgImage(_isPaid(order) ? "arrow-bar-up.svg" : "arrow-bar-down.svg"),
 //                                         ),
-//                                       ),
+//                                         Spacing.width(16),
+//                                         Expanded(
+//                                           child: Column(
+//                                             crossAxisAlignment: CrossAxisAlignment.start,
+//                                             children: [
+//                                               CommonText(
+//                                                 text: "Order ${order['id']}",
+//                                                 color: AppColors.buttonColor,
+//                                                 fontSize: AppDimensions.fontMedium,
+//                                                 fontWeight: FontWeight.w700,
+//                                               ),
+//                                               Spacing.height(6),
+//                                               CommonText(
+//                                                 text: order['method'],
+//                                                 color: AppColors.blueLightGray,
+//                                                 fontSize: AppDimensions.fontSmall,
+//                                                 fontWeight: FontWeight.w500,
+//                                               ),
+//                                             ],
+//                                           ),
+//                                         ),
+//                                         Column(
+//                                           crossAxisAlignment: CrossAxisAlignment.end,
+//                                           children: [
+//                                             CommonText(
+//                                               text: order['amount'],
+//                                               color: AppColors.buttonColor,
+//                                               fontSize: AppDimensions.fontMedium,
+//                                               fontWeight: FontWeight.w700,
+//                                             ),
+//                                             Spacing.height(6),
+//                                             CommonText(
+//                                               text: (order['paymentStatus'] ?? order['status'] ?? '').toString(),
+//                                               color: _isPaid(order) ? AppColors.successGreen : AppColors.errorOrangeRed,
+//                                               fontSize: AppDimensions.fontSmall,
+//                                               fontWeight: FontWeight.w500,
+//                                             ),
+//                                           ],
+//                                         ),
+//                                       ],
 //                                     ),
-//                                   ],
-//                                 ),
+//                                   );
+//                                 },
 //                               ),
 //                             ],
-//                           ),
-//                         ),
-//                       ],
+//                           );
+//                         },
+//                       ),
 //                     ),
 //                   ],
 //                 ),
 //               ),
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   Widget _buildPageButton(int pageNumber, bool isSelected) {
-//     return InkWell(
-//       onTap: () {
-//         setState(() {
-//           selectedPage = pageNumber;
-//         });
-//       },
-//       borderRadius: BorderRadius.circular(4),
-//       child: Container(
-//         width: 32,
-//         height: 32,
-//         decoration: BoxDecoration(
-//           color: isSelected ? AppColors.pinkMagenta : Colors.transparent,
-//           // color: isSelected ? Colors.green : Colors.transparent,
-//           borderRadius: BorderRadius.circular(4),
-//         ),
-//         child: Center(
-//           child: Text(
-//             pageNumber.toString(),
-//             style: TextStyle(
-//               color: isSelected ?AppColors.backGroundColor: Colors.grey[700],
-//               fontSize: 14,
-//               fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
 //             ),
 //           ),
-//         ),
+//         ],
 //       ),
 //     );
 //   }
 // }
+
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';

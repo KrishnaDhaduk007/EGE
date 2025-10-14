@@ -329,6 +329,7 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:intl/intl.dart';
 import '../../../customer/models/home/get_all_product_model.dart';
 // final List<ProductModelTemp> products = [
 //   ProductModelTemp(
@@ -752,6 +753,7 @@ class FProductsController extends GetxController {
   RxBool isEditReqLoading = false.obs;
   RxBool isProductDetailsLoading = false.obs;
   RxBool isProductUpdating = false.obs;
+  RxBool isNotify = false.obs;
   RxBool isStockLoading = false.obs;
   RxList<FarmerProductModel> farmerProductList = <FarmerProductModel>[].obs;
   RxList<FarmerProductModel> allFarmerProductList = <FarmerProductModel>[].obs;
@@ -1007,20 +1009,16 @@ class FProductsController extends GetxController {
   void sendNotify({
     required FarmerProductModel product,
   }) {
-    final body = {
-      // "availableQuantity": product.availableQuantity ?? 0,
+    isNotify(true);
+    final String itemId = product.name ?? '';
+    final int uiQuantity = farmerItemQuantities[itemId] ?? 0;
+
+    final Map<String, dynamic> body = {
+      "availableQuantity": uiQuantity < 0 ? 0 : uiQuantity,
       "pricePerUnit": product.pricePerKg ?? 0,
-      // "qualityGrade": product.qualityGrade ?? "Standard",
-      // "harvestDate": product.harvestDate?.toIso8601String() ?? DateTime.now().toIso8601String(),
-      // "availableFromDate": product.availableFromDate?.toIso8601String() ?? DateTime.now().toIso8601String(),
-      // "deliveryOptions": {
-      //   "farmPickup": product.deliveryOptions?.farmPickup ?? true,
-      //   "farmerDelivery": product.deliveryOptions?.farmerDelivery ?? false,
-      //   "thirdPartyDelivery": product.deliveryOptions?.thirdPartyDelivery ?? false,
-      // },
-      // "estimatedDeliveryDays": product.estimatedDeliveryDays ?? 0,
+      if (product.createdAt != null) "availableFromDate": DateFormat('yyyy-MM-dd').format(product.createdAt!),
       "productImages": product.images ?? [],
-      // "additionalNotes": product.additionalNotes ?? "",
+      if ((product.description ?? '').isNotEmpty) "additionalNotes": product.description,
     };
 
     ApiClient().postRequest(
@@ -1028,12 +1026,15 @@ class FProductsController extends GetxController {
       body: body,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
+          isNotify(false);
           print("Response submitted successfully: $data");
-          Constant().showCommonSnackBar(
-            message: "Response submitted successfully",
-          );
+          if (data is Map<String, dynamic>) {
+            final message = data["message"] ?? "Payout request successful!";
+            Constant().showCommonSnackBar(message: message, isError: false);
+          }
         },
         onErrorCallback: (message, code) {
+          isNotify(false);
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),

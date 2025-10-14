@@ -575,27 +575,27 @@ class FarmerOrderStatsData {
 class OrdersStats {
   final StatItem totalOrders;
   final StatItem collectedOrders;
-  final StatItem pendingOrders;
+  final StatItem completedOrder;
   final StatItem cancelledOrders;
 
   OrdersStats({
     required this.totalOrders,
     required this.collectedOrders,
-    required this.pendingOrders,
+    required this.completedOrder,
     required this.cancelledOrders,
   });
 
   factory OrdersStats.fromJson(Map<String, dynamic> json) => OrdersStats(
     totalOrders: StatItem.fromJson(json["totalOrders"] ?? {}),
     collectedOrders: StatItem.fromJson(json["collectedOrders"] ?? {}),
-    pendingOrders: StatItem.fromJson(json["pendingOrders"] ?? {}),
+    completedOrder: StatItem.fromJson(json["completedOrder"] ?? {}),
     cancelledOrders: StatItem.fromJson(json["cancelledOrders"] ?? {}),
   );
 
   Map<String, dynamic> toJson() => {
     "totalOrders": totalOrders.toJson(),
     "collectedOrders": collectedOrders.toJson(),
-    "pendingOrders": pendingOrders.toJson(),
+    "completedOrder": completedOrder.toJson(),
     "cancelledOrders": cancelledOrders.toJson(),
   };
 }

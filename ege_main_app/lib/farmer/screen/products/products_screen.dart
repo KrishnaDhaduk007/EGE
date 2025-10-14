@@ -262,8 +262,6 @@ import '../product_details/product_order_details_dialog.dart';
 //   ),
 // ),
 
-final FProductsController productsController = FProductsController();
-
 class ProductsScreen extends StatefulWidget {
   const ProductsScreen({super.key});
 
@@ -272,7 +270,8 @@ class ProductsScreen extends StatefulWidget {
 }
 
 class _ProductsScreenState extends State<ProductsScreen> {
-  final FProductsController productsController = FProductsController();
+  final FProductsController productsController = Get.put(FProductsController());
+  
   final HomeController homeController = Get.put(HomeController());
 
   @override
@@ -491,9 +490,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               crossAxisSpacing: 12.w,
                               mainAxisSpacing: 12.h,
                               children: productsController.farmerProductList.map((product) {
-                                // final createdAt = product.createdAt ?? DateTime.now();
-                                // final dateString = DateFormat('dd/MM/yyyy').format(createdAt);
-                                // final timeString = DateFormat('h:mm a').format(createdAt);
                                 final createdAtString = product.createdAt?.toIso8601String() ?? DateTime.now().toIso8601String();
 
                                 final dateString = Constant().formatDate(createdAtString);
@@ -506,11 +502,94 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                     isNotify: product.notify,
                                     productSKU: product.productSKUs!.isEmpty ? "S-0":product.productSKUs?.join(', ') ??  "S-0",
                                     onNotifyTap: () {
-                                      if (product.id != null) {
-                                        productsController.sendNotify(product: product);
-                                      } else {
+                                      if (product.id == null) {
                                         Constant().showCommonSnackBar(message: "Invalid product ID", isError: true);
+                                        return;
                                       }
+                                      final itemId = product.name;
+
+                                      showDialog(
+                                        context: context,
+                                        builder: (dialogContext) {
+                                          return AlertDialog(
+                                            backgroundColor: AppColors.backGroundColor,
+                                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                                            title: Row(
+                                              children: [
+                                                CommonText(
+                                                  text: product.name ?? 'Product',
+                                                  fontSize: AppDimensions.fontMedium,
+                                                  fontWeight: AppFontWeights.bold,
+                                                  maxLines: 1,
+                                                ),
+                                                Spacer(),
+                                                InkWell(
+                                                  onTap: () => Get.back(),
+                                                  child: Icon(Icons.close, color: AppColors.pinkMagenta),
+                                                ),
+                                              ],
+                                            ),
+                                            content: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    CommonText(
+                                                      text: 'Available Quantity',
+                                                      fontSize: AppDimensions.fontSmall,
+                                                      fontWeight: AppFontWeights.semiBold,
+                                                      color: AppColors.slateGray,
+                                                    ),
+                                                    Obx(() {
+                                                      final currentQuantity = productsController.farmerItemQuantities[itemId] ?? 0;
+                                                      return CommonText(
+                                                        text: '$currentQuantity kg',
+                                                        fontSize: AppDimensions.fontSmall,
+                                                        fontWeight: AppFontWeights.bold,
+                                                      );
+                                                    }),
+                                                  ],
+                                                ),
+                                                Spacing.height(8),
+                                                if ((product.pricePerKg ?? 0) > 0) ...[
+                                                  Row(
+                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                    children: [
+                                                      CommonText(
+                                                        text: 'Price per unit',
+                                                        fontSize: AppDimensions.fontSmall,
+                                                        fontWeight: AppFontWeights.semiBold,
+                                                        color: AppColors.slateGray,
+                                                      ),
+                                                      CommonText(
+                                                        text: '${product.pricePerKg}',
+                                                        fontSize: AppDimensions.fontSmall,
+                                                        fontWeight: AppFontWeights.bold,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ],
+                                                Spacing.height(25),
+                                                Obx(() {
+                                                  return CommonButton(
+                                                    text: 'Notify',
+                                                    width: double.infinity,
+                                                    backgroundColor: AppColors.pinkMagenta,
+                                                    textColor: AppColors.backGroundColor,
+                                                    isLoading: productsController.isNotify.value,
+                                                    onPressed: () {
+                                                      Navigator.of(dialogContext).pop();
+                                                      productsController.sendNotify(product: product);
+                                                    },
+                                                  );
+                                                })
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      );
                                     },
                                     onTap: () {
                                       Get.to(() => ProductAllDetailsScreen(productId: product.id ?? ""));
@@ -569,6 +648,7 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final FProductsController productsController = Get.find<FProductsController>();
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -590,8 +670,8 @@ class ProductCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(12.r)),
                   child: productImage != null
-                      ? getNetworkImage(productImage ?? "", height: 100.h, width: double.infinity,isLoadingWidth: 40.w,isLoadingHeight: 40.h)
-                      : getAssetImage("products_image.png"),
+                      ? getNetworkImage(productImage ?? "", height: 120.h, width: double.infinity, isLoadingWidth: 40.w, isLoadingHeight: 40.h, boxFit: BoxFit.cover,)
+                      : getAssetImage("products_image.png", height: 120.h, width: double.infinity, boxFit: BoxFit.cover,),
                 ),
                 if (isMostSelling ?? false)
                   Positioned (

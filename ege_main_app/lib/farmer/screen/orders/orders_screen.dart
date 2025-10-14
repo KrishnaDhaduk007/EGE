@@ -2081,9 +2081,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
           Expanded(
               child: _buildStatCard(
                   title: "Completed Orders",
-                  value: "${stats.ordersStats.pendingOrders.value}",
+                  value: "${stats.ordersStats.completedOrder.value}",
                   subtitle: "",
-                  change: "${stats.ordersStats.pendingOrders.change}%",
+                  change: "${stats.ordersStats.completedOrder.change}%",
                   changeColor: AppColors.pinkMagenta)),
           Spacing.width(15),
           Expanded(

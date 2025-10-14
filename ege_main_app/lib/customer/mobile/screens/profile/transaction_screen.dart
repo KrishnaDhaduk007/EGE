@@ -10,10 +10,46 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 /// add new N
-class TransactionScreen extends StatelessWidget {
+class TransactionScreen extends StatefulWidget {
   TransactionScreen({super.key});
 
+  @override
+  State<TransactionScreen> createState() => _TransactionScreenState();
+}
+
+class _TransactionScreenState extends State<TransactionScreen> {
   final ProfileController controller = Get.put(ProfileController());
+
+  // Tabs for filter
+  final List<String> values = ['All Transactions', 'Paid', 'Unpaid'];
+  int selectedIndex = 0; // 0: All, 1: Paid, 2: Unpaid
+
+  bool _isPaid(Map<String, dynamic> order) {
+    // Prefer explicit paymentStatus if present
+    final ps = (order['paymentStatus'] ?? '').toString().toLowerCase();
+    if (ps.isNotEmpty) {
+      return ps == 'succeeded' || ps == 'success' || ps == 'paid';
+    }
+    // Fallback to generic status mapping
+    final status = (order['status'] ?? '').toString().toLowerCase();
+    return status == 'completed' || status == 'success' || status == 'paid';
+  }
+
+  bool _showInCurrentFilter(Map<String, dynamic> order) {
+    if (selectedIndex == 0) return true; // All Transactions
+    final isPaid = _isPaid(order);
+    if (selectedIndex == 1) return isPaid; // Paid
+    // Unpaid: consider pending/failed/canceled/refunded/not completed
+    if (selectedIndex == 2) {
+      if (order.containsKey('paymentStatus')) {
+        final ps = (order['paymentStatus'] ?? '').toString().toLowerCase();
+        return ps == 'pending' || ps == 'failed' || ps == 'canceled' || ps == 'cancelled';
+      }
+      final st = (order['status'] ?? '').toString().toLowerCase();
+      return st == 'pending' || st == 'failed' || st == 'canceled' || st == 'cancelled' || st == 'refunded' || st.isEmpty || !_isPaid(order);
+    }
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -89,11 +125,54 @@ class TransactionScreen extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                     ),
                     Spacing.height(16),
+                    // Filter tabs: All Transactions | Paid | Unpaid
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: List.generate(values.length, (index) {
+                        final isSelected = index == selectedIndex;
+                        return Expanded(
+                          child: GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                selectedIndex = index;
+                              });
+                            },
+                            child: Container(
+                              margin: EdgeInsets.symmetric(horizontal: 6.w),
+                              padding: EdgeInsets.symmetric(vertical: 10.h),
+                              decoration: BoxDecoration(
+                                color: isSelected ? AppColors.buttonColor : AppColors.lightXXGray,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Center(
+                                child: CommonText(
+                                  text: values[index],
+                                  color: isSelected ? AppColors.backGroundColor : AppColors.buttonColor,
+                                  fontSize: AppDimensions.fontSmall,
+                                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                    Spacing.height(16),
                     Expanded(
                       child: ListView.builder(
                         itemCount: controller.transactions.length,
                         itemBuilder: (context, index) {
                           final section = controller.transactions[index];
+                          // Filter orders in this section per selected tab
+                          final List<dynamic> filteredOrders = (section['orders'] as List<dynamic>)
+                              .whereType<Map<String, dynamic>>()
+                              .where(_showInCurrentFilter)
+                              .toList();
+
+                          if (filteredOrders.isEmpty) {
+                            return const SizedBox.shrink();
+                          }
+
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -105,12 +184,12 @@ class TransactionScreen extends StatelessWidget {
                               ),
                               Spacing.height(25),
                               ListView.separated(
-                                itemCount: section['orders'].length,
+                                itemCount: filteredOrders.length,
                                 physics: NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
                                 separatorBuilder: (_, __) => SizedBox.shrink(),
                                 itemBuilder: (context, idx) {
-                                  final order = section['orders'][idx];
+                                  final order = filteredOrders[idx];
                                   return Padding(
                                     padding: AppDimensions.paddingBottomLarge,
                                     child: Row(
@@ -120,7 +199,7 @@ class TransactionScreen extends StatelessWidget {
                                         Container(
                                           padding: EdgeInsets.all(16.r),
                                           decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
-                                          child: getSvgImage(order['status'] == "Completed" ? "arrow-bar-up.svg" : "arrow-bar-down.svg"),
+                                          child: getSvgImage(_isPaid(order) ? "arrow-bar-up.svg" : "arrow-bar-down.svg"),
                                         ),
                                         Spacing.width(16),
                                         Expanded(
@@ -154,8 +233,8 @@ class TransactionScreen extends StatelessWidget {
                                             ),
                                             Spacing.height(6),
                                             CommonText(
-                                              text: order['status'],
-                                              color: order['status'] == "Completed" ? AppColors.successGreen : AppColors.errorOrangeRed,
+                                              text: (order['paymentStatus'] ?? order['status'] ?? '').toString(),
+                                              color: _isPaid(order) ? AppColors.successGreen : AppColors.errorOrangeRed,
                                               fontSize: AppDimensions.fontSmall,
                                               fontWeight: FontWeight.w500,
                                             ),

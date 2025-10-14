@@ -29,7 +29,6 @@ import 'package:ege_main_app/customer/mobile/screens/wishlish/c_wishlist_screen.
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
 import 'package:ege_main_app/customer/states/payment_%20success_widget.dart';
 import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
-import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_vitamins_details_screen.dart';
 import 'package:ege_main_app/customer/web/screen/web_customer_home_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/screen/bank/d_add_bank_screen.dart';
@@ -37,6 +36,7 @@ import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.
 import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
+import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -70,16 +70,61 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget home;
 
-    switch (AppConfig.appFlavor) {
-      case AppFlavor.customer:
-        home = const SplashScreen();
-        break;
-      case AppFlavor.farmer:
-         home = const LoginScreen();
-        break;
-      case AppFlavor.delivery:
-        home = const SplashScreen();
-        break;
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    final loginData = GetStorageData().getLoginData();
+    final storedRole = loginData?.user?.role;
+
+    if (storedToken != null && storedToken.toString().isNotEmpty) {
+      if (storedRole != null) {
+        switch (storedRole) {
+          case 'farmer':
+            home = FarmerHomeScreen();
+            break;
+          case 'customer':
+            home = CMainScreen();
+            break;
+          case 'delivery':
+            home = DeliveryMainScreen();
+            break;
+          default:
+            switch (AppConfig.appFlavor) {
+              case AppFlavor.customer:
+                home = CMainScreen();
+                break;
+              case AppFlavor.farmer:
+                home = FarmerHomeScreen();
+                break;
+              case AppFlavor.delivery:
+                home = DeliveryMainScreen();
+                break;
+            }
+        }
+      } else {
+        switch (AppConfig.appFlavor) {
+          case AppFlavor.customer:
+            home = CMainScreen();
+            break;
+          case AppFlavor.farmer:
+            home = FarmerHomeScreen();
+            break;
+          case AppFlavor.delivery:
+            home = DeliveryMainScreen();
+            break;
+        }
+      }
+    } else {
+      switch (AppConfig.appFlavor) {
+        case AppFlavor.customer:
+          home = const SplashScreen();
+          break;
+        case AppFlavor.farmer:
+          final token = GetStorageData().getStorage(GetStorageData.authToken);
+          home = (token != null && token.toString().isNotEmpty) ? FarmerHomeScreen() : LoginScreen();
+          break;
+        case AppFlavor.delivery:
+          home = const SplashScreen();
+          break;
+      }
     }
 
     return ScreenUtilInit(
