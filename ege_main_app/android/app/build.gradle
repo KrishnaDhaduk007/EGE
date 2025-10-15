@@ -1,6 +1,7 @@
 plugins {
     id "com.android.application"
     id "kotlin-android"
+    id 'com.google.gms.google-services'
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id "dev.flutter.flutter-gradle-plugin"
 }
@@ -15,6 +16,7 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
     }
 
     kotlinOptions {
@@ -67,8 +69,33 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
+    // Define product flavors so tasks like assembleFarmerRelease are available
+//    flavorDimensions "app"
+//    productFlavors {
+//        farmer {
+//            dimension "app"
+//            applicationIdSuffix ".farmer"
+//            resValue "string", "app_name", "EGE Farmer"
+//        }
+//        customer {
+//            dimension "app"
+//            applicationIdSuffix ".customer"
+//            resValue "string", "app_name", "EGE Customer"
+//        }
+//        delivery {
+//            dimension "app"
+//            applicationIdSuffix ".delivery"
+//            resValue "string", "app_name", "EGE Delivery"
+//        }
+//    }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.4'
+    implementation platform('com.google.firebase:firebase-bom:34.3.0')
+    implementation 'com.google.firebase:firebase-analytics'
 }

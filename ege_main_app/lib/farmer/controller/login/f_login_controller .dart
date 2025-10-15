@@ -148,6 +148,7 @@ import 'package:ege_main_app/delivery/widgets/d_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/f_enter_new_password_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_success_state_screen.dart';
+import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -156,11 +157,13 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 
 class FLoginController extends GetxController {
-  // final TextEditingController emailController = TextEditingController(text: "9913342602");
-  // final TextEditingController passwordController = TextEditingController(text: "123456");
+  // final TextEditingController emailController = TextEditingController(text: "6353385060");
+  // final TextEditingController passwordController = TextEditingController(text: "Dc@12345");
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController webMobileNumberController = TextEditingController();
@@ -176,6 +179,68 @@ class FLoginController extends GetxController {
   RxBool isMobileValid = false.obs;
   var isPasswordValid = false.obs;
   RxBool isResetEnabled = false.obs;
+
+  // Local notifications setup
+  final FlutterLocalNotificationsPlugin _fln = FlutterLocalNotificationsPlugin();
+  final AndroidNotificationChannel _channel = const AndroidNotificationChannel(
+    'default_channel_id',
+    'General',
+    description: 'Default channel for general notifications',
+    importance: Importance.high,
+  );
+
+  Future<void> _initLocalNotifications() async {
+    const AndroidInitializationSettings androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const DarwinInitializationSettings iosInit = DarwinInitializationSettings();
+    const InitializationSettings initSettings = InitializationSettings(android: androidInit, iOS: iosInit);
+
+    await _fln.initialize(initSettings);
+    await _fln
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        ?.createNotificationChannel(_channel);
+  }
+
+  Future<String?> _prepareAndFetchFcmToken() async {
+    final messaging = FirebaseMessaging.instance;
+    await messaging.requestPermission(alert: true, badge: true, sound: true);
+    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+      alert: true, badge: true, sound: true,
+    );
+    final token = await messaging.getToken();
+    debugPrint('FCM token: $token');
+    return token;
+  }
+
+  Future<void> _showTestNotification({required String title, required String body}) async {
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channel.id,
+        _channel.name,
+        channelDescription: _channel.description,
+        importance: Importance.high,
+        priority: Priority.high,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    await _fln.show(
+      DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      title,
+      body,
+      details,
+    );
+  }
+
+  Future<void> testPushThenGoToSignUp() async {
+    await _initLocalNotifications();
+    final token = await _prepareAndFetchFcmToken();
+    await _showTestNotification(
+      title: 'FCM Ready',
+      body: 'Hey... Test..'
+      // body: token != null ? 'Token fetched: ${token.substring(0, token.length > 8 ? 8 : token.length)}...' : 'No token',
+    );
+    // Get.offAll(FarmerHomeScreen());
+
+  }
 
   void checkResetEnabled() {
     isResetEnabled.value = validatePassword(newPasswordController.text) == null &&
@@ -214,7 +279,7 @@ class FLoginController extends GetxController {
         ApiParams.password: passwordController.text,
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
-        onSuccessCallback: (data) {
+        onSuccessCallback: (data) async {
           isLoading(false);
 
           try {

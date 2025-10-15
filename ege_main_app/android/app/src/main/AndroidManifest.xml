@@ -28,7 +28,11 @@
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBQt7HJCycgWW3BVYKMwpMnpHxaAzjjBTg"/>
-<!--            android:value="AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw"/>-->
+<!--            android:value="AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw"/>-->\
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="high_importance_channel"/>
 
         <activity
             android:name=".MainActivity"
@@ -50,6 +54,11 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Ensure notification taps route back into Flutter -->
+            <intent-filter>
+                <action android:name="FLUTTER_NOTIFICATION_CLICK"/>
+                <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
