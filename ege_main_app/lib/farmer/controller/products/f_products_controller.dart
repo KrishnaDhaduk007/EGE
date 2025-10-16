@@ -1021,6 +1021,57 @@ class FProductsController extends GetxController {
       if ((product.description ?? '').isNotEmpty) "additionalNotes": product.description,
     };
 
+    /* ============================================
+     * FIREBASE STORAGE + NOTIFICATION (Currently Commented)
+     * ============================================
+     * Uncomment below code to:
+     * 1. Store complete product data in Firebase
+     * 2. Show local notification
+     * 3. Then call API
+     * ============================================
+     */
+    /*
+    final firebaseService = FirebaseService();
+    
+    final additionalData = {
+      'quantity': uiQuantity,
+      'totalStockKg': product.totalStockKg ?? 0,
+      'reservedKg': product.reservedKg ?? 0,
+      'soldKg': product.soldKg ?? 0,
+      'seasonalCapacity': product.seasonalCapacity ?? 0,
+      'productSKUs': product.productSKUs ?? [],
+      'pricePerKg': product.pricePerKg ?? 0,
+      'images': product.images ?? [],
+      'description': product.description ?? '',
+      'status': product.status ?? '',
+      'category': product.category ?? '',
+      'userId': product.userId ?? '',
+      'averageRating': product.averageRating ?? 0,
+      'ratingCount': product.ratingCount ?? 0,
+      'ratings': product.ratings ?? [],
+      'notify': product.notify ?? false,
+      'isMostSelling': product.isMostSelling ?? false,
+      'barcodeImage': product.barcodeImage ?? '',
+      'barcodeValue': product.barcodeValue ?? '',
+      if (product.nutritionInfo != null)
+        'nutritionInfo': product.nutritionInfo!.toJson(),
+      if (product.createdAt != null) 
+        'createdAt': product.createdAt!.toIso8601String(),
+      if (product.updatedAt != null)
+        'updatedAt': product.updatedAt!.toIso8601String(),
+      if (product.createdAt != null) 
+        'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
+    };
+
+    // Store in Firebase and show notification
+    await firebaseService.storeProductNotification(
+      productId: product.id ?? '',
+      productName: product.name ?? '',
+      additionalData: additionalData,
+      showNotification: true, // Will show notification
+    );
+    */
+
     ApiClient().postRequest(
       url: ApiConstant.addNotifyUrl(product.id ?? ""),
       body: body,

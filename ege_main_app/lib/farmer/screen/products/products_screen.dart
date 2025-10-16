@@ -11,6 +11,7 @@ import 'package:ege_main_app/farmer/screen/products/products_add_new_screen.dart
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -579,8 +580,47 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                     backgroundColor: AppColors.pinkMagenta,
                                                     textColor: AppColors.backGroundColor,
                                                     isLoading: productsController.isNotify.value,
-                                                    onPressed: () {
+                                                    onPressed: () async {
                                                       Navigator.of(dialogContext).pop();
+                                                      /// Remove after working this api => productsController.sendNotify(product: product)
+                                                      final firebaseService = FirebaseService();
+                                                      final quantity = productsController.farmerItemQuantities[itemId] ?? 0;
+                                                      
+                                                      final additionalData = {
+                                                        'quantity': quantity,
+                                                        'totalStockKg': product.totalStockKg ?? 0,
+                                                        'reservedKg': product.reservedKg ?? 0,
+                                                        'soldKg': product.soldKg ?? 0,
+                                                        'seasonalCapacity': product.seasonalCapacity ?? 0,
+                                                        'productSKUs': product.productSKUs ?? [],
+                                                        'pricePerKg': product.pricePerKg ?? 0,
+                                                        'images': product.images ?? [],
+                                                        'description': product.description ?? '',
+                                                        'status': product.status ?? '',
+                                                        'category': product.category ?? '',
+                                                        'userId': product.userId ?? '',
+                                                        'averageRating': product.averageRating ?? 0,
+                                                        'ratingCount': product.ratingCount ?? 0,
+                                                        'ratings': product.ratings ?? [],
+                                                        'notify': product.notify ?? false,
+                                                        'isMostSelling': product.isMostSelling ?? false,
+                                                        'barcodeImage': product.barcodeImage ?? '',
+                                                        'barcodeValue': product.barcodeValue ?? '',
+                                                        if (product.nutritionInfo != null)
+                                                          'nutritionInfo': product.nutritionInfo!.toJson(),
+                                                        if (product.createdAt != null) 
+                                                          'createdAt': product.createdAt!.toIso8601String(),
+                                                        if (product.updatedAt != null)
+                                                          'updatedAt': product.updatedAt!.toIso8601String(),
+                                                        if (product.createdAt != null) 
+                                                          'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
+                                                      };
+
+                                                      await firebaseService.storeProductNotification(
+                                                        productId: product.id ?? '',
+                                                        productName: product.name ?? '',
+                                                        additionalData: additionalData,
+                                                      );
                                                       productsController.sendNotify(product: product);
                                                     },
                                                   );

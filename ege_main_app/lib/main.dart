@@ -36,6 +36,7 @@ import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.
 import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
+import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -54,6 +55,11 @@ import 'delivery/widgets/d_common_bottom_nav.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
+  
+  // Initialize local notifications
+  final firebaseService = FirebaseService();
+  await firebaseService.initializeNotifications();
+  
   const flavor = String.fromEnvironment('flavor');
   await GetStorage.init();
 
