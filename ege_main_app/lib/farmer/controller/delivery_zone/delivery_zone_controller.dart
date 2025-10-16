@@ -216,6 +216,7 @@ class DeliveryZoneController extends GetxController {
   var polygons = <Polygon>{}.obs;
   var markers = <Marker>{}.obs;
   var isLoading = false.obs;
+  var nearbyPincodes = <String>[].obs;
 
   @override
   void onInit() {
@@ -291,7 +292,7 @@ class DeliveryZoneController extends GetxController {
   }
 
   void setPolygonAroundMe(LatLng center) {
-    double offset = 0.01;
+    double offset = 0.002;
     polygons.clear();
     polygons.add(
       Polygon(
@@ -410,7 +411,7 @@ class DeliveryZoneController extends GetxController {
       }
     } else {
       final center = _getCenterFromPin(pin);
-      double offset = 0.01;
+      double offset = 0.002;
 
       polygons.clear();
       polygons.add(
@@ -437,12 +438,118 @@ class DeliveryZoneController extends GetxController {
   }
 
   LatLng _getCenterFromPin(String pinCode) {
+    // Real Indian pincode to location mapping
+    final Map<String, LatLng> pincodeMap = {
+      // Delhi NCR
+      '110001': LatLng(28.6448, 77.2167), // Delhi Central
+      '110002': LatLng(28.6469, 77.2545), // Daryaganj
+      '110003': LatLng(28.6692, 77.2299), // Civil Lines
+      '110016': LatLng(28.5355, 77.2503), // South Delhi
+      '110092': LatLng(28.5921, 77.0460), // Dwarka
+      '201301': LatLng(28.5355, 77.3910), // Noida
+      '122001': LatLng(28.4595, 77.0266), // Gurgaon
+      
+      // Mumbai
+      '400001': LatLng(18.9388, 72.8354), // Mumbai Central
+      '400051': LatLng(19.0596, 72.8295), // Bandra West
+      '400070': LatLng(19.1136, 72.8697), // Andheri East
+      '400101': LatLng(19.2183, 72.9781), // Borivali
+      
+      // Bangalore
+      '560001': LatLng(12.9716, 77.5946), // Bangalore Central
+      '560034': LatLng(12.9698, 77.7500), // Whitefield
+      '560066': LatLng(13.0358, 77.5970), // Yelahanka
+      '560103': LatLng(12.8406, 77.6595), // Electronic City
+      
+      // Hyderabad
+      '500001': LatLng(17.3850, 78.4867), // Hyderabad Central
+      '500081': LatLng(17.4400, 78.3489), // HITEC City
+      '500032': LatLng(17.4239, 78.4738), // Secunderabad
+      
+      // Chennai
+      '600001': LatLng(13.0827, 80.2707), // Chennai Central
+      '600028': LatLng(13.0569, 80.2425), // T Nagar
+      '600096': LatLng(12.9249, 80.1000), // Tambaram
+      
+      // Kolkata
+      '700001': LatLng(22.5726, 88.3639), // Kolkata Central
+      '700091': LatLng(22.4697, 88.3697), // Garia
+      
+      // Pune
+      '411001': LatLng(18.5204, 73.8567), // Pune Central
+      '411014': LatLng(18.5362, 73.8958), // Pune Camp
+      '411045': LatLng(18.5089, 73.8055), // Kothrud
+      
+      // Ahmedabad
+      '380001': LatLng(23.0225, 72.5714), // Ahmedabad Central
+      '380015': LatLng(23.0300, 72.5800), // Navrangpura
+      
+      // Jaipur
+      '302001': LatLng(26.9124, 75.7873), // Jaipur Central
+      '302017': LatLng(26.8467, 75.8056), // Malviya Nagar
+      
+      // Lucknow
+      '226001': LatLng(26.8467, 80.9462), // Lucknow Central
+      
+      // Chandigarh
+      '160001': LatLng(30.7333, 76.7794), // Chandigarh
+      
+      // Indore
+      '452001': LatLng(22.7196, 75.8577), // Indore Central
+      
+      // Bhopal
+      '462001': LatLng(23.2599, 77.4126), // Bhopal Central
+      
+      // Surat
+      '395001': LatLng(21.1702, 72.8311), // Surat Central
+      '395002': LatLng(21.1959, 72.8302), // Athwa
+      '395003': LatLng(21.1591, 72.7831), // Rander
+      '395004': LatLng(21.2156, 72.8689), // Udhna
+      '395005': LatLng(21.2290, 72.8397), // Parvat Patiya
+      '395006': LatLng(21.1812, 72.8298), // Nanpura
+      '395007': LatLng(21.1864, 72.8081), // Adajan
+      '395008': LatLng(21.2051, 72.8397), // Vesu
+      '395009': LatLng(21.2308, 72.8397), // Althan
+      '395010': LatLng(21.1458, 72.7708), // Magdalla
+      '395012': LatLng(21.2180, 72.8777), // Pal
+      '395013': LatLng(21.2180, 72.8397), // Sarthana, Jakat Naka
+      
+      // Vadodara
+      '390001': LatLng(22.3072, 73.1812), // Vadodara Central
+    };
+
+    // Check if pincode exists in map
+    if (pincodeMap.containsKey(pinCode)) {
+      return pincodeMap[pinCode]!;
+    }
+
+    // Fallback: Generate approximate location based on pincode pattern
     final numVal = int.tryParse(pinCode) ?? 0;
-
-    double lat = 20 + (numVal % 1000) * 0.001;
-    double lng = 70 + (numVal % 1000) * 0.001;
-
-    return LatLng(lat, lng);
+    
+    // Indian pincode first digit indicates region
+    int firstDigit = numVal ~/ 100000;
+    
+    // Approximate regional centers
+    switch (firstDigit) {
+      case 1: // Delhi, Punjab, Haryana
+        return LatLng(28.7041 + (numVal % 1000) * 0.001, 77.1025 + (numVal % 1000) * 0.001);
+      case 2: // Uttar Pradesh, Uttarakhand
+        return LatLng(26.8467 + (numVal % 1000) * 0.001, 80.9462 + (numVal % 1000) * 0.001);
+      case 3: // Rajasthan, Gujarat
+        return LatLng(23.0225 + (numVal % 1000) * 0.001, 72.5714 + (numVal % 1000) * 0.001);
+      case 4: // Maharashtra, Goa
+        return LatLng(19.0760 + (numVal % 1000) * 0.001, 72.8777 + (numVal % 1000) * 0.001);
+      case 5: // Karnataka, Andhra Pradesh, Telangana
+        return LatLng(12.9716 + (numVal % 1000) * 0.001, 77.5946 + (numVal % 1000) * 0.001);
+      case 6: // Tamil Nadu, Kerala, Puducherry
+        return LatLng(13.0827 + (numVal % 1000) * 0.001, 80.2707 + (numVal % 1000) * 0.001);
+      case 7: // West Bengal, Odisha
+        return LatLng(22.5726 + (numVal % 1000) * 0.001, 88.3639 + (numVal % 1000) * 0.001);
+      case 8: // Bihar, Jharkhand
+        return LatLng(25.5941 + (numVal % 1000) * 0.001, 85.1376 + (numVal % 1000) * 0.001);
+      default:
+        return LatLng(20.5937 + (numVal % 1000) * 0.001, 78.9629 + (numVal % 1000) * 0.001);
+    }
   }
 
 

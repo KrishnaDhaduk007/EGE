@@ -60,7 +60,7 @@ class DeliveryZoneScreen extends StatelessWidget {
                     () => GoogleMap(
                       initialCameraPosition: CameraPosition(
                         target: deliveryZoneController.currentPosition.value ?? deliveryZoneController.defaultCenter,
-                        zoom: 15,
+                        zoom: 12,
                       ),
                       onMapCreated: deliveryZoneController.setMapController,
                       markers: deliveryZoneController.markers,
