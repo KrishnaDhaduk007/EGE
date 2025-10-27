@@ -6,6 +6,7 @@ import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -54,7 +55,7 @@ class _FSuccessStateScreenState extends State<FSuccessStateScreen> {
                     ),
                   ),
                   Spacing.height(20),
-                  getSvgImage("web_password_success_pink.svg", width: 123.w, height: 108.h),
+                  getSvgImage(ImagePath.webPasswordSuccessPink, width: 123.w, height: 108.h),
                   Spacing.height(25),
                   CommonText(
                     text: 'Your successfully changed\nyour password',

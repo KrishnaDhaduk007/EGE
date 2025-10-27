@@ -6,6 +6,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -93,7 +94,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                             ? AppColors.pinkMagenta
                             : AppColors.pinkMagenta,
                     icon: checkOutController.upiCheck.value == true
-                        ? getSvgImage("checkbox.svg")
+                        ? getSvgImage(ImagePath.checkbox)
                         : checkOutController.verifyUPICheck.value == true
                             ? Icon(
                                 Icons.check_circle,

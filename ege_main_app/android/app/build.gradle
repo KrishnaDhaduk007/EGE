@@ -10,7 +10,7 @@ android {
     namespace = "com.example.ege_main_app"
 //    targetSdk 35      // ✅ This is valid
 //    compileSdk 35     // ✅ This must go inside `android {}`, not inside `defaultConfig`
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -33,7 +33,6 @@ android {
 //        compileSdkVersion 34
         minSdk 24
         targetSdk 35
-        compileSdkVersion 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

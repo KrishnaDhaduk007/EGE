@@ -8,6 +8,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -75,7 +76,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: getSvgImage("vector_image.svg"),
+                          child: getSvgImage(ImagePath.vectorImage),
                         ),
                       ),
                     ),

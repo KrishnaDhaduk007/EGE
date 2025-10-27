@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/mobile/screens/wishlish/c_wishlist_screen.
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 
 class CommonBottomNav extends StatelessWidget {
@@ -32,29 +33,28 @@ class CommonBottomNav extends StatelessWidget {
       backgroundColor: AppColors.backGroundColor,
       items: [
         BottomNavigationBarItem(
-          icon: getSvgImage("home_image.svg",color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage("home_image.svg",color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.homeImage,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.homeImage,color: AppColors.pinkMagenta),
           label: 'Home',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage("search-normal.svg",color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage("search-normal.svg", color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.searchNormal,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.searchNormal, color: AppColors.pinkMagenta),
           label: 'Search',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage("category-normal.svg",color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage("category-normal.svg",color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.categoryNormal,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.categoryNormal,color: AppColors.pinkMagenta),
           label: 'Category',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage("card-normal.svg",color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage("card-normal.svg",color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.cardNormal,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.cardNormal,color: AppColors.pinkMagenta),
           label: 'Subscription',
         ),
-
         BottomNavigationBarItem(
-          icon: getSvgImage("heart-normal.svg",color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage("heart-normal.svg",color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.heartNormal,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.heartNormal,color: AppColors.pinkMagenta),
           label: 'Wishlist',
         ),
       ],

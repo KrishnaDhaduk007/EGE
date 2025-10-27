@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -334,7 +335,7 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
             ),
             Row(
               children: [
-                getSvgImage("app_logo_pink.svg", height: 44, width: 44),
+                getSvgImage(ImagePath.appLogoPink, height: 44, width: 44),
                 Spacing.width(12),
                 CommonText(
                   text: 'EGE',

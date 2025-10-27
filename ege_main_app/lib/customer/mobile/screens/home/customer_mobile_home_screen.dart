@@ -17,6 +17,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
@@ -69,7 +70,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       CircleAvatar(
                         radius: 20.r,
                         backgroundColor: AppColors.grayDarkColor,
-                        child:getSvgImage("user_logo.svg",color: AppColors.backGroundColor),
+                        child:getSvgImage(ImagePath.userLogo,color: AppColors.backGroundColor),
                       ),
                      Column(
                        children: [
@@ -105,7 +106,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                CircleAvatar(
                                  radius: 20.r,
                                  backgroundColor: AppColors.backGroundColor,
-                                 child:getSvgImage("bag_image.svg",color: AppColors.buttonColor),
+                                 child:getSvgImage(ImagePath.bagImage,color: AppColors.buttonColor),
                                ),
                                Positioned(top: -4.h, right: -4.h,
                                  child: Obx(() {
@@ -137,7 +138,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                          CircleAvatar(
                            radius: 20.r,
                            backgroundColor: AppColors.backGroundColor,
-                           child:getSvgImage("notification.svg",color: AppColors.buttonColor),
+                           child:getSvgImage(ImagePath.notification,color: AppColors.buttonColor),
                          ),
                        ],
                      )

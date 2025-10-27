@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -213,7 +214,7 @@ class SubCategoryCard extends StatelessWidget {
                         ),
                       ),
                       Spacing.width(4),
-                      getSvgImage("carbon.svg", color: AppColors.darkGreen),
+                      getSvgImage(ImagePath.carbon, color: AppColors.darkGreen),
                       Spacer(),
                       CommonText(
                         text: product['weight'] ?? "",

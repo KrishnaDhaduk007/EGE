@@ -299,7 +299,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                       backgroundColor: Colors.transparent,
                       textColor: AppColors.buttonColor,
                       borderColor: AppColors.lightGray,
-                      icon: getSvgImage("google_icons.svg", height: 30.h, width: 30.w),
+                      icon: getSvgImage(ImagePath.googleIcons, height: 30.h, width: 30.w),
                       onPressed: () {
                         print('Continue with Google');
                       },

@@ -337,6 +337,7 @@ import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
@@ -557,7 +558,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                 child: Row(
                   children: [
                     Spacing.width(14),
-                    getSvgImage("whatsApp.svg", width: 22.w, height: 22.h),
+                    getSvgImage(ImagePath.whatsApp, width: 22.w, height: 22.h),
                     Spacing.width(12),
                     CommonText(
                       text: "Share via WhatsApp",
@@ -598,7 +599,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                 child: Row(
                   children: [
                     Spacing.width(14),
-                    getSvgImage("send_message.svg", width: 22.w, height: 22.h,color: AppColors.buttonColor),
+                    getSvgImage(ImagePath.sendMessage, width: 22.w, height: 22.h,color: AppColors.buttonColor),
                     Spacing.width(12),
                     CommonText(
                       text: "Send Message",

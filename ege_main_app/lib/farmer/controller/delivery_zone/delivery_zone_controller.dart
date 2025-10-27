@@ -199,9 +199,9 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -256,7 +256,9 @@ class DeliveryZoneController extends GetxController {
           onSuccessCallback: (data) {
             final response = data as Map<String, dynamic>;
             Constant().showCommonSnackBar(message: response['message'] ?? "Success");
-            print("Delivery Zone API Response: $response");
+            if (kDebugMode) {
+              print("Delivery Zone API Response: $response");
+            }
           },
           onErrorCallback: (error, statusCode) {
             Constant().showCommonSnackBar(message: "Error: $error", isError: true,
@@ -286,7 +288,8 @@ class DeliveryZoneController extends GetxController {
         ],
         strokeColor: Colors.red,
         strokeWidth: 2,
-        fillColor: Colors.red.withOpacity(0.25),
+        fillColor: Colors.red.withValues(alpha: 0.25),
+        // fillColor: Colors.red.withOpacity(0.25),
       ),
     );
   }
@@ -305,7 +308,7 @@ class DeliveryZoneController extends GetxController {
         ],
         strokeColor: Colors.red,
         strokeWidth: 2,
-        fillColor: Colors.red.withOpacity(0.25),
+        fillColor: Colors.red.withValues(alpha: 0.25),
       ),
     );
   }
@@ -384,7 +387,7 @@ class DeliveryZoneController extends GetxController {
         ],
         strokeColor: AppColors.greenColor,
         strokeWidth: 2,
-        fillColor: AppColors.greenColor.withOpacity(0.3),
+        fillColor: AppColors.greenColor.withValues(alpha: 0.3),
       ),
     );
   }
@@ -425,7 +428,7 @@ class DeliveryZoneController extends GetxController {
           ],
           strokeColor: AppColors.greenColor,
           strokeWidth: 2,
-          fillColor: AppColors.greenColor.withOpacity(0.3),
+          fillColor: AppColors.greenColor.withValues(alpha: 0.3),
         ),
       );
 

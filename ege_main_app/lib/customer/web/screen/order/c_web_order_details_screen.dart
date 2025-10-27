@@ -1,3 +1,4 @@
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -113,7 +114,7 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
                   color: AppColors.darkOrange,
                   shape: BoxShape.circle,
                 ),
-                child: getSvgImage("delivered.svg", height: 34.h, width: 34.w),
+                child: getSvgImage(ImagePath.delivered, height: 34.h, width: 34.w),
               ),
               Spacing.width(12),
               Expanded(

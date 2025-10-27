@@ -62,15 +62,20 @@ class DeliveryZoneScreen extends StatelessWidget {
                         target: deliveryZoneController.currentPosition.value ?? deliveryZoneController.defaultCenter,
                         zoom: 12,
                       ),
+
                       onMapCreated: deliveryZoneController.setMapController,
                       markers: deliveryZoneController.markers,
+
                       polygons: deliveryZoneController.polygons,
+
                       onTap: deliveryZoneController.onMapTapped,
                       zoomControlsEnabled: true,
                       myLocationButtonEnabled: true,
+
                       myLocationEnabled: true,
                       mapToolbarEnabled: true,
                       compassEnabled: true,
+
 
                     ),
                 ),

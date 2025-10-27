@@ -1168,6 +1168,7 @@ import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/farmer/widgets/f_order_overview_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -1916,7 +1917,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(17.0),
-                                    child: getSvgImage("filter_image.svg",
+                                    child: getSvgImage(ImagePath.filterImage,
                                         color: AppColors.closeColor),
                                   ),
                                 )
@@ -2111,7 +2112,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
           Spacing.height(10),
           Row(
             children: [
-              getSvgImage("chart_icon.svg", height: 24.h, width: 24.w),
+              getSvgImage(ImagePath.chartIcon, height: 24.h, width: 24.w),
               Spacing.width(12),
               CommonText(
                 text: 'Earning Overview',
@@ -2120,7 +2121,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                 fontWeight: AppFontWeights.bold,
               ),
               Spacer(),
-              getSvgImage("refresh_icon.svg", height: 24.h, width: 24.w),
+              getSvgImage(ImagePath.refreshIcon, height: 24.h, width: 24.w),
             ],
           ),
           Spacing.height(8),
@@ -2378,7 +2379,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                     fontWeight: FontWeight.bold,
                   )),
               Spacer(),
-              getSvgImage("alert-circle.svg",
+              getSvgImage(ImagePath.alertCircle,
                   color: AppColors.closeColor, height: 20, width: 20),
             ],
           ),

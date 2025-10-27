@@ -750,6 +750,7 @@ import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -852,7 +853,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                   Spacing.width(5),
                                   Padding(
                                       padding: EdgeInsets.only(top: 7.0.h),
-                                      child: getSvgImage("alert-circle.svg",
+                                      child: getSvgImage(ImagePath.alertCircle,
                                           color: AppColors.closeColor,
                                           height: 18,
                                           width: 18))
@@ -1022,7 +1023,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                   Spacing.width(5),
                                   Padding(
                                     padding: EdgeInsets.only(top: 7.0.h),
-                                    child: getSvgImage("alert-circle.svg",
+                                    child: getSvgImage(ImagePath.alertCircle,
                                         color: AppColors.closeColor,
                                         height: 18,
                                         width: 18),
@@ -1195,7 +1196,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                   Spacing.width(5),
                                   Padding(
                                     padding: EdgeInsets.only(top: 7.0.h),
-                                    child: getSvgImage("alert-circle.svg",
+                                    child: getSvgImage(ImagePath.alertCircle,
                                         color: AppColors.closeColor,
                                         height: 18,
                                         width: 18),

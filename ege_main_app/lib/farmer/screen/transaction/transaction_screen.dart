@@ -275,6 +275,7 @@ import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/farmer/widgets/f_order_overview_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
@@ -414,7 +415,7 @@ class _TransactionScreenState extends State<TransactionScreen> with SingleTicker
                               children: [
                                 Row(
                                   children: [
-                                    getSvgImage("shopping_image.svg", color: AppColors.closeColor),
+                                    getSvgImage(ImagePath.shoppingImage, color: AppColors.closeColor),
                                     Spacing.width(8),
                                     CommonText(
                                       text: 'Orders Overview',
@@ -449,7 +450,7 @@ class _TransactionScreenState extends State<TransactionScreen> with SingleTicker
                                       ),
                                       child: Padding(
                                         padding: const EdgeInsets.all(17.0),
-                                        child: getSvgImage("filter_image.svg", color: AppColors.closeColor),
+                                        child: getSvgImage(ImagePath.filterImage, color: AppColors.closeColor),
                                       ),
                                     )
                                   ],

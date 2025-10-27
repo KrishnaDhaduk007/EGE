@@ -868,6 +868,7 @@ import 'package:ege_main_app/farmer/widgets/common_paginated_list.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
@@ -1042,7 +1043,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   color: AppColors.softPinkBackground,
                   shape: BoxShape.circle,
                 ),
-                child: getSvgImage("box_time.svg", color: AppColors.pinkMagenta),
+                child: getSvgImage(ImagePath.boxTime, color: AppColors.pinkMagenta),
               ),
               Spacing.width(12),
               CommonText(
