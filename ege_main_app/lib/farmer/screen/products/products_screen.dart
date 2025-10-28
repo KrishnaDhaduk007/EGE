@@ -615,13 +615,13 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                         if (product.createdAt != null) 
                                                           'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
                                                       };
+                                                      productsController.sendNotify(product: product);
 
                                                       await firebaseService.storeProductNotification(
                                                         productId: product.id ?? '',
                                                         productName: product.name ?? '',
                                                         additionalData: additionalData,
                                                       );
-                                                      productsController.sendNotify(product: product);
                                                     },
                                                   );
                                                 })

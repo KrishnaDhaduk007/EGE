@@ -706,7 +706,13 @@ class _FNotificationsScreenState extends State<FNotificationsScreen> with Single
                           color: AppColors.slateGray,
                         ),
                       ),
-                      TextSpan(text: ' totalling '),
+                      TextSpan(
+                        text: ' totalling ',
+                        style: TextStyle(
+                          fontWeight: AppFontWeights.bold,
+                          color: AppColors.buttonColor,
+                        ),
+                      ),
                       TextSpan(
                         text: "₹$amount",
                         style: TextStyle(

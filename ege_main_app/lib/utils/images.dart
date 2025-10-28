@@ -24,7 +24,7 @@ class ImagePath {
   static const String webPasswordSuccessPink = "web_password_success_pink.svg";
   static const String filterImage = "filter_image.svg";
   static const String chartIcon = "chart_icon.svg";
-  static const String refreshIcon = "refresh_icon.svg.svg";
+  static const String refreshIcon = "refresh_icon.svg";
   static const String whatsApp = "whatsApp.svg";
   static const String sendMessage = "send_message.svg";
   static const String swipeArrow = "swipe-arrow.svg";
