@@ -141,7 +141,7 @@ class LoginController extends GetxController {
           Constant().showCommonSnackBar(message: "Login Successfully");
 
           if (AppConfig.appFlavor == AppFlavor.customer) {
-            Get.offAll(() => CMainScreen());
+            Get.offAll(() => CustomerMainScreen());
           } else if (AppConfig.appFlavor == AppFlavor.delivery) {
             Get.offAll(() => DeliveryMainScreen());
           }

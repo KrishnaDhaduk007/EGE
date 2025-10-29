@@ -89,7 +89,7 @@ class MyApp extends StatelessWidget {
             home = FarmerHomeScreen();
             break;
           case 'customer':
-            home = CMainScreen();
+            home = CustomerMainScreen();
             break;
           case 'delivery':
             home = DeliveryMainScreen();
@@ -97,7 +97,7 @@ class MyApp extends StatelessWidget {
           default:
             switch (AppConfig.appFlavor) {
               case AppFlavor.customer:
-                home = CMainScreen();
+                home = CustomerMainScreen();
                 break;
               case AppFlavor.farmer:
                 home = FarmerHomeScreen();
@@ -110,7 +110,7 @@ class MyApp extends StatelessWidget {
       } else {
         switch (AppConfig.appFlavor) {
           case AppFlavor.customer:
-            home = CMainScreen();
+            home = CustomerMainScreen();
             break;
           case AppFlavor.farmer:
             home = FarmerHomeScreen();

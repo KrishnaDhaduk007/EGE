@@ -62,14 +62,14 @@ class CommonBottomNav extends StatelessWidget {
   }
 }
 
-class CMainScreen extends StatefulWidget {
-  const CMainScreen({super.key});
+class CustomerMainScreen extends StatefulWidget {
+  const CustomerMainScreen({super.key});
 
   @override
-  _CMainScreenState createState() => _CMainScreenState();
+  _CustomerMainScreenState createState() => _CustomerMainScreenState();
 }
 
-class _CMainScreenState extends State<CMainScreen> {
+class _CustomerMainScreenState extends State<CustomerMainScreen> {
   int _selectedIndex = 0;
 
    List<Widget> _pages = [];

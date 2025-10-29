@@ -200,7 +200,7 @@ class DSignUpController extends GetxController {
             if (AppConfig.appFlavor == AppFlavor.delivery) {
               Get.to(AvailabilityToggleScreen());
             } else if (AppConfig.appFlavor == AppFlavor.customer) {
-              Get.to(CMainScreen());
+              Get.to(CustomerMainScreen());
             }
           },
           onErrorCallback: (message, statusCode) {

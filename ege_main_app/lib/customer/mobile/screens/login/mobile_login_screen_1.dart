@@ -73,7 +73,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                     //         keyboardType: TextInputType.number,
                     //         validator: validateMobile)
 
-                        AppConfig.appFlavor == AppFlavor.delivery
+                   (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
                             ? CustomTextField(
                                 controller: loginController.emailController,
                                 hintText: 'Email or Mobile',

@@ -39,7 +39,7 @@ class _SplashScreenState extends State<SplashScreen> {
         // if(GetStorageData().getLoginData() ==null) {
           Get.to(() => OnboardingScreen());
         }else{
-          Get.to(() => CMainScreen());
+          Get.to(() => CustomerMainScreen());
         }
       }
     } catch (e, stack) {
