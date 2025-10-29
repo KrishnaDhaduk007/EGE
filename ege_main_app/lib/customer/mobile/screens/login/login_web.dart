@@ -335,8 +335,7 @@ class _LoginWebState extends State<LoginWeb> {
                   GestureDetector(
                     onTap: () {
                       print('Sign up');
-                      // Get.to(WebCustomerHomeScreen());
-                      Get.to(WebUpdatedHomeScreen());
+                      Get.to(WebCustomerHomeScreen());
                     },
                     child: CommonText(
                       text: 'Guest User',

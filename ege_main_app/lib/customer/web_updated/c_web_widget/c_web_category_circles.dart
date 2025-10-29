@@ -97,12 +97,15 @@ class CategoryCircles extends StatelessWidget {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 38.0.h),
+                        padding: EdgeInsets.only(bottom: 38.0.h, left: 8.0.w, right: 8.0.w),
                         child: CommonText(
                           text: category.name ?? "",
                           fontSize: AppDimensions.fontNenoSmall + 6.sp,
                           fontWeight: AppFontWeights.bold,
                           color: AppColors.backGroundColor,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ),
@@ -116,7 +119,8 @@ class CategoryCircles extends StatelessWidget {
 
       return isMobile
           ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: row)
-          : row;
+          : SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
+          // : row;
     });
   }
 }

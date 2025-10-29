@@ -18,14 +18,14 @@ import '../../../../utils/constant.dart';
 import '../../../controller/subscription/subscription_controller.dart';
 import '../../../widgets/common_text.dart';
 
-class WebUpdatedHomeScreen extends StatefulWidget {
-  const WebUpdatedHomeScreen({super.key});
+class WebCustomerHomeScreen extends StatefulWidget {
+  const WebCustomerHomeScreen({super.key});
 
   @override
-  State<WebUpdatedHomeScreen> createState() => _WebUpdatedHomeScreenState();
+  State<WebCustomerHomeScreen> createState() => _WebCustomerHomeScreenState();
 }
 
-class _WebUpdatedHomeScreenState extends State<WebUpdatedHomeScreen> {
+class _WebCustomerHomeScreenState extends State<WebCustomerHomeScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
   final SubscriptionController subscriptionController =
   Get.put(SubscriptionController());

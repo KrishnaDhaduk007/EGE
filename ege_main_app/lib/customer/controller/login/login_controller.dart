@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../../config.dart';
 import '../../../delivery/widgets/d_common_bottom_nav.dart';
@@ -141,7 +143,12 @@ class LoginController extends GetxController {
           Constant().showCommonSnackBar(message: "Login Successfully");
 
           if (AppConfig.appFlavor == AppFlavor.customer) {
-            Get.offAll(() => CustomerMainScreen());
+            // Navigate based on platform (web or mobile)
+            if (kIsWeb) {
+              Get.offAll(() => const WebCustomerHomeScreen());
+            } else {
+              Get.offAll(() => CustomerMainScreen());
+            }
           } else if (AppConfig.appFlavor == AppFlavor.delivery) {
             Get.offAll(() => DeliveryMainScreen());
           }
