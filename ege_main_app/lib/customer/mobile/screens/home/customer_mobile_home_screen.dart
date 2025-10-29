@@ -41,6 +41,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   void initState() {
     super.initState();
     homeController.initData();
+    homeController.getAllProductList();
     homeController.updateTime();
     homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
   }
@@ -253,7 +254,23 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 Spacing.height(18),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: ProductRecommendationsView(cWebHomeController: cWebHomeController),
+                  child: Obx(() {
+                    final products = homeController.productList.map((p) => {
+                      'name': p.name ?? '',
+                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                      'weight': '4kg',
+                      'price': (p.pricePerKg != null) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '',
+                      'mrp': (p.pricePerKg != null) ? '₹${(p.pricePerKg! * 1.2).toStringAsFixed(2)}' : '',
+                      'discount': (p.pricePerKg != null) ? '20% OFF' : '',
+                      'offer': (p.isMostSelling == true) ? '10%\noff' : '',
+                    }).toList();
+
+                    return ProductRecommendationsView(
+                      cWebHomeController: cWebHomeController,
+                      showHeader: true,
+                      productsOverride: products,
+                    );
+                  }),
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),

@@ -1,4 +1,5 @@
 import 'package:get_storage/get_storage.dart';
+import 'dart:convert';
 
 import '../customer/models/login/login_response_model.dart';
 
@@ -15,8 +16,21 @@ class GetStorageData{
 
   }
   LoginResponseModel? getLoginData() {
-    final json = storage.read(userData) as Map<String, dynamic>?;
-    return json==null?null: LoginResponseModel.fromJson(json);
+    final raw = storage.read(userData);
+    if (raw == null) return null;
+    if (raw is LoginResponseModel) return raw;
+    if (raw is Map<String, dynamic>) {
+      return LoginResponseModel.fromJson(raw);
+    }
+    if (raw is String) {
+      try {
+        final decoded = jsonDecode(raw);
+        if (decoded is Map<String, dynamic>) {
+          return LoginResponseModel.fromJson(decoded);
+        }
+      } catch (_) {}
+    }
+    return null;
   }
 
 

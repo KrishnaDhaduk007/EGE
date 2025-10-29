@@ -79,9 +79,10 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController cWebHomeController;
-  const ProductRecommendationsView({super.key, required this.cWebHomeController,  this.showLastWidget, this.showHeader});
+  const ProductRecommendationsView({super.key, required this.cWebHomeController,  this.showLastWidget, this.showHeader, this.productsOverride});
   final bool? showLastWidget;
   final bool? showHeader;
+  final List<Map<String, String>>? productsOverride;
 
   @override
   Widget build(BuildContext context) {
@@ -127,7 +128,7 @@ class ProductRecommendationsView extends StatelessWidget {
 
   Widget _recommendationsListView(bool isTablet, bool isDesktop,bool showLastWidget) {
     return Obx(() {
-      final products   = cWebHomeController.products;
+      final products   = productsOverride ?? cWebHomeController.products;
       final listHeight = Get.height * 0.30;
       final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12; // <- same everywhere
 
@@ -174,8 +175,8 @@ class ProductRecommendationsView extends StatelessWidget {
   }
 
   Widget _mobileGridView() {
-    return Obx(() {
-      final products = cWebHomeController.products;
+    // return Obx(() {
+      final products = productsOverride ?? cWebHomeController.products;
       return GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -190,11 +191,11 @@ class ProductRecommendationsView extends StatelessWidget {
           final product = products[index];
           return ProductCard(
             product: product,
-            isShowCarbonProduct: false, // mobile me hide
+            isShowCarbonProduct: false,
             isMobile: true,
           );
         },
       );
-    });
+    // });
   }
 }
