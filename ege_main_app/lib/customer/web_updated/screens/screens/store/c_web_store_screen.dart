@@ -16,6 +16,8 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../web/screen/wishlist/c_web_wishlist_bag_screen.dart';
+
 
 class CWebStoreScreen extends StatefulWidget {
   const CWebStoreScreen({super.key});
@@ -37,6 +39,9 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
           children: [
             CommonHeaderWidget(
               isTopBanner: true,
+              onPressed: (){
+                Get.to(CWishlistBagScreen());
+              },
             ),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),

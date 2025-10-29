@@ -1,3 +1,5 @@
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_invoice_screen.dart';
+import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_screen.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,7 +46,11 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
             child: Center(
               child: Column(
                 children: [
-                  CommonHeaderWidget(isTopBanner: true,),
+                  CommonHeaderWidget(isTopBanner: true,
+                  onPressed: (){
+                    Get.to(CWebWishlistScreen());
+                  },
+                  ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
                     child: Column(

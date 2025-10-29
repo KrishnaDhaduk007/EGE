@@ -152,6 +152,9 @@
 // }
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/web/screen/order/c_web_order_details_screen.dart';
+import 'package:ege_main_app/customer/web/screen/order/c_web_order_screen.dart';
+import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_details_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_filter_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
@@ -195,6 +198,9 @@ class _CWebWishlistScreenState extends State<CWebWishlistScreen> {
           children: [
             CommonHeaderWidget(
               isTopBanner: false,
+              onPressed: (){
+                Get.to(CWebMyOrderScreen());
+              },
             ),
            Padding(
              padding:  EdgeInsets.symmetric(horizontal:  100.w),
