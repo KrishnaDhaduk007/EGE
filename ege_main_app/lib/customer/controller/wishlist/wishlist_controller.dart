@@ -1,4 +1,8 @@
+import 'package:ege_main_app/apiservice/api_client.dart';
+import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/customer/models/filter_option_model.dart';
+import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +10,9 @@ class WishListController extends GetxController {
 
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
+
+  RxBool isLoadingWishlist = false.obs;
+  RxList<WishlistItemModel> wishlistItems = <WishlistItemModel>[].obs;
 
   RxInt selectedSortIndex = 0.obs;
 
@@ -126,4 +133,64 @@ class WishListController extends GetxController {
       image: "promotion.svg",
     ),
   ];
+
+  /// Get Wishlist
+  void getWishlist() {
+    isLoadingWishlist.value = true;
+    ApiClient().getRequest(
+      url: ApiConstant.wishlistUrl,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isLoadingWishlist.value = false;
+          final response = WishlistResponse.fromJson(data);
+          wishlistItems.value = response.wishlist;
+        },
+        onErrorCallback: (message, statusCode) {
+          isLoadingWishlist.value = false;
+        },
+      ),
+    );
+  }
+
+  /// Add to Wishlist
+  void addToWishlist(String productId) {
+    ApiClient().postRequest(
+      url: ApiConstant.wishlistUrl,
+      body: {
+        "productId": productId,
+      },
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          getWishlist();
+        },
+        onErrorCallback: (message, statusCode) {},
+      ),
+    );
+  }
+
+  /// Remove from Wishlist
+  void removeFromWishlist(String wishlistId) {
+    ApiClient().deleteRequest(
+      url: ApiConstant.removeFromWishlist(wishlistId),
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          getWishlist();
+        },
+        onErrorCallback: (message, statusCode) {},
+      ),
+    );
+  }
+
+  /// Clear Wishlist
+  void clearWishlistAll() {
+    ApiClient().deleteRequest(
+      url: ApiConstant.clearWishlist,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          wishlistItems.clear();
+        },
+        onErrorCallback: (message, statusCode) {},
+      ),
+    );
+  }
 }

@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/controller/subscription/subscription_contr
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/wishlish/c_wishlist_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
@@ -179,7 +180,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 Spacing.height(14),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: InkWell(onTap: () {Get.to(()=> CAddressScreen());}, child: Text("Addresss Screen")),
+                  child: InkWell(onTap: () {Get.to(()=> CWishlistScreen());}, child: Text("Addresss Screen")),
                 ),
                 Spacing.height(14),
                 Padding(

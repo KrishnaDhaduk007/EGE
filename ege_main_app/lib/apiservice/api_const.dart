@@ -43,6 +43,9 @@ class ApiConstant {
   /// N. 30/06
   static const String fDashboardUrl = "${baseUrl}dashboard";
   static const String cartUrl = "${baseUrl}cart";
+  static const String wishlistUrl = "${baseUrl}wishlist";
+  static String removeFromWishlist(String wishlistId) => "${baseUrl}wishlist/$wishlistId";
+  static const String clearWishlist = "${baseUrl}cart/clear";
 
   /// N. 22/07
   static const String farmerAccountUrl = "${baseUrl}farmer-account";
