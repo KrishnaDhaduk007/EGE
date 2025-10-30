@@ -1,4 +1,9 @@
 /// add new N. 01/06
+import 'package:ege_main_app/apiservice/api_client.dart';
+import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -9,28 +14,160 @@ class SettingsController extends GetxController {
   RxBool isSearchFocused = false.obs;
 
   final RxInt selectedAddIndex = 0.obs;
-
-  final RxList addressList = [
-    {
-      'title': 'Home',
-      'address': '3891 Ranchview Dr. Richardson, California, United States',
-      'phone': '(405) 555-0128',
-    },
-    {
-      'title': 'Office',
-      'address': 'Gilman Avenue, San Francisco, California, United States',
-      'phone': '(219) 555-0114',
-    },
-    {
-      'title': 'Office 2',
-      'address': 'Gilman, San Francisco, California, United States',
-      'phone': '(219) 555-0114',
-    },
-  ].obs;
+  final RxBool isLoadingAddresses = false.obs;
+  final RxList<GetAddressModel> addressList = <GetAddressModel>[].obs;
+  final RxList<GetAddressModel> allAddressList = <GetAddressModel>[].obs;
+  final RxList<GetAddressModel> filteredAddressList = <GetAddressModel>[].obs;
 
   void clearSearch() {
     searchController.clear();
+    filteredAddressList.value = allAddressList;
     searchFocusNode.requestFocus();
+  }
+
+  /// Filter addresses based on search query
+  void filterAddresses(String query) {
+    if (query.isEmpty) {
+      filteredAddressList.value = allAddressList;
+    } else {
+      filteredAddressList.value = allAddressList.where((address) {
+        final searchLower = query.toLowerCase();
+        return address.label.toLowerCase().contains(searchLower) ||
+            address.address.toLowerCase().contains(searchLower) ||
+            address.city.toLowerCase().contains(searchLower) ||
+            address.province.toLowerCase().contains(searchLower) ||
+            address.country.toLowerCase().contains(searchLower) ||
+            address.phone.toLowerCase().contains(searchLower);
+      }).toList();
+    }
+  }
+
+  /// Fetch addresses from API
+  void getAddresses() {
+    isLoadingAddresses.value = true;
+    ApiClient().getRequest(
+      url: ApiConstant.getAddresses,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isLoadingAddresses.value = false;
+          final response = AddressListResponse.fromJson(data);
+          allAddressList.value = response.addresses;
+          filteredAddressList.value = response.addresses;
+          addressList.value = response.addresses;
+        },
+        onErrorCallback: (message, statusCode) {
+          isLoadingAddresses.value = false;
+        },
+      ),
+    );
+  }
+
+  /// Add new address
+  void addAddress() {
+    if (fullNameController.text.isEmpty ||
+        addressController.text.isEmpty ||
+        cityController.text.isEmpty ||
+        stateNAController.text.isEmpty ||
+        phoneController.text.isEmpty) {
+      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true,);
+      return;
+    }
+
+    isAddingAddress.value = true;
+    ApiClient().postRequest(
+      url: ApiConstant.addAddress,
+      body: {
+        "label": fullNameController.text.trim(),
+        "address": addressController.text.trim(),
+        "city": cityController.text.trim(),
+        "province": stateNAController.text.trim(),
+        "postalCode": "",
+        "country": selectedCountry.value,
+        "type": "",
+        "phone": phoneController.text.trim(),
+      },
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isAddingAddress.value = false;
+          Constant().showCommonSnackBar(message: 'Address added successfully', isError: false,);
+          clearAddressForm();
+          getAddresses();
+          Get.back();
+        },
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: false);
+          isAddingAddress.value = false;
+        },
+        successMessage: '',
+      ),
+    );
+  }
+
+  /// Update existing address
+  void updateAddress() {
+    if (selectedAddressForEdit.value == null) {
+      Constant().showCommonSnackBar(message: 'No address selected for editing', isError: true);
+      return;
+    }
+
+    if (fullNameController.text.isEmpty ||
+        addressController.text.isEmpty ||
+        cityController.text.isEmpty ||
+        stateNAController.text.isEmpty ||
+        phoneController.text.isEmpty) {
+      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true);
+      return;
+    }
+
+    isAddingAddress.value = true;
+    ApiClient().putRequest(
+      url: ApiConstant.updateAddress(selectedAddressForEdit.value!.id),
+      body: {
+        "label": fullNameController.text.trim(),
+        "address": addressController.text.trim(),
+        "city": cityController.text.trim(),
+        "province": stateNAController.text.trim(),
+        "postalCode": selectedAddressForEdit.value!.postalCode,
+        "country": selectedAddressForEdit.value!.country,
+        "phone": phoneController.text.trim(),
+      },
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isAddingAddress.value = false;
+          Constant().showCommonSnackBar(message: 'Address updated successfully', isError: false);
+          clearAddressForm();
+          selectedAddressForEdit.value = null;
+          getAddresses();
+          Get.back();
+        },
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true);
+          isAddingAddress.value = false;
+        },
+        successMessage: '',
+      ),
+    );
+  }
+
+  /// Populate form for editing
+  void populateFormForEdit(GetAddressModel address) {
+    selectedAddressForEdit.value = address;
+    fullNameController.text = address.label;
+    addressController.text = address.address;
+    cityController.text = address.city;
+    stateNAController.text = address.province;
+    phoneController.text = address.phone;
+    selectedCountry.value = address.country;
+  }
+
+  /// Clear address form
+  void clearAddressForm() {
+    fullNameController.clear();
+    addressController.clear();
+    cityController.clear();
+    stateNAController.clear();
+    phoneController.clear();
+    selectedAddressForEdit.value = null;
   }
 
   /// Add New Address Section
@@ -40,7 +177,9 @@ class SettingsController extends GetxController {
   final TextEditingController cityController = TextEditingController();
   final TextEditingController stateNAController = TextEditingController();
 
-  RxString selectedCountry = 'United States'.obs;
+  RxString selectedCountry = 'India'.obs;
+  RxBool isAddingAddress = false.obs;
+  Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);
 
   /// Pin Point Section
   final TextEditingController searchLocationController = TextEditingController();
@@ -161,9 +300,9 @@ class SettingsController extends GetxController {
 
     searchController.addListener(() {
       showClearButton.value = searchController.text.isNotEmpty;
-      /// Language Section hide
-      // filterLanguages(searchController.text);
+      filterAddresses(searchController.text);
     });
+    getAddresses();
   }
 
   /// Language Section hide

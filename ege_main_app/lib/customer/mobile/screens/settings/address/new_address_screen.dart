@@ -133,13 +133,19 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(16),
               _mapPreviewCard(),
               Spacing.height(12),
-              CommonButton(
+              Obx(() => CommonButton(
                 width: double.infinity,
-                text: 'Save',
-                onPressed: () {
-                  Get.back();
+                text: controller.isAddingAddress.value 
+                  ? (widget.isEditAddress ? 'Updating...' : 'Saving...') 
+                  : 'Save',
+                onPressed: controller.isAddingAddress.value ? null : () {
+                  if (widget.isEditAddress) {
+                    controller.updateAddress();
+                  } else {
+                    controller.addAddress();
+                  }
                 },
-              ),
+              )),
               Spacing.height(40),
             ],
           ),

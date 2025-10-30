@@ -8,6 +8,8 @@ import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -38,27 +40,35 @@ class _CAddressScreenState extends State<CAddressScreen> {
           ),
         ),
         actions: [
-          InkWell(
-            onTap: () {
-              Get.to(NewAddressScreen(isEditAddress: true));
-            },
-            child: Row(
-              children: [
-                getSvgImage("edit.svg", color: AppColors.darkOrange, height: 20.h, width: 20.w),
-                Spacing.width(4),
-                InkWell(
-                  child: CommonText(
+          Obx(() {
+            final selectedIndex = controller.selectedAddIndex.value;
+            final addressList = controller.filteredAddressList;
+            final canEdit = addressList.isNotEmpty && selectedIndex < addressList.length;
+            
+            return InkWell(
+              onTap: canEdit ? () {
+                final selectedAddress = addressList[selectedIndex];
+                controller.populateFormForEdit(selectedAddress);
+                Get.to(NewAddressScreen(isEditAddress: true));
+              } : null,
+              child: Row(
+                children: [
+                  getSvgImage("edit.svg", 
+                    color: canEdit ? AppColors.darkOrange : AppColors.lightGray, 
+                    height: 20.h, 
+                    width: 20.w),
+                  Spacing.width(4),
+                  CommonText(
                     text: "Edit",
-                    color: AppColors.darkOrange,
+                    color: canEdit ? AppColors.darkOrange : AppColors.lightGray,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: FontWeight.w700,
                   ),
-                  onTap: () {},
-                ),
-                Spacing.width(24)
-              ],
-            ),
-          ),
+                  Spacing.width(24)
+                ],
+              ),
+            );
+          }),
         ],
       ),
       body: Padding(
@@ -103,22 +113,13 @@ class _CAddressScreenState extends State<CAddressScreen> {
             ),
             Spacing.height(24),
             Obx(() {
-              final addressList = controller.addressList;
+              if (controller.isLoadingAddresses.value) {
+                return CommonLoader();
+              }
+
+              final addressList = controller.filteredAddressList;
               if (addressList.isEmpty) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Spacing.height(24),
-                    CommonText(
-                      text: "No address found",
-                      color: AppColors.buttonColor,
-                      fontSize: AppDimensions.fontMedium,
-                      fontWeight: FontWeight.w600,
-                    ),
-                    Spacing.height(16),
-                    _newAddressButton(),
-                  ],
-                );
+                return _newAddressButton();
               } else {
                 return Expanded(
                   child: ListView.builder(
@@ -126,20 +127,14 @@ class _CAddressScreenState extends State<CAddressScreen> {
                     itemBuilder: (context, index) {
                       if (index < addressList.length) {
                         final item = addressList[index];
+                        final fullAddress = '${item.address}, ${item.city}, ${item.province}, ${item.postalCode}, ${item.country}';
                         return GestureDetector(
                           onTap: () => controller.selectedAddIndex.value = index,
                           child: Obx(() {
                             final isSelected = controller.selectedAddIndex.value == index;
-                            return Column(
-                              children: [
-                                _addressCard(
-                                  item['title'] ?? '',
-                                  item['address'] ?? '',
-                                  item['phone'] ?? '',
-                                  isSelected,
-                                ),
-                                Spacing.height(16),
-                              ],
+                            return Padding(
+                              padding:EdgeInsets.only(bottom: 14.0.h),
+                              child: _addressCard(title: item.label, address: fullAddress, phone: item.phone, isSelected: isSelected,),
                             );
                           }),
                         );
@@ -163,27 +158,27 @@ class _CAddressScreenState extends State<CAddressScreen> {
     );
   }
 
-  Widget _addressCard(String title, String address, String phone, bool isSelected) {
+  Widget _addressCard({String? title, String? address, String? phone, bool? isSelected}) {
     return Container(
       padding: AppDimensions.paddingAllXMedium,
       decoration: BoxDecoration(
           color: AppColors.backGroundColor,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: isSelected ? AppColors.darkOrange : AppColors.lightGray, width: 1.w)),
+          border: Border.all(color: (isSelected ?? false) ? AppColors.darkOrange : AppColors.lightGray, width: 1.w)),
       child: Column(
         children: [
           Row(
             children: [
-              getSvgImage(title == 'Home' ? "home-address.svg" : "office_address.svg", color: AppColors.buttonColor, boxFit: BoxFit.cover),
+              getSvgImage((title ?? '') == 'Home' ? "home-address.svg" : "office_address.svg", color: AppColors.buttonColor, boxFit: BoxFit.cover),
               Spacing.width(8),
               CommonText(
-                text: title,
+                text: title ?? '',
                 color: AppColors.buttonColor,
                 fontSize: AppDimensions.fontMedium,
                 fontWeight: FontWeight.w700,
               ),
               Spacer(),
-              if (isSelected) Icon(Icons.check_rounded, color: AppColors.darkOrange, size: 24),
+              if (isSelected ?? false) Icon(Icons.check_rounded, color: AppColors.darkOrange, size: 24),
             ],
           ),
           Spacing.height(16),
@@ -194,14 +189,14 @@ class _CAddressScreenState extends State<CAddressScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CommonText(
-                      text: address,
+                      text: address ?? '',
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: FontWeight.w500,
                     ),
                     Spacing.height(8),
                     CommonText(
-                      text: phone,
+                      text: phone ?? '',
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: FontWeight.w500,

@@ -1,6 +1,5 @@
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/main.dart';
-import 'package:ege_main_app/firebase_options.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
@@ -57,9 +56,7 @@ void main() async {
 
   if (kIsWeb) {
     // Initialize Firebase with options only for web
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+
   } else {
     // Initialize Firebase without options for mobile (uses google-services.json/GoogleService-Info.plist)
     await Firebase.initializeApp();
