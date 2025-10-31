@@ -78,11 +78,12 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
-  final CWebHomeController cWebHomeController;
-  const ProductRecommendationsView({super.key, required this.cWebHomeController,  this.showLastWidget, this.showHeader, this.productsOverride});
+  final CWebHomeController? cWebHomeController;
+  const ProductRecommendationsView({super.key, this.cWebHomeController,  this.showLastWidget, this.showHeader, this.productsOverride, this.showFavoriteAsFilled});
   final bool? showLastWidget;
   final bool? showHeader;
   final List<Map<String, String>>? productsOverride;
+  final bool? showFavoriteAsFilled;
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +94,7 @@ class ProductRecommendationsView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if(showHeader??false)
+        if((showHeader ?? false) && cWebHomeController != null)
         _recommendationsHeaderBar(isMobile),
         Spacing.height(isMobile ? 16.h : 32.h),
         isMobile
@@ -108,10 +109,10 @@ class ProductRecommendationsView extends StatelessWidget {
       children: [
         Expanded(
           child: Obx(() => CommonTabsFilterBar(
-              tabs: cWebHomeController.deliveryHeaderList,
-              selectedIndex: cWebHomeController.selectRecommendationsIndex.value,
+              tabs: cWebHomeController!.deliveryHeaderList,
+              selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
               isMobile:isMobile ,
-              onTap: (index) => cWebHomeController.selectItem(index))),
+              onTap: (index) => cWebHomeController!.selectItem(index))),
         ),
         if (!isMobile) ...[
           Expanded(
@@ -128,7 +129,7 @@ class ProductRecommendationsView extends StatelessWidget {
 
   Widget _recommendationsListView(bool isTablet, bool isDesktop,bool showLastWidget) {
     return Obx(() {
-      final products   = productsOverride ?? cWebHomeController.products;
+      final products   = productsOverride ?? cWebHomeController?.products ?? [];
       final listHeight = Get.height * 0.30;
       final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12; // <- same everywhere
 
@@ -150,6 +151,7 @@ class ProductRecommendationsView extends StatelessWidget {
                         product: product,
                         isShowCarbonProduct: true,
                         isMobile: false,
+                        isFavorite: showFavoriteAsFilled == true ? true : null,
                       ),
                     ),
                   );
@@ -176,7 +178,7 @@ class ProductRecommendationsView extends StatelessWidget {
 
   Widget _mobileGridView() {
     // return Obx(() {
-      final products = productsOverride ?? cWebHomeController.products;
+      final products = productsOverride ?? cWebHomeController?.products ?? [];
       return GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -193,6 +195,7 @@ class ProductRecommendationsView extends StatelessWidget {
             product: product,
             isShowCarbonProduct: false,
             isMobile: true,
+            isFavorite: showFavoriteAsFilled == true ? true : null,
           );
         },
       );

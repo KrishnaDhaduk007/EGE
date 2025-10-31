@@ -125,10 +125,17 @@ void main() async {
       alert: true, badge: true, sound: true,
     );
 
-    final token = await messaging.getToken();
-    debugPrint('FCM Token: $token');
+    try {
+      final token = await messaging.getToken();
+      debugPrint('FCM Token: $token');
+    } catch (e) {
+      debugPrint('Failed to get FCM token: $e');
+    }
+
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
       debugPrint('FCM Token refreshed: $newToken');
+    }).onError((error) {
+      debugPrint('FCM Token refresh error: $error');
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {

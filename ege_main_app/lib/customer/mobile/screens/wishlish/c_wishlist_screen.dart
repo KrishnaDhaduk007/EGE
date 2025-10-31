@@ -2,6 +2,10 @@ import 'package:ege_main_app/customer/controller/favorite/favorite_controller.da
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
+import 'package:ege_main_app/customer/models/home/get_all_product_model.dart';
+import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
+import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -9,6 +13,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -29,7 +34,25 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
   void initState() {
     // TODO: implement initState
     favoriteController.productListCheck.value = false;
+    wishListController.getWishlist();
     super.initState();
+  }
+
+  // Helper method to convert WishlistProductModel to GetAllProductModel
+  GetAllProductModel convertToProductModel(WishlistProductModel wishlistProduct) {
+    return GetAllProductModel(
+      id: wishlistProduct.id,
+      name: wishlistProduct.name,
+      pricePerKg: wishlistProduct.pricePerKg,
+      images: wishlistProduct.images,
+      description: wishlistProduct.description,
+      status: wishlistProduct.status,
+      category: null, // WishlistProductModel has category as String, not CategoryModel
+      averageRating: wishlistProduct.averageRating,
+      ratingCount: wishlistProduct.ratingCount,
+      totalStockKg: wishlistProduct.totalStockKg,
+      barcodeValue: wishlistProduct.barcodeValue,
+    );
   }
 
   @override
@@ -58,6 +81,9 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                 child: TextField(
                   controller: wishListController.searchController,
                   focusNode: wishListController.searchFocusNode,
+                  onChanged: (value) {
+                    wishListController.updateSearchQuery(value);
+                  },
                   decoration: InputDecoration(
                     hintText: 'Search',
                     hintStyle: TextStyle(
@@ -68,17 +94,24 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                       Icons.search,
                       color: Colors.grey[600],
                     ),
-                    suffixIcon: IconButton(
-                      icon: Icon(Icons.close, color: Colors.grey[600], size: 20,),
-                      onPressed: (){},
-                    ),
+                    suffixIcon: Obx(() => wishListController.searchQuery.value.isNotEmpty
+                        ? IconButton(
+                            icon: Icon(
+                              Icons.close,
+                              color: Colors.grey[600],
+                              size: 20,
+                            ),
+                            onPressed: () {
+                              wishListController.clearSearch();
+                            },
+                          )
+                        : SizedBox.shrink()),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: 16,
                       vertical: 12,
                     ),
                   ),
-                  // onSubmitted: favoriteController.onSearchSubmitted,
                   textInputAction: TextInputAction.search,
                 ),
               ),
@@ -94,18 +127,18 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                   return Padding(
                     padding: EdgeInsets.only(right: 8.0.w),
                     child: Obx(() => FilterButton(
-                      label: filter['label'],
-                      icon: filter['icon'],
-                      isHighlighted: favoriteController.selectedFilterIndex.value == index,
-                      onTap: () {
-                        if (index == 1) {
-                          _showSortBottomSheet();
-                        } else if (index == 3) {
-                          _showFilterBottomSheet(context);
-                        }
-                        favoriteController.selectedFilterIndex.value = index;
-                      },
-                    )),
+                          label: filter['label'],
+                          icon: filter['icon'],
+                          isHighlighted: favoriteController.selectedFilterIndex.value == index,
+                          onTap: () {
+                            if (index == 1) {
+                              _showSortBottomSheet();
+                            } else if (index == 3) {
+                              _showFilterBottomSheet(context);
+                            }
+                            favoriteController.selectedFilterIndex.value = index;
+                          },
+                        )),
                   );
                 }).toList(),
               ),
@@ -115,14 +148,14 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
               padding: AppDimensions.paddingHorizontalMedium,
               child: Row(
                 children: [
-                  CommonText(
-                    text: '45 Products',
+                  Obx(() => CommonText(
+                    text: '${wishListController.filteredWishlistItems.length} Products',
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: FontWeight.bold,
-                  ),
+                  )),
                   Spacer(),
                   Obx(
-                        () {
+                    () {
                       return InkWell(
                         splashColor: AppColors.transparent,
                         onTap: () {
@@ -137,101 +170,154 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
               ),
             ),
             Spacing.height(5),
-            Obx(() {
-                return favoriteController.productListCheck.value ? ListView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
-                  itemCount: 3,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 15.h),
-                      child: Container(
-                        padding: AppDimensions.paddingHorizontalLarge,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 88.h,
-                              width: 88.w,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8.r),
-                                color: Colors.grey[200],
-                              ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Image.network(
-                                  "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(
-                                      color: Colors.grey[300],
-                                      child: const Icon(Icons.error),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ),
+            Obx(
+              () {
+                // Show empty state if no filtered results
+                if (wishListController.filteredWishlistItems.isEmpty) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: 50.h),
+                    child: Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.search_off,
+                            size: 60,
+                            color: Colors.grey[400],
+                          ),
+                          Spacing.height(16),
+                          NoDataFound(message:wishListController.searchQuery.value.isNotEmpty ? 'No products found' : 'Your wishlist is empty'),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                
+                return favoriteController.productListCheck.value
+                    ? ListView.builder(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        itemCount: wishListController.filteredWishlistItems.length,
+                        itemBuilder: (context, index) {
+                          final item = wishListController.filteredWishlistItems[index];
+                          final product = item.product;
+                          
+                          final productName = product?.name ?? 'Unknown Product';
+                          final productPrice = product != null 
+                              ? '\$${product.pricePerKg.toStringAsFixed(2)} per kg'
+                              : '\$0.00 per kg';
+                          final productImage = (product?.images.isNotEmpty ?? false)
+                              ? product!.images.first
+                              : 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop';
 
-                            Spacing.width(12),
-                            // Content section
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                          return Padding(
+                            padding: EdgeInsets.only(bottom: 15.h),
+                            child: Container(
+                              padding: AppDimensions.paddingHorizontalLarge,
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  CommonText(
-                                    text: 'Asian Greens',
-                                    fontSize: AppDimensions.fontXMedium,
-                                    fontWeight: AppFontWeights.medium,
+                                  Container(
+                                    height: 88.h,
+                                    width: 88.w,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      color: Colors.grey[200],
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      child: Image.network(
+                                        productImage,
+                                        fit: BoxFit.cover,
+                                        loadingBuilder: (context, child, loadingProgress) {
+                                          if (loadingProgress == null) return child;
+                                          return Container(
+                                            color: Colors.grey[200],
+                                            child: Center(
+                                              child: CircularProgressIndicator(
+                                                color: AppColors.buttonColor,
+                                                strokeWidth: 2,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        errorBuilder: (context, error, stackTrace) {
+                                          return Container(
+                                            color: Colors.grey[300],
+                                            child: Icon(
+                                              Icons.image_not_supported_outlined,
+                                              color: Colors.grey[400],
+                                              size: 32,
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
                                   ),
-                                  Spacing.height(5),
-                                  CommonText(
-                                    text: "\$6.20 per kg",
-                                    fontSize: AppDimensions.fontXMedium,
-                                    fontWeight: AppFontWeights.bold,
+
+                                  Spacing.width(12),
+                                  // Content section
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        CommonText(
+                                          text: productName,
+                                          fontSize: AppDimensions.fontXMedium,
+                                          fontWeight: AppFontWeights.medium,
+                                        ),
+                                        Spacing.height(5),
+                                        CommonText(
+                                          text: productPrice,
+                                          fontSize: AppDimensions.fontXMedium,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                        Spacing.height(5),
+                                      ],
+                                    ),
                                   ),
-                                  Spacing.height(5),
+                                  // Favorite icon (filled because it's in wishlist)
+                                  InkWell(
+                                    onTap: () {
+                                      wishListController.removeFromWishlist(item.id);
+                                    },
+                                    child: Icon(
+                                      Icons.favorite_border ,
+                                      color: AppColors.blueGrey,
+                                      size: 24,
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
-                            // Favorite icon
-                            Icon(
-                              Icons.favorite_border,
-                              color: Colors.grey[400],
-                              size: 20,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                )
+                          );
+                        },
+                      )
                     : Padding(
-                    padding: AppDimensions.paddingAllLarge,
-                    child:SizedBox()
-                  /// N. Hide
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: Obx(() {
+                    final products = wishListController.filteredWishlistItems
+                        .where((item) => item.product != null)
+                        .map((item) {
+                      final p = item.product!;
+                      return {
+                        'name': p.name,
+                        'image': (p.images.isNotEmpty) ? p.images.first : '',
+                        'weight': '4kg',
+                        'price': '₹${p.pricePerKg.toStringAsFixed(2)}',
+                        'mrp': '₹${(p.pricePerKg * 1.2).toStringAsFixed(2)}',
+                        'discount': '20% OFF',
+                        'offer': (p.isMostSelling == true) ? '10%\noff' : '',
+                      };
+                    }).toList();
 
-                  // GridView.builder(
-                  //   shrinkWrap: true,
-                  //   physics: NeverScrollableScrollPhysics(),
-                  //   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  //     crossAxisCount: 2,
-                  //     crossAxisSpacing: 25.w,
-                  //     mainAxisSpacing: 25.h,
-                  //     childAspectRatio: 0.63,
-                  //   ),
-                  //   itemCount: homeController.products.length,
-                  //   itemBuilder: (context, index) {
-                  //     return RecommendedProductCard(
-                  //       product: homeController.products[index],
-                  //       onFavoriteToggle: () {
-                  //         setState(() {
-                  //           homeController.products[index].isFavorite = !homeController.products[index].isFavorite;
-                  //         });
-                  //       },
-                  //     );
-                  //   },
-                  // ),
+                    return ProductRecommendationsView(
+                      showHeader: false,
+                      productsOverride: products,
+                      showFavoriteAsFilled: true,
+                    );
+                  }),
                 );
               },
             ),
@@ -388,10 +474,10 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
               ),
               child: isSelected
                   ? Icon(
-                Icons.circle,
-                size: 12,
-                color: AppColors.buttonColor,
-              )
+                      Icons.circle,
+                      size: 12,
+                      color: AppColors.buttonColor,
+                    )
                   : null,
             ),
           ],

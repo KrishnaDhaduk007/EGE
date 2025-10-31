@@ -166,8 +166,9 @@ class ProductCard extends StatelessWidget {
   final Map<String, String> product;
   final bool? isShowCarbonProduct;
   final bool? isMobile;
+  final bool? isFavorite;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile,});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite});
 
   @override
   Widget build(BuildContext context) {
@@ -211,17 +212,26 @@ class ProductCard extends StatelessWidget {
                 Positioned(
                   top: 8.h,
                   right: 8.w,
-                  child: Obx(() {
-                    final isFav = controller.isFavorite(product['name'] ?? "");
-                    return InkWell(
-                      onTap: () => controller.toggleFavorite(product['name'] ?? ""),
-                      child: Icon(
-                        isFav ? Icons.favorite : Icons.favorite_border,
-                        color: isFav ? AppColors.pinkMagenta : AppColors.darkGray,
-                        size: isMobile! ? 16.sp : 20.sp,
-                      ),
-                    );
-                  }),
+                  child: isFavorite != null
+                      ? InkWell(
+                          onTap: () => controller.toggleFavorite(product['name'] ?? ""),
+                          child: Icon(
+                            isFavorite! ? Icons.favorite : Icons.favorite_border,
+                            color: isFavorite! ? AppColors.pinkMagenta : AppColors.darkGray,
+                            size: isMobile! ? 16.sp : 20.sp,
+                          ),
+                        )
+                      : Obx(() {
+                          final isFav = controller.isFavorite(product['name'] ?? "");
+                          return InkWell(
+                            onTap: () => controller.toggleFavorite(product['name'] ?? ""),
+                            child: Icon(
+                              isFav ? Icons.favorite : Icons.favorite_border,
+                              color: isFav ? AppColors.pinkMagenta : AppColors.darkGray,
+                              size: isMobile! ? 16.sp : 20.sp,
+                            ),
+                          );
+                        }),
                 ),
                 // if(isCarbonView??false)
                 if (isShowCarbonProduct??false && !isMobile!)

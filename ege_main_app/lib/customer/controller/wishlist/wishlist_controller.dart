@@ -13,6 +13,7 @@ class WishListController extends GetxController {
 
   RxBool isLoadingWishlist = false.obs;
   RxList<WishlistItemModel> wishlistItems = <WishlistItemModel>[].obs;
+  RxString searchQuery = ''.obs;
 
   RxInt selectedSortIndex = 0.obs;
 
@@ -192,5 +193,37 @@ class WishListController extends GetxController {
         onErrorCallback: (message, statusCode) {},
       ),
     );
+  }
+
+  /// Get filtered wishlist items based on search query
+  List<WishlistItemModel> get filteredWishlistItems {
+    if (searchQuery.value.isEmpty) {
+      return wishlistItems;
+    }
+    
+    return wishlistItems.where((item) {
+      final product = item.product;
+      if (product == null) return false;
+      
+      final query = searchQuery.value.toLowerCase();
+      final name = product.name.toLowerCase();
+      final category = product.category.toLowerCase();
+      final description = product.description.toLowerCase();
+      
+      return name.contains(query) || 
+             category.contains(query) || 
+             description.contains(query);
+    }).toList();
+  }
+
+  /// Update search query
+  void updateSearchQuery(String query) {
+    searchQuery.value = query;
+  }
+
+  /// Clear search
+  void clearSearch() {
+    searchController.clear();
+    searchQuery.value = '';
   }
 }
