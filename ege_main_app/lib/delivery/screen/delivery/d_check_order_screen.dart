@@ -5,7 +5,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
-import 'package:ege_main_app/delivery/screen/delivery/d_delivery_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/widgets/d_delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';

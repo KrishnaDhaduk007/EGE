@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../../config.dart';
-import '../../../delivery/widgets/d_common_bottom_nav.dart';
+import '../../../delivery/widgets/delivery_common_bottom_nav.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';

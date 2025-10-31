@@ -172,6 +172,8 @@ class DOrderSummaryScreen extends StatelessWidget {
       backgroundColor: AppColors.pinkMagenta,
       textColor: AppColors.backGroundColor,
       onPressed: () {
+        // dHomeController.collectOrder(orderId: order.id);
+
         Get.to(() => OrderCheckScreen());
         },
     );

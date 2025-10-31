@@ -7,7 +7,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/vehicle/d_vehicle_controller.dart';
-import 'package:ege_main_app/delivery/screen/delivery/d_delivery_history_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_history_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';

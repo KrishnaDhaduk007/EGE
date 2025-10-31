@@ -1,4 +1,4 @@
-import 'package:ege_main_app/delivery/screen/delivery/d_delivery_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/screen/earnings/d_earnings_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/d_home_screen.dart';
 import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';

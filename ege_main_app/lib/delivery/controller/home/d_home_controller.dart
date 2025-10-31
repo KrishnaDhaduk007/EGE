@@ -14,6 +14,8 @@ class DHomeController extends GetxController {
   var getStatisticsData = Rx<GetDeliveryStatisticsModel?>(null);
   var isStatisticsLoading = false.obs;
   var declineOrderLoading = false.obs;
+  var collectOrderLoading = false.obs;
+  var acceptOrderLoading = false.obs;
 
   /// Added 16/09
   var deliveryOrders = <DeliveryOrderModel>[].obs;
@@ -29,7 +31,10 @@ class DHomeController extends GetxController {
           isOrdersLoading(false);
 
           if (data["orders"] != null && data["orders"] is List) {
-            deliveryOrders.value = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
+            List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
+            
+            deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
+
           } else {
             deliveryOrders.clear();
           }
@@ -89,11 +94,24 @@ class DHomeController extends GetxController {
 
   void selectItem(int index) {
     selectStatusIndex.value = index;
-    final status = deliveryHeaderList[index].toLowerCase();
+    final status = _getStatusFromIndex(index);
     getDeliveryOrders(status: status);
   }
 
-  final List<String> deliveryHeaderList = ["Today Assigned", "Collected", "Delivered", "Pending", "Cancelled", "Returned",];
+  String _getStatusFromIndex(int index) {
+    switch (index) {
+      case 0:
+        return "assigned";
+      case 1:
+        return "completed";
+      case 2:
+        return "collected";
+      default:
+        return "assigned";
+    }
+  }
+
+  final List<String> deliveryHeaderList = ["Today Assigned", "Completed", "Collected"];
 
   @override
   void onInit() {
@@ -198,5 +216,57 @@ class DHomeController extends GetxController {
     );
   }
 
+  /// Collect Order API
+  void collectOrder({required String orderId}) {
+    collectOrderLoading(true);
+
+    ApiClient().patchRequest<Map<String, dynamic>>(
+      url: "${ApiConstant.ordersUrl}/$orderId/collect",
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          collectOrderLoading(false);
+
+          final message = data['message']?.toString() ?? "Order collected successfully";
+          Constant().showCommonSnackBar(message: message);
+
+          /// Refresh orders list after collect
+          final status = _getStatusFromIndex(selectStatusIndex.value);
+          getDeliveryOrders(status: status);
+        },
+        onErrorCallback: (message, code) {
+          collectOrderLoading(false);
+          Constant().showCommonSnackBar(message: "Error: $message", isError: true);
+        },
+      ),
+    );
+  }
+
+  /// Accept Order API
+  void acceptOrder({required String orderId}) {
+    acceptOrderLoading(true);
+
+    ApiClient().patchRequest<Map<String, dynamic>>(
+      url: "${ApiConstant.ordersUrl}/$orderId/accept",
+      body: {
+        "orderIds": [orderId]
+      },
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          acceptOrderLoading(false);
+
+          final message = data['message']?.toString() ?? "Order accepted successfully";
+          Constant().showCommonSnackBar(message: message);
+
+          /// Refresh orders list after accept
+          final status = _getStatusFromIndex(selectStatusIndex.value);
+          getDeliveryOrders(status: status);
+        },
+        onErrorCallback: (message, code) {
+          acceptOrderLoading(false);
+          Constant().showCommonSnackBar(message: "Error: $message", isError: true);
+        },
+      ),
+    );
+  }
 
 }

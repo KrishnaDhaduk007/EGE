@@ -37,7 +37,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   initData() {
     dHomeController.getDeliveryStatistics();
     dHomeController.getDailyCapacity();
-    dHomeController.getDeliveryOrders(status: "Today Assigned");
+    dHomeController.getDeliveryOrders(status: "assigned");
   }
 
   @override
@@ -240,12 +240,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
     return Obx(() => CommonTabsFilterBar(
       tabs: dHomeController.deliveryHeaderList,
       selectedIndex: dHomeController.selectStatusIndex.value,
-      onTap: (index) {
-        dHomeController.selectItem(index);
-        final status = dHomeController.deliveryHeaderList[index].toLowerCase();
-        dHomeController.getDeliveryOrders(status: status);
-      },
-      // onTap: (index) => dHomeController.selectItem(index),
+      onTap: (index) => dHomeController.selectItem(index),
     ));
   }
 
@@ -280,8 +275,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
             quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
             totalPrice: order.totalAmount,
-            isMoreItems: false,
-            // isMoreItems: order.products.length > 1,
+            isMoreItems: order.products.length > 1,
             onPayNow: () {
               Get.to(() => CancelOrderScreen());
             },

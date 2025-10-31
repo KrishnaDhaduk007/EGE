@@ -144,7 +144,7 @@
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
-import 'package:ege_main_app/delivery/widgets/d_common_bottom_nav.dart';
+import 'package:ege_main_app/delivery/widgets/delivery_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/f_enter_new_password_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_success_state_screen.dart';
