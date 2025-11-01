@@ -9,6 +9,7 @@ class UserLocation {
   String? label;
   String createdAt;
   String updatedAt;
+  int version;
 
   UserLocation({
     required this.id,
@@ -19,6 +20,7 @@ class UserLocation {
     this.label,
     required this.createdAt,
     required this.updatedAt,
+    required this.version,
   });
 
   factory UserLocation.fromJson(Map<String, dynamic> json) {
@@ -31,6 +33,7 @@ class UserLocation {
       label: json['label'],
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
+      version: json['__v'] ?? 0,
     );
   }
 
@@ -44,6 +47,25 @@ class UserLocation {
       'label': label,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
+      '__v': version,
+    };
+  }
+}
+
+class UserLocationsResponse {
+  List<UserLocation> userLocations;
+
+  UserLocationsResponse({required this.userLocations});
+
+  factory UserLocationsResponse.fromJson(Map<String, dynamic> json) {
+    var list = json['userLocations'] as List;
+    List<UserLocation> userLocationsList = list.map((i) => UserLocation.fromJson(i)).toList();
+    return UserLocationsResponse(userLocations: userLocationsList);
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userLocations': userLocations.map((v) => v.toJson()).toList(),
     };
   }
 }
