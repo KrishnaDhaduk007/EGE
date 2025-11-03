@@ -10,6 +10,7 @@ import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class EgeOnboardingFlow extends StatefulWidget {
   const EgeOnboardingFlow({super.key});
@@ -464,14 +465,16 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                                 // textAlign: TextAlign.center,
                               ),
                               Spacing.height(8),
-                              _buildDropdown(
-                                controller.selectedProvince.isEmpty
+                              Obx(() => _buildDropdown(
+                                controller.selectedProvince.value.isEmpty
                                     ? 'Please choose one'
-                                    : controller.selectedProvince,
+                                    : controller.selectedProvince.value,
                                 controller.provinces,
-                                (value) => setState(
-                                    () => controller.selectedProvince = value!),
-                              ),
+                                (value) {
+                                  controller.selectedProvince.value = value!;
+                                  controller.updatePostalCodesForProvince(value);
+                                },
+                              )),
                             ],
                           ),
                         ),
@@ -488,14 +491,13 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                                 // textAlign: TextAlign.center,
                               ),
                               Spacing.height(8),
-                              _buildDropdown(
-                                controller.selectedPostalCode.isEmpty
+                              Obx(() => _buildDropdown(
+                                controller.selectedPostalCode.value.isEmpty
                                     ? 'Please choose one'
-                                    : controller.selectedPostalCode,
+                                    : controller.selectedPostalCode.value,
                                 controller.postalCodes,
-                                (value) => setState(() =>
-                                    controller.selectedPostalCode = value!),
-                              ),
+                                (value) => controller.selectedPostalCode.value = value!,
+                              )),
                             ],
                           ),
                         ),

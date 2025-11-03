@@ -1203,11 +1203,14 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                     color: AppColors.blueColor,
                   ),
                   Spacing.height(8),
-                  _buildDropdown(
-                    controller.selectedProvince.isEmpty ? 'Please choose one' : controller.selectedProvince,
+                  Obx(() => _buildDropdown(
+                    controller.selectedProvince.value.isEmpty ? 'Please choose one' : controller.selectedProvince.value,
                     controller.provinces,
-                    (value) => setState(() => controller.selectedProvince = value!),
-                  ),
+                    (value) {
+                      controller.selectedProvince.value = value!;
+                      controller.updatePostalCodesForProvince(value);
+                    },
+                  )),
                   Spacing.height(32),
                   CommonText(
                     text: 'Postal Code',
@@ -1216,11 +1219,11 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                     color: AppColors.blueColor,
                   ),
                   Spacing.height(8),
-                  _buildDropdown(
-                    controller.selectedPostalCode.isEmpty ? 'Please choose one' : controller.selectedPostalCode,
+                  Obx(() => _buildDropdown(
+                    controller.selectedPostalCode.value.isEmpty ? 'Please choose one' : controller.selectedPostalCode.value,
                     controller.postalCodes,
-                    (value) => setState(() => controller.selectedPostalCode = value!),
-                  ),
+                    (value) => controller.selectedPostalCode.value = value!,
+                  )),
                   Spacing.height(32),
                   CommonText(
                     text: 'Phone number',

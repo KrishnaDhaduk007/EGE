@@ -113,8 +113,14 @@ void main()async {
       alert: true, badge: true, sound: true,
     );
 
-    final token = await messaging.getToken();
-    debugPrint('FCM Token: $token');
+    try {
+      final token = await messaging.getToken();
+      debugPrint('FCM Token: $token');
+    } catch (e) {
+      debugPrint('Failed to get FCM token: $e');
+      debugPrint('This may happen if Google Play Services is unavailable.');
+    }
+    
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
       debugPrint('FCM Token refreshed: $newToken');
     });
