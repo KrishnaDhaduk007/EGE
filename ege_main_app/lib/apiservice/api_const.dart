@@ -113,4 +113,7 @@ class ApiConstant {
 
   /// Added 19-09
   static const String fProductEditRequestsUrl = "${baseUrl}farmer-product-edit-requests";
+  
+  /// Delivery History
+  static const String deliveryHistoryUrl = "${baseUrl}orders/get-history";
 }

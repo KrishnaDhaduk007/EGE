@@ -192,16 +192,25 @@ class DVehicleController extends GetxController {
         ],
         rcBook: rcBookImage.value != null ? await ApiClient().createMultipartFile(rcBookImage.value!.path) : null,
         listener: CommonApiResponseListener(
-          onSuccessCallback: (data) {
+          onSuccessCallback: (data) async {
             isRegisterLoading.value = false;
-
+            String message;
+            
             if (data is Map<String, dynamic>) {
-              String message = data['message']?.toString() ?? "Vehicle registered successfully!!!";
-              Constant().showCommonSnackBar(message: message);
+              message = data['message']?.toString() ?? "Vehicle registered successfully!!!";
             } else {
-              Constant().showCommonSnackBar(message: "Vehicle registered successfully--");
+              message = "Vehicle registered successfully!!!";
             }
-
+            
+            getAllVehicles();
+            if (Get.isOverlaysOpen) {
+              Get.back(closeOverlays: true);
+            } else {
+              Get.back();
+            }
+            await Future.delayed(const Duration(milliseconds: 300), () {
+              Constant().showCommonSnackBar(message: message);
+            });
             },
           onErrorCallback: (message, code) {
             isRegisterLoading.value = false;
@@ -255,6 +264,16 @@ class DVehicleController extends GetxController {
       default:
         return null;
     }
+  }
+  
+  void clearFormData() {
+    vehicleNameController.clear();
+    registrationNumberController.clear();
+    ownerNameController.clear();
+    rcBookImage.value = null;
+    vehicleImages.clear();
+    vehicleImages.add(null);
+    insuranceStatus.value = null;
   }
 
 // value: dVehicleController.insuranceStatus.value != null? (dVehicleController.insuranceStatus.value!.toLowerCase() == "yes"? "Yes": "No"): null,

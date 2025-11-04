@@ -11,6 +11,7 @@ import 'package:ege_main_app/delivery/screen/delivery/delivery_history_screen.da
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
@@ -29,17 +30,34 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
 
   @override
   void initState() {
-   if(widget.isViewOnly){
-     dVehicleController.getVehicleDetail("${widget.vehicleId}");
-
-   }
     super.initState();
+    // Clear any existing data when initializing for new registration
+    if (!widget.isViewOnly) {
+      dVehicleController.clearFormData();
+    } else if (widget.vehicleId != null) {
+      // Only fetch vehicle details if in view mode and vehicleId is provided
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        dVehicleController.getVehicleDetail(widget.vehicleId!);
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // print("${ApiConstant.imageUrlPath}${dVehicleController.vehicleDetail.value?.rcBook}");
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      body: widget.isViewOnly 
+        ? Obx(() {
+            if (dVehicleController.isVehicleDetailLoading.value) {
+              return const CommonLoader();
+            }
+            return _buildMainContent();
+          })
+        : _buildMainContent(),
+    );
+  }
 
+  Widget _buildMainContent() {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
@@ -53,7 +71,7 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
         actions: [],
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 20.h),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -127,29 +145,15 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   }
 
   Widget _deleteVehicleButton() {
-      return Column(
-        children: [
-          CommonButton(
-            width: double.infinity,
-            text: 'Delivery History',
-            backgroundColor: AppColors.pinkMagenta,
-            textColor: AppColors.backGroundColor,
-            onPressed: () {
-              Get.to(() => DeliveryHistoryScreen());
-            },
-          ),
-          Spacing.height(20),
-          CommonButton(
-            width: double.infinity,
-            text: 'Delete Vehicle',
-            backgroundColor: AppColors.errorOrangeRed,
-            textColor: AppColors.backGroundColor,
-            onPressed: () {
-              Get.back();
-              dVehicleController.deleteVehicle("${widget.vehicleId}");
-            },
-          ),
-        ],
+      return  CommonButton(
+        width: double.infinity,
+        text: 'Delete Vehicle',
+        backgroundColor: AppColors.errorOrangeRed,
+        textColor: AppColors.backGroundColor,
+        onPressed: () {
+          Get.back();
+          dVehicleController.deleteVehicle("${widget.vehicleId}");
+        },
       );
   }
 
@@ -184,114 +188,248 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
   Widget _rcBookWidget() {
     return Row(
       children: [
-        if (dVehicleController.rcBookImage.value != null)
-          Image.file(dVehicleController.rcBookImage.value!, width: 50.w, height: 35.h, fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return commonErrorIcon();
-            },
-          )
-        else if ((dVehicleController.vehicleByIdDetails.value?.rcBook ?? "").isNotEmpty)
-          Image.network("${ApiConstant.imageUrlPath}${dVehicleController.vehicleByIdDetails.value!.rcBook}", width: 50.w, height: 35.h, fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) {
-              return commonErrorIcon();
-            },
-          )
-        else SizedBox.shrink(),
+        _buildRcBookImage(),
         Spacing.width(8),
-        CommonText(text: !widget.isViewOnly ? "Upload RC Book" : "RC Book Verified", color: AppColors.buttonColor, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium,
+        CommonText(
+          text: !widget.isViewOnly ? "Upload RC Book" : "RC Book Verified", 
+          color: AppColors.buttonColor, 
+          fontSize: AppDimensions.fontMedium, 
+          fontWeight: AppFontWeights.medium,
         ),
       ],
     );
   }
 
-  Widget _buildVehiclePhotos() {
-    return Obx(() => GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 12.w,
-        mainAxisSpacing: 12.w,
-        childAspectRatio: 1,
-      ),
-      itemCount: dVehicleController.vehicleImages.length,
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return GestureDetector(
-            onTap: () {
-              if (!widget.isViewOnly) {
-                dVehicleController.pickVehicleImage(pickImageFromGallery);
-              }
-            },
-            child: DottedBorder(
-              // options: RoundedRectDottedBorderOptions(
-              //   radius: Radius.circular(12.r),
-              //   strokeWidth: 1.5.w,
-              //   dashPattern: const [6, 3],
-              //   color: Colors.grey.shade400,
-              // ),
-              color: AppColors.lightGray,
-              strokeWidth: 1.5.w,
-              borderType: BorderType.RRect,
-              radius: Radius.circular(12.r),
-              dashPattern: const [6, 3],
-              child: Center(
-                child: Icon(
-                  Icons.camera_alt,
-                  color: AppColors.blueLightGray,
-                  size: 32.sp,
-                ),
+  Widget _buildRcBookImage() {
+    if (dVehicleController.rcBookImage.value != null) {
+      return Image.file(
+        dVehicleController.rcBookImage.value!,
+        width: 50.w,
+        height: 35.h,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => commonErrorIcon(),
+      );
+    } else if ((dVehicleController.vehicleByIdDetails.value?.rcBook ?? "").isNotEmpty) {
+      final rcBookUrl = dVehicleController.vehicleByIdDetails.value!.rcBook;
+      final imageUrl = rcBookUrl.startsWith('http')
+          ? rcBookUrl 
+          : '${ApiConstant.imageUrlPath}$rcBookUrl';
+          
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          // Loading indicator
+          if (dVehicleController.isVehicleDetailLoading.value)
+            SizedBox(
+              width: 24.w,
+              height: 24.w,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.5,
+                valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
               ),
             ),
-          );
-        } else {
-
-          var file = dVehicleController.vehicleImages[index];
-          bool isNetwork = file != null && !file.existsSync();
-          return Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(12.r),
-                child: isNetwork
-                    ? Image.network(
-                  file.path,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                ) : Image.file(
-                  dVehicleController.vehicleImages[index]!,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: double.infinity,
-                ),
-              ),
-              if (!widget.isViewOnly)
-                Positioned(
-                  top: 4,
-                  right: 4,
-                  child: GestureDetector(
-                    onTap: () {
-                      dVehicleController.vehicleImages.removeAt(index);
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.buttonColor,
-                        shape: BoxShape.circle,
-                      ),
-                      padding: EdgeInsets.all(4.w),
-                      child: Icon(
-                        Icons.close,
-                        color: AppColors.backGroundColor,
-                        size: 18.sp,
+          Opacity(
+            opacity: dVehicleController.isVehicleDetailLoading.value ? 0.0 : 1.0,
+            child: Image.network(
+              imageUrl,
+              width: 50.w,
+              height: 35.h,
+              fit: BoxFit.cover,
+              loadingBuilder: (context, child, loadingProgress) {
+                if (loadingProgress == null) {
+                  dVehicleController.isVehicleDetailLoading.value = false;
+                  return child;
+                }
+                return SizedBox(
+                  width: 50.w,
+                  height: 35.h,
+                  child: Center(
+                    child: SizedBox(
+                      width: 20.w,
+                      height: 20.w,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        value: loadingProgress.expectedTotalBytes != null
+                            ? loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1)
+                            : null,
+                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
                       ),
                     ),
                   ),
+                );
+              },
+              errorBuilder: (context, error, stackTrace) {
+                dVehicleController.isVehicleDetailLoading.value = false;
+                print('Error loading RC Book image: $error');
+                print('Image URL: $imageUrl');
+                return commonErrorIcon();
+              },
+            ),
+          ),
+        ],
+      );
+    }
+    return const SizedBox.shrink();
+  }
+
+  Widget _buildVehiclePhotos() {
+    return Obx(() {
+      final images = dVehicleController.vehicleImages;
+      final isLoading = dVehicleController.isVehicleDetailLoading.value;
+      
+      return GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 3,
+          crossAxisSpacing: 12.w,
+          mainAxisSpacing: 12.w,
+          childAspectRatio: 1,
+        ),
+        itemCount: images.length,
+        itemBuilder: (context, index) {
+          if (index == 0) {
+            return GestureDetector(
+              onTap: () {
+                if (!widget.isViewOnly) {
+                  dVehicleController.pickVehicleImage(pickImageFromGallery);
+                }
+              },
+              child: DottedBorder(
+                color: AppColors.lightGray,
+                strokeWidth: 1.5.w,
+                borderType: BorderType.RRect,
+                radius: Radius.circular(12.r),
+                dashPattern: const [6, 3],
+                child: Center(
+                  child: Icon(
+                    Icons.camera_alt,
+                    color: AppColors.blueLightGray,
+                    size: 32.sp,
+                  ),
                 ),
-            ],
-          );
-        }
-      },
-    ));
+              ),
+            );
+          } else {
+            final file = images[index];
+            if (file == null) {
+              return Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey[300]!),
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                child: Icon(Icons.error_outline, color: Colors.grey[400]),
+              );
+            }
+
+            final isNetwork = !file.existsSync();
+            String imageUrl = file.path;
+            if (isNetwork && imageUrl.contains('https://ege-platform.onrender.com/uploads/https://')) {
+              imageUrl = 'https://ege-platform.onrender.com/uploads/${imageUrl.split('uploads/').last}';
+            }
+
+            return Stack(
+              children: [
+                // Loading indicator
+                if (isNetwork && isLoading)
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.black12,
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Center(
+                      child: SizedBox(
+                        width: 24.w,
+                        height: 24.w,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                // Image with fade in effect
+                Opacity(
+                  opacity: isLoading ? 0.0 : 1.0,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: isNetwork
+                        ? imageUrl.isNotEmpty
+                            ? Image.network(
+                                imageUrl,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: double.infinity,
+                                loadingBuilder: (context, child, loadingProgress) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+                                  return Container(
+                                    color: Colors.grey[200],
+                                    child: Center(
+                                      child: SizedBox(
+                                        width: 20.w,
+                                        height: 20.w,
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2.5,
+                                          value: loadingProgress.expectedTotalBytes != null
+                                              ? loadingProgress.cumulativeBytesLoaded / 
+                                                (loadingProgress.expectedTotalBytes ?? 1)
+                                              : null,
+                                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                                errorBuilder: (context, error, stackTrace) => Container(
+                                  color: Colors.grey[200],
+                                  child: Icon(Icons.error_outline, color: Colors.red),
+                                ),
+                              )
+                            : Container(
+                                color: Colors.grey[200],
+                                child: Icon(Icons.image_not_supported),
+                              )
+                        : Image.file(
+                            file,
+                            fit: BoxFit.cover,
+                            width: double.infinity,
+                            height: double.infinity,
+                          ),
+                  ),
+                ),
+                
+                // Delete button
+                if (!widget.isViewOnly)
+                  Positioned(
+                    top: 5,
+                    right: 5,
+                    child: GestureDetector(
+                      onTap: () {
+                        dVehicleController.vehicleImages.removeAt(index);
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(4.r),
+                        decoration: BoxDecoration(
+                          color: Colors.black54,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.close,
+                          color: AppColors.backGroundColor,
+                          size: 18.sp,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          }
+        },
+      );
+    });
   }
 
   Widget commonErrorIcon({double? size, Color? color}) {

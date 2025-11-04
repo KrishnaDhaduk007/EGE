@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/mobile/screens/profile/mobile_edit_profile
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/delivery/screen/bank/d_add_bank_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_history_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.dart';
 import 'package:ege_main_app/farmer/screen/get_help/get_help_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -91,7 +92,9 @@ class DeliveryProfileScreen extends StatelessWidget {
             CommonMenuItemBar(
               image: "box.svg",
               title: "Order History",
-              onTap: () {},
+              onTap: () {
+                Get.to(() => DeliveryHistoryScreen());
+              },
             ),
             CommonMenuItemBar(
               image: "question-circle-outlined.svg",
