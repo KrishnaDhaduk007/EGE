@@ -27,17 +27,19 @@ class TellUsAboutYourSelfController extends GetxController {
   TextEditingController addressController = TextEditingController();
   TextEditingController cityController = TextEditingController();
   TextEditingController numberController = TextEditingController();
+  TextEditingController postalCodeController = TextEditingController();
   var selectedProvince = ''.obs;
-  var selectedPostalCode = ''.obs;
+  var selectedCity = ''.obs;
+  // var selectedPostalCode = ''.obs; // Commented - using postalCodeController instead
 
-  void updatePostalCodesForProvince(String province) {
-    if (province == 'Please choose one' || province.isEmpty) {
-      postalCodes = ['Please choose one'];
-    } else {
-      postalCodes = ['Please choose one', ...provinceToPostalCodes[province] ?? []];
-    }
-    selectedPostalCode.value = '';
-  }
+  // void updatePostalCodesForProvince(String province) {
+  //   if (province == 'Please choose one' || province.isEmpty) {
+  //     postalCodes = ['Please choose one'];
+  //   } else {
+  //     postalCodes = ['Please choose one', ...provinceToPostalCodes[province] ?? []];
+  //   }
+  //   selectedPostalCode.value = '';
+  // }
 
   void handleFinalSubmit() {
 
@@ -53,9 +55,10 @@ class TellUsAboutYourSelfController extends GetxController {
       print('First Name: ${firstNameController.text}');
       print('Last Name: ${lastNameController.text}');
       print('Address: ${addressController.text}');
-      print('City: ${cityController.text}');
+      print('City: ${selectedCity.value}');
       print('Province: ${selectedProvince.value}');
-      print('Postal Code: ${selectedPostalCode.value}');
+      // print('Postal Code: ${selectedPostalCode.value}'); // Commented - using postalCodeController instead
+      print('Postal Code: ${postalCodeController.text}');
 
     }
 
@@ -78,43 +81,96 @@ class TellUsAboutYourSelfController extends GetxController {
     'Gir Somnath', 'Devbhoomi Dwarka', 'Morbi', 'Botad', 'Chhota Udaipur', 'Mahisagar', 'Aravalli'
   ];
 
-  final Map<String, List<String>> provinceToPostalCodes = {
-    'Ahmedabad': ['380001', '380002', '380004', '380005', '380006', '380007', '380008', '380009', '380013', '380015'],
-    'Surat': ['395001', '395002', '395003', '395004', '395005', '395006', '395007', '395008', '395009', '395010'],
-    'Vadodara': ['390001', '390002', '390003', '390004', '390005', '390006', '390007', '390008', '390009', '390010'],
-    'Rajkot': ['360001', '360002', '360003', '360004', '360005', '360006', '360007', '360008', '360009', '360010'],
-    'Bhavnagar': ['364001', '364002', '364003', '364004', '364005', '364006', '364007', '364008', '364009', '364010'],
-    'Jamnagar': ['361001', '361002', '361003', '361004', '361005', '361006', '361007', '361008', '361009', '361010'],
-    'Junagadh': ['362001', '362002', '362003', '362004', '362005', '362006', '362007', '362008', '362009', '362010'],
-    'Gandhinagar': ['382001', '382002', '382003', '382004', '382005', '382006', '382007', '382008', '382009', '382010'],
-    'Anand': ['388001', '388002', '388003', '388120', '388121', '388130', '388140', '388150', '388160', '388170'],
-    'Bharuch': ['392001', '392002', '392003', '392004', '392005', '392011', '392012', '392015', '392020', '392025'],
-    'Mehsana': ['384001', '384002', '384003', '384004', '384005', '384006', '384007', '384008', '384009', '384010'],
-    'Patan': ['384265', '384266', '384270', '384275', '384280', '384285', '384290', '384295', '384305', '384315'],
-    'Banaskantha': ['385001', '385002', '385003', '385004', '385005', '385010', '385011', '385020', '385030', '385040'],
-    'Sabarkantha': ['383001', '383002', '383003', '383010', '383020', '383030', '383110', '383120', '383205', '383210'],
-    'Kheda': ['387001', '387002', '387003', '387004', '387005', '387010', '387020', '387030', '387110', '387120'],
-    'Navsari': ['396001', '396002', '396003', '396004', '396005', '396006', '396007', '396008', '396009', '396010'],
-    'Valsad': ['396001', '396002', '396003', '396004', '396005', '396006', '396007', '396008', '396009', '396010'],
-    'Amreli': ['365601', '365602', '365603', '365610', '365620', '365630', '365640', '365650', '365660', '365670'],
-    'Surendranagar': ['363001', '363002', '363003', '363004', '363005', '363010', '363020', '363030', '363040', '363050'],
-    'Kutch': ['370001', '370002', '370003', '370004', '370005', '370010', '370015', '370020', '370030', '370040'],
-    'Porbandar': ['360575', '360576', '360577', '360578', '360579', '360580', '360585', '360590', '360595', '360600'],
-    'Dahod': ['389151', '389152', '389153', '389154', '389155', '389160', '389170', '389180', '389190', '389210'],
-    'Panchmahal': ['389001', '389002', '389003', '389004', '389005', '389010', '389015', '389020', '389025', '389030'],
-    'Narmada': ['393001', '393002', '393003', '393010', '393020', '393030', '393040', '393050', '393110', '393120'],
-    'Tapi': ['394001', '394002', '394003', '394010', '394020', '394030', '394040', '394050', '394060', '394070'],
-    'Dang': ['394710', '394715', '394720', '394730', '394740', '394750', '394760', '394770', '394780', '394790'],
-    'Gir Somnath': ['362001', '362002', '362003', '362004', '362005', '362010', '362015', '362020', '362025', '362030'],
-    'Devbhoomi Dwarka': ['361335', '361340', '361345', '361350', '361355', '361360', '361365', '361370', '361375', '361380'],
-    'Morbi': ['363641', '363642', '363643', '363644', '363645', '363650', '363655', '363660', '363665', '363670'],
-    'Botad': ['364710', '364715', '364720', '364730', '364740', '364750', '364760', '364770', '364780', '364790'],
-    'Chhota Udaipur': ['391165', '391170', '391175', '391180', '391185', '391190', '391195', '391210', '391220', '391230'],
-    'Mahisagar': ['389220', '389230', '389240', '389250', '389260', '389270', '389280', '389290', '389310', '389320'],
-    'Aravalli': ['383215', '383220', '383225', '383230', '383235', '383240', '383245', '383250', '383255', '383260'],
+  final Map<String, List<String>> provinceToCities = {
+    'Ahmedabad': ['Please choose one', 'Ahmedabad City', 'Sanand', 'Dholka', 'Viramgam', 'Daskroi', 'Detroj-Rampura', 'Dhandhuka', 'Bavla', 'Mandal', 'Ranpur'],
+    'Surat': ['Please choose one', 'Surat City', 'Bardoli', 'Kamrej', 'Palsana', 'Mangrol', 'Olpad', 'Mandvi', 'Umarpada', 'Mahuva', 'Choryasi'],
+    'Vadodara': ['Please choose one', 'Vadodara City', 'Karjan', 'Padra', 'Dabhoi', 'Savli', 'Vaghodia', 'Shinor', 'Desar'],
+    'Rajkot': ['Please choose one', 'Rajkot City', 'Gondal', 'Jasdan', 'Kotda Sangani', 'Lodhika', 'Paddhari', 'Upleta', 'Dhoraji', 'Jetpur', 'Jamkandorna'],
+    'Bhavnagar': ['Please choose one', 'Bhavnagar City', 'Mahuva', 'Talaja', 'Ghogha', 'Sihor', 'Gariadhar', 'Palitana', 'Vallabhipur', 'Umrala'],
+    'Jamnagar': ['Please choose one', 'Jamnagar City', 'Khambhalia', 'Dwarka', 'Kalyanpur', 'Lalpur', 'Okhamandal', 'Jamjodhpur', 'Jodiya'],
+    'Junagadh': ['Please choose one', 'Junagadh City', 'Keshod', 'Mangrol', 'Manavadar', 'Vanthali', 'Visavadar', 'Bhesan', 'Mendarda', 'Malia'],
+    'Gandhinagar': ['Please choose one', 'Gandhinagar City', 'Kalol', 'Mansa', 'Dehgam'],
+    'Anand': ['Please choose one', 'Anand City', 'Khambhat', 'Borsad', 'Petlad', 'Sojitra', 'Umreth', 'Anklav', 'Tarapur'],
+    'Bharuch': ['Please choose one', 'Bharuch City', 'Ankleshwar', 'Jambusar', 'Vagra', 'Jhagadia', 'Amod', 'Hansot', 'Valia', 'Netrang'],
+    'Mehsana': ['Please choose one', 'Mehsana City', 'Vijapur', 'Kadi', 'Visnagar', 'Unjha', 'Jotana', 'Satlasana', 'Kheralu', 'Becharaji'],
+    'Patan': ['Please choose one', 'Patan City', 'Radhanpur', 'Chanasma', 'Sidhpur', 'Harij', 'Sami', 'Santalpur'],
+    'Banaskantha': ['Please choose one', 'Palanpur', 'Deesa', 'Dhanera', 'Tharad', 'Danta', 'Vadgam', 'Vav', 'Amirgadh', 'Deodar', 'Bhabhar', 'Kankrej', 'Lakhani'],
+    'Sabarkantha': ['Please choose one', 'Himmatnagar', 'Idar', 'Prantij', 'Talod', 'Modasa', 'Dhansura', 'Malpur', 'Vadali', 'Bayad', 'Vijaynagar', 'Khedbrahma'],
+    'Kheda': ['Please choose one', 'Nadiad', 'Mahudha', 'Kheda', 'Kapadvanj', 'Matar', 'Mehmedabad', 'Thasra', 'Kathlal', 'Galteshwar', 'Vaso'],
+    'Navsari': ['Please choose one', 'Navsari City', 'Jalalpore', 'Gandevi', 'Chikhli', 'Bansda', 'Khergam', 'Vansda'],
+    'Valsad': ['Please choose one', 'Valsad City', 'Vapi', 'Pardi', 'Umbergaon', 'Dharampur', 'Kaprada'],
+    'Amreli': ['Please choose one', 'Amreli City', 'Dhari', 'Lathi', 'Savarkundla', 'Bagasara', 'Khambha', 'Kunkavav', 'Babra', 'Lilia', 'Rajula'],
+    'Surendranagar': ['Please choose one', 'Surendranagar City', 'Wadhwan', 'Dhrangadhra', 'Limbdi', 'Chotila', 'Thangadh', 'Dasada', 'Muli', 'Lakhtar', 'Sayla', 'Chuda'],
+    'Kutch': ['Please choose one', 'Bhuj', 'Anjar', 'Gandhidham', 'Mandvi', 'Mundra', 'Rapar', 'Nakhatrana', 'Abdasa', 'Lakhpat', 'Bhachau'],
+    'Porbandar': ['Please choose one', 'Porbandar City', 'Ranavav', 'Kutiyana'],
+    'Dahod': ['Please choose one', 'Dahod City', 'Limkheda', 'Dhanpur', 'Fatepura', 'Jhalod', 'Garbada', 'Devgadh Baria', 'Singvad'],
+    'Panchmahal': ['Please choose one', 'Godhra', 'Halol', 'Kalol', 'Lunawada', 'Morwa', 'Ghoghamba', 'Shahera', 'Jambughoda'],
+    'Narmada': ['Please choose one', 'Rajpipla', 'Nandod', 'Dediapada', 'Tilakwada', 'Garudeshwar', 'Sagbara'],
+    'Tapi': ['Please choose one', 'Vyara', 'Songadh', 'Uchchhal', 'Nizar', 'Kukarmunda', 'Dolvan', 'Valod'],
+    'Dang': ['Please choose one', 'Ahwa', 'Subir', 'Waghai'],
+    'Gir Somnath': ['Please choose one', 'Veraval', 'Una', 'Talala', 'Sutrapada', 'Kodinar', 'Gir Gadhada'],
+    'Devbhoomi Dwarka': ['Please choose one', 'Khambhalia', 'Dwarka', 'Kalyanpur', 'Bhanvad'],
+    'Morbi': ['Please choose one', 'Morbi City', 'Maliya', 'Tankara', 'Wankaner', 'Halvad'],
+    'Botad': ['Please choose one', 'Botad City', 'Gadhada', 'Ranpur', 'Barwala'],
+    'Chhota Udaipur': ['Please choose one', 'Chhota Udaipur City', 'Sankheda', 'Bodeli', 'Jetpur Pavi', 'Kavant', 'Nasvadi'],
+    'Mahisagar': ['Please choose one', 'Lunawada', 'Santrampur', 'Kadana', 'Virpur', 'Balasinor', 'Khanpur'],
+    'Aravalli': ['Please choose one', 'Modasa', 'Dhansura', 'Malpur', 'Bayad', 'Meghraj', 'Bhiloda'],
   };
 
-  List<String> postalCodes = ['Please choose one'];
+  var cities = <String>['Please choose one'].obs;
+
+  void updateCitiesForProvince(String province) {
+    print('🔍 Province selected: $province');
+
+    if (province == 'Please choose one' || province.isEmpty) {
+      cities.value = ['Please choose one'];
+      print('📝 Cities reset to default');
+    } else {
+      cities.value = provinceToCities[province] ?? ['Please choose one'];
+      print('📝 Cities updated: ${cities.value}');
+    }
+
+    selectedCity.value = 'Please choose one';
+    print('🏙️ Selected city reset to: ${selectedCity.value}');
+  }
+  // Commented - No longer needed with text field input
+  // final Map<String, List<String>> provinceToPostalCodes = {
+  //   'Ahmedabad': ['380001', '380002', '380004', '380005', '380006', '380007', '380008', '380009', '380013', '380015'],
+  //   'Surat': ['395001', '395002', '395003', '395004', '395005', '395006', '395007', '395008', '395009', '395010'],
+  //   'Vadodara': ['390001', '390002', '390003', '390004', '390005', '390006', '390007', '390008', '390009', '390010'],
+  //   'Rajkot': ['360001', '360002', '360003', '360004', '360005', '360006', '360007', '360008', '360009', '360010'],
+  //   'Bhavnagar': ['364001', '364002', '364003', '364004', '364005', '364006', '364007', '364008', '364009', '364010'],
+  //   'Jamnagar': ['361001', '361002', '361003', '361004', '361005', '361006', '361007', '361008', '361009', '361010'],
+  //   'Junagadh': ['362001', '362002', '362003', '362004', '362005', '362006', '362007', '362008', '362009', '362010'],
+  //   'Gandhinagar': ['382001', '382002', '382003', '382004', '382005', '382006', '382007', '382008', '382009', '382010'],
+  //   'Anand': ['388001', '388002', '388003', '388120', '388121', '388130', '388140', '388150', '388160', '388170'],
+  //   'Bharuch': ['392001', '392002', '392003', '392004', '392005', '392011', '392012', '392015', '392020', '392025'],
+  //   'Mehsana': ['384001', '384002', '384003', '384004', '384005', '384006', '384007', '384008', '384009', '384010'],
+  //   'Patan': ['384265', '384266', '384270', '384275', '384280', '384285', '384290', '384295', '384305', '384315'],
+  //   'Banaskantha': ['385001', '385002', '385003', '385004', '385005', '385010', '385011', '385020', '385030', '385040'],
+  //   'Sabarkantha': ['383001', '383002', '383003', '383010', '383020', '383030', '383110', '383120', '383205', '383210'],
+  //   'Kheda': ['387001', '387002', '387003', '387004', '387005', '387010', '387020', '387030', '387110', '387120'],
+  //   'Navsari': ['396001', '396002', '396003', '396004', '396005', '396006', '396007', '396008', '396009', '396010'],
+  //   'Valsad': ['396001', '396002', '396003', '396004', '396005', '396006', '396007', '396008', '396009', '396010'],
+  //   'Amreli': ['365601', '365602', '365603', '365610', '365620', '365630', '365640', '365650', '365660', '365670'],
+  //   'Surendranagar': ['363001', '363002', '363003', '363004', '363005', '363010', '363020', '363030', '363040', '363050'],
+  //   'Kutch': ['370001', '370002', '370003', '370004', '370005', '370010', '370015', '370020', '370030', '370040'],
+  //   'Porbandar': ['360575', '360576', '360577', '360578', '360579', '360580', '360585', '360590', '360595', '360600'],
+  //   'Dahod': ['389151', '389152', '389153', '389154', '389155', '389160', '389170', '389180', '389190', '389210'],
+  //   'Panchmahal': ['389001', '389002', '389003', '389004', '389005', '389010', '389015', '389020', '389025', '389030'],
+  //   'Narmada': ['393001', '393002', '393003', '393010', '393020', '393030', '393040', '393050', '393110', '393120'],
+  //   'Tapi': ['394001', '394002', '394003', '394010', '394020', '394030', '394040', '394050', '394060', '394070'],
+  //   'Dang': ['394710', '394715', '394720', '394730', '394740', '394750', '394760', '394770', '394780', '394790'],
+  //   'Gir Somnath': ['362001', '362002', '362003', '362004', '362005', '362010', '362015', '362020', '362025', '362030'],
+  //   'Devbhoomi Dwarka': ['361335', '361340', '361345', '361350', '361355', '361360', '361365', '361370', '361375', '361380'],
+  //   'Morbi': ['363641', '363642', '363643', '363644', '363645', '363650', '363655', '363660', '363665', '363670'],
+  //   'Botad': ['364710', '364715', '364720', '364730', '364740', '364750', '364760', '364770', '364780', '364790'],
+  //   'Chhota Udaipur': ['391165', '391170', '391175', '391180', '391185', '391190', '391195', '391210', '391220', '391230'],
+  //   'Mahisagar': ['389220', '389230', '389240', '389250', '389260', '389270', '389280', '389290', '389310', '389320'],
+  //   'Aravalli': ['383215', '383220', '383225', '383230', '383235', '383240', '383245', '383250', '383255', '383260'],
+  // };
+
+  // List<String> postalCodes = ['Please choose one']; // Commented - No longer needed with text field input
 
   var isOnboardingStep1 = false.obs;
   var isOnboardingStep2 = false.obs;
@@ -169,14 +225,16 @@ class TellUsAboutYourSelfController extends GetxController {
           {
             "country": selectedCountry,
             "address": addressController.text.trim(),
-            "city": cityController.text.trim(),
+            "city": selectedCity.value,
             "province": selectedProvince.value,
-            "postalCode": selectedPostalCode.value,
+            // "postalCode": selectedPostalCode.value,
+            "postalCode": postalCodeController.text.trim(), // New text field
           }
         ],
-        "city": cityController.text.trim(),
+        "city": selectedCity.value,
         "province": selectedProvince.value,
-        "postalCode": selectedPostalCode.value,
+        // "postalCode": selectedPostalCode.value, // Old dropdown code
+        "postalCode": postalCodeController.text.trim(), // New text field
       },
       listener: CommonApiResponseListener(
         onErrorCallback: (error, code) {

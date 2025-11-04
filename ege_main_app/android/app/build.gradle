@@ -37,24 +37,23 @@ android {
         versionName = flutter.versionName
     }
 
-    // Define a flavor dimension and three product flavors to match Dart entrypoints
+//     Define a flavor dimension and three product flavors to match Dart entrypoints
 //    flavorDimensions "app"
 //    productFlavors {
 //        customer {
 //            dimension "app"
 //            applicationIdSuffix ".customer"
-//            // You can also set a per-flavor app name via resValue if Manifest uses @string/app_name
-//            // resValue "string", "app_name", "EGE Customer"
+//            resValue "string", "app_name", "EGE Customer"
 //        }
 //        farmer {
 //            dimension "app"
 //            applicationIdSuffix ".farmer"
-//            // resValue "string", "app_name", "EGE Farmer"
+//            resValue "string", "app_name", "EGE Farmer"
 //        }
 //        delivery {
 //            dimension "app"
 //            applicationIdSuffix ".delivery"
-//            // resValue "string", "app_name", "EGE Delivery"
+//            resValue "string", "app_name", "EGE Delivery Partner"
 //        }
 //    }
 
@@ -68,25 +67,6 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    // Define product flavors so tasks like assembleFarmerRelease are available
-//    flavorDimensions "app"
-//    productFlavors {
-//        farmer {
-//            dimension "app"
-//            applicationIdSuffix ".farmer"
-//            resValue "string", "app_name", "EGE Farmer"
-//        }
-//        customer {
-//            dimension "app"
-//            applicationIdSuffix ".customer"
-//            resValue "string", "app_name", "EGE Customer"
-//        }
-//        delivery {
-//            dimension "app"
-//            applicationIdSuffix ".delivery"
-//            resValue "string", "app_name", "EGE Delivery"
-//        }
-//    }
 }
 
 flutter {

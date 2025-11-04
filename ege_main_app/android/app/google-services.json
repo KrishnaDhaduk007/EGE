@@ -33,6 +33,93 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543963070045:android:1e448441917103af5517b4",
+        "android_client_info": {
+          "package_name": "com.example.ege_main_app.customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChyj_hKodFXMNMDBWX2XnMa5N6uFWAwhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543963070045:android:1e448441917103af5517b4",
+        "android_client_info": {
+          "package_name": "com.example.ege_main_app.farmer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChyj_hKodFXMNMDBWX2XnMa5N6uFWAwhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543963070045:android:1e448441917103af5517b4",
+        "android_client_info": {
+          "package_name": "com.example.ege_main_app.delivery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyChyj_hKodFXMNMDBWX2XnMa5N6uFWAwhs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "543963070045-rmk7kvqjg5e48a1q3qd7oqnaghvllv30.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

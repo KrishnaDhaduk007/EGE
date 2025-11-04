@@ -1175,42 +1175,46 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                   ),
                   Spacing.height(32),
                   CommonText(
-                    text: 'City',
-                    fontSize: AppDimensions.fontXMedium,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.blueColor,
-                  ),
-                  Spacing.height(8),
-                  FCustomTextField(
-                    controller: controller.cityController,
-                    hintText: 'City',
-                    fillColorCheck: true,
-                    fillColor: AppColors.gray,
-                    focusedPrefixIconColor: AppColors.buttonColor,
-                    focusedBorderColor: Colors.transparent,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Please enter city';
-                      }
-                      return null;
-                    },
-                  ),
-                  Spacing.height(32),
-                  CommonText(
                     text: 'Province',
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.blueColor,
                   ),
                   Spacing.height(8),
-                  Obx(() => _buildDropdown(
-                    controller.selectedProvince.value.isEmpty ? 'Please choose one' : controller.selectedProvince.value,
-                    controller.provinces,
-                    (value) {
-                      controller.selectedProvince.value = value!;
-                      controller.updatePostalCodesForProvince(value);
-                    },
-                  )),
+                  Obx(() {
+                    return _buildDropdown(
+                      controller.selectedProvince.value.isEmpty ||
+                          controller.selectedProvince.value == 'Please choose one'
+                          ? 'Please choose one'
+                          : controller.selectedProvince.value,
+                      controller.provinces,
+                          (value) {
+                        controller.selectedProvince.value = value!;
+                        controller.updateCitiesForProvince(value);
+                      },
+                    );
+                  }),
+                  Spacing.height(32),
+                  CommonText(
+                    text: 'City',
+                    fontSize: AppDimensions.fontXMedium,
+                    fontWeight: AppFontWeights.bold,
+                    color: AppColors.blueColor,
+                  ),
+                  Spacing.height(8),
+                  Obx(() {
+                    return _buildDropdown(
+                      controller.selectedCity.value.isEmpty ||
+                          controller.selectedCity.value == '' ||
+                          controller.selectedCity.value == 'Please choose one'
+                          ? 'Please choose one'
+                          : controller.selectedCity.value,
+                      controller.cities.value,
+                          (value) {
+                        controller.selectedCity.value = value!;
+                      },
+                    );
+                  }),
                   Spacing.height(32),
                   CommonText(
                     text: 'Postal Code',
@@ -1219,11 +1223,28 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                     color: AppColors.blueColor,
                   ),
                   Spacing.height(8),
-                  Obx(() => _buildDropdown(
-                    controller.selectedPostalCode.value.isEmpty ? 'Please choose one' : controller.selectedPostalCode.value,
-                    controller.postalCodes,
-                    (value) => controller.selectedPostalCode.value = value!,
-                  )),
+                  // Dropdown code commented out - using text field instead
+                  // Obx(() => _buildDropdown(
+                  //   controller.selectedPostalCode.value.isEmpty ? 'Please choose one' : controller.selectedPostalCode.value,
+                  //   controller.postalCodes,
+                  //   (value) => controller.selectedPostalCode.value = value!,
+                  // )),
+                  FCustomTextField(
+                    controller: controller.postalCodeController,
+                    hintText: 'Postal Code',
+                    fillColorCheck: true,
+                    fillColor: AppColors.gray,
+                    focusedPrefixIconColor: AppColors.buttonColor,
+                    focusedBorderColor: Colors.transparent,
+                    keyboardType: TextInputType.number,
+                    maxLength: 6,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return 'Please enter postal code';
+                      }
+                      return null;
+                    },
+                  ),
                   Spacing.height(32),
                   CommonText(
                     text: 'Phone number',

@@ -65,13 +65,15 @@ void main() async{
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
   ));
-  await GetStorage.init();
-
-  // Set flavor
+  
+  // Set flavor first
   AppConfig.appFlavor = AppFlavor.farmer;
-
-  // Initialize Firebase and FCM similar to main.dart
-  await Firebase.initializeApp();
+  
+  // Initialize storage and Firebase in parallel
+  await Future.wait([
+    GetStorage.init(),
+    Firebase.initializeApp(),
+  ]);
 
   if (!kIsWeb) {
     // Farmer background handler
@@ -129,31 +131,36 @@ void main() async{
         ?.createNotificationChannel(farmerHighImportanceChannel);
 
     final messaging = FirebaseMessaging.instance;
-    await messaging.requestPermission(alert: true, badge: true, sound: true);
+    
+    // Request permissions without waiting
+    messaging.requestPermission(alert: true, badge: true, sound: true);
 
-    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true, badge: true, sound: true,
     );
 
-    try {
-      final token = await messaging.getToken();
+    // Get FCM token asynchronously (don't block app start)
+    messaging.getToken().then((token) {
       debugPrint('FCM Token: $token');
-    } catch (e) {
+    }).catchError((e) {
       debugPrint('Failed to get FCM token: $e');
       debugPrint('This may happen if Google Play Services is unavailable.');
-    }
-
-    FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
-      debugPrint('FCM Token refreshed: $newToken');
     });
 
-    // Subscribe to topic for admin-created product requests
-    try {
-      await FirebaseMessaging.instance.subscribeToTopic('product-requests');
+    // Listen to token refresh
+    FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
+      debugPrint('FCM Token refreshed: $newToken');
+    }).onError((error) {
+      debugPrint('FCM Token refresh error: $error');
+    });
+
+    // Subscribe to topic asynchronously (don't block app start)
+    FirebaseMessaging.instance.subscribeToTopic('product-requests').then((_) {
       debugPrint('Subscribed to topic: product-requests');
-    } catch (e) {
+    }).catchError((e) {
       debugPrint('Topic subscribe failed: $e');
-    }
+      debugPrint('This may happen if Google Play Services is unavailable.');
+    });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       final notification = message.notification;

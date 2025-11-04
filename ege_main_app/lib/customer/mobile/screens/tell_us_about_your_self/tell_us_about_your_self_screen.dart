@@ -430,78 +430,58 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                     ),
                     Spacing.height(32),
                     CommonText(
+                      text: 'Province',
+                      fontSize: AppDimensions.fontXMedium,
+                      fontWeight: AppFontWeights.bold,
+                      color: AppColors.blueColor,
+                    ),
+                    Spacing.height(8),
+                    Obx(() => _buildDropdown(
+                      controller.selectedProvince.value.isEmpty
+                          ? 'Please choose one'
+                          : controller.selectedProvince.value,
+                      controller.provinces,
+                      (value) {
+                        controller.selectedProvince.value = value!;
+                        controller.updateCitiesForProvince(value);
+                      },
+                    )),
+                    Spacing.height(32),
+                    CommonText(
                       text: 'City',
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: AppFontWeights.bold,
                       color: AppColors.blueColor,
-                      // textAlign: TextAlign.center,
+                    ),
+                    Spacing.height(8),
+                    Obx(() => _buildDropdown(
+                      controller.selectedCity.value.isEmpty || controller.selectedCity.value == ''
+                          ? 'Please choose one'
+                          : controller.selectedCity.value,
+                      controller.cities,
+                      (value) {
+                        controller.selectedCity.value = value!;
+                      },
+                    )),
+                    Spacing.height(32),
+                    CommonText(
+                      text: 'Postal Code',
+                      fontSize: AppDimensions.fontXMedium,
+                      fontWeight: AppFontWeights.bold,
+                      color: AppColors.blueColor,
                     ),
                     Spacing.height(8),
                     CustomTextField(
-                      controller: controller.cityController,
-                      hintText: 'City',
+                      controller: controller.postalCodeController,
+                      hintText: 'Postal Code',
                       focusedPrefixIconColor: AppColors.buttonColor,
                       keyboardType: TextInputType.number,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter city';
+                          return 'Please enter postal code';
                         }
-
                         return null;
                       },
-                    ),
-                    Spacing.height(32),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CommonText(
-                                text: 'Province',
-                                fontSize: AppDimensions.fontXMedium,
-                                fontWeight: AppFontWeights.bold,
-                                color: AppColors.blueColor,
-                                // textAlign: TextAlign.center,
-                              ),
-                              Spacing.height(8),
-                              Obx(() => _buildDropdown(
-                                controller.selectedProvince.value.isEmpty
-                                    ? 'Please choose one'
-                                    : controller.selectedProvince.value,
-                                controller.provinces,
-                                (value) {
-                                  controller.selectedProvince.value = value!;
-                                  controller.updatePostalCodesForProvince(value);
-                                },
-                              )),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              CommonText(
-                                text: 'Postal Code',
-                                fontSize: AppDimensions.fontXMedium,
-                                fontWeight: AppFontWeights.bold,
-                                color: AppColors.blueColor,
-                                // textAlign: TextAlign.center,
-                              ),
-                              Spacing.height(8),
-                              Obx(() => _buildDropdown(
-                                controller.selectedPostalCode.value.isEmpty
-                                    ? 'Please choose one'
-                                    : controller.selectedPostalCode.value,
-                                controller.postalCodes,
-                                (value) => controller.selectedPostalCode.value = value!,
-                              )),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ],
                 ),

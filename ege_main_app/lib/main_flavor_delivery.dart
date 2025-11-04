@@ -49,11 +49,14 @@ void main()async {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
   ));
-  await GetStorage.init();
-
+  
   AppConfig.appFlavor = AppFlavor.delivery;
-
-  await Firebase.initializeApp();
+  
+  // Initialize storage and Firebase in parallel
+  await Future.wait([
+    GetStorage.init(),
+    Firebase.initializeApp(),
+  ]);
   if (!kIsWeb) {
     FirebaseMessaging.onBackgroundMessage(deliveryFirebaseMessagingBackgroundHandler);
 
@@ -108,21 +111,26 @@ void main()async {
         ?.createNotificationChannel(deliveryHighImportanceChannel);
 
     final messaging = FirebaseMessaging.instance;
-    await messaging.requestPermission(alert: true, badge: true, sound: true);
-    await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+    
+    // Request permissions without waiting
+    messaging.requestPermission(alert: true, badge: true, sound: true);
+    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true, badge: true, sound: true,
     );
 
-    try {
-      final token = await messaging.getToken();
+    // Get FCM token asynchronously (don't block app start)
+    messaging.getToken().then((token) {
       debugPrint('FCM Token: $token');
-    } catch (e) {
+    }).catchError((e) {
       debugPrint('Failed to get FCM token: $e');
       debugPrint('This may happen if Google Play Services is unavailable.');
-    }
+    });
     
+    // Listen to token refresh
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
       debugPrint('FCM Token refreshed: $newToken');
+    }).onError((error) {
+      debugPrint('FCM Token refresh error: $error');
     });
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {

@@ -50,16 +50,18 @@ void main() async {
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
   ));
-  await GetStorage.init();
-
+  
   AppConfig.appFlavor = AppFlavor.customer;
 
   if (kIsWeb) {
     // Initialize Firebase with options only for web
-
+    await GetStorage.init();
   } else {
-    // Initialize Firebase without options for mobile (uses google-services.json/GoogleService-Info.plist)
-    await Firebase.initializeApp();
+    // Initialize storage and Firebase in parallel for mobile
+    await Future.wait([
+      GetStorage.init(),
+      Firebase.initializeApp(),
+    ]);
   }
   if (!kIsWeb) {
     FirebaseMessaging.onBackgroundMessage(
@@ -119,19 +121,22 @@ void main() async {
         ?.createNotificationChannel(customerHighImportanceChannel);
 
     final messaging = FirebaseMessaging.instance;
-    await messaging.requestPermission(alert: true, badge: true, sound: true);
-    await FirebaseMessaging.instance
+    
+    // Request permissions without waiting
+    messaging.requestPermission(alert: true, badge: true, sound: true);
+    FirebaseMessaging.instance
         .setForegroundNotificationPresentationOptions(
       alert: true, badge: true, sound: true,
     );
 
-    try {
-      final token = await messaging.getToken();
+    // Get FCM token asynchronously (don't block app start)
+    messaging.getToken().then((token) {
       debugPrint('FCM Token: $token');
-    } catch (e) {
+    }).catchError((e) {
       debugPrint('Failed to get FCM token: $e');
-    }
+    });
 
+    // Listen to token refresh
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
       debugPrint('FCM Token refreshed: $newToken');
     }).onError((error) {

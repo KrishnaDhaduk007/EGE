@@ -36,6 +36,7 @@ import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.
 import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
+import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -143,7 +144,7 @@ class MyApp extends StatelessWidget {
         return Sizer(builder: (context, orientation, deviceType) {
           return GetMaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'EGE App',
+            title: AppConfig.appName,
             theme: ThemeData(
               primarySwatch: Colors.green,
             ),

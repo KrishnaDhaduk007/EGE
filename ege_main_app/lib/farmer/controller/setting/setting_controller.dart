@@ -799,15 +799,20 @@ class FSettingController extends GetxController {
       url: ApiConstant.logOutUrl,
       body: {},
       listener: CommonApiResponseListener(
-        onSuccessCallback: (data) {
+        onSuccessCallback: (data) async {
           isLogOutLoading(false);
 
           if (data is Map<String, dynamic>) {
             final logoutResponse = LogoutResponse.fromJson(data);
-
             print("Logout successful: ${logoutResponse.message}");
-            // GetStorageData().removeStorage(GetStorageData.authToken);
 
+            // Clear all stored data
+            GetStorageData().removeStorage(GetStorageData.authToken);
+            GetStorageData().removeStorage(GetStorageData.userData);
+            GetStorageData().removeStorage("userPassword");
+            GetStorageData().removeStorage("userId");
+            
+            // Reset login controller state if registered
             if (Get.isRegistered<FLoginController>()) {
               final loginController = Get.find<FLoginController>();
               loginController.emailController.clear();
@@ -815,9 +820,19 @@ class FSettingController extends GetxController {
               loginController.rememberMe.value = false;
             }
 
+            // Clear any GetX controllers or services if needed
+            // if (Get.isRegistered<YourController>()) {
+            //   Get.delete<YourController>();
+            // }
+
+            // Show success message
             Constant().showCommonSnackBar(message: logoutResponse.message);
 
-            Get.offAll(() => LoginScreen());
+            // Navigate to login and remove all previous routes
+            await Get.offAll(() => LoginScreen());
+            
+            // Optional: Clear app state if needed
+            // await Get.reset();
           } else {
             print("Unexpected response format: $data");
             Constant().showCommonSnackBar(message: "Unexpected response format", isError: true);
