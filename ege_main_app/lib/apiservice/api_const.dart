@@ -1,7 +1,8 @@
 class ApiConstant {
 
   /// Base Url :-
-  static const String baseUrl = "https://ege-platform.onrender.com/api/";
+  // static const String baseUrl = "https://ege-platform.onrender.com/api/";
+  static const String baseUrl = "https://ege-be-l758.onrender.com/api/";
 
   /// Image Path :-
   static const String imageUrlPath = "https://ege-platform.onrender.com/uploads/";

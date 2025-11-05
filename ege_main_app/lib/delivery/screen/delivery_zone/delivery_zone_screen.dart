@@ -26,7 +26,7 @@ class DeliveryZoneScreen extends StatelessWidget {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         showGradient: true,
-        title: "Delivery History",
+        title: "Delivery Zone",
         actions: [],
       ),
       body: Padding(

@@ -132,14 +132,14 @@ class _NotificationScreenState extends State<NotificationScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CommonButton(
-            height: 56,
-            width: double.infinity,
-            text: 'Push Notification Screen',
-            backgroundColor: AppColors.buttonColor,
-            onPressed: () => Get.to(PushNotificationScreen()),
-          ),
-          Spacing.height(16),
+          // CommonButton(
+          //   height: 56,
+          //   width: double.infinity,
+          //   text: 'Push Notification Screen',
+          //   backgroundColor: AppColors.buttonColor,
+          //   onPressed: () => Get.to(PushNotificationScreen()),
+          // ),
+          // Spacing.height(16),
           _buildNotificationItem(
               title: 'Promotion',
               subtitle: 'Hi Jackson, Vouchers for free ship...',
