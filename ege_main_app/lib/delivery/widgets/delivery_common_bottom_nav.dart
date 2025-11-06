@@ -1,7 +1,7 @@
 import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
-import 'package:ege_main_app/delivery/screen/earnings/d_earnings_screen.dart';
-import 'package:ege_main_app/delivery/screen/home/d_home_screen.dart';
-import 'package:ege_main_app/delivery/screen/profile/d_profile_screen.dart';
+import 'package:ege_main_app/delivery/screen/earnings/delivery_earnings_screen.dart';
+import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
+import 'package:ege_main_app/delivery/screen/profile/delivery_profile_screen.dart';
 import 'package:ege_main_app/delivery/screen/vehicle/d_vehicle_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';

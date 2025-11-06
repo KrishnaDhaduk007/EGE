@@ -51,7 +51,7 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
               Spacing.height(18),
               EarningCardView(
                 title: "This month earning",
-                amount:  "\$${dEarningsController.earningsData.value?.totalEarnings}",//"\$3,086",
+                amount:  "₹${dEarningsController.earningsData.value?.totalEarnings}",//"₹3,086",
                 percent: "${dEarningsController.earningsData.value?.earningsChange}",
                 color: AppColors.pinkMagenta,isExpanded: true,
               ),
@@ -61,7 +61,7 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                   Expanded(
                     child: EarningCardView(
                       title: "Bonus",
-                      amount: "\$${dEarningsController.earningsData.value?.bonus}",//"\$120",
+                      amount: "₹${dEarningsController.earningsData.value?.bonus}",//"₹120",
                       percent: "${dEarningsController.earningsData.value?.bonusChange}",
                       color: Colors.pink,
                     ),

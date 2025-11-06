@@ -4,7 +4,7 @@ import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/delivery/screen/delivery/d_check_order_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';

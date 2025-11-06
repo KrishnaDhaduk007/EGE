@@ -7,7 +7,7 @@
 // import '../../../customer/apiservice/api_listener.dart';
 // import '../../../customer/apiservice/api_params.dart';
 // import '../../../customer/mobile/screens/home/customer_mobile_home_screen.dart';
-// import '../../../delivery/screen/home/d_home_screen.dart';
+// import '../../../delivery/screen/home/delivery_home_screen.dart';
 // import '../../../utils/constant.dart';
 // import '../../screen/home/f_home_screen.dart';
 // import '../../screen/login/f_enter_new_password_screen.dart';

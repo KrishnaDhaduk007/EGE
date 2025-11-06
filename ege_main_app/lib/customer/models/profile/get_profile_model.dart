@@ -411,8 +411,10 @@ class GetProfileModel {
   final String firstName;
   final String lastName;
   final String mobile;
+  final String? email;
   final String password;
   final String? profileImage;
+  final String? governmentIdImage;
   final String platform;
   final String role;
   final String availability;
@@ -436,17 +438,20 @@ class GetProfileModel {
   final String postalCode;
   final String country;
   final int v;
-  /// Added 08/09
   final List<dynamic> addresses;
   final String? address;
+  final List<dynamic> bankAccounts;
+  final List<String> vehicles;
 
   GetProfileModel({
     required this.id,
     required this.firstName,
     required this.lastName,
     required this.mobile,
+    this.email,
     required this.password,
     this.profileImage,
+    this.governmentIdImage,
     required this.platform,
     required this.role,
     required this.availability,
@@ -472,6 +477,8 @@ class GetProfileModel {
     required this.v,
     this.addresses = const [],
     this.address,
+    this.bankAccounts = const [],
+    this.vehicles = const [],
   });
 
   factory GetProfileModel.fromJson(Map<String, dynamic> json) {
@@ -480,8 +487,10 @@ class GetProfileModel {
       firstName: json["firstName"] ?? '',
       lastName: json["lastName"] ?? '',
       mobile: json["mobile"] ?? '',
+      email: json["email"],
       password: json["password"] ?? '',
       profileImage: json["profileImage"],
+      governmentIdImage: json["governmentIdImage"],
       platform: json["platform"] ?? '',
       role: json["role"] ?? '',
       availability: json["availability"] ?? '',
@@ -508,6 +517,8 @@ class GetProfileModel {
       v: json["__v"] ?? 0,
       addresses: json["addresses"] ?? [],
       address: json["address"],
+      bankAccounts: json["bankAccounts"] ?? [],
+      vehicles: List<String>.from(json["vehicles"] ?? []),
     );
   }
 }

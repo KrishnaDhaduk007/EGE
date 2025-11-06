@@ -1,6 +1,6 @@
 // /// add new N.
 // import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
-// import 'package:ege_main_app/customer/mobile/screens/profile/mobile_edit_profile_screen.dart';
+// import 'package:ege_main_app/customer/mobile/screens/profile/delivery_edit_profile_screen.dart';
 // import 'package:ege_main_app/customer/mobile/screens/profile/transaction_screen.dart';
 // import 'package:ege_main_app/customer/mobile/screens/settings/settings_screen.dart';
 // import 'package:ege_main_app/utils/colors.dart';

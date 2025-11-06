@@ -1,7 +1,7 @@
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/d_home_controller.dart';
-import 'package:ege_main_app/delivery/screen/delivery/d_check_order_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/d_common_card.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -15,85 +15,6 @@ import 'package:get/get.dart';
 class DeliveryScreen extends StatelessWidget {
   final bool isStartDelivery;
   final DHomeController dHomeController = Get.put(DHomeController());
-  final List<Map<String, dynamic>> orders = [
-    {
-      "orderName": "Order #1001",
-      "status": "Pending",
-      "productName": "Celery",
-      "imageUrl":
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRILWelhEoa4LPmTBqtAJPE3ORWAo8rzHi96Q&s",
-      "quantity": 5,
-      "totalPrice": 25.50,
-      "moreItem": true,
-      "isCarbonShowImage": true,
-    },
-    {
-      "orderName": "Order #1002",
-      "status": "Collected",
-      "productName": "Cucumber",
-      "imageUrl":
-      "https://www.pngall.com/wp-content/uploads/2016/04/Cucumber-Free-Download-PNG.png",
-      "quantity": 10,
-      "totalPrice": 98.55,
-      "moreItem": false,
-      "isCarbonShowImage": false,
-    },
-    {
-      "orderName": "Order #1003",
-      "status": "Delivered",
-      "productName": "Tomato",
-      "imageUrl":
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwtnlbNoyxiB3RMRh2PdG-vTnaavJO4b5fPA&s",
-      "quantity": 8,
-      "totalPrice": 50.00,
-      "moreItem": false,
-      "isCarbonShowImage": false,
-    },
-    {
-      "orderName": "Order #1004",
-      "status": "Waiting Payment",
-      "productName": "Potato",
-      "imageUrl":
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqRtr3y6WaOPLFC19UGUSEcGqSJg60Kt0yQ&s",
-      "quantity": 12,
-      "totalPrice": 100,
-      "moreItem": true,
-      "isCarbonShowImage": false,
-    },
-    {
-      "orderName": "Order #1002",
-      "status": "Collected",
-      "productName": "Cucumber",
-      "imageUrl":
-      "https://www.pngall.com/wp-content/uploads/2016/04/Cucumber-Free-Download-PNG.png",
-      "quantity": 10,
-      "totalPrice": 98.55,
-      "moreItem": false,
-      "isCarbonShowImage": false,
-    },
-    {
-      "orderName": "Order #1003",
-      "status": "Delivered",
-      "productName": "Tomato",
-      "imageUrl":
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwtnlbNoyxiB3RMRh2PdG-vTnaavJO4b5fPA&s",
-      "quantity": 8,
-      "totalPrice": 50.00,
-      "moreItem": false,
-      "isCarbonShowImage": false,
-    },
-    {
-      "orderName": "Order #1004",
-      "status": "Waiting Payment",
-      "productName": "Potato",
-      "imageUrl":
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqqRtr3y6WaOPLFC19UGUSEcGqSJg60Kt0yQ&s",
-      "quantity": 12,
-      "totalPrice": 100,
-      "moreItem": true,
-      "isCarbonShowImage": false,
-    },
-  ];
 
    DeliveryScreen({super.key,this.isStartDelivery = false});
 
@@ -120,7 +41,7 @@ class DeliveryScreen extends StatelessWidget {
           children: [
             _deliveryTabs(),
             Spacing.height(14),
-            _deliverySectionList(),
+            Expanded(child: _deliverySectionList()),
           ],
         ),
       ),
@@ -150,22 +71,25 @@ class DeliveryScreen extends StatelessWidget {
   Widget _deliverySectionList() {
     return Obx(() {
       if (dHomeController.isOrdersLoading.value) {
-        return Padding(
-          padding:EdgeInsets.only(top: 40.0.h),
-          child: CommonLoader(),
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.only(top: 40.0.h),
+            child: CommonLoader(),
+          ),
         );
       }
 
       if (dHomeController.deliveryOrders.isEmpty) {
-        return Padding(
-            padding:EdgeInsets.only(top: 40.0.h),
-            child:NoDataFound(message:"No orders found")
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.only(top: 40.0.h),
+            child: NoDataFound(message: "No orders found"),
+          ),
         );
       }
 
       return ListView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         itemCount: dHomeController.deliveryOrders.length,
         itemBuilder: (context, index) {
           final order = dHomeController.deliveryOrders[index];

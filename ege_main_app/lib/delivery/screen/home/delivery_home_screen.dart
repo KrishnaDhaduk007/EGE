@@ -37,7 +37,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   initData() {
     dHomeController.getDeliveryStatistics();
     dHomeController.getDailyCapacity();
-    dHomeController.getDeliveryOrders(status: "assigned");
+    dHomeController.getDeliveryOrders(status: "all");
   }
 
   @override

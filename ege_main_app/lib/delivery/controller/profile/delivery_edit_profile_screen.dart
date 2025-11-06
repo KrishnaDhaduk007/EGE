@@ -1,4 +1,5 @@
-import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'dart:io';
+import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -13,17 +14,21 @@ import 'package:get/get.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/get_instance.dart';
 
-
-/// add new N.
-class MobileEditProfileScreen extends StatefulWidget {
-  const MobileEditProfileScreen({super.key});
+class DeliveryEditProfileScreen extends StatefulWidget {
+  const DeliveryEditProfileScreen({super.key});
 
   @override
-  _MobileEditProfileScreenState createState() => _MobileEditProfileScreenState();
+  _DeliveryEditProfileScreenState createState() => _DeliveryEditProfileScreenState();
 }
 
-class _MobileEditProfileScreenState extends State<MobileEditProfileScreen> {
-  final ProfileController controller = Get.put(ProfileController());
+class _DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
+  final DeliveryProfileController controller = Get.put(DeliveryProfileController());
+
+  @override
+  void initState() {
+    controller.getProfileData();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,37 +50,87 @@ class _MobileEditProfileScreenState extends State<MobileEditProfileScreen> {
           children: [
             Spacing.height(40),
             Center(
-              child: Stack(
-                children: [
-                  Container(
-                    height: 104.h,
-                    width: 104.w,
-                    decoration: BoxDecoration(
-                        color: AppColors.backGroundColor,
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                            image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"))),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: Container(
-                      padding: EdgeInsets.all(6.r),
-                      decoration: BoxDecoration(
-                        color: AppColors.buttonColor,
-                        shape: BoxShape.circle,
-                        border: Border.all(
+              child: GestureDetector(
+                onTap: () {
+                  controller.pickProfileImage();
+                },
+                child: Stack(
+                  children: [
+                    Obx(() {
+                      final imageUrl = controller.profileImageUrl.value;
+                      final selectedFile = controller.profileImageFile.value;
+                      final error = controller.profileImageError.value;
+                      
+                      return Container(
+                        height: 104.h,
+                        width: 104.w,
+                        decoration: BoxDecoration(
                           color: AppColors.backGroundColor,
-                          width: 2.w,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.lightGray, width: 2),
+                          image: !error && selectedFile != null
+                              ? DecorationImage(
+                            image: FileImage(selectedFile),
+                            fit: BoxFit.cover,
+                            onError: (exception, stackTrace) {
+                              controller.setProfileImageError(true);
+                            },
+                          )
+                              : !error && imageUrl.isNotEmpty
+                              ? DecorationImage(
+                            image: NetworkImage(imageUrl),
+                            fit: BoxFit.cover,
+                            onError: (exception, stackTrace) {
+                              controller.setProfileImageError(true);
+                            },
+                          )
+                              : !error
+                              ? DecorationImage(
+                            image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"),
+                            fit: BoxFit.cover,
+                            onError: (exception, stackTrace) {
+                              controller.setProfileImageError(true);
+                            },
+                          )
+                              : null,
+                        ),
+                        child: error
+                            ? Center(
+                                child: Icon(
+                                  Icons.error,
+                                  color: AppColors.alertRed,
+                                  size: 40.r,
+                                ),
+                              )
+                            : null,
+                      );
+                    }),
+                    Positioned(
+                      bottom: 0,
+                      right: 0,
+                      child: GestureDetector(
+                        onTap: () {
+                          controller.pickProfileImage();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(6.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.buttonColor,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.backGroundColor,
+                              width: 2.w,
+                            ),
+                          ),
+                          child: getSvgImage(
+                            "edit.svg",
+                            color: AppColors.backGroundColor,
+                          ),
                         ),
                       ),
-                      child: getSvgImage(
-                        "edit.svg",
-                        color: AppColors.backGroundColor,
-                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             Spacing.height(40),
@@ -204,17 +259,26 @@ class _MobileEditProfileScreenState extends State<MobileEditProfileScreen> {
                         }),
                       ),
                     Spacing.height(24),
-
+                    Obx(() {
+                      return  CommonButton(
+                        width: double.infinity,
+                        text: 'Update',
+                        isLoading: controller.isUpdateProfileLoading.value,
+                        onPressed: () {
+                          controller.updateProfileData(
+                              email: controller.emailController.text,
+                              firstName: controller.nameController.text,
+                              mobile: controller.phoneController.text,
+                              profileImage: controller.profileImageFile.value
+                          );
+                        },
+                      );
+                    },),
+                    Spacing.height(40),
                   ],
                 ),
               ),
             ),
-            CommonButton(
-              width: double.infinity,
-              text: 'Update',
-              onPressed: () {},
-            ),
-            Spacing.height(40),
           ],
         ),
       ),
