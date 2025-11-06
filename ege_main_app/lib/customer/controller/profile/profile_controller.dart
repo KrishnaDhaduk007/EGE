@@ -985,7 +985,7 @@ class ProfileController extends GetxController {
       files: files,
       isProfileUrl: true,
       listener: CommonApiResponseListener(
-        onSuccessCallback: (data) {
+        onSuccessCallback: (data) async {
           print("✅ Profile update success: $data");
           Constant().showCommonSnackBar(message: "Profile updated successfully");
           getProfileData();
@@ -993,6 +993,16 @@ class ProfileController extends GetxController {
           profileImageFile.value = null;
 
           isProfileLoading(false);
+          
+          // Delay navigation to ensure UI updates are complete
+          await Future.delayed(const Duration(milliseconds: 300));
+          
+          // Navigate back to previous screen after successful update
+          if (Get.isOverlaysOpen) {
+            Get.back(closeOverlays: true);
+          } else {
+            Get.back();
+          }
         },
         onErrorCallback: (error, code) {
           print("❌ Profile update failed: $error");

@@ -2,16 +2,16 @@ import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/screen/earnings/delivery_earnings_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
 import 'package:ege_main_app/delivery/screen/profile/delivery_profile_screen.dart';
-import 'package:ege_main_app/delivery/screen/vehicle/d_vehicle_screen.dart';
+import 'package:ege_main_app/delivery/screen/vehicle/delivery_vehicle_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:flutter/material.dart';
 
-class DeliveryCommonBottomNav extends StatelessWidget {
+class DeliveryBottomNavBar extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const DeliveryCommonBottomNav({
+  const DeliveryBottomNavBar({
     super.key,
     required this.currentIndex,
     required this.onTap,
@@ -88,7 +88,7 @@ class _DeliveryMainScreenState extends State<DeliveryMainScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       body: _pages[_selectedIndex],
-      bottomNavigationBar: DeliveryCommonBottomNav(
+      bottomNavigationBar: DeliveryBottomNavBar(
         currentIndex: _selectedIndex,
         onTap: _onNavTapped,
       ),

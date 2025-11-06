@@ -1,9 +1,9 @@
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/delivery/controller/home/d_home_controller.dart';
+import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
-import 'package:ege_main_app/delivery/widgets/d_common_card.dart';
+import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';

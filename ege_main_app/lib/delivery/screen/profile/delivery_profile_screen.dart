@@ -29,7 +29,11 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
   @override
   void initState() {
     super.initState();
-    deliveryProfileController.getProfileData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (deliveryProfileController.profileData.value == null) {
+        deliveryProfileController.getProfileData();
+      }
+    });
   }
 
   @override
@@ -79,8 +83,8 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
               
               return Center(
                 child: Container(
-                  height: 80.h,
-                  width: 80.w,
+                  height: 100.h,
+                  width: 100.w,
                   decoration: BoxDecoration(
                     color: AppColors.backGroundColor,
                     shape: BoxShape.circle,
@@ -116,7 +120,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 ),
               );
             }),
-            Spacing.height(16),
+            Spacing.height(12),
             Obx(() {
               final profileData = deliveryProfileController.profileData.value;
               final isLoading = deliveryProfileController.isProfileLoading.value;
@@ -165,13 +169,13 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 currentRating: rating,
                 onRatingChanged: (rating) {},
                 allowHalfRating: true,
-                size: 20.r,
+                size: 25.r,
                 activeColor: AppColors.darkOrange,
                 isReadOnly: true,
                 inactiveColor: AppColors.grayColorWild,
               );
             }),
-            Spacing.height(60),
+            Spacing.height(50),
             CommonMenuItemBar(
               image: "profile.svg",
               title: "Edit Profile",

@@ -22,20 +22,6 @@ class DeliveryProfileController extends GetxController {
   RxBool isUpdateProfileLoading = false.obs;
   Rx<File?> governmentIdImage = Rx<File?>(null);
   RxBool isGovIdUploading = false.obs;
-
-  TextEditingController fFirstNameController = TextEditingController();
-  TextEditingController fLastNameController = TextEditingController();
-  TextEditingController fEmailController = TextEditingController();
-  TextEditingController fAddressController = TextEditingController();
-  TextEditingController fCityController = TextEditingController();
-  TextEditingController fNumberController = TextEditingController();
-  TextEditingController fPostalController = TextEditingController();
-  String? countryName;
-  RxBool isEditMode = false.obs;
-
-  final RxList<String> availableCities = <String>[].obs;
-  final RxString selectedCity = ''.obs;
-
   RxString profileImageUrl = ''.obs;
   Rx<File?> profileImageFile = Rx<File?>(null);
   RxString governmentIdImageUrl = ''.obs;
@@ -53,7 +39,7 @@ class DeliveryProfileController extends GetxController {
     final picked = await picker.pickImage(source: ImageSource.gallery);
     if (picked != null) {
       profileImageFile.value = File(picked.path);
-      profileImageError.value = false; // Reset error state when new image is picked
+      profileImageError.value = false;
     }
   }
 
@@ -63,19 +49,19 @@ class DeliveryProfileController extends GetxController {
 
   Future<void> pickGovernmentIdImage() async {
     if (isGovIdUploading.value) return;
+    isGovIdUploading(true);
     try {
+      governmentIdImage.value = null;
       final status = await Permission.camera.request();
       if (!status.isGranted) {
         if (status.isPermanentlyDenied) {
           Constant().showCommonSnackBar(
-              message: "Camera permission permanently denied. Enable it in Settings.",
-              isError: true);
+              message: "Camera permission permanently denied. Enable it in Settings.", isError: true);
           await openAppSettings();
         } else {
-          Constant().showCommonSnackBar(
-              message: "Camera permission is required to take a photo.",
-              isError: true);
+          Constant().showCommonSnackBar(message: "Camera permission is required to take a photo.", isError: true);
         }
+        isGovIdUploading(false);
         return;
       }
 
@@ -83,17 +69,43 @@ class DeliveryProfileController extends GetxController {
       final picked = await picker.pickImage(
         source: ImageSource.camera,
         preferredCameraDevice: CameraDevice.rear,
-        maxWidth: 2048,
-        maxHeight: 2048,
-        imageQuality: 85,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 50
       );
-      if (picked == null) return;
-      governmentIdImage.value = File(picked.path);
+      
+      if (picked == null) {
+        isGovIdUploading(false);
+        return;
+      }
+      final file = File(picked.path);
+      final fileSize = await file.length();
+
+      if (fileSize > 2 * 1024 * 1024) {
+        Constant().showCommonSnackBar(
+            message: "Image size too large (${(fileSize / 1024 / 1024).toStringAsFixed(1)}MB). Please try again.",
+            isError: true);
+        isGovIdUploading(false);
+        try {
+          await file.delete();
+        } catch (e) {
+          debugPrint("Failed to delete temp file: $e");
+        }
+        return;
+      }
+      
+      governmentIdImage.value = file;
+      await Future.delayed(const Duration(milliseconds: 100));
+      
       await uploadGovernmentId();
+      
     } catch (e, st) {
       isGovIdUploading(false);
+      governmentIdImage.value = null;
       debugPrint("pickGovernmentIdImage error: $e\n$st");
-      Constant().showCommonSnackBar(message: "Camera error: $e", isError: true);
+      Constant().showCommonSnackBar(
+          message: "Camera error. Please try again.", 
+          isError: true);
     }
   }
 
@@ -101,35 +113,158 @@ class DeliveryProfileController extends GetxController {
     final file = governmentIdImage.value;
     if (file == null) {
       Constant().showCommonSnackBar(message: "Please select Government ID image", isError: true);
+      isGovIdUploading(false);
       return;
     }
-    isGovIdUploading(true);
+    
     try {
+      if (!await file.exists()) {
+        Constant().showCommonSnackBar(
+            message: "Image file not found. Please try again.", 
+            isError: true);
+        isGovIdUploading(false);
+        governmentIdImage.value = null;
+        return;
+      }
+      
+      final fileSize = await file.length();
+      if (fileSize > 2 * 1024 * 1024) {
+        Constant().showCommonSnackBar(message: "Image too large for upload. Please try again.", isError: true);
+        isGovIdUploading(false);
+        governmentIdImage.value = null;
+        return;
+      }
+
       final multipart = await ApiClient().createMultipartFile(file.path);
+      
       await ApiClient().postMultipartSingleFile(
         url: ApiConstant.uploadGovernmentIdUrl,
         fieldName: 'governmentIdImage',
         file: multipart,
         listener: CommonApiResponseListener(
-          onSuccessCallback: (data) async {
-            Constant().showCommonSnackBar(message: "Government ID uploaded successfully");
-            governmentIdImage.value = null;
-            await Future.delayed(const Duration(milliseconds: 200));
+          onSuccessCallback: (data) {
+            try {
+              Constant().showCommonSnackBar(message: "Government ID uploaded successfully");
+              
+              governmentIdImage.value = null;
+              getProfileData();
+              
+              isGovIdUploading(false);
+              
+            } catch (e) {
+              isGovIdUploading(false);
+            }
           },
           onErrorCallback: (error, code) {
-            Constant().showCommonSnackBar(message: error, isError: true);
+            try {
+              Constant().showCommonSnackBar(message: error, isError: true);
+              governmentIdImage.value = null;
+              isGovIdUploading(false);
+            } catch (e) {
+              isGovIdUploading(false);
+            }
           },
         ),
       );
     } catch (e) {
-      Constant().showCommonSnackBar(message: "Failed to upload Government ID: $e", isError: true);
-    } finally {
+      Constant().showCommonSnackBar(message: "Upload failed. Please try again.", isError: true);
+      governmentIdImage.value = null;
       isGovIdUploading(false);
     }
   }
 
   void deleteProfileImage() {
     profileImageFile.value = null;
+  }
+
+  void clearGovernmentIdImage() {
+    governmentIdImage.value = null;
+    isGovIdUploading.value = false;
+  }
+
+  Future<void> pickGovernmentIdFromGallery() async {
+    if (isGovIdUploading.value) return;
+    
+    isGovIdUploading(true);
+    
+    try {
+      governmentIdImage.value = null;
+      
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 50
+      );
+      
+      if (picked == null) {
+        isGovIdUploading(false);
+        return;
+      }
+      
+      final file = File(picked.path);
+      final fileSize = await file.length();
+
+      if (fileSize > 2 * 1024 * 1024) {
+        Constant().showCommonSnackBar(message: "Image size too large (${(fileSize / 1024 / 1024).toStringAsFixed(1)}MB). Please choose a smaller image.", isError: true);
+        isGovIdUploading(false);
+        return;
+      }
+      
+      governmentIdImage.value = file;
+      
+      await Future.delayed(const Duration(milliseconds: 100));
+      
+      await uploadGovernmentId();
+      
+    } catch (e) {
+      isGovIdUploading(false);
+      governmentIdImage.value = null;
+      Constant().showCommonSnackBar(message: "Gallery error. Please try again.", isError: true);
+    }
+  }
+
+  void showGovernmentIdOptions() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              'Select Government ID',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold
+              ),
+            ),
+            SizedBox(height: 20),
+            ListTile(
+              leading: Icon(Icons.camera_alt),
+              title: Text('Take Photo'),
+              onTap: () {
+                Get.back();
+                pickGovernmentIdImage();
+              },
+            ),
+            ListTile(
+              leading: Icon(Icons.photo_library),
+              title: Text('Choose from Gallery'),
+              onTap: () {
+                Get.back();
+                pickGovernmentIdFromGallery();
+              },
+            ),
+            SizedBox(height: 10),
+          ],
+        ),
+      ),
+    );
   }
 
   void getProfileData() {
@@ -148,7 +283,7 @@ class DeliveryProfileController extends GetxController {
 
             if (profile.profileImage != null && profile.profileImage!.isNotEmpty) {
               profileImageUrl.value = profile.profileImage!;
-              profileImageError.value = false; // Reset error state when profile image URL is loaded
+              profileImageError.value = false;
             } else {
               profileImageUrl.value = '';
             }
@@ -199,11 +334,19 @@ class DeliveryProfileController extends GetxController {
       files: files,
       isProfileUrl: true,
       listener: CommonApiResponseListener(
-        onSuccessCallback: (data) {
+        onSuccessCallback: (data) async {
           Constant().showCommonSnackBar(message: "Profile updated successfully");
           getProfileData();
           profileImageFile.value = null;
           isUpdateProfileLoading(false);
+          
+          await Future.delayed(const Duration(milliseconds: 300));
+          
+          if (Get.isOverlaysOpen) {
+            Get.back(closeOverlays: true);
+          } else {
+            Get.back();
+          }
         },
         onErrorCallback: (error, code) {
           Constant().showCommonSnackBar(message: error, isError: true);
@@ -213,18 +356,24 @@ class DeliveryProfileController extends GetxController {
     );
   }
 
+  void cleanupMemory() {
+    try {
+      governmentIdImage.value = null;
+      profileImageFile.value = null;
+      isGovIdUploading.value = false;
+      isUpdateProfileLoading.value = false;
+      profileImageError.value = false;
+    } catch (e) {
+      debugPrint("Error during memory cleanup: $e");
+    }
+  }
+
   @override
   void onClose() {
+    cleanupMemory();
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
-    fFirstNameController.dispose();
-    fLastNameController.dispose();
-    fEmailController.dispose();
-    fNumberController.dispose();
-    fAddressController.dispose();
-    fCityController.dispose();
-    fPostalController.dispose();
     super.onClose();
   }
 }

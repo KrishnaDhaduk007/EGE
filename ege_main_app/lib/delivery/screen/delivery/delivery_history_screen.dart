@@ -2,7 +2,7 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/delivery/controller/history/history_controller.dart';
+import 'package:ege_main_app/delivery/controller/history/delivery_history_controller.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';

@@ -1,5 +1,5 @@
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
-import 'package:ege_main_app/delivery/controller/home/d_home_controller.dart';
+import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';

@@ -46,7 +46,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sizer/sizer.dart';
-import 'delivery/widgets/delivery_common_bottom_nav.dart';
+import 'delivery/widgets/delivery_bottom_nav.dart';
 
 /// Map Key
 // AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw

@@ -22,12 +22,16 @@ class DeliveryEditProfileScreen extends StatefulWidget {
 }
 
 class _DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
-  final DeliveryProfileController controller = Get.put(DeliveryProfileController());
+  final DeliveryProfileController controller = Get.find<DeliveryProfileController>();
 
   @override
   void initState() {
-    controller.getProfileData();
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (controller.profileData.value == null) {
+        controller.getProfileData();
+      }
+    });
   }
 
   @override
@@ -228,31 +232,85 @@ class _DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
                         ),
                         child: Obx(() {
                           final file = controller.governmentIdImage.value;
+                          final isUploading = controller.isGovIdUploading.value;
+                          final hasExistingId = controller.governmentIdImageUrl.value.isNotEmpty;
+                          
                           return Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                children: [
-                                  if (file != null)
-                                    Image.file(
-                                      file,
-                                      width: 50.w,
-                                      height: 35.h,
-                                      fit: BoxFit.cover,
-                                      errorBuilder: (c, e, s) => Icon(Icons.broken_image, color: AppColors.alertRed),
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    if (isUploading)
+                                      Container(
+                                        width: 20.w,
+                                        height: 20.h,
+                                        margin: EdgeInsets.only(right: 8.w),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
+                                        ),
+                                      )
+                                    else if (file != null)
+                                      Container(
+                                        margin: EdgeInsets.only(right: 8.w),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(4.r),
+                                          child: Image.file(
+                                            file,
+                                            width: 50.w,
+                                            height: 35.h,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (c, e, s) => Container(
+                                              width: 50.w,
+                                              height: 35.h,
+                                              color: AppColors.lightGray,
+                                              child: Icon(
+                                                Icons.broken_image, 
+                                                color: AppColors.alertRed,
+                                                size: 20.r,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    else if (hasExistingId)
+                                      Container(
+                                        margin: EdgeInsets.only(right: 8.w),
+                                        child: Icon(
+                                          Icons.verified,
+                                          color: AppColors.buttonColor,
+                                          size: 24.r,
+                                        ),
+                                      ),
+                                    Flexible(
+                                      child: CommonText(
+                                        text: isUploading 
+                                            ? 'Uploading...'
+                                            : file != null 
+                                                ? 'Government ID Selected'
+                                                : hasExistingId
+                                                    ? 'Government ID (Verified)'
+                                                    : 'Select Government ID',
+                                        color: isUploading 
+                                            ? AppColors.blueLightGray
+                                            : AppColors.buttonColor,
+                                        fontSize: AppDimensions.fontMedium,
+                                        fontWeight: AppFontWeights.medium,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
                                     ),
-                                  if (file != null) Spacing.width(8),
-                                  CommonText(
-                                    text: file != null ? 'Aadhar Card(Verified)' : 'Upload Government ID',
-                                    color: AppColors.buttonColor,
-                                    fontSize: AppDimensions.fontMedium,
-                                    fontWeight: AppFontWeights.medium,
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                               IconButton(
-                                onPressed: controller.pickGovernmentIdImage,
-                                icon: Icon(Icons.camera_alt, color: AppColors.slateGrayDark),
+                                onPressed: isUploading ? null : controller.pickGovernmentIdFromGallery,
+                                icon: Icon(
+                                  Icons.photo_library, 
+                                  color: isUploading 
+                                      ? AppColors.lightGray 
+                                      : AppColors.slateGrayDark,
+                                ),
                               )
                             ],
                           );
