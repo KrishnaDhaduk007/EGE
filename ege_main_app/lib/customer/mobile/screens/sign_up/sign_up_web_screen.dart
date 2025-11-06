@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart
 import 'package:ege_main_app/customer/mobile/screens/onboarding/web_onboarding/web_onboarding_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/ege_verification_dialog.dart';
 import 'package:ege_main_app/customer/mobile/screens/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -203,7 +204,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                             ),
                             Spacing.width(8),
                             CommonText(
-                              text: "Remember me",
+                              text: AppTexts.rememberMe,
                               color: AppColors.blueColor,
                               fontSize: 14,
                             ),
@@ -212,12 +213,9 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                       ),
                       const Spacer(),
                       GestureDetector(
-                        onTap: () {
-                          // Handle forgot password
-                          print('Forgot Password tapped');
-                        },
+                        onTap: () {},
                         child: CommonText(
-                          text: "Forgot Password?",
+                          text: AppTexts.forgotPassword,
                           color: AppColors.pinkMagenta,//AppColors.greenColor,
                           fontSize: AppDimensions.fontMedium,
                         ),
@@ -230,9 +228,8 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
               Obx(() {
                 return CommonButton(
                   width: double.infinity,
-                  text: 'Sign in with email',
-                  backgroundColor: signUpController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta, // Blue until valid
-                  // backgroundColor: signUpController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightGreen, // Blue until valid
+                  text: AppTexts.signInWithEmail,
+                  backgroundColor: signUpController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
                   onPressed: () {
 
                     if (_formKey.currentState!.validate()) {
@@ -268,7 +265,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium),
                     child: CommonText(
-                      text: "Or sign up with",
+                      text: AppTexts.orSignUpWith,
                       fontSize: 14,
                     ),
                   ),
