@@ -89,17 +89,44 @@ class DOrderSummaryScreen extends StatelessWidget {
             width: 63.w,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8.r),
+              color: Colors.grey[300],
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(8.r),
-              child: Image.network(
-                path,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => Container(
-                  color: Colors.grey[300],
-                  child: Icon(Icons.image, color: AppColors.blueLightGray),
-                ),
-              ),
+              child: path.isEmpty
+                  ? Container(
+                      color: Colors.grey[300],
+                      child: Icon(
+                        Icons.image_outlined,
+                        color: AppColors.blueLightGray,
+                      ),
+                    )
+                  : Image.network(
+                      path,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        color: Colors.grey[300],
+                        child: Icon(
+                          Icons.broken_image_outlined,
+                          color: AppColors.blueLightGray,
+                        ),
+                      ),
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return Container(
+                          color: Colors.grey[300],
+                          child: Center(
+                            child: CircularProgressIndicator(
+                              value: loadingProgress.expectedTotalBytes != null
+                                  ? loadingProgress.cumulativeBytesLoaded /
+                                      loadingProgress.expectedTotalBytes!
+                                  : null,
+                              strokeWidth: 2,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ),
         );

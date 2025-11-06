@@ -24,8 +24,12 @@ class DHomeController extends GetxController {
   void getDeliveryOrders({required String status}) {
     isOrdersLoading(true);
 
+    final url = status.toLowerCase() == "all"
+        ? ApiConstant.deliveryPartnerOrdersUrl
+        : "${ApiConstant.deliveryPartnerOrdersUrl}?status=$status";
+
     ApiClient().getRequest<Map<String, dynamic>>(
-      url: "${ApiConstant.deliveryPartnerOrdersUrl}?status=$status",
+      url: url,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isOrdersLoading(false);
@@ -33,7 +37,11 @@ class DHomeController extends GetxController {
           if (data["orders"] != null && data["orders"] is List) {
             List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
             
-            deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
+            if (status.toLowerCase() == "all") {
+              deliveryOrders.value = allOrders;
+            } else {
+              deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
+            }
 
           } else {
             deliveryOrders.clear();
@@ -101,17 +109,19 @@ class DHomeController extends GetxController {
   String _getStatusFromIndex(int index) {
     switch (index) {
       case 0:
-        return "assigned";
+        return "all";
       case 1:
-        return "completed";
+        return "assigned";
       case 2:
+        return "completed";
+      case 3:
         return "collected";
       default:
-        return "assigned";
+        return "all";
     }
   }
 
-  final List<String> deliveryHeaderList = ["Today Assigned", "Completed", "Collected"];
+  final List<String> deliveryHeaderList = ["All Order", "Today Assigned", "Completed", "Collected"];
 
   @override
   void onInit() {

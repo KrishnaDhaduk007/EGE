@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/mobile_edit_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
@@ -16,7 +17,9 @@ import 'package:get/get.dart';
 
 /// Added 03/09
 class DeliveryProfileScreen extends StatelessWidget {
-  const DeliveryProfileScreen({super.key});
+  DeliveryProfileScreen({super.key});
+
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   Widget build(BuildContext context) {
@@ -51,15 +54,15 @@ class DeliveryProfileScreen extends StatelessWidget {
               ),
             ),
             Spacing.height(30),
-            CustomRatingBar(
-              currentRating: 5,
+            Obx(() => CustomRatingBar(
+              currentRating: profileController.rating2.value,
               onRatingChanged: (rating) {},
               allowHalfRating: true,
               size: 23.r,
               activeColor: AppColors.darkOrange,
               isReadOnly: true,
               inactiveColor: Colors.transparent,
-            ),
+            )),
             Spacing.height(60),
             CommonMenuItemBar(
               image: "profile.svg",

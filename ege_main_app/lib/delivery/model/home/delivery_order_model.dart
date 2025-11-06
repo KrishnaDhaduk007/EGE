@@ -19,6 +19,17 @@ class DeliveryOrderModel {
   final List<OrderProduct> products;
   final String createdAt;
   final String updatedAt;
+  final String? razorpayOrderId;
+  final String? razorpayPaymentId;
+  final String? customerContactNumber;
+  final String? alternateContactNumber;
+  final String? deliveryInstructions;
+  final String? specialRequirements;
+  final String? preferredDeliveryTime;
+  final String? rescheduledDeliveryTime;
+  final String? customerNotes;
+  final LastUpdatedBy? lastUpdatedBy;
+  final List<dynamic>? updateHistory;
 
   DeliveryOrderModel({
     required this.id,
@@ -40,25 +51,45 @@ class DeliveryOrderModel {
     required this.products,
     required this.createdAt,
     required this.updatedAt,
+    this.razorpayOrderId,
+    this.razorpayPaymentId,
+    this.customerContactNumber,
+    this.alternateContactNumber,
+    this.deliveryInstructions,
+    this.specialRequirements,
+    this.preferredDeliveryTime,
+    this.rescheduledDeliveryTime,
+    this.customerNotes,
+    this.lastUpdatedBy,
+    this.updateHistory,
   });
+
+  static String? _extractString(dynamic value, {String? mapKey}) {
+    if (value == null) return null;
+    if (value is String) return value;
+    if (value is Map) {
+      return value[mapKey ?? "_id"]?.toString();
+    }
+    return value.toString();
+  }
 
   factory DeliveryOrderModel.fromJson(Map<String, dynamic> json) {
     return DeliveryOrderModel(
       id: json["_id"] ?? "",
-      user: json["user"] ?? "",
+      user: _extractString(json["user"]) ?? "",
       status: json["status"] ?? "",
       trackingStatus: json["trackingStatus"] ?? "",
       totalAmount: (json["totalAmount"] ?? 0).toDouble(),
-      deliveryAddress: json["deliveryAddress"],
-      deliveryAddressId: json["deliveryAddressId"],
-      pincode: json["pincode"],
+      deliveryAddress: _extractString(json["deliveryAddress"], mapKey: "address"),
+      deliveryAddressId: _extractString(json["deliveryAddressId"]),
+      pincode: _extractString(json["pincode"]),
       paymentStatus: json["paymentStatus"] ?? "",
       paymentType: json["paymentType"] ?? "",
-      stripePaymentIntentId: json["stripePaymentIntentId"],
-      deliveryPartner: json["deliveryPartner"],
-      cancellationReason: json["cancellationReason"],
-      estimatedDeliveryTime: json["estimatedDeliveryTime"],
-      deliveryNotes: json["deliveryNotes"],
+      stripePaymentIntentId: _extractString(json["stripePaymentIntentId"]),
+      deliveryPartner: _extractString(json["deliveryPartner"]),
+      cancellationReason: _extractString(json["cancellationReason"]),
+      estimatedDeliveryTime: _extractString(json["estimatedDeliveryTime"]),
+      deliveryNotes: _extractString(json["deliveryNotes"]),
       currentLocation: json["currentLocation"] != null
           ? CurrentLocation.fromJson(json["currentLocation"])
           : null,
@@ -67,6 +98,19 @@ class DeliveryOrderModel {
           .toList(),
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
+      razorpayOrderId: _extractString(json["razorpayOrderId"]),
+      razorpayPaymentId: _extractString(json["razorpayPaymentId"]),
+      customerContactNumber: _extractString(json["customerContactNumber"]),
+      alternateContactNumber: _extractString(json["alternateContactNumber"]),
+      deliveryInstructions: _extractString(json["deliveryInstructions"]),
+      specialRequirements: _extractString(json["specialRequirements"]),
+      preferredDeliveryTime: _extractString(json["preferredDeliveryTime"]),
+      rescheduledDeliveryTime: _extractString(json["rescheduledDeliveryTime"]),
+      customerNotes: _extractString(json["customerNotes"]),
+      lastUpdatedBy: json["lastUpdatedBy"] != null
+          ? LastUpdatedBy.fromJson(json["lastUpdatedBy"])
+          : null,
+      updateHistory: json["updateHistory"] as List<dynamic>?,
     );
   }
 }
@@ -166,11 +210,31 @@ class ProductModel {
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
+    String categoryValue = "";
+    if (json["category"] != null) {
+      if (json["category"] is String) {
+        categoryValue = json["category"];
+      } else if (json["category"] is Map) {
+        // If category is populated as object, extract the _id
+        categoryValue = json["category"]["_id"] ?? "";
+      }
+    }
+
+    String userIdValue = "";
+    if (json["userId"] != null) {
+      if (json["userId"] is String) {
+        userIdValue = json["userId"];
+      } else if (json["userId"] is Map) {
+        userIdValue = json["userId"]["_id"] ?? "";
+      }
+    }
+
     return ProductModel(
       id: json["_id"] ?? "",
       name: json["name"] ?? "",
       images: (json["images"] as List<dynamic>? ?? [])
           .map((e) => e.toString())
+          .where((url) => url.isNotEmpty && url != "null")
           .toList(),
       totalStockKg: (json["total_stock_kg"] ?? 0).toDouble(),
       reservedKg: (json["reserved_kg"] ?? 0).toDouble(),
@@ -184,8 +248,8 @@ class ProductModel {
       barcodeImage: json["barcode_image"],
       description: json["description"],
       status: json["status"] ?? "",
-      category: json["category"] ?? "",
-      userId: json["userId"] ?? "",
+      category: categoryValue,
+      userId: userIdValue,
       sourceLocation: json["source_location"],
       averageRating: (json["average_rating"] ?? 0).toDouble(),
       ratingCount: json["rating_count"] ?? 0,
@@ -250,6 +314,33 @@ class NutritionInfo {
       dietaryFiberG: (json["dietary_fiber_g"] ?? 0).toDouble(),
       sodiumMg: (json["sodium_mg"] ?? 0).toDouble(),
       servingSizeG: (json["serving_size_g"] ?? 0).toDouble(),
+    );
+  }
+}
+
+class LastUpdatedBy {
+  final String? userId;
+  final String? role;
+  final String? timestamp;
+
+  LastUpdatedBy({
+    this.userId,
+    this.role,
+    this.timestamp,
+  });
+
+  static String? _extractString(dynamic value) {
+    if (value == null) return null;
+    if (value is String) return value;
+    if (value is Map) return value["_id"]?.toString();
+    return value.toString();
+  }
+
+  factory LastUpdatedBy.fromJson(Map<String, dynamic> json) {
+    return LastUpdatedBy(
+      userId: _extractString(json["userId"]),
+      role: _extractString(json["role"]),
+      timestamp: _extractString(json["timestamp"]),
     );
   }
 }

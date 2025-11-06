@@ -55,13 +55,49 @@ class DeliverOrderCard extends StatelessWidget {
                   height: 75.h,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12.r),
+                    color: AppColors.lightGray,
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
-                    child: Image.network(
-                      imageUrl,
-                      fit: BoxFit.cover,
-                    ),
+                    child: imageUrl.isEmpty
+                        ? Container(
+                            color: AppColors.lightGray,
+                            child: Icon(
+                              Icons.image_outlined,
+                              size: 32.sp,
+                              color: AppColors.blueLightGray,
+                            ),
+                          )
+                        : Image.network(
+                            imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                color: AppColors.lightGray,
+                                child: Icon(
+                                  Icons.broken_image_outlined,
+                                  size: 32.sp,
+                                  color: AppColors.blueLightGray,
+                                ),
+                              );
+                            },
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return Container(
+                                color: AppColors.lightGray,
+                                child: Center(
+                                  child: CircularProgressIndicator(
+                                    value: loadingProgress.expectedTotalBytes != null
+                                        ? loadingProgress.cumulativeBytesLoaded /
+                                            loadingProgress.expectedTotalBytes!
+                                        : null,
+                                    strokeWidth: 2,
+                                    color: AppColors.pinkMagenta,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                   ),
                 ),
                 Spacing.width(16),
