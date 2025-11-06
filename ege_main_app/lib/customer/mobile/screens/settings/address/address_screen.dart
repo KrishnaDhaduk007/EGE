@@ -9,7 +9,6 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
-import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';

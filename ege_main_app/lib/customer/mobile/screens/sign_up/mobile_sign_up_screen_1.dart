@@ -237,7 +237,6 @@
 // }
 import 'package:ege_main_app/customer/controller/sign_up/sign_up_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
-import 'package:ege_main_app/customer/mobile/screens/verification_code/verification_code_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/utils/colors.dart';

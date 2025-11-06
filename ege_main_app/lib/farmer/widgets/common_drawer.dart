@@ -6,7 +6,6 @@ import 'package:ege_main_app/farmer/screen/products/products_screen.dart';
 import 'package:ege_main_app/farmer/screen/refer_earn/refer_earn_screen.dart';
 import 'package:ege_main_app/farmer/screen/settings_menu/settings_menu_screen.dart';
 import 'package:ege_main_app/farmer/screen/transaction/transaction_screen.dart';
-import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

@@ -13,7 +13,6 @@ import '../login/f_login_controller .dart' show FLoginController;
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
 
 class FSettingController extends GetxController {
   ///Language setting data :
@@ -85,7 +84,6 @@ class FSettingController extends GetxController {
     final storedPassword = GetStorageData().getStorage("userPassword");
 
     final isOldCorrect = storedPassword != null && storedPassword == oldPass;
-    final isNewValid = newPass.isNotEmpty && newPass.length >= 6;
 
     final newPassError = validatePassword(newPass);
     if (newPass.isNotEmpty && newPassError != null) {

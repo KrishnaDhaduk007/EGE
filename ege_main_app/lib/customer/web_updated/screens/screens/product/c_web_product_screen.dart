@@ -1,6 +1,5 @@
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
 import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
@@ -13,11 +12,9 @@ import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 
 class CWebProductScreen extends StatefulWidget {

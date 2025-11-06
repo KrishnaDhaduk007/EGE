@@ -4,7 +4,6 @@ import '../../../utils/constant.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
 import '../../models/cart/get_cart_model.dart';
 
 class CartController extends GetxController {

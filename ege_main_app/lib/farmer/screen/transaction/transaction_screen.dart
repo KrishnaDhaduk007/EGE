@@ -266,8 +266,6 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/products/f_products_controller.dart';
-import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
 import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
@@ -281,7 +279,6 @@ import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 
 class TransactionScreen extends StatefulWidget {
   const TransactionScreen({super.key});

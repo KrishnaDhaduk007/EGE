@@ -1,11 +1,8 @@
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
-import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';

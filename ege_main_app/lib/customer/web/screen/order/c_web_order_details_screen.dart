@@ -1,4 +1,3 @@
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_invoice_screen.dart';
 import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_screen.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
@@ -12,7 +11,6 @@ import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_wishList_product_bag_card.dart';

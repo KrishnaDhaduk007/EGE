@@ -5,7 +5,6 @@ import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_shee
 import 'package:ege_main_app/customer/models/home/get_all_product_model.dart';
 import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
-import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';

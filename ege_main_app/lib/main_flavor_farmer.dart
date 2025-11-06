@@ -66,20 +66,16 @@ void main() async{
     statusBarIconBrightness: Brightness.dark,
   ));
   
-  // Set flavor first
   AppConfig.appFlavor = AppFlavor.farmer;
   
-  // Initialize storage and Firebase in parallel
   await Future.wait([
     GetStorage.init(),
     Firebase.initializeApp(),
   ]);
 
   if (!kIsWeb) {
-    // Farmer background handler
     FirebaseMessaging.onBackgroundMessage(farmerFirebaseMessagingBackgroundHandler);
 
-    // Initialize local notifications (reuse globals from main.dart)
     const AndroidInitializationSettings initAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
     final DarwinInitializationSettings initIOS = DarwinInitializationSettings(
       requestAlertPermission: false,
@@ -132,14 +128,12 @@ void main() async{
 
     final messaging = FirebaseMessaging.instance;
     
-    // Request permissions without waiting
     messaging.requestPermission(alert: true, badge: true, sound: true);
 
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
       alert: true, badge: true, sound: true,
     );
 
-    // Get FCM token asynchronously (don't block app start)
     messaging.getToken().then((token) {
       debugPrint('FCM Token: $token');
     }).catchError((e) {
@@ -147,14 +141,12 @@ void main() async{
       debugPrint('This may happen if Google Play Services is unavailable.');
     });
 
-    // Listen to token refresh
     FirebaseMessaging.instance.onTokenRefresh.listen((newToken) {
       debugPrint('FCM Token refreshed: $newToken');
     }).onError((error) {
       debugPrint('FCM Token refresh error: $error');
     });
 
-    // Subscribe to topic asynchronously (don't block app start)
     FirebaseMessaging.instance.subscribeToTopic('product-requests').then((_) {
       debugPrint('Subscribed to topic: product-requests');
     }).catchError((e) {

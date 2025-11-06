@@ -3,15 +3,11 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
-
 import '../../../../../utils/colors.dart';
 import '../../../../../utils/constant.dart';
 import '../../../../controller/profile/profile_controller.dart';
 import '../../../../controller/search/search_controller.dart';
 import '../../../../widgets/common_text.dart';
-import '../../../../widgets/common_web_appbar.dart';
 import '../../../../widgets/common_web_footer.dart';
 import '../../../../widgets/constant_widget.dart';
 import '../../../../widgets/spacing_widget.dart';

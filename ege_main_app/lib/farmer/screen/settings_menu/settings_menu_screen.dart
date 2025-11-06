@@ -1,4 +1,3 @@
-import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/screen/setting_general/setting_general_screen.dart';

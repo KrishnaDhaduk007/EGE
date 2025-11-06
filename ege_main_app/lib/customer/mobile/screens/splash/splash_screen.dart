@@ -5,7 +5,6 @@ import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
-import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

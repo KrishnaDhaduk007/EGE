@@ -1,7 +1,6 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/delivery/model/earnings/delivery_earnings_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';

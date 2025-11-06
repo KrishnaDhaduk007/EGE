@@ -1,44 +1,12 @@
 import 'package:ege_main_app/config.dart';
-import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/category/c_category_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/category/sub_category_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/add_debit_card_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/add_upi.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/c_live_tracking_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_invoice_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_tracking_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/promo_select_promo_available_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/mobile_profile_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/transaction_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/notification/push_notification_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/settings_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/splash/splash_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/c_manage_subscription_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/wishlish/c_wishlist_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
-import 'package:ege_main_app/customer/states/payment_%20success_widget.dart';
-import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
-import 'package:ege_main_app/customer/web/screen/web_customer_home_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
-import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
-import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -54,7 +22,6 @@ import 'delivery/widgets/delivery_bottom_nav.dart';
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize local notifications
   final firebaseService = FirebaseService();
   await firebaseService.initializeNotifications();
   

@@ -1,10 +1,8 @@
 import 'package:ege_main_app/customer/mobile/screens/category/c_category_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/home_responsive.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/mobile_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/c_wishlist_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/images.dart';

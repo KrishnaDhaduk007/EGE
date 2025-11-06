@@ -1,15 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:percent_indicator/linear_percent_indicator.dart';
-
-import '../../../../../utils/colors.dart';
-import '../../../../../utils/constant.dart';
 import '../../../../farmer/controller/delivery_zone/delivery_zone_controller.dart';
 import '../../../widgets/common_map_preview_widget.dart';
-import '../../../widgets/common_text.dart';
 import '../../../widgets/common_web_footer.dart';
 import '../../../widgets/spacing_widget.dart';
 import '../../c_web_widget/c_web_common_header_widget.dart';

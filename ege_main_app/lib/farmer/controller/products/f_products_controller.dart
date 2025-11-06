@@ -808,7 +808,7 @@ class FProductsController extends GetxController {
     } else {
       filteredAdminOrdersList.value = adminOrdersList.where((order) {
         final productName = order.products.first.product.name.toLowerCase() ?? '';
-        final orderNumber = order.id.toLowerCase() ?? '';
+        final orderNumber = order.id.toLowerCase();
         return productName.contains(query) || orderNumber.contains(query);
       }).toList();
     }

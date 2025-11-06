@@ -120,18 +120,13 @@ class TellUsAboutYourSelfController extends GetxController {
   var cities = <String>['Please choose one'].obs;
 
   void updateCitiesForProvince(String province) {
-    print('🔍 Province selected: $province');
-
     if (province == 'Please choose one' || province.isEmpty) {
       cities.value = ['Please choose one'];
-      print('📝 Cities reset to default');
     } else {
       cities.value = provinceToCities[province] ?? ['Please choose one'];
-      print('📝 Cities updated: ${cities.value}');
     }
 
     selectedCity.value = 'Please choose one';
-    print('🏙️ Selected city reset to: ${selectedCity.value}');
   }
   // Commented - No longer needed with text field input
   // final Map<String, List<String>> provinceToPostalCodes = {

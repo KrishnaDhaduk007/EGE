@@ -219,17 +219,12 @@
 //
 import 'package:ege_main_app/customer/controller/address/address_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_address_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
-import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
-import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../widgets/constant_widget.dart';

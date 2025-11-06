@@ -87,7 +87,6 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
 import '../../../utils/constant.dart';
 import '../../models/f_get_help_model.dart';
 

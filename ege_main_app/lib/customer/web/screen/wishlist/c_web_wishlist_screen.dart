@@ -152,9 +152,7 @@
 // }
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/web/screen/order/c_web_order_details_screen.dart';
 import 'package:ege_main_app/customer/web/screen/order/c_web_order_screen.dart';
-import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_details_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_filter_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
@@ -162,7 +160,6 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../../../../utils/constant.dart';
 import '../../../controller/home/home_controller.dart';
 import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
@@ -170,7 +167,6 @@ import '../../../web_updated/c_web_widget/c_web_offer_List_view.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../widgets/common_product_card_static.dart';
-import '../../../widgets/common_text.dart';
 import '../../../widgets/spacing_widget.dart';
 import '../../widgets/c_wishlist_header_filter_bar.dart';
 
@@ -263,7 +259,6 @@ class _CWebWishlistScreenState extends State<CWebWishlistScreen> {
   Widget _buildWishlistSection() {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isWideScreen = constraints.maxWidth > 600;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

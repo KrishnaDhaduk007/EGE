@@ -477,7 +477,6 @@
 // enum NotificationType { order, stock }
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/notification/f_notification_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';

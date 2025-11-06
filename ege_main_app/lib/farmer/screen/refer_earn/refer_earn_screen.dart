@@ -702,7 +702,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
   Widget _referrerList(RecentReferral referrer) {
     return Column(
       children: [
-        OrderSummaryRow(label: 'Name', value: referrer.referredUser.name ??"", labelColor: AppColors.slateGray),
+        OrderSummaryRow(label: 'Name', value: referrer.referredUser.name, labelColor: AppColors.slateGray),
         Spacing.height(12),
         OrderSummaryRow(label: 'Email', value: referrer.referredUser.email, labelColor: AppColors.slateGray),
         Spacing.height(12),

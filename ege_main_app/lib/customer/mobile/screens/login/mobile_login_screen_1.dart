@@ -1,10 +1,8 @@
 import 'package:ege_main_app/config.dart';
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/forgot_password_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/mobile_sign_up_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
-import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -149,9 +147,9 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                           textColor: AppColors.buttonColor,
                           videoScreenCheck: true,
                           onPressed: () {
-                            if (_formKey.currentState!.validate()) {
+                            // if (_formKey.currentState!.validate()) {
                               loginController.login(context);
-                            }
+                            // }
                           }),
                     ),
                     /// Hide Social Option

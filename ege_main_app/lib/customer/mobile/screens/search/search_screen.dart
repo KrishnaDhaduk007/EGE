@@ -1,5 +1,4 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_list_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';

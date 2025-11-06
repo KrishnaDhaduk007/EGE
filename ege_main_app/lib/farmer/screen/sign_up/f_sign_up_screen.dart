@@ -1,7 +1,5 @@
-import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
@@ -15,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 class FSignUpScreen extends StatefulWidget {
   const FSignUpScreen({super.key});
@@ -451,25 +448,4 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
       ),
     );
   }
-
-  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-
-
-  Future<void> _handleGoogleSignIn() async {
-    try {
-      await GoogleSignIn.instance.initialize();
-
-      // if (account != null) {
-      //   print("Signed in as: ${account.displayName}");
-      //   print("Email: ${account.email}");
-      //   print("Photo: ${account.photoUrl}");
-      // } else {
-      //   print("Sign in cancelled");
-      // }
-    } catch (error) {
-      print("Error during Google Sign-In: $error");
-    }
-  }
-
-
 }

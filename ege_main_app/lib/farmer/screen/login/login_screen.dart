@@ -420,7 +420,6 @@
 //     );
 //   }
 // }
-import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
@@ -437,7 +436,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../../controller/login/f_login_controller .dart';
 
 class LoginScreen extends StatefulWidget {
@@ -724,48 +722,7 @@ class _LoginScreenState extends State<LoginScreen> {
     _isGoogleInitialized = true;
   }
 
-  Future<void> _handleGoogleSignIn() async {
-    if (!_isGoogleInitialized) {
-      await _initializeGoogleSignIn();
-    }
 
-    try {
-      final GoogleSignInAccount user = await _googleSignIn.authenticate(
-        scopeHint: ['email'],
-      );
-      print("Name: ${user.displayName}");
-      print("Email: ${user.email}");
-      print("Photo: ${user.photoUrl}");
-
-
-    } on GoogleSignInException catch (e) {
-      print("Google Sign-In Exception → code: ${e.code.name}, desc: ${e.description}");
-    } catch (error) {
-      print("Unexpected Google Sign-In error: $error");
-    }
-  }
-
-  Future<void> _handleAppleSignIn() async {
-    try {
-      final credential = await SignInWithApple.getAppleIDCredential(
-        scopes: [
-          AppleIDAuthorizationScopes.email,
-          AppleIDAuthorizationScopes.fullName,
-        ],
-      );
-
-      print("✅ Apple Sign-In Successful");
-      print("User ID: ${credential.userIdentifier}");
-      print("Email: ${credential.email}");
-      print("Name: ${credential.givenName} ${credential.familyName}");
-
-      // Aap backend ko yeh details bhej sakte ho
-      // await sendToBackend(credential.userIdentifier, credential.email, ...);
-
-    } catch (error) {
-      print("❌ Apple Sign-In Failed: $error");
-    }
-  }
 
   void _showResetPasswordDialog(BuildContext context) {
     showDialog(

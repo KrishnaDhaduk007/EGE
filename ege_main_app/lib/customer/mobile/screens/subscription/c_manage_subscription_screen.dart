@@ -1,6 +1,5 @@
 /// Added 22/09
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_list_screen.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';

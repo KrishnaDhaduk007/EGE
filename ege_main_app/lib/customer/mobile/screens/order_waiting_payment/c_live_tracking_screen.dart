@@ -17,7 +17,6 @@ class CLiveTrackingScreen extends StatelessWidget {
   final pickup = LatLng(48.8584, 2.2945);
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
-  final TextEditingController _writeReviewController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {

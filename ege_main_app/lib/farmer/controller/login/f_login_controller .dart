@@ -148,7 +148,6 @@ import 'package:ege_main_app/delivery/widgets/delivery_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/f_enter_new_password_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_success_state_screen.dart';
-import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -162,8 +161,6 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 
 class FLoginController extends GetxController {
-  // final TextEditingController emailController = TextEditingController(text: "6353385060");
-  // final TextEditingController passwordController = TextEditingController(text: "Dc@12345");
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController webMobileNumberController = TextEditingController();

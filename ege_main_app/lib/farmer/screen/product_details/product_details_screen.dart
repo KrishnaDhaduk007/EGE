@@ -864,7 +864,6 @@ import 'package:ege_main_app/farmer/controller/products/f_products_controller.da
 import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
-import 'package:ege_main_app/farmer/widgets/common_paginated_list.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -978,15 +977,15 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     final firstProduct = firstOrder.products.first;
 
                     final requestedChanges = {
-                      "name": firstProduct.product.name ?? "",
-                      "price": firstProduct.price ?? 0,
-                      "quantity": firstProduct.product.totalStockKg ?? 0,
-                      "description": firstProduct.product.description ?? "",
-                      "category": firstProduct.product.category ?? "Uncategorized",
+                      "name": firstProduct.product.name,
+                      "price": firstProduct.price,
+                      "quantity": firstProduct.product.totalStockKg ,
+                      "description": firstProduct.product.description,
+                      "category": firstProduct.product.category,
                     };
 
                     fProductsController.requestToEditProduct(
-                      productId: firstProduct.product.id ?? "",
+                      productId: firstProduct.product.id,
                       requestedChanges: requestedChanges,
                     );
                   },
@@ -1074,7 +1073,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 Row(
                   children: [
                     CommonText(
-                      text: 'SKU: ${firstProduct.productSKUs.first ?? "-"}',
+                      text: 'SKU: ${firstProduct.productSKUs.first}',
                       color: AppColors.slateGray,
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.semiBold,
@@ -1313,10 +1312,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               Constant().formatTime(createdAtString);
 
                           return ProductOrderDetailsDialogNew(
-                            userId: product.product.userId ?? "-",
+                            userId: product.product.userId,
                             date: dateString,
                             time: timeString,
-                            barcode: product.product.barcodeImage ?? "",
+                            barcode: product.product.barcodeImage,
                           );
                         },
                       );
