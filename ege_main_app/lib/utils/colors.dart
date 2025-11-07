@@ -26,7 +26,7 @@ class AppColors {
   static const Color iconGrayColor = Color(0xFF64748B);
   static const Color notificationRed = Color(0xFFFF4747);
 
-  // web them color
+  // web theme color
   static const gray = Color(0xFFFAFAFA);
   static const darkGreen = Color(0xFF2C8359);
   static const blueColor = Color(0xFF111827);

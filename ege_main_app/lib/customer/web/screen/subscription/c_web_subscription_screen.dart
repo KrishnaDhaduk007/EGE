@@ -263,12 +263,10 @@ class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
                                 horizontal: 20.0.w, vertical: 8.0.h),
                             decoration: BoxDecoration(
                               color: AppColors.buttonColor,
-                              // Dark blue-gray background
                               borderRadius: BorderRadius.circular(16.r),
                             ),
                             child: Row(
                               children: [
-                                // Icon
                                 Container(
                                   padding: EdgeInsets.all(5.0.r),
                                   decoration: BoxDecoration(

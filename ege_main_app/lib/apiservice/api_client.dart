@@ -544,14 +544,10 @@ class ApiClient {
       /// todo: temper token added
       String? token = GetStorageData().getStorage(GetStorageData.authToken);
 
-      Map<String, String>? headers = token == null
-          ? {}
-          : {'Authorization': 'Bearer $token'};
+      Map<String, String>? headers = token == null ? {} : {'Authorization': 'Bearer $token'};
       print("getToken====>>>>>$token");
 
-      final response = await _dio.get(
-        url, queryParameters: queryParams, options: Options(headers: headers),
-      );
+      final response = await _dio.get(url, queryParameters: queryParams, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data;
@@ -574,20 +570,14 @@ class ApiClient {
   }) async {
     try {
       String? token = GetStorageData().getStorage(GetStorageData.authToken);
-      Map<String, String>? headers = {
-        'Authorization': 'Bearer $token',
-      };
+      Map<String, String>? headers = {'Authorization': 'Bearer $token',};
 
       print("POST to: $url");
       print("Headers: $headers");
       print("Token: $token");
       print("Body: $body");
 
-      final response = await _dio.post(
-        url,
-        data: body,
-        options: Options(headers: headers),
-      );
+      final response = await _dio.post(url, data: body, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data;
@@ -608,7 +598,6 @@ class ApiClient {
     }
   }
 
-  /// Added 16/09 Changed
   Future<void> postMultipartRequest<T>({
     required String url,
     bool? isProfileUrl,
@@ -703,11 +692,7 @@ class ApiClient {
       print("Token: $token");
       print("Body: $body");
 
-      final response = await _dio.put(
-        url,
-        data: body,
-        options: Options(headers: headers),
-      );
+      final response = await _dio.put(url, data: body, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data;
@@ -779,11 +764,7 @@ class ApiClient {
         'Content-Type': 'application/json',
       };
 
-      final response = await _dio.delete(
-        url,
-        data: body,
-        options: Options(headers: headers),
-      );
+      final response = await _dio.delete(url, data: body, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 204) {
         final data = response.data;
@@ -815,10 +796,7 @@ class ApiClient {
       print("DELETE to: $url");
       print("Headers: $headers");
 
-      final response = await _dio.delete(
-        url,
-        options: Options(headers: headers),
-      );
+      final response = await _dio.delete(url, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 204) {
         final data = response.data;
@@ -852,11 +830,7 @@ class ApiClient {
       print("Headers: $headers");
       print("Body: $body");
 
-      final response = await _dio.patch(
-        url,
-        data: body,
-        options: Options(headers: headers),
-      );
+      final response = await _dio.patch(url, data: body, options: Options(headers: headers),);
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final data = response.data;

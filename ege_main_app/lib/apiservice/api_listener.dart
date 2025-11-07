@@ -9,11 +9,7 @@ class CommonApiResponseListener<T> implements ApiResponseListener<T> {
   final String? successMessage;
   final void Function(String, int?)? onErrorCallback;
 
-  CommonApiResponseListener({
-    required this.onSuccessCallback,
-     this.onErrorCallback,
-    this.successMessage,
-  });
+  CommonApiResponseListener({required this.onSuccessCallback, this.onErrorCallback, this.successMessage});
 
   @override
   void onSuccess(T data) {

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import '../../../model/rating_model.dart';
+import '../../../model/rating/rating_model.dart';
 import '../../../utils/constant.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
