@@ -1,4 +1,4 @@
-import 'package:ege_main_app/config.dart';
+import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/splash/splash_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';

@@ -149,6 +149,30 @@ class SettingsController extends GetxController {
     );
   }
 
+  /// Delete address
+  void deleteAddress({required String addressId}) {
+    isDeletingAddress.value = true;
+    
+    ApiClient().deleteRequest<Map<String, dynamic>>(
+      url: ApiConstant.deleteAddress(addressId),
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isDeletingAddress.value = false;
+          final responseMessage = data["message"] ?? "Address deleted successfully";
+          Constant().showCommonSnackBar(message: responseMessage);
+          print("Delete Address API Success: $data");
+          
+          getAddresses();
+        },
+        onErrorCallback: (error, code) {
+          isDeletingAddress.value = false;
+          Constant().showCommonSnackBar(message: error, isError: true);
+          print("Delete Address API Error: $error");
+        },
+      ),
+    );
+  }
+
   /// Populate form for editing
   void populateFormForEdit(GetAddressModel address) {
     selectedAddressForEdit.value = address;
@@ -179,6 +203,7 @@ class SettingsController extends GetxController {
 
   RxString selectedCountry = 'India'.obs;
   RxBool isAddingAddress = false.obs;
+  RxBool isDeletingAddress = false.obs;
   Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);
 
   /// Pin Point Section

@@ -65,7 +65,7 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
-import 'package:ege_main_app/config.dart';
+import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/mobile/screens/verification_code/verification_code_screen_1.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/screen/availability_toggle/availability_toggle_screen.dart';

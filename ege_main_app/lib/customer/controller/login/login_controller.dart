@@ -7,7 +7,7 @@ import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import '../../../config.dart';
+import '../../../config/app_config.dart';
 import '../../../delivery/widgets/delivery_bottom_nav.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';

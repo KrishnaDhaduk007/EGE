@@ -1,7 +1,7 @@
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
 //
-// import '../../../config.dart';
+// import '../../../app_config.dart';
 // import '../../../customer/apiservice/api_client.dart';
 // import '../../../customer/apiservice/api_const.dart';
 // import '../../../customer/apiservice/api_listener.dart';
@@ -141,7 +141,7 @@
 // extension on Object? {
 //   operator [](String other) {}
 // }
-import 'package:ege_main_app/config.dart';
+import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_bottom_nav.dart';

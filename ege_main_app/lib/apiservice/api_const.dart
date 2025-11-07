@@ -37,6 +37,7 @@ class ApiConstant {
   static const String getAddresses = "${ApiConstant.baseUrl}profile/addresses";
   static const String addAddress = "${ApiConstant.baseUrl}profile/add-address";
   static String updateAddress(String addressId) => "${ApiConstant.baseUrl}profile/update-address/$addressId";
+  static String deleteAddress(String addressId) => "${ApiConstant.baseUrl}profile/delete-address/$addressId";
 
   /// Upload Government ID
   static const String uploadGovernmentIdUrl = "${ApiConstant.baseUrl}profile/upload-government-id";
@@ -117,4 +118,10 @@ class ApiConstant {
   
   /// Delivery History
   static const String deliveryHistoryUrl = "${baseUrl}orders/get-history";
+  
+  /// CO2 Review
+  static const String co2ReviewUrl = "${baseUrl}co2review";
+  static String getCO2ReviewsByProductUrl(String productId) => "${baseUrl}co2review/product/$productId";
+  static String deleteCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
+  static String updateCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
 }

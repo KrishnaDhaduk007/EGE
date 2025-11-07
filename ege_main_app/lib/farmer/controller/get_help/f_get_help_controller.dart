@@ -88,7 +88,7 @@ import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import '../../../utils/constant.dart';
-import '../../models/f_get_help_model.dart';
+import '../../models/get_help/f_get_help_model.dart';
 
 class GetHelpController extends GetxController {
   var isLoading = false.obs;

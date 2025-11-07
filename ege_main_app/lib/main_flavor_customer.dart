@@ -1,4 +1,4 @@
-import 'package:ege_main_app/config.dart';
+import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

@@ -1,0 +1,73 @@
+class CO2ReviewModel {
+  final String id;
+  final String productId;
+  final String? userId;
+  final double rating;
+  final String review;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final int v;
+
+  CO2ReviewModel({
+    required this.id,
+    required this.productId,
+    this.userId,
+    required this.rating,
+    required this.review,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.v,
+  });
+
+  factory CO2ReviewModel.fromJson(Map<String, dynamic> json) {
+    return CO2ReviewModel(
+      id: json["_id"] ?? '',
+      productId: json["productId"] ?? '',
+      userId: json["userId"],
+      rating: (json["rating"] != null) ? double.tryParse(json["rating"].toString()) ?? 0.0 : 0.0,
+      review: json["review"] ?? '',
+      createdAt: DateTime.parse(json["createdAt"] ?? DateTime.now().toIso8601String()),
+      updatedAt: DateTime.parse(json["updatedAt"] ?? DateTime.now().toIso8601String()),
+      v: json["__v"] ?? 0,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "_id": id,
+      "productId": productId,
+      "userId": userId,
+      "rating": rating,
+      "review": review,
+      "createdAt": createdAt.toIso8601String(),
+      "updatedAt": updatedAt.toIso8601String(),
+      "__v": v,
+    };
+  }
+}
+
+class CO2ReviewResponseModel {
+  final String message;
+  final List<CO2ReviewModel> data;
+
+  CO2ReviewResponseModel({
+    required this.message,
+    required this.data,
+  });
+
+  factory CO2ReviewResponseModel.fromJson(Map<String, dynamic> json) {
+    return CO2ReviewResponseModel(
+      message: json["message"] ?? '',
+      data: (json["data"] as List<dynamic>?)
+          ?.map((e) => CO2ReviewModel.fromJson(e))
+          .toList() ?? [],
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "message": message,
+      "data": data.map((e) => e.toJson()).toList(),
+    };
+  }
+}

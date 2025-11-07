@@ -236,7 +236,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/get_help/f_get_help_controller.dart';
-import 'package:ege_main_app/farmer/models/f_get_help_model.dart';
+import 'package:ege_main_app/farmer/models/get_help/f_get_help_model.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
