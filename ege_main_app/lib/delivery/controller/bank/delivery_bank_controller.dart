@@ -12,6 +12,7 @@ class AddBankController extends GetxController {
   final TextEditingController accountNumberController = TextEditingController(text: "213212343212345678");
   var selectedBank = ''.obs;
   var isAddBankLoading = false.obs;
+  var isUpdateBankLoading = false.obs;
   var isDeleteLoading = false.obs;
 
   var bankAccounts = <GetBankAccountModel>[].obs;
@@ -133,7 +134,7 @@ class AddBankController extends GetxController {
   }
 
   void updateBankAccount(String bankId) {
-    isAddBankLoading(true);
+    isUpdateBankLoading(true);
 
     final body = {
       "bankName": selectedBank.value,
@@ -157,10 +158,10 @@ class AddBankController extends GetxController {
 
           Constant().showCommonSnackBar(message: message);
           getBankAccounts();
-          isAddBankLoading(false);
+          isUpdateBankLoading(false);
         },
         onErrorCallback: (error, statusCode) {
-          isAddBankLoading(false);
+          isUpdateBankLoading(false);
           Constant().showCommonSnackBar(message:error, isError: true);
         },
       ),

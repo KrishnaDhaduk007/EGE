@@ -1,150 +1,3 @@
-// import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
-// import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
-// import 'package:ege_main_app/customer/widgets/common_text.dart';
-// import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
-// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/delivery/controller/bank/delivery_bank_controller.dart';
-// import 'package:ege_main_app/utils/colors.dart';
-// import 'package:ege_main_app/utils/constant.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter/services.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:get/get.dart';
-//
-// class AddBankScreen extends StatelessWidget {
-//   AddBankScreen({super.key});
-//
-//   final AddBankController addBankController = Get.put(AddBankController());
-//   final _formKey = GlobalKey<FormState>();
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.backGroundColor,
-//       appBar: CommonAppBar(
-//         leading: InkWell(
-//           splashColor: Colors.transparent,
-//           onTap: () => Get.back(),
-//           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
-//         ),
-//         showGradient: true,
-//         title: "Add Bank",
-//         actions: [],
-//       ),
-//       body: Padding(
-//         padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
-//         child: Form(
-//           key: _formKey,
-//           child: Column(
-//             children: [
-//               Row(
-//                 children: [
-//                   Expanded(child: _selectBankDropdown()),
-//                   Spacing.width(12),
-//                   Expanded(
-//                     child: CustomTextField(
-//                       controller: addBankController.ifscController,
-//                       hintText: 'IFSC Code',
-//                       hintStyle: TextStyle(color: AppColors.slateGrayDark),
-//                       prefixIconColor: AppColors.backGroundColor,
-//                       focusedBorderColor: AppColors.pinkMagenta,
-//                       borderColor: AppColors.lightGray,
-//                       focusedPrefixIconColor: AppColors.backGroundColor,
-//                       keyboardType: TextInputType.text,
-//                         validator: validateIfsc,
-//                       inputFormatters: [
-//                         FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
-//                         LengthLimitingTextInputFormatter(11),
-//                       ],
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//               Spacing.height(16),
-//               CustomTextField(
-//                 controller: addBankController.accountHolderController,
-//                 hintText: 'Account Holder Name',
-//                 hintStyle: TextStyle(color: AppColors.slateGrayDark),
-//                 prefixIconColor: AppColors.backGroundColor,
-//                 focusedPrefixIconColor: AppColors.backGroundColor,
-//                 borderColor: AppColors.lightGray,
-//                 focusedBorderColor: AppColors.pinkMagenta,
-//                 keyboardType: TextInputType.text,
-//                 validator: (value) => validateName(value, fieldName: "Account Holder Name"),
-//               ),
-//               Spacing.height(16),
-//               CustomTextField(
-//                 controller: addBankController.accountNumberController,
-//                 hintText: 'Account Number',
-//                 hintStyle: TextStyle(color: AppColors.slateGrayDark),
-//                 prefixIconColor: AppColors.backGroundColor,
-//                 borderColor: AppColors.lightGray,
-//                 focusedBorderColor: AppColors.pinkMagenta,
-//                 focusedPrefixIconColor: AppColors.backGroundColor,
-//                 keyboardType: TextInputType.number,
-//                 validator: validateAccountNumber,
-//                 inputFormatters: [
-//                   FilteringTextInputFormatter.digitsOnly,
-//                   LengthLimitingTextInputFormatter(18),
-//                 ],
-//               ),
-//               Spacer(),
-//             Obx(() {
-//               return  CommonButton(
-//                 width: double.infinity,
-//                 text: "Add Bank Account",
-//                 backgroundColor: AppColors.pinkMagenta,
-//                 // isLoading: addBankController.isAddBankLoading.value,
-//                 onPressed: () {
-//                   if (_formKey.currentState!.validate()) {
-//                     /// Added 05/09
-//                     addBankController.addBankAccount();
-//
-//                   }
-//                 },
-//               );
-//             },),
-//               Spacing.height(16),
-//             ]
-//           ),
-//         )
-//       )
-//     );
-//   }
-//
-//   Widget _selectBankDropdown() {
-//     return Obx(() => Container(
-//       padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 3.h),
-//       decoration: BoxDecoration(
-//           color: AppColors.backGroundColor,
-//           borderRadius: BorderRadius.circular(30.r),
-//           border: Border.all(color: AppColors.lightGray, width: 1.5.w)),
-//       child: DropdownButtonHideUnderline(
-//         child: DropdownButton<String>(
-//           hint: CommonText(
-//             text: "Select Bank",
-//             fontSize: AppDimensions.fontMedium,
-//             fontWeight: AppFontWeights.medium,
-//             color: AppColors.buttonColor,
-//           ),
-//           value: addBankController.selectedBank.value.isEmpty
-//               ? null
-//               : addBankController.selectedBank.value,
-//           items: ["HDFC", "SBI", "ICICI", "Axis"]
-//               .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-//               .toList(),
-//           onChanged: (value) {
-//             if (value != null) {
-//               addBankController.updateSelectedBank(value);
-//             }
-//           },          isExpanded: true,
-//           icon: Icon(Icons.keyboard_arrow_down, color: AppColors.slateGrayDark),
-//         ),
-//       ),
-//     ));
-//   }
-// }
-//
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -276,7 +129,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
               ),
               Spacing.height(24),
               Obx(() {
-                if (addBankController.isAddBankLoading.value) {
+                if (addBankController.isLoadingBanks.value) {
                   return CommonLoader();
                 }
                 if (addBankController.bankAccounts.isEmpty) {
@@ -530,7 +383,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                   width: double.infinity,
                   text: "Update Bank Account",
                   backgroundColor: AppColors.pinkMagenta,
-                  isLoading: addBankController.isAddBankLoading.value,
+                  isLoading: addBankController.isUpdateBankLoading.value,
                   onPressed: () {
                     if (_formSheetKey.currentState!.validate()) {
                       addBankController.updateBankAccount(bank.id);

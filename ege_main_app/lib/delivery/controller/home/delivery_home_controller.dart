@@ -116,12 +116,16 @@ class DHomeController extends GetxController {
         return "completed";
       case 3:
         return "collected";
+      case 4:
+        return "pending";
+      case 5:
+        return "cancelled";
       default:
         return "all";
     }
   }
 
-  final List<String> deliveryHeaderList = ["All Order", "Today Assigned", "Completed", "Collected"];
+  final List<String> deliveryHeaderList = ["All Order", "Today Assigned", "Completed", "Collected", "Pending", "Cancelled"];
 
   @override
   void onInit() {
