@@ -12,7 +12,7 @@
 // import 'package:flutter/services.dart';
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get.dart';
-// import '../../controller/login/f_login_controller .dart';
+// import '../../controller/login/farmer_login_controller .dart';
 //
 // class LoginScreen extends StatefulWidget {
 //   const LoginScreen({super.key});
@@ -436,7 +436,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import '../../controller/login/f_login_controller .dart';
+import '../../controller/login/farmer_login_controller .dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

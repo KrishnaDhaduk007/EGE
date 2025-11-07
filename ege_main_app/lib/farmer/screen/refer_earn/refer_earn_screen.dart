@@ -2,7 +2,7 @@
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/farmer/controller/refer_earn/f_referral_controller.dart';
+// import 'package:ege_main_app/farmer/controller/refer_earn/farmer_referral_controller.dart';
 // import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
@@ -330,7 +330,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/controller/refer_earn/f_referral_controller.dart';
+import 'package:ege_main_app/farmer/controller/refer_earn/farmer_referral_controller.dart';
 import 'package:ege_main_app/farmer/models/refer_earn/f_referra_lInfo_model.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';

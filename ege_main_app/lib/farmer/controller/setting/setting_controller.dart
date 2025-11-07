@@ -9,7 +9,7 @@ import '../../models/f_logout_response_model.dart';
 import '../../models/f_notification_settings_response_model.dart';
 import '../../models/f_withdrawal_method_model.dart';
 import '../../screen/login/login_screen.dart';
-import '../login/f_login_controller .dart' show FLoginController;
+import '../login/farmer_login_controller .dart' show FLoginController;
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';

@@ -2,7 +2,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/controller/payment/f_payment_controller.dart';
+import 'package:ege_main_app/farmer/controller/payment/farmer_payment_controller.dart';
 import 'package:ege_main_app/farmer/screen/transaction/transaction_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';

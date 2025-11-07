@@ -6,7 +6,7 @@
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/farmer/controller/products/f_products_controller.dart';
+// import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 // import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
@@ -744,7 +744,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/controller/products/f_products_controller.dart';
+import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';

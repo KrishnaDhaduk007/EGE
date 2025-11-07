@@ -4,7 +4,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/controller/products/f_products_controller.dart';
+import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
 import 'package:ege_main_app/farmer/screen/products/product_all_details_screen.dart';
 import 'package:ege_main_app/farmer/screen/products/products_add_new_screen.dart';

@@ -1,7 +1,7 @@
 // import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/farmer/controller/notification/f_notification_controller.dart';
+// import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 // import 'package:ege_main_app/utils/colors.dart';
 // import 'package:ege_main_app/utils/constant.dart';
 // import 'package:flutter/material.dart';
@@ -478,7 +478,7 @@
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/controller/notification/f_notification_controller.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';

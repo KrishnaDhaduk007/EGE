@@ -7,7 +7,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../controller/login/f_login_controller .dart';
+import '../../controller/login/farmer_login_controller .dart';
 
 class FEnterNewPasswordScreen extends StatefulWidget {
   const FEnterNewPasswordScreen({super.key});
