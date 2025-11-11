@@ -101,4 +101,10 @@ class ApiConstant {
   static String getCO2ReviewsByProductUrl(String productId) => "${baseUrl}co2review/product/$productId";
   static String deleteCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
   static String updateCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
+
+  /// Subscription Plans
+  static const String subscriptionPlansUrl = "${baseUrl}subscriptions/plans";
+  static String subscribePlanUrl(String planId) => "${baseUrl}subscriptions/subscribe/$planId";
+  static const String mySubscriptionsUrl = "${baseUrl}subscriptions/my-subscriptions";
+  static String subscriptionByIdUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId";
 }

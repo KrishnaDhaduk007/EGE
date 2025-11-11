@@ -1,6 +1,13 @@
+import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../widgets/common_product_card_static.dart';
+import '../../../apiservice/api_client.dart';
+import '../../../apiservice/api_const.dart';
+import '../../../apiservice/api_listener.dart';
+import '../../../utils/constant.dart';
+import '../../models/subscription/subscription_plans_model.dart';
+import '../../models/subscription/my_subscriptions_model.dart';
 
 class SubscriptionController extends GetxController {
   RxString selectedPlan = ''.obs;
@@ -9,6 +16,15 @@ class SubscriptionController extends GetxController {
   RxBool subscriptionListCheck = false.obs;
 
   RxBool planCheck = false.obs;
+
+  /// API related variables
+  var subscriptionPlansData = Rx<SubscriptionPlansModel?>(null);
+  var isSubscriptionPlansLoading = false.obs;
+  var isSubscribeLoading = false.obs;
+  var mySubscriptionsData = Rx<MySubscriptionsResponseModel?>(null);
+  var isMySubscriptionsLoading = false.obs;
+  var singleSubscriptionData = Rx<SingleSubscriptionModel?>(null);
+  var isSingleSubscriptionLoading = false.obs;
 
   final List<Map<String, dynamic>> subscriptionPlans = [
     {
@@ -120,6 +136,88 @@ class SubscriptionController extends GetxController {
 
   void removeFromFavorites(ProductStatic product) {
     print('Removed ${product.name} from favorites');
+  }
+
+  /// Get Subscription Plans API
+  void getSubscriptionPlans() {
+    isSubscriptionPlansLoading(true);
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.subscriptionPlansUrl,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isSubscriptionPlansLoading(false);
+          subscriptionPlansData.value = SubscriptionPlansModel.fromJson(data);
+        },
+        onErrorCallback: (message, code) {
+          isSubscriptionPlansLoading(false);
+          Constant().showCommonSnackBar(message: message);
+        },
+      ),
+    );
+  }
+
+  /// Subscribe to Plan API
+  void subscribePlan({
+    required String subscriptionsId,
+    required SubscribePlanRequestModel requestData,
+  }) {
+    isSubscribeLoading(true);
+
+    ApiClient().postRequest(
+      url: ApiConstant.subscribePlanUrl(subscriptionsId),
+      body: requestData.toJson(),
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isSubscribeLoading(false);
+          final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? "Successfully subscribed to plan!";
+          Constant().showCommonSnackBar(message: responseMessage);
+          Get.back();
+        },
+        onErrorCallback: (message, code) {
+          isSubscribeLoading(false);
+          Constant().showCommonSnackBar(message: message);
+        },
+      ),
+    );
+  }
+
+  /// Get My Subscriptions API
+  void getMySubscriptions() {
+    isMySubscriptionsLoading(true);
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.mySubscriptionsUrl,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isMySubscriptionsLoading(false);
+          mySubscriptionsData.value = MySubscriptionsResponseModel.fromJson(data);
+        },
+        onErrorCallback: (message, code) {
+          isMySubscriptionsLoading(false);
+          Constant().showCommonSnackBar(message: message);
+        },
+      ),
+    );
+  }
+
+  /// Get Subscription By ID API
+  void getSubscriptionById({required String subscriptionId}) {
+    isSingleSubscriptionLoading(true);
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.subscriptionByIdUrl(subscriptionId),
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isSingleSubscriptionLoading(false);
+          singleSubscriptionData.value = SingleSubscriptionModel.fromJson(data);
+        },
+        onErrorCallback: (message, code) {
+          isSingleSubscriptionLoading(false);
+          Constant().showCommonSnackBar(message: message);
+        },
+      ),
+    );
   }
 
 }

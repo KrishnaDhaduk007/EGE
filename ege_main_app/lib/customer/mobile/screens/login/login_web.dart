@@ -214,6 +214,7 @@ class _LoginWebState extends State<LoginWeb> {
                 return CommonButton(
                   width: double.infinity,
                   text: 'Sign in with email',
+                  isLoading: loginController.isLoading.value,
                   backgroundColor: loginController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta, // Blue until valid
                   // backgroundColor: loginController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightGreen, // Blue until valid
                   onPressed: () {
