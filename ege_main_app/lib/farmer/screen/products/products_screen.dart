@@ -487,7 +487,9 @@ class _ProductsScreenState extends State<ProductsScreen> {
                               physics: NeverScrollableScrollPhysics(),
                               crossAxisCount: (MediaQuery.of(context).size.width ~/ 200).clamp(2, 4),
                               // crossAxisCount: 2,
-                              childAspectRatio: 0.62,
+                              // childAspectRatio: 0.62,
+                              childAspectRatio: 0.58,
+
                               crossAxisSpacing: 12.w,
                               mainAxisSpacing: 12.h,
                               children: productsController.farmerProductList.map((product) {

@@ -5,11 +5,11 @@ import 'nutrition_info_model.dart';
 class GetAllProductModel {
   final String? id;
   final String? name;
-  final double? totalStockKg;
-  final double? reservedKg;
-  final double? soldKg;
-  final double? pricePerKg;
-   double? seasonalCapacity;
+  final dynamic totalStockKg;
+  final dynamic reservedKg;
+  final dynamic soldKg;
+  final dynamic pricePerKg;
+   dynamic seasonalCapacity;
   final List<String>? productSKUs;
   final List<String>? images;
   final String? description;
@@ -17,8 +17,8 @@ class GetAllProductModel {
   final CategoryModel? category;
   final String? userId;
   final String? sourceLocation;
-  final double? averageRating;
-  final int? ratingCount;
+  final dynamic averageRating;
+  final dynamic ratingCount;
   final List<dynamic>? ratings;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
@@ -26,9 +26,11 @@ class GetAllProductModel {
   final String? barcodeImage;
   final DateTime? createdAt;
   final DateTime? updatedAt;
-  final int? v;
+  final dynamic v;
   final bool? notify;
   final bool? isMostSelling;
+  final String? coldStorageId;
+  final Map<String, dynamic>? barcodeMetadata;
 
   GetAllProductModel({
     this.id,
@@ -57,19 +59,22 @@ class GetAllProductModel {
     this.v,
     this.notify,
     this.isMostSelling,
+    this.coldStorageId,
+    this.barcodeMetadata,
   });
 
   factory GetAllProductModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) return GetAllProductModel();
 
-    return GetAllProductModel(
+    try {
+      return GetAllProductModel(
       id: json['_id'] as String?,
       name: json['name'] as String?,
-      totalStockKg: (json['total_stock_kg'] as num?)?.toDouble(),
-      reservedKg: (json['reserved_kg'] as num?)?.toDouble(),
-      soldKg: (json['sold_kg'] as num?)?.toDouble(),
-      pricePerKg: (json['price_per_kg'] as num?)?.toDouble(),
-      seasonalCapacity: (json['seasonalCapacity'] as num?)?.toDouble(),
+      totalStockKg: json['total_stock_kg'],
+      reservedKg: json['reserved_kg'],
+      soldKg: json['sold_kg'],
+      pricePerKg: json['price_per_kg'],
+      seasonalCapacity: json['seasonalCapacity'],
       productSKUs: (json['productSKUs'] as List?)?.map((e) => e.toString()).toList(),
       images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
       description: json['description'] as String?,
@@ -77,8 +82,8 @@ class GetAllProductModel {
       category: CategoryModel.fromJson(json['category'] as Map<String, dynamic>?),
       userId: json['userId'] as String?,
       sourceLocation: json['source_location'] as String?,
-      averageRating: (json['average_rating'] as num?)?.toDouble(),
-      ratingCount: json['rating_count'] as int?,
+      averageRating: json['average_rating'],
+      ratingCount: json['rating_count'],
       ratings: json['ratings'] as List<dynamic>?,
       carbonFootprint: CarbonFootprint.fromJson(json['carbon_footprint'] as Map<String, dynamic>?),
       nutritionInfo: NutritionInfo.fromJson(json['nutrition_info'] as Map<String, dynamic>?),
@@ -86,10 +91,17 @@ class GetAllProductModel {
       barcodeImage: json['barcode_image'] as String?,
       createdAt: json['createdAt'] != null ? DateTime.tryParse(json['createdAt']) : null,
       updatedAt: json['updatedAt'] != null ? DateTime.tryParse(json['updatedAt']) : null,
-      v: json['__v'] as int?,
+      v: json['__v'],
       notify: json['notify'] as bool?,
       isMostSelling: json['isMostSelling'] as bool?,
+      coldStorageId: json['coldStorageId'] as String?,
+      barcodeMetadata: json['barcode_metadata'] as Map<String, dynamic>?,
     );
+    } catch (e) {
+      print('Error parsing GetAllProductModel: $e');
+      print('JSON data: $json');
+      return GetAllProductModel();
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -120,6 +132,8 @@ class GetAllProductModel {
       '__v': v,
       'notify': notify,
       'isMostSelling': isMostSelling,
+      'coldStorageId': coldStorageId,
+      'barcode_metadata': barcodeMetadata,
     };
   }
 }

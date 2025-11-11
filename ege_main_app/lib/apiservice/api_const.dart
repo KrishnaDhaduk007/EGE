@@ -5,16 +5,20 @@ class ApiConstant {
   static const String baseUrl = "https://ege-be-l758.onrender.com/api/";
 
   /// Image Path :-
-  static const String imageUrlPath = "https://ege-platform.onrender.com/uploads/";
+  // static const String imageUrlPath = "https://ege-platform.onrender.com/uploads/";
+  static const String imageUrlPath = "https://ege-be-l758.onrender.com/uploads/";
 
   /// Privacy Policy :-
-  static const String privacyUrl = "https://www.egeorganic.com/privacy";
+  // static const String privacyUrl = "https://www.egeorganic.com/privacy";
+  static const String privacyUrl = "https://ege-be-l758.onrender.com/privacy";
 
   /// Terms of Service :-
-  static const String termsOfServiceUrl = "https://www.egeorganic.com/terms";
+  // static const String termsOfServiceUrl = "https://www.egeorganic.com/terms";
+  static const String termsOfServiceUrl = "https://ege-be-l758.onrender.com/api/terms";
 
   /// About :-
-  static const String aboutUrl = "https://www.egeorganic.com/about";
+  // static const String aboutUrl = "https://www.egeorganic.com/about";
+  static const String aboutUrl = "https://ege-be-l758.onrender.com/about";
 
   /// Auth Section :-
   static const String login = "${baseUrl}auth/login";
