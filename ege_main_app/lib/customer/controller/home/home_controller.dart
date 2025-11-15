@@ -4,6 +4,7 @@ import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/customer/widgets/common_product_card_static.dart';
 import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -205,13 +206,13 @@ class HomeController extends GetxController {
 
   List<Map<String, dynamic>> socialIcons = [
     {
-      "asset": "facebook.svg",
+      "asset": ImagePath.facebook,
       "padding": 19.r,
       "url": "https://www.facebook.com"
     },
-    {"asset": "twitter.svg", "padding": 17.r, "url": "https://www.twitter.com"},
+    {"asset": ImagePath.twitter, "padding": 17.r, "url": "https://www.twitter.com"},
     {
-      "asset": "instagram.svg",
+      "asset": ImagePath.instagram,
       "padding": 15.r,
       "height": 22.0,
       "url": "https://www.instagram.com"

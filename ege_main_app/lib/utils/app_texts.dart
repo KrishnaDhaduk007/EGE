@@ -410,4 +410,18 @@ class AppTexts {
   static const String evening = "Evening";
   static const String night = "Night";
 
+  // Months
+  static const String january = "January";
+  static const String february = "February";
+  static const String march = "March";
+  static const String april = "April";
+  static const String may = "May";
+  static const String june = "June";
+  static const String july = "July";
+  static const String august = "August";
+  static const String september = "September";
+  static const String october = "October";
+  static const String november = "November";
+  static const String december = "December";
+
 }
