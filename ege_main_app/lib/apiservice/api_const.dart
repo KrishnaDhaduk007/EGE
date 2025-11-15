@@ -10,7 +10,7 @@ class ApiConstant {
 
   /// Privacy Policy :-
   // static const String privacyUrl = "https://www.egeorganic.com/privacy";
-  static const String privacyUrl = "https://ege-be-l758.onrender.com/privacy";
+  static const String privacyUrl = "https://ege-be-l758.onrender.com/api/privacy";
 
   /// Terms of Service :-
   // static const String termsOfServiceUrl = "https://www.egeorganic.com/terms";
@@ -18,7 +18,7 @@ class ApiConstant {
 
   /// About :-
   // static const String aboutUrl = "https://www.egeorganic.com/about";
-  static const String aboutUrl = "https://ege-be-l758.onrender.com/about";
+  static const String aboutUrl = "https://ege-be-l758.onrender.com/api/about";
 
   /// Auth Section :-
   static const String login = "${baseUrl}auth/login";
