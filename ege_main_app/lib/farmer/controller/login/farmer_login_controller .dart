@@ -173,6 +173,7 @@ class FLoginController extends GetxController {
   var isLoginEnabled = false.obs;
   var isLoading = false.obs;
   var isForgotPassLoading = false.obs;
+  var isResetLoading = false.obs;
   RxBool isMobileValid = false.obs;
   var isPasswordValid = false.obs;
   RxBool isResetEnabled = false.obs;
@@ -359,6 +360,7 @@ class FLoginController extends GetxController {
     if (!isResetEnabled.value) return;
 
     final newPassword = newPasswordController.text;
+    isResetLoading.value = true;
 
     ApiClient().postRequest(
       url: ApiConstant.resetPasswordUrl,
@@ -368,14 +370,28 @@ class FLoginController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
+          isResetLoading.value = false;
           Constant().showCommonSnackBar(message: "${response['message']}");
           Get.to(FSuccessStateScreen());
         },
         onErrorCallback: (message, statusCode) {
+          isResetLoading.value = false;
           Constant().showCommonSnackBar(message: message, isError: true,);
         },
       ),
     );
+  }
+
+  @override
+  void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    webMobileNumberController.dispose();
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    mobileController.dispose();
+    mobileFocusNode.dispose();
+    super.onClose();
   }
 
 }

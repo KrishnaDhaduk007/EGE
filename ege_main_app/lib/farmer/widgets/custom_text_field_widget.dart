@@ -259,7 +259,7 @@ class _FCustomTextFieldState extends State<FCustomTextField> {
   @override
   void initState() {
     super.initState();
-    _focusNode = widget.focusNode ?? FocusNode();
+    _focusNode = FocusNode();
     _focusNode.addListener(_onFocusChange);
   }
 
@@ -271,10 +271,8 @@ class _FCustomTextFieldState extends State<FCustomTextField> {
 
   @override
   void dispose() {
-    if (widget.focusNode == null) {
-      _focusNode.removeListener(_onFocusChange);
-      _focusNode.dispose();
-    }
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
     super.dispose();
   }
 

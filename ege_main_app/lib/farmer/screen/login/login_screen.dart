@@ -725,6 +725,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
 
   void _showResetPasswordDialog(BuildContext context) {
+    // Unfocus any currently focused text field to prevent pixel overflow
+    FocusScope.of(context).unfocus();
+    
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -751,8 +754,9 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         child: Form(
           key: _resetFormKey,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Column(
@@ -763,6 +767,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     child: InkWell(
                       onTap: () {
                         loginController.mobileController.clear();
+                        FocusScope.of(context).unfocus(); // Clear focus before closing
                         Get.back();
                       },
                       child: Icon(
@@ -804,7 +809,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   Spacing.height(18),
                   FCustomTextField(
                     controller: loginController.mobileController,
-                    focusNode: loginController.mobileFocusNode,
                     hintText: 'Mobile number',
                     fillColorCheck: true,
                     fillColor: AppColors.gray,
@@ -835,6 +839,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   InkWell(
                     onTap: onReturnToLogin ?? () {
                       loginController.mobileController.clear();
+                      FocusScope.of(context).unfocus(); // Clear focus before closing
                       Get.back();
                     },
                     child: CommonText(
@@ -864,6 +869,6 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
-    );
+    ));
   }
 }

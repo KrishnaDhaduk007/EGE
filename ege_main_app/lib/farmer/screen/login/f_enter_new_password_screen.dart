@@ -128,6 +128,7 @@ class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
                       Obx(() => CommonButton(
                         width: double.infinity,
                         text: 'Reset Password',
+                        isLoading: loginController.isResetLoading.value,
                         backgroundColor: loginController.isResetEnabled.value
                             ? AppColors.pinkMagenta
                             : AppColors.lightPinkMagenta,
