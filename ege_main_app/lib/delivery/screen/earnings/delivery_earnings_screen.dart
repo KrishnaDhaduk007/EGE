@@ -10,6 +10,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+enum ChartType { earnings, bonus, delivery }
+
 class DeliveryEarningsScreen extends StatefulWidget {
    const DeliveryEarningsScreen({super.key});
 
@@ -44,7 +46,7 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
         ],
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge,),
         child: Obx(() {
           return dEarningsController.isEarningsLoading.value ? Center(child: CircularProgressIndicator(color: AppColors.pinkMagenta)) : Column(
             children: [
@@ -53,7 +55,10 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                 title: "This month earning",
                 amount:  "₹${dEarningsController.earningsData.value?.totalEarnings}",//"₹3,086",
                 percent: "${dEarningsController.earningsData.value?.earningsChange}",
-                color: AppColors.pinkMagenta,isExpanded: true,
+                color: AppColors.pinkMagenta,
+                isExpanded: true,
+                chartType: ChartType.earnings,
+                controller: dEarningsController,
               ),
               Spacing.height(16),
               Row(
@@ -64,6 +69,8 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                       amount: "₹${dEarningsController.earningsData.value?.bonus}",//"₹120",
                       percent: "${dEarningsController.earningsData.value?.bonusChange}",
                       color: Colors.pink,
+                      chartType: ChartType.bonus,
+                      controller: dEarningsController,
                     ),
                   ),
                   SizedBox(width: 16),
@@ -74,6 +81,8 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                       percent: "${dEarningsController.earningsData.value?.deliveriesChange}",
                       // percent: "23.5%",
                       color: AppColors.pinkMagenta,
+                      chartType: ChartType.delivery,
+                      controller: dEarningsController,
                     ),
                   ),
                 ],
@@ -92,6 +101,8 @@ class EarningCardView extends StatelessWidget {
   final String percent;
   final Color color;
   final bool isExpanded;
+  final ChartType? chartType;
+  final DEarningsController? controller;
 
   const EarningCardView({
     super.key,
@@ -99,8 +110,34 @@ class EarningCardView extends StatelessWidget {
     required this.amount,
     required this.percent,
     required this.color,
-    this.isExpanded=false
+    this.isExpanded=false,
+    this.chartType,
+    this.controller,
   });
+
+  // Helper method to get chart spots based on chart type
+  List<FlSpot> _getChartSpots() {
+    if (controller == null || chartType == null) {
+      return const [
+        FlSpot(0, 1),
+        FlSpot(1, 1.8),
+        FlSpot(2, 1.1),
+        FlSpot(3, 1.7),
+        FlSpot(4, 1.3),
+        FlSpot(5, 2.0),
+        FlSpot(6, 1.8),
+      ];
+    }
+
+    switch (chartType!) {
+      case ChartType.earnings:
+        return controller!.getEarningsChartSpots();
+      case ChartType.bonus:
+        return controller!.getBonusChartSpots();
+      case ChartType.delivery:
+        return controller!.getDeliveryChartSpots();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -167,15 +204,7 @@ class EarningCardView extends StatelessWidget {
                       borderData: FlBorderData(show: false),
                       lineBarsData: [
                         LineChartBarData(
-                          spots: const [
-                            FlSpot(0, 1),
-                            FlSpot(1, 1.8),
-                            FlSpot(2, 1.1),
-                            FlSpot(3, 1.7),
-                            FlSpot(4, 1.3),
-                            FlSpot(5, 2.0),
-                            FlSpot(6, 1.8),
-                          ],
+                          spots: _getChartSpots(),
                           isCurved: true,
                           color: color,
                           dotData: FlDotData(show: false),
@@ -220,15 +249,7 @@ class EarningCardView extends StatelessWidget {
                       borderData: FlBorderData(show: false),
                       lineBarsData: [
                         LineChartBarData(
-                          spots: const [
-                            FlSpot(0, 1),
-                            FlSpot(1, 1.8),
-                            FlSpot(2, 1.1),
-                            FlSpot(3, 1.7),
-                            FlSpot(4, 1.3),
-                            FlSpot(5, 2.0),
-                            FlSpot(6, 1.8),
-                          ],
+                          spots: _getChartSpots(),
                           isCurved: true,
                           color: color,
                           dotData: FlDotData(show: false),

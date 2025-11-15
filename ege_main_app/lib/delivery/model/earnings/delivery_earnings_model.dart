@@ -33,6 +33,9 @@ class GetEarningsModel {
   final dynamic bonusChange;
   final dynamic deliveryCount;
   final dynamic deliveriesChange;
+  final List<ChartDataPoint>? earningsChart;
+  final List<ChartDataPoint>? bonusChart;
+  final List<ChartDataPoint>? deliveryChart;
 
   GetEarningsModel({
     this.totalEarnings,
@@ -41,6 +44,9 @@ class GetEarningsModel {
     this.bonusChange,
     this.deliveryCount,
     this.deliveriesChange,
+    this.earningsChart,
+    this.bonusChart,
+    this.deliveryChart,
   });
 
   factory GetEarningsModel.fromJson(Map<String, dynamic> json) {
@@ -51,6 +57,32 @@ class GetEarningsModel {
       bonusChange: json['bonusChange'] as dynamic,
       deliveryCount: json['deliveryCount'] as dynamic,
       deliveriesChange: json['deliveriesChange'] as dynamic,
+      earningsChart: json['earningsChart'] != null 
+          ? (json['earningsChart'] as List).map((e) => ChartDataPoint.fromJson(e)).toList()
+          : null,
+      bonusChart: json['bonusChart'] != null 
+          ? (json['bonusChart'] as List).map((e) => ChartDataPoint.fromJson(e)).toList()
+          : null,
+      deliveryChart: json['deliveryChart'] != null 
+          ? (json['deliveryChart'] as List).map((e) => ChartDataPoint.fromJson(e)).toList()
+          : null,
+    );
+  }
+}
+
+class ChartDataPoint {
+  final double x;
+  final double y;
+
+  ChartDataPoint({
+    required this.x,
+    required this.y,
+  });
+
+  factory ChartDataPoint.fromJson(Map<String, dynamic> json) {
+    return ChartDataPoint(
+      x: (json['x'] as num).toDouble(),
+      y: (json['y'] as num).toDouble(),
     );
   }
 }
