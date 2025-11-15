@@ -84,50 +84,79 @@ class DOrderSummaryScreen extends StatelessWidget {
       children: productImages.map((path) {
         return Padding(
           padding: EdgeInsets.only(bottom: 12.h),
-          child: Container(
-            height: 70.h,
-            width: 63.w,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8.r),
-              color: Colors.grey[300],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: path.isEmpty
-                  ? Container(
-                      color: Colors.grey[300],
-                      child: Icon(
-                        Icons.image_outlined,
-                        color: AppColors.blueLightGray,
-                      ),
-                    )
-                  : Image.network(
-                      path,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: Colors.grey[300],
-                        child: Icon(
-                          Icons.broken_image_outlined,
-                          color: AppColors.blueLightGray,
-                        ),
-                      ),
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) return child;
-                        return Container(
+          child: Row(
+            children: [
+              Container(
+                height: 70.h,
+                width: 63.w,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8.r),
+                  color: Colors.grey[300],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: path.isEmpty
+                      ? Container(
                           color: Colors.grey[300],
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              value: loadingProgress.expectedTotalBytes != null
-                                  ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                  : null,
-                              strokeWidth: 2,
+                          child: Icon(
+                            Icons.image_outlined,
+                            color: AppColors.blueLightGray,
+                          ),
+                        )
+                      : Image.network(
+                          path,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                            color: Colors.grey[300],
+                            child: Icon(
+                              Icons.broken_image_outlined,
+                              color: AppColors.blueLightGray,
                             ),
                           ),
-                        );
-                      },
-                    ),
-            ),
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return Container(
+                              color: Colors.grey[300],
+                              child: Center(
+                                child: CircularProgressIndicator(
+                                  value: loadingProgress.expectedTotalBytes != null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                      : null,
+                                  strokeWidth: 2,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+              ),
+              Spacing.width(12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CommonText(
+                    text: 'Celery',
+                    fontSize: AppDimensions.fontSmall+2,
+                      color: AppColors.buttonColor,
+                    fontWeight: AppFontWeights.bold
+                  ),
+                  CommonText(
+                      text: 'Quantity: 4 kg',
+                      fontSize: AppDimensions.fontSmall,
+                      color: AppColors.buttonColor,
+                      fontWeight: AppFontWeights.medium
+                  ),
+                  CommonText(
+                      text: 'Earning on order: \$2.6',
+                      fontSize: AppDimensions.fontSmall+1,
+                      color: AppColors.buttonColor,
+                      fontWeight: AppFontWeights.bold
+                  ),
+                ],
+              )
+            ],
           ),
         );
       }).toList(),

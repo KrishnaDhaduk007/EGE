@@ -1,7 +1,7 @@
 
 class DeliveryOrderModel {
-  final String id;
-  final String user;
+  String id;
+  final User? user;
   final String status;
   final String trackingStatus;
   final double totalAmount;
@@ -33,7 +33,7 @@ class DeliveryOrderModel {
 
   DeliveryOrderModel({
     required this.id,
-    required this.user,
+    this.user,
     required this.status,
     required this.trackingStatus,
     required this.totalAmount,
@@ -76,7 +76,7 @@ class DeliveryOrderModel {
   factory DeliveryOrderModel.fromJson(Map<String, dynamic> json) {
     return DeliveryOrderModel(
       id: json["_id"] ?? "",
-      user: _extractString(json["user"]) ?? "",
+      user: json["user"] != null ? User.fromJson(json["user"]) : null,
       status: json["status"] ?? "",
       trackingStatus: json["trackingStatus"] ?? "",
       totalAmount: (json["totalAmount"] ?? 0).toDouble(),
@@ -315,6 +315,44 @@ class NutritionInfo {
       sodiumMg: (json["sodium_mg"] ?? 0).toDouble(),
       servingSizeG: (json["serving_size_g"] ?? 0).toDouble(),
     );
+  }
+}
+
+class User {
+  final String id;
+  final String? firstName;
+  final String? lastName;
+  final String? email;
+  final String? mobile;
+
+  User({
+    required this.id,
+    this.firstName,
+    this.lastName,
+    this.email,
+    this.mobile,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
+      id: json["_id"] ?? "",
+      firstName: json["firstName"],
+      lastName: json["lastName"],
+      email: json["email"],
+      mobile: json["mobile"],
+    );
+  }
+
+  String get fullName {
+    if (firstName != null && lastName != null) {
+      return "$firstName $lastName";
+    } else if (firstName != null) {
+      return firstName!;
+    } else if (lastName != null) {
+      return lastName!;
+    } else {
+      return "Unknown";
+    }
   }
 }
 

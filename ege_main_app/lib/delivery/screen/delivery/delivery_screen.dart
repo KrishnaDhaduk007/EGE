@@ -11,11 +11,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class DeliveryScreen extends StatelessWidget {
+class DeliveryScreen extends StatefulWidget {
   final bool isStartDelivery;
-  final DHomeController dHomeController = Get.put(DHomeController());
 
-   DeliveryScreen({super.key,this.isStartDelivery = false});
+  const DeliveryScreen({super.key,this.isStartDelivery = false});
+
+  @override
+  State<DeliveryScreen> createState() => _DeliveryScreenState();
+}
+
+class _DeliveryScreenState extends State<DeliveryScreen> {
+  late final DHomeController dHomeController;
+
+  @override
+  void initState() {
+    super.initState();
+    dHomeController = Get.put(DHomeController(), tag: 'delivery_screen');
+    dHomeController.selectStatusIndex.value = 0;
+    dHomeController.getDeliveryOrders(status: 'all');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +119,6 @@ class DeliveryScreen extends StatelessWidget {
             // isMoreItems: order.products.length > 1,
             onPayNow: () {
               Get.to(() => DOrderSummaryScreen());
-              // Get.to(() => CancelOrderScreen());
             },
           );
         },
