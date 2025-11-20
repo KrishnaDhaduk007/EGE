@@ -7,9 +7,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddBankController extends GetxController {
-  final TextEditingController ifscController = TextEditingController(text: "SBIN0000004");
+  final TextEditingController ifscController = TextEditingController();
+  // final TextEditingController ifscController = TextEditingController(text: "SBIN0000004");
   final TextEditingController accountHolderController = TextEditingController();
-  final TextEditingController accountNumberController = TextEditingController(text: "213212343212345678");
+  final TextEditingController accountNumberController = TextEditingController();
+  // final TextEditingController accountNumberController = TextEditingController(text: "213212343212345678");
   var selectedBank = ''.obs;
   var isAddBankLoading = false.obs;
   var isUpdateBankLoading = false.obs;
@@ -64,13 +66,20 @@ class AddBankController extends GetxController {
     );
   }
 
-  /// Added 05/09
+  void clearAddBankData() {
+    selectedBank.value = '';
+    ifscController.clear();
+    accountHolderController.clear();
+    accountNumberController.clear();
+  }
+
   void addBankAccount() {
     isAddBankLoading(true);
 
     String? validationMessage = validateBankForm();
     if (validationMessage != null) {
       Constant().showCommonSnackBar(message: validationMessage,isError: true);
+      isAddBankLoading(false);
       return;
     }
     Map<String, dynamic> body = {
@@ -93,6 +102,7 @@ class AddBankController extends GetxController {
           }
 
           getBankAccounts();
+          clearAddBankData();
           Constant().showCommonSnackBar(message: message);
           Get.back();
           isAddBankLoading(false);

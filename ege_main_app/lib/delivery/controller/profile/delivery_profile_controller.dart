@@ -4,8 +4,10 @@ import 'package:dio/dio.dart';
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:image_picker/image_picker.dart';
@@ -366,6 +368,37 @@ class DeliveryProfileController extends GetxController {
     } catch (e) {
       debugPrint("Error during memory cleanup: $e");
     }
+  }
+
+  RxBool isLogOutLoading = false.obs;
+
+  void logoutUser() {
+    isLogOutLoading(true);
+
+    ApiClient().postRequest(
+      url: ApiConstant.logOutUrl,
+      body: {},
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) async {
+          isLogOutLoading(false);
+
+          GetStorageData().removeStorage(GetStorageData.authToken);
+          GetStorageData().removeStorage(GetStorageData.userData);
+          GetStorageData().removeStorage("userPassword");
+          GetStorageData().removeStorage("userId");
+          
+          final message = data is Map && data['message'] != null ? data['message'] as String : "Logged out successfully";
+          Constant().showCommonSnackBar(message: message);
+
+          await Get.offAll(() => MobileLoginScreen1());
+          },
+        onErrorCallback: (message, code) {
+          isLogOutLoading(false);
+          print("Logout failed: $message");
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
   }
 
   @override

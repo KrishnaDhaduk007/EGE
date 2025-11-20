@@ -147,9 +147,9 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                           textColor: AppColors.buttonColor,
                           videoScreenCheck: true,
                           onPressed: () {
-                            if (_formKey.currentState!.validate()) {
+                            // if (_formKey.currentState!.validate()) {
                               loginController.login(context);
-                            }
+                            // }
                           }),
                     ),
                     /// Hide Social Option
