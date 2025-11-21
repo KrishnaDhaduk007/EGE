@@ -25,6 +25,34 @@ class SubscriptionController extends GetxController {
   var isMySubscriptionsLoading = false.obs;
   var singleSubscriptionData = Rx<SingleSubscriptionModel?>(null);
   var isSingleSubscriptionLoading = false.obs;
+  var isDeletingSubscription = false.obs;
+
+  void deleteSubscription(String subscriptionId) {
+    isDeletingSubscription(true);
+
+    ApiClient().deleteRequest(
+      url: ApiConstant.subscriptionByIdUrl(subscriptionId),
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = "Subscription cancelled successfully";
+          }
+
+          Get.back();
+          Constant().showCommonSnackBar(message: message);
+          getMySubscriptions();
+          isDeletingSubscription(false);
+        },
+        onErrorCallback: (error, statusCode) {
+          isDeletingSubscription(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
 
   final List<Map<String, dynamic>> subscriptionPlans = [
     {
@@ -86,8 +114,7 @@ class SubscriptionController extends GetxController {
       'color': Color(0xFFDDFFE7),
       'textColor': Color(0xFF7EEB9F),
       'planStatus': "Pause Plan",
-    },
-  ];
+    },];
 
   RxList<ProductStatic> subscriptionVitaminsPlans = <ProductStatic>[
     ProductStatic(
@@ -98,7 +125,7 @@ class SubscriptionController extends GetxController {
       imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLex9eYC6TWsKCVJxe_Z1G0I8UT5S9Mfhblw&s",
       isLowCarbon: true,
       isNetworkImage: true,
-    ),
+  ),
     ProductStatic(
       name: "Celery",
       price: 18.10,

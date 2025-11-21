@@ -83,7 +83,7 @@ class SettingsController extends GetxController {
         "province": stateNAController.text.trim(),
         "postalCode": "",
         "country": selectedCountry.value,
-        "type": "",
+        "type": "shipping",
         "phone": phoneController.text.trim(),
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
