@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -30,7 +31,7 @@ class DeliverOrderCard extends StatelessWidget {
     required this.onPayNow,
      this.isMoreItems = false,
      this.isCarbonShowImage = false,
-    this.buttonText = "Check Order",
+    this.buttonText = AppTexts.checkOrder,
   });
 
   @override
@@ -119,7 +120,7 @@ class DeliverOrderCard extends StatelessWidget {
                       ),
                       Spacing.height(4),
                       CommonText(
-                        text: 'Quantity: $quantity',
+                        text: '${AppTexts.quantity}: $quantity',
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.buttonColor,
@@ -128,7 +129,7 @@ class DeliverOrderCard extends StatelessWidget {
                       Row(
                         children: [
                           CommonText(
-                            text: 'Total Distance: ',
+                            text: AppTexts.totalDistance,
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.medium,
                             color: AppColors.buttonColor,
@@ -155,7 +156,7 @@ class DeliverOrderCard extends StatelessWidget {
                 Row(
                   children: [
                     CommonText(
-                      text: '2 more item',
+                      text: '2 ${AppTexts.moreItem}',
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.medium,
                       color: AppColors.buttonColor,
@@ -179,7 +180,7 @@ class DeliverOrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CommonText(
-                      text: 'Earning on Order',
+                      text: AppTexts.earningOnOrder,
                       fontSize: 12.sp,
                       color: AppColors.blueLightGray,
                     ),

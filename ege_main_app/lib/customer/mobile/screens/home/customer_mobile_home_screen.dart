@@ -14,6 +14,7 @@ import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_con
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -230,13 +231,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: "Bestsellers",
+                        text:AppTexts.bestSellers,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.buttonColor,
                       ),
                       CommonText(
-                        text: "See All",
+                        text: AppTexts.seeAll,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.blueLightGray,

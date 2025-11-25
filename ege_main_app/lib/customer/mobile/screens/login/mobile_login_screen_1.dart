@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/forgot_password_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/mobile_sign_up_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -47,14 +48,14 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                     // getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
                     Spacing.height(25),
                     CommonText(
-                      text: 'Welcome back!',
+                      text: AppTexts.welcomeBack,
                       fontSize: AppDimensions.fontXLarge,
                       fontWeight: FontWeight.bold,
                       color: AppColors.backGroundColor,
                     ),
                     Spacing.height(5),
                     CommonText(
-                      text: 'Please enter your details.',
+                      text: AppTexts.pleaseEnterDetails,
                       fontSize: AppDimensions.fontMedium,
                       color: AppColors.backGroundColor,
                     ),
@@ -131,7 +132,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                           Get.to(ForgotPasswordScreen());
                         },
                         child: CommonText(
-                          text: 'Forgot Password?',
+                          text: AppTexts.forgotPassword,
                           fontSize: AppDimensions.fontMedium,
                           color: AppColors.darkOrange,
                           fontWeight: FontWeight.w700,
@@ -242,7 +243,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CommonText(
-                          text: 'Don’t have an account? ',
+                          text: AppTexts.donTHaveAnAccount,
                           videoScreenCheck: true,
                           fontSize: 14,
                         ),
@@ -252,7 +253,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                             Get.to(MobileSignUpScreen1());
                           },
                           child: CommonText(
-                            text: 'Sign Up',
+                            text: AppTexts.signUp,
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.darkOrange,

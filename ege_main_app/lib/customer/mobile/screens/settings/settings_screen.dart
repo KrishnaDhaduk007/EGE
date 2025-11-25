@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/states/error_404_widget.dart';
 import 'package:ege_main_app/customer/states/no_connection_widget.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/states/server_down_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -23,7 +24,7 @@ class CSettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        title: "Setting",
+        title: AppTexts.setting,
         leading: InkWell(
           onTap: () {
             Get.back();
@@ -43,7 +44,7 @@ class CSettingsScreen extends StatelessWidget {
             children: [
               Spacing.height(8),
               CommonText(
-                text: "General",
+                text: AppTexts.general,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: FontWeight.w700,
@@ -51,20 +52,20 @@ class CSettingsScreen extends StatelessWidget {
               Spacing.height(20),
               ..._buildSettingItem(
                 "person.svg",
-                'Account Setting',
+                AppTexts.accountSetting,
                 onTap: () {},
               ),
               ..._buildSettingItem(
                 "location.svg",
-                'Address List',
+                AppTexts.addressList,
                 onTap: () {
                   Get.to(CAddressScreen());
                 },
               ),
-              ..._buildSettingItem("payment_card.svg", 'Manage Payment', onTap: () {}, isLast: true),
+              ..._buildSettingItem("payment_card.svg", AppTexts.managePayment, onTap: () {}, isLast: true),
               Spacing.height(20),
               CommonText(
-                text: "Setting",
+                text: AppTexts.setting,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: FontWeight.w700,
@@ -72,7 +73,7 @@ class CSettingsScreen extends StatelessWidget {
               Spacing.height(20),
               ..._buildSettingItem(
                 "location.svg",
-                'Notifications',
+                AppTexts.notifications,
                 onTap: () {
                   Get.to(NotificationScreen());
                 },
@@ -87,7 +88,7 @@ class CSettingsScreen extends StatelessWidget {
               // ),
               Spacing.height(20),
               CommonText(
-                text: "Others",
+                text: AppTexts.others,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: FontWeight.w700,
@@ -95,12 +96,12 @@ class CSettingsScreen extends StatelessWidget {
               Spacing.height(20),
               ..._buildSettingItem(
                 "question-circle-outlined.svg",
-                'Get Help',
+                AppTexts.getHelp,
                 onTap: () {},
               ),
               ..._buildSettingItem(
                 "lock.svg",
-                'Privacy & Policy',
+                AppTexts.privacyAndPolicy,
                 onTap: () {},
               ),
               ..._buildSettingItem("star.svg", 'Rate Us', onTap: () {}, isLast: true),

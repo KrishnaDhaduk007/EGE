@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/mobile/screens/onboarding/web_onboarding/w
 import 'package:ege_main_app/customer/mobile/screens/sign_up/sign_up_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -90,7 +91,7 @@ class _LoginWebState extends State<LoginWeb> {
                   getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
                   Spacing.width(12),
                   CommonText(
-                    text: 'EGE',
+                    text: AppTexts.ege,
                     fontSize: 26,
                     fontWeight: AppFontWeights.bold,
                   ),
@@ -98,14 +99,14 @@ class _LoginWebState extends State<LoginWeb> {
               ),
               Spacing.height(155),
               CommonText(
-                text: "Login to your account",
+                text: AppTexts.loginToYourAccount,
                 fontSize: 32,
                 fontWeight: AppFontWeights.bold,
               ),
               Spacing.height(30),
               CustomTextField(
                 controller: loginController.emailController,
-                hintText: 'Mobile number',
+                hintText: AppTexts.mobileNumber,
                 focusedPrefixIconColor: AppColors.buttonColor,
                 keyboardType: TextInputType.number,
                 inputFormatters: [
@@ -116,10 +117,10 @@ class _LoginWebState extends State<LoginWeb> {
                 },
                 validator: (phone) {
                   if (phone == null || phone.isEmpty) {
-                    return 'Please enter mobile number';
+                    return AppTexts.pleaseEnterMobileNumber;
                   }
                   if (phone.length < 10) {
-                    return 'Please enter valid mobile number';
+                    return AppTexts.pleaseEnterValidMobileNumber;
                   }
                   return null;
                 },
@@ -127,26 +128,26 @@ class _LoginWebState extends State<LoginWeb> {
               Spacing.height(15),
               CustomTextField(
                 controller: loginController.passwordController,
-                hintText: 'Password',
+                hintText: AppTexts.password,
                 isPassword: true,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your password';
+                    return AppTexts.pleaseEnterYourPassword;
                   }
                   if (value.length < 6) {
-                    return 'Password must be at least 6 characters';
+                    return AppTexts.passwordAtLeast6Chars;
                   }
                   if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                    return 'Password must contain at least one uppercase letter';
+                    return AppTexts.passwordMustContainUppercase;
                   }
                   if (!RegExp(r'[a-z]').hasMatch(value)) {
-                    return 'Password must contain at least one lowercase letter';
+                    return AppTexts.passwordMustContainLowercase;
                   }
                   if (!RegExp(r'\d').hasMatch(value)) {
-                    return 'Password must contain at least one number';
+                    return AppTexts.passwordMustContainNumber;
                   }
                   if (!RegExp(r'[!@#\$&*~]').hasMatch(value)) {
-                    return 'Password must contain at least one special character (!@#\$&*~)';
+                    return AppTexts.passwordMustContainSpecialChar;
                   }
                   return null;
                 },
@@ -185,7 +186,7 @@ class _LoginWebState extends State<LoginWeb> {
                             ),
                             Spacing.width(8),
                             CommonText(
-                              text: "Remember me",
+                              text: AppTexts.rememberMe,
                               color: AppColors.blueColor,
                               fontSize: 14,
                             ),
@@ -200,7 +201,7 @@ class _LoginWebState extends State<LoginWeb> {
                           print('Forgot Password tapped');
                         },
                         child: CommonText(
-                          text: "Forgot Password?",
+                          text: AppTexts.forgotPassword,
                           color: AppColors.pinkMagenta,
                           fontSize: AppDimensions.fontMedium,
                         ),
@@ -213,7 +214,7 @@ class _LoginWebState extends State<LoginWeb> {
               Obx(() {
                 return CommonButton(
                   width: double.infinity,
-                  text: 'Sign in with email',
+                  text: AppTexts.signInWithEmail,
                   isLoading: loginController.isLoading.value,
                   backgroundColor: loginController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta, // Blue until valid
                   // backgroundColor: loginController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightGreen, // Blue until valid
@@ -251,7 +252,7 @@ class _LoginWebState extends State<LoginWeb> {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium),
                     child: CommonText(
-                      text: "Or login with",
+                      text: AppTexts.orLoginWith,
                       fontSize: 14,
                     ),
                   ),
@@ -278,7 +279,7 @@ class _LoginWebState extends State<LoginWeb> {
                 children: [
                   Expanded(
                     child: CommonButton(
-                      text: 'Google',
+                      text: AppTexts.google,
                       backgroundColor: AppColors.transparent,
                       textColor: AppColors.buttonColor,
                       borderColor: AppColors.lightGray,
@@ -292,7 +293,7 @@ class _LoginWebState extends State<LoginWeb> {
                   Spacing.width(12),
                   Expanded(
                     child: CommonButton(
-                      text: 'Apple',
+                      text: AppTexts.apple,
                       backgroundColor: AppColors.transparent,
                       textColor: AppColors.buttonColor,
                       borderColor: AppColors.lightGray,
@@ -312,7 +313,7 @@ class _LoginWebState extends State<LoginWeb> {
               Row(
                 children: [
                   CommonText(
-                    text: 'Don\'t have an account? ',
+                    text: AppTexts.donTHaveAnAccount,
                     fontSize: 14,
                     color: AppColors.slateGray,
                   ),
@@ -322,7 +323,7 @@ class _LoginWebState extends State<LoginWeb> {
                       Get.to(SignUpResponsive());
                     },
                     child: CommonText(
-                      text: 'Get Started',
+                      text: AppTexts.getStarted,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.pinkMagenta,
@@ -339,7 +340,7 @@ class _LoginWebState extends State<LoginWeb> {
                       Get.to(WebCustomerHomeScreen());
                     },
                     child: CommonText(
-                      text: 'Guest User',
+                      text: AppTexts.guestUser,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.pinkMagenta,
@@ -389,7 +390,7 @@ class _LoginWebState extends State<LoginWeb> {
                         getSvgImage("web_password_success.svg", width: 150.w, height: 130.h),
                         Spacing.height(32),
                         CommonText(
-                          text: 'Your successfully changed\nyour password',
+                          text: AppTexts.passwordChangedSuccess,
                           fontSize: AppDimensions.fontXLarge,
                           textAlign: TextAlign.center,
                           fontWeight: AppFontWeights.bold,

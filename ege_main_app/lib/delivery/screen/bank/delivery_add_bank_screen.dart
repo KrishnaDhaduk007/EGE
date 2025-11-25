@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/bank/delivery_bank_controller.dart';
 import 'package:ege_main_app/delivery/model/bank_account/delivery_bank_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
@@ -49,7 +50,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         showGradient: true,
-        title: "Add Bank",
+        title: AppTexts.addBank,
         actions: [],
       ),
       body: SingleChildScrollView(
@@ -68,7 +69,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                         Expanded(
                           child: CustomTextField(
                             controller: addBankController.ifscController,
-                            hintText: 'IFSC Code',
+                            hintText: AppTexts.iFSCCode,
                             hintStyle: TextStyle(color: AppColors.slateGrayDark),
                             prefixIconColor: AppColors.backGroundColor,
                             focusedBorderColor: AppColors.pinkMagenta,
@@ -87,19 +88,19 @@ class _AddBankScreenState extends State<AddBankScreen> {
                     Spacing.height(16),
                     CustomTextField(
                       controller: addBankController.accountHolderController,
-                      hintText: 'Account Holder Name',
+                      hintText: AppTexts.accountHolderName,
                       hintStyle: TextStyle(color: AppColors.slateGrayDark),
                       prefixIconColor: AppColors.backGroundColor,
                       focusedPrefixIconColor: AppColors.backGroundColor,
                       borderColor: AppColors.lightGray,
                       focusedBorderColor: AppColors.pinkMagenta,
                       keyboardType: TextInputType.text,
-                      validator: (value) => validateName(value, fieldName: "Account Holder Name"),
+                      validator: (value) => validateName(value, fieldName: AppTexts.accountHolderName),
                     ),
                     Spacing.height(16),
                     CustomTextField(
                       controller: addBankController.accountNumberController,
-                      hintText: 'Account Number',
+                      hintText: AppTexts.accountNumber,
                       hintStyle: TextStyle(color: AppColors.slateGrayDark),
                       prefixIconColor: AppColors.backGroundColor,
                       borderColor: AppColors.lightGray,
@@ -115,7 +116,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                     Spacing.height(16),
                     Obx(() => CommonButton(
                       width: double.infinity,
-                      text: "Add Bank Account",
+                      text: AppTexts.addBankAccount,
                       backgroundColor: AppColors.pinkMagenta,
                       isLoading: addBankController.isAddBankLoading.value,
                       onPressed: () {
@@ -133,7 +134,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                   return CommonLoader();
                 }
                 if (addBankController.bankAccounts.isEmpty) {
-                  return NoDataFound(message: "No bank accounts found");
+                  return NoDataFound(message: AppTexts.noBankSAccountsFound);
                 }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +143,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                     Padding(
                       padding: EdgeInsets.only(bottom: 14.h),
                       child: CommonText(
-                        text: "Bank Accounts:",
+                        text: "${AppTexts.bankAccounts}:",
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.buttonColor,
@@ -188,7 +189,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                                   Row(
                                     children: [
                                       CommonText(
-                                        text: "Account Holder: ",
+                                        text: "${AppTexts.accountHolder}: ",
                                         fontSize: AppDimensions.fontSmall,
                                         fontWeight: AppFontWeights.semiBold,
                                         color: AppColors.buttonColor,
@@ -206,7 +207,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                                   Row(
                                     children: [
                                       CommonText(
-                                        text: "IFSC: ",
+                                        text: "${AppTexts.ifsc}: ",
                                         fontSize: AppDimensions.fontSmall,
                                         fontWeight: AppFontWeights.semiBold,
                                         color: AppColors.buttonColor,
@@ -224,7 +225,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                                   Row(
                                     children: [
                                       CommonText(
-                                        text: "Account Number: ",
+                                        text: "${AppTexts.accountNumber}: ",
                                         fontSize: AppDimensions.fontSmall,
                                         fontWeight: AppFontWeights.semiBold,
                                         color: AppColors.buttonColor,
@@ -242,7 +243,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                                   Row(
                                     children: [
                                       CommonText(
-                                        text: "Created At: ",
+                                        text: "${AppTexts.createdAt}: ",
                                         fontSize: AppDimensions.fontSmall,
                                         fontWeight: AppFontWeights.semiBold,
                                         color: AppColors.buttonColor,
