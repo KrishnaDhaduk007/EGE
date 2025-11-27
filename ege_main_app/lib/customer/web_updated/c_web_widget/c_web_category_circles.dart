@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +8,7 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
-/// Added 12/09
+
 class CategoryCircles extends StatelessWidget {
   const CategoryCircles({super.key});
 
@@ -28,12 +29,11 @@ class CategoryCircles extends StatelessWidget {
       final categories = homeController.categoryList;
 
       if (categories.isEmpty) {
-        return const NoDataFound(message: "No Categories Found");
+        return const NoDataFound(message: AppTexts.noCategoriesFound);
       }
 
       final row = Row(
-        mainAxisAlignment:
-        isMobile ? MainAxisAlignment.start : MainAxisAlignment.spaceEvenly,
+        mainAxisAlignment: isMobile ? MainAxisAlignment.start : MainAxisAlignment.spaceEvenly,
         children: categories.map((category) {
           if (isMobile) {
             return Padding(
@@ -46,20 +46,15 @@ class CategoryCircles extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"), // <-- from API
-                        // image: NetworkImage(category.image ?? ""), I
+                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image ?? "") : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
                         fit: BoxFit.cover,
+                        onError: (exception, stackTrace) {
+                          // Fallback to static image on error
+                        },
                       ),
                     ),
                   ),
-                  CommonText(
-                    text: category.name ?? "",
-                    fontSize: isMobile
-                        ? AppDimensions.fontNenoSmall
-                        : AppDimensions.fontNenoSmall + 6.sp,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.buttonColor,
-                  ),
+                  CommonText(text: category.name ?? "", fontSize: isMobile ? AppDimensions.fontNenoSmall : AppDimensions.fontNenoSmall + 6.sp, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
                 ],
               ),
             );
@@ -72,8 +67,7 @@ class CategoryCircles extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
-                    image: NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"), // <-- from API
-                    // image: NetworkImage(category.image ?? ""),
+                    image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image ?? "") : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"), // <-- from API
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -97,10 +91,10 @@ class CategoryCircles extends StatelessWidget {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 38.0.h, left: 8.0.w, right: 8.0.w),
+                        padding: EdgeInsets.only(bottom: 40.0.h, left: 8.0.w, right: 8.0.w),
                         child: CommonText(
                           text: category.name ?? "",
-                          fontSize: AppDimensions.fontNenoSmall + 6.sp,
+                          fontSize: AppDimensions.fontNenoSmall,
                           fontWeight: AppFontWeights.bold,
                           color: AppColors.backGroundColor,
                           textAlign: TextAlign.center,
@@ -117,114 +111,7 @@ class CategoryCircles extends StatelessWidget {
         }).toList(),
       );
 
-      return isMobile
-          ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: row)
-          : SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
-          // : row;
+      return SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
     });
-  }
-}
-
-class CategoryCircles1 extends StatelessWidget {
-  const CategoryCircles1({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final categories = [
-      {'name': 'Fresh', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMRWEyl7J2b7Voyp5j4Tr2qBKowzMf2NpNShkBgoap7hMUkYQfzmBq7Og283agpoE&s&ec=73068120"},
-      {'name': 'Seasonal', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCaWT_HloWd4YFu_fMH8-SQtgkkGQSbboQkw&s"},
-      {'name': 'Leafies', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ09vq5On3w9N-7uD3hnpb4GblNdj2hKzYKEwcBsWXWdZOpxUvJQ8VbRIL6oHRrQFrf3eg&usqp=CAU"},
-      {'name': 'Herbs', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNrxITbuy9E-u5Ac4FudtxvwxOq8OEk-iz6w&s"},
-      {'name': 'Sprouts', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDzVPOQlKnDiFi7CA8ZM02X8D-7bsnrKVi8A&s"},
-      {'name': 'Fruits', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSigcgugn7K_ow6ZMpaYdhmxki-d7ZsZR1b-w&s"},
-      {'name': 'Frozen Veg','image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF01yiyO_BbxCpE_w_X1NVIubo37pLcQ7piQ&s"},
-      {'name': 'Exotics', 'image': "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSECMuUlJtH-GVLcJa-EH045nVDcapDoOUytRD1nyDTWRzltAPDNrXUcMLfkBjRDo0&s&ec=73068120"},
-    ];
-
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
-
-    final row = Row(
-      mainAxisAlignment: isMobile ? MainAxisAlignment.start : MainAxisAlignment.spaceEvenly,
-      children: categories.map((category) {
-        if (isMobile) {
-          return Padding(
-            padding:EdgeInsets.all(8.0.r),
-            child: Column(
-              children: [
-                Container(
-                  height: Get.height * 0.10,
-                  width: Get.width * 0.16,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    image: DecorationImage(
-                      image: NetworkImage(category['image'] ?? ""),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                CommonText(
-                  text: category['name'] ?? "",
-                  fontSize: isMobile ? AppDimensions.fontNenoSmall :AppDimensions.fontNenoSmall + 6.sp,
-                  fontWeight: AppFontWeights.bold,
-                  color: AppColors.buttonColor,
-                ),
-              ],
-            ),
-          );
-        } else {
-          // Desktop/tablet layout: Stack with gradient overlay and text
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Container(
-              height: Get.height * 0.2175,
-              width: Get.width * 0.09,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                image: DecorationImage(
-                  image: NetworkImage(category['image'] ?? ""),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Stack(
-                children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          AppColors.transparent,
-                          AppColors.transparent,
-                          Colors.black.withOpacity(0.6),
-                          Colors.black,
-                        ],
-                      ),
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: 38.0.h),
-                      child: CommonText(
-                        text: category['name'] ?? "",
-                        fontSize: AppDimensions.fontNenoSmall + 6.sp,
-                        fontWeight: AppFontWeights.bold,
-                        color: AppColors.backGroundColor,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-      }).toList(),
-    );
-
-    return isMobile
-        ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: row)
-        : row;
   }
 }

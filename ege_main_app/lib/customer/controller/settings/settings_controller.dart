@@ -1,4 +1,3 @@
-/// add new N. 01/06
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
@@ -25,7 +24,6 @@ class SettingsController extends GetxController {
     searchFocusNode.requestFocus();
   }
 
-  /// Filter addresses based on search query
   void filterAddresses(String query) {
     if (query.isEmpty) {
       filteredAddressList.value = allAddressList;
@@ -42,7 +40,6 @@ class SettingsController extends GetxController {
     }
   }
 
-  /// Fetch addresses from API
   void getAddresses() {
     isLoadingAddresses.value = true;
     ApiClient().getRequest(
@@ -62,14 +59,10 @@ class SettingsController extends GetxController {
     );
   }
 
-  /// Add new address
   void addAddress() {
-    if (fullNameController.text.isEmpty ||
-        addressController.text.isEmpty ||
-        cityController.text.isEmpty ||
-        stateNAController.text.isEmpty ||
-        phoneController.text.isEmpty) {
-      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true,);
+    if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
+        cityController.text.isEmpty || stateNAController.text.isEmpty || phoneController.text.isEmpty) {
+      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true);
       return;
     }
 
@@ -77,13 +70,14 @@ class SettingsController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.addAddress,
       body: {
+        "type": "shipping",
         "label": fullNameController.text.trim(),
         "address": addressController.text.trim(),
         "city": cityController.text.trim(),
         "province": stateNAController.text.trim(),
-        "postalCode": "",
+        "postalCode": "10001",
+        // "postalCode": "",
         "country": selectedCountry.value,
-        "type": "shipping",
         "phone": phoneController.text.trim(),
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
@@ -103,18 +97,14 @@ class SettingsController extends GetxController {
     );
   }
 
-  /// Update existing address
   void updateAddress() {
     if (selectedAddressForEdit.value == null) {
       Constant().showCommonSnackBar(message: 'No address selected for editing', isError: true);
       return;
     }
 
-    if (fullNameController.text.isEmpty ||
-        addressController.text.isEmpty ||
-        cityController.text.isEmpty ||
-        stateNAController.text.isEmpty ||
-        phoneController.text.isEmpty) {
+    if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
+        cityController.text.isEmpty || stateNAController.text.isEmpty) {
       Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true);
       return;
     }
@@ -128,8 +118,6 @@ class SettingsController extends GetxController {
         "city": cityController.text.trim(),
         "province": stateNAController.text.trim(),
         "postalCode": selectedAddressForEdit.value!.postalCode,
-        "country": selectedAddressForEdit.value!.country,
-        "phone": phoneController.text.trim(),
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
@@ -149,7 +137,6 @@ class SettingsController extends GetxController {
     );
   }
 
-  /// Delete address
   void deleteAddress({required String addressId}) {
     isDeletingAddress.value = true;
     
@@ -160,20 +147,16 @@ class SettingsController extends GetxController {
           isDeletingAddress.value = false;
           final responseMessage = data["message"] ?? "Address deleted successfully";
           Constant().showCommonSnackBar(message: responseMessage);
-          print("Delete Address API Success: $data");
-          
           getAddresses();
         },
         onErrorCallback: (error, code) {
           isDeletingAddress.value = false;
           Constant().showCommonSnackBar(message: error, isError: true);
-          print("Delete Address API Error: $error");
         },
       ),
     );
   }
 
-  /// Populate form for editing
   void populateFormForEdit(GetAddressModel address) {
     selectedAddressForEdit.value = address;
     fullNameController.text = address.label;
@@ -184,7 +167,6 @@ class SettingsController extends GetxController {
     selectedCountry.value = address.country;
   }
 
-  /// Clear address form
   void clearAddressForm() {
     fullNameController.clear();
     addressController.clear();
@@ -220,33 +202,6 @@ class SettingsController extends GetxController {
   var recommendations = true.obs;
 
    /// Notification Section
-  final List<Map<String, dynamic>> generalNotificationList = [
-    {
-      'icon': Icons.local_offer_outlined,
-      'title': 'Promotion',
-      'subtitle': 'Hi Jackson, Vouchers for free ship...',
-      'badgeCount': 10,
-    },
-    {
-      'icon': Icons.account_balance_wallet_outlined,
-      'title': 'EGE Payment',
-      'subtitle': 'Hi Jackson, Vouchers for free ship...',
-      'badgeCount': 2,
-    },
-    {
-      'icon': Icons.payments_outlined,
-      'title': 'Payment',
-      'subtitle': 'Hi Jackson, Vouchers for free ship...',
-      'badgeCount': 0,
-    },
-    {
-      'icon': Icons.info_outline,
-      'title': 'Info',
-      'subtitle': 'Hi Jackson, Vouchers for free ship...',
-      'badgeCount': 5,
-    },
-  ];
-
   final List<Map<String, String>> transactionsList = [
     {
       'title': 'Order Completed',

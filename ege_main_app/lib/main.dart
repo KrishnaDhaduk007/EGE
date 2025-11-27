@@ -19,6 +19,10 @@ import 'delivery/widgets/delivery_bottom_nav.dart';
 /// Map Key
 // AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw
 
+/// first letter capital
+// textCapitalization: TextCapitalization.words,
+
+
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
   

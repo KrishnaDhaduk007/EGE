@@ -5,7 +5,6 @@ import 'package:ege_main_app/customer/controller/profile/profile_controller.dart
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
@@ -51,13 +50,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     } catch (e) {
       profileController = Get.put(ProfileController(), permanent: true);
     }
-    
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (profileController.profileData.value == null) {
         profileController.getProfileData();
       }
     });
-    
+
     homeController.initData();
     homeController.getAllProductList();
     homeController.updateTime();
@@ -77,262 +76,267 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
       body: BackgroundContainer(
         child: SingleChildScrollView(
           child: SafeArea(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Spacing.height(10),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          Get.to(()=> CustomerProfileScreen());
-                        },
-                        child: Obx(() {
-                          if (profileController.isProfileLoading.value) {
-                            return CircleAvatar(
-                              radius: 20.r,
-                              backgroundColor: AppColors.textFiledColor,
-                              child: CommonLoader(),
-                            );
-                          }
-                          
-                          final profileImage = profileController.profileImageUrl.value;
-                          
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Spacing.height(10),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    InkWell(
+                      onTap: () {
+                        Get.to(() => CustomerProfileScreen());
+                      },
+                      child: Obx(() {
+                        if (profileController.isProfileLoading.value) {
                           return CircleAvatar(
                             radius: 20.r,
                             backgroundColor: AppColors.textFiledColor,
-                            backgroundImage: profileImage.isNotEmpty
-                                ? NetworkImage(profileImage)
-                                : null,
-                            child: profileImage.isEmpty
-                                ? getSvgImage(ImagePath.userLogo, color: AppColors.backGroundColor)
-                                : null,
+                            child: CommonLoader(),
+                          );
+                        }
+
+                        final profileImage = profileController.profileImageUrl.value;
+
+                        return CircleAvatar(
+                          radius: 20.r,
+                          backgroundColor: AppColors.textFiledColor,
+                          backgroundImage: profileImage.isNotEmpty ? NetworkImage(profileImage) : null,
+                          child: profileImage.isEmpty ? getSvgImage(ImagePath.userLogo, color: AppColors.backGroundColor) : null,
+                        );
+                      }),
+                    ),
+                    Column(
+                      children: [
+                        Obx(() {
+                          final profile = profileController.profileData.value;
+                          final fName = profile?.firstName ?? '';
+                          final lName = profile?.lastName ?? '';
+                          final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
+                          final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
+
+                          final displayName = firstName.isNotEmpty && lastName.isNotEmpty
+                              ? '$firstName $lastName' : firstName.isNotEmpty ? firstName : AppTexts.user;
+
+                          return CommonText(
+                            text: "Hi, $displayName",
+                            fontSize: AppDimensions.fontMedium,
+                            fontWeight: AppFontWeights.bold,
+                            color: AppColors.backGroundColor,
                           );
                         }),
-                      ),
-                     Column(
-                       children: [
-                         Obx(() {
-                           final profile = profileController.profileData.value;
-                           final fName = profile?.firstName ?? '';
-                           final lName = profile?.lastName ?? '';
-                           final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
-                           final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
-                           
-                           final displayName = firstName.isNotEmpty && lastName.isNotEmpty ? '$firstName $lastName' : firstName.isNotEmpty ? firstName : 'User';
-                           
-                           return CommonText(
-                             text: "Hi, $displayName",
-                             fontSize: AppDimensions.fontMedium,
-                             fontWeight: AppFontWeights.bold,
-                             color: AppColors.backGroundColor,
-                           );
-                         }),
-                         Row(
-                           children: [
-                             Icon(Icons.location_on,color: AppColors.backGroundColor,size: 16.sp,),
-                             CommonText(
-                               text: "Nikol, Ahmedabad,",
-                               fontSize: AppDimensions.fontSmall - 2.sp,
-                               fontWeight: AppFontWeights.medium,
-                               color: AppColors.backGroundColor,
-                             ),
-                             Icon(Icons.keyboard_arrow_down_outlined,color: AppColors.backGroundColor,size: 16.sp),
-                           ],
-                         ),
-                       ],
-                     ),
-                     Row(
-                       children: [
-                         InkWell(
-                           onTap:  () {
-                             Get.to(() => CartChecklistScreen());
-                           },
-                           child: Stack(
-                             clipBehavior: Clip.none,
-                             children: [
-                               CircleAvatar(
-                                 radius: 16.r,
-                                 backgroundColor: AppColors.backGroundColor,
-                                 child:getSvgImage(ImagePath.bagImage,color: AppColors.buttonColor,height: 20),
-                               ),
-                               Positioned(top: -4.h, right: -4.h,
-                                 child: Obx(() {
-                                   final count = cartController.getCartList.length;
-                                   if (count == 0) return SizedBox.shrink();
-                                   return Container(
-                                     padding: EdgeInsets.all(4.r),
-                                     constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                                     decoration: BoxDecoration(
-                                       color: AppColors.alertRed,
-                                       shape: BoxShape.circle,
-                                     ),
-                                     alignment: Alignment.center,
-                                     child: Text(
-                                       '$count',
-                                       style: TextStyle(
-                                         color: AppColors.backGroundColor,
-                                         fontSize: AppDimensions.fontSmall,
-                                         fontWeight: AppFontWeights.bold,
-                                       ),
-                                     ),
-                                   );
-                                 }),
-                               ),
-                             ],
-                           ),
-                         ),
-                         Spacing.width(8),
-                         CircleAvatar(
-                           radius: 16.r,
-                           backgroundColor: AppColors.backGroundColor,
-                           child:getSvgImage(ImagePath.notification,color: AppColors.buttonColor,height: 20)
-                         ),
-                       ],
-                     )
-                    ],
-                  ),
-                ),
-                Spacing.height(14),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: CommonButton(
-                      width: double.infinity,
-                      text: 'Switch to Business',
-                      rightIcon: Padding(
-                        padding: EdgeInsets.only(left: 90.w),
-                        child: Obx(() => FlutterSwitch(
-                          value: rxValue.value,
-                          onToggle: (val) => rxValue.value = val,
-                          activeColor: AppColors.successActionGreen,
-                          inactiveColor: AppColors.lightGray,
-                          toggleColor: AppColors.backGroundColor,
-                          width: 46.0.w,
-                          height: 26.0.h,
-                          toggleSize: 24.0,
-                          borderRadius: 30.0,
-                          padding: 2.0,
-                          showOnOff: false,
-                        )),
-                      ),
-                      onPressed: () {}),
-                ),
-                Spacing.height(14),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: InkWell(onTap: () {Get.to(()=> SearchScreen());}, child: Text("Search Screen")),
-                ),
-                Spacing.height(14),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: InkWell(onTap: () {Get.to(()=> CAddressScreen());}, child: Text("Addresss Screen")),
-                ),
-                Spacing.height(14),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: Container(
-                    padding: EdgeInsets.all(5.r),
-                    decoration: BoxDecoration(
-                      color: AppColors.backGroundColor,
-                      border: Border.all(color: AppColors.lightGray),
-                      borderRadius: BorderRadius.circular(30.r),
-                    ),
-                    child: TextField(
-                      controller: homeController.searchController,
-                      focusNode: homeController.searchFocusNode,
-                      decoration: InputDecoration(
-                        hintText: 'Search',
-                        hintStyle: TextStyle(color: Colors.grey[500], fontSize: 16,),
-                        prefixIcon: Icon(Icons.search, color: Colors.grey[600],
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.location_on,
+                              color: AppColors.backGroundColor,
+                              size: 16.sp,
+                            ),
+                            CommonText(
+                              text: "Nikol, Ahmedabad,",
+                              fontSize: AppDimensions.fontSmall - 2.sp,
+                              fontWeight: AppFontWeights.medium,
+                              color: AppColors.backGroundColor,
+                            ),
+                            Icon(Icons.keyboard_arrow_down_outlined, color: AppColors.backGroundColor, size: 16.sp),
+                          ],
                         ),
-                       border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h,
-                        ),
-                      ),
-                      // onSubmitted: favoriteController.onSearchSubmitted,
-                      textInputAction: TextInputAction.search,
+                      ],
                     ),
+                    Row(
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            Get.to(() => CartChecklistScreen());
+                          },
+                          child: Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              CircleAvatar(
+                                radius: 16.r,
+                                backgroundColor: AppColors.backGroundColor,
+                                child: getSvgImage(ImagePath.bagImage, color: AppColors.buttonColor, height: 20),
+                              ),
+                              Positioned(
+                                top: -4.h,
+                                right: -4.h,
+                                child: Obx(() {
+                                  final count = cartController.getCartList.length;
+                                  if (count == 0) return SizedBox.shrink();
+                                  return Container(
+                                    padding: EdgeInsets.all(4.r),
+                                    constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.alertRed,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    alignment: Alignment.center,
+                                    child: Text(
+                                      '$count',
+                                      style: TextStyle(
+                                        color: AppColors.backGroundColor,
+                                        fontSize: AppDimensions.fontSmall,
+                                        fontWeight: AppFontWeights.bold,
+                                      ),
+                                    ),
+                                  );
+                                }),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Spacing.width(8),
+                        CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notification, color: AppColors.buttonColor, height: 20)),
+                      ],
+                    )
+                  ],
+                ),
+              ),
+              Spacing.height(14),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: CommonButton(
+                    width: double.infinity,
+                    text: AppTexts.switchToBusiness,
+                    rightIcon: Padding(
+                      padding: EdgeInsets.only(left: 90.w),
+                      child: Obx(() => FlutterSwitch(
+                            value: rxValue.value,
+                            onToggle: (val) => rxValue.value = val,
+                            activeColor: AppColors.successActionGreen,
+                            inactiveColor: AppColors.lightGray,
+                            toggleColor: AppColors.backGroundColor,
+                            width: 46.0.w,
+                            height: 26.0.h,
+                            toggleSize: 24.0,
+                            borderRadius: 30.0,
+                            padding: 2.0,
+                            showOnOff: false,
+                          )),
+                    ),
+                    onPressed: () {}),
+              ),
+              Spacing.height(14),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: InkWell(
+                    onTap: () {
+                      Get.to(() => CAddressScreen());
+                    },
+                    child: Text("Address Screen")),
+              ),
+              Spacing.height(14),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: Container(
+                  padding: EdgeInsets.all(5.r),
+                  decoration: BoxDecoration(
+                    color: AppColors.backGroundColor,
+                    border: Border.all(color: AppColors.lightGray),
+                    borderRadius: BorderRadius.circular(30.r),
+                  ),
+                  child: TextField(
+                    controller: homeController.searchController,
+                    focusNode: homeController.searchFocusNode,
+                    decoration: InputDecoration(
+                      hintText: AppTexts.search,
+                      hintStyle: TextStyle(
+                        color: Colors.grey[500],
+                        fontSize: 16,
+                      ),
+                      prefixIcon: Icon(
+                        Icons.search,
+                        color: Colors.grey[600],
+                      ),
+                      border: InputBorder.none,
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 12.h,
+                      ),
+                    ),
+                    // onSubmitted: favoriteController.onSearchSubmitted,
+                    textInputAction: TextInputAction.search,
                   ),
                 ),
-                Spacing.height(11),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: RewardVoucherCard(),
+              ),
+              Spacing.height(11),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: RewardVoucherCard(),
+              ),
+              Spacing.height(24),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: bannerCard(context),
+              ),
+              Spacing.height(18),
+              Padding(
+                padding: EdgeInsets.only(left: AppDimensions.paddingMedium.h),
+                child: CategoryCircles(),
+              ),
+              Spacing.height(18),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    CommonText(
+                      text: AppTexts.bestSellers,
+                      fontSize: AppDimensions.fontMedium,
+                      fontWeight: AppFontWeights.semiBold,
+                      color: AppColors.buttonColor,
+                    ),
+                    CommonText(
+                      text: AppTexts.seeAll,
+                      fontSize: AppDimensions.fontSmall,
+                      fontWeight: AppFontWeights.semiBold,
+                      color: AppColors.blueLightGray,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ],
                 ),
-                Spacing.height(24),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: bannerCard(context),
-                ),
-                Spacing.height(18),
-                Padding(
-                  padding: EdgeInsets.only(left: AppDimensions.paddingMedium.h),
-                  child: CategoryCircles(),
-                ),
-                Spacing.height(18),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CommonText(
-                        text:AppTexts.bestSellers,
-                        fontSize: AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.semiBold,
-                        color: AppColors.buttonColor,
-                      ),
-                      CommonText(
-                        text: AppTexts.seeAll,
-                        fontSize: AppDimensions.fontSmall,
-                        fontWeight: AppFontWeights.semiBold,
-                        color: AppColors.blueLightGray,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ],
-                  ),
-                ),
-                Spacing.height(16),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: BannerWithCategoriesSection(isShowLeftBanner: true),
-                ),
-                Spacing.height(18),
-                TrendingNowSection(titleText: "Flash Sale",isDurationWidget: true,isGradient: true),
-                Spacing.height(18),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: bannerCard(context),
-                ),
-                Spacing.height(18),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: Obx(() {
-                    final products = homeController.productList.map((p) => {
-                      'name': p.name ?? '',
-                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                      'weight': '4kg',
-                      'price': (p.pricePerKg != null) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '',
-                      'mrp': (p.pricePerKg != null) ? '₹${(p.pricePerKg! * 1.2).toStringAsFixed(2)}' : '',
-                      'discount': (p.pricePerKg != null) ? '20% OFF' : '',
-                      'offer': (p.isMostSelling == true) ? '10%\noff' : '',
-                    }).toList();
+              ),
+              Spacing.height(16),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: BannerWithCategoriesSection(isShowLeftBanner: true),
+              ),
+              Spacing.height(18),
+              TrendingNowSection(titleText: AppTexts.flashSale, isDurationWidget: true, isGradient: true),
+              Spacing.height(18),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: bannerCard(context),
+              ),
+              Spacing.height(18),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: Obx(() {
+                  final products = homeController.productList
+                      .map((p) => {
+                            'name': p.name ?? '',
+                            'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                            'weight': '4kg',
+                            'price': (p.pricePerKg != null) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '',
+                            'mrp': (p.pricePerKg != null) ? '₹${(p.pricePerKg! * 1.2).toStringAsFixed(2)}' : '',
+                            'discount': (p.pricePerKg != null) ? '20% OFF' : '',
+                            'offer': (p.isMostSelling == true) ? '10%\noff' : '',
+                          })
+                      .toList();
 
-                    return ProductRecommendationsView(
-                      cWebHomeController: cWebHomeController,
-                      showHeader: true,
-                      productsOverride: products,
-                    );
-                  }),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                  child: SubscriptionPackSection(subscriptionController: cSubscriptionController),
-                ),
-                Spacing.height(30),
-              ]  ),
+                  return ProductRecommendationsView(
+                    cWebHomeController: cWebHomeController,
+                    showHeader: true,
+                    productsOverride: products,
+                  );
+                }),
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                child: SubscriptionPackSection(subscriptionController: cSubscriptionController),
+              ),
+              Spacing.height(30),
+            ]),
           ),
         ),
       ),
@@ -417,7 +421,6 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
       ),
     );
   }
-
 }
 
 class RewardVoucherCard extends StatelessWidget {
@@ -429,20 +432,40 @@ class RewardVoucherCard extends StatelessWidget {
     final isMobile = screenWidth < 600;
 
     return Container(
-      padding: EdgeInsets.symmetric(vertical: isMobile ? 8.h : 12.h, horizontal: isMobile ? 10.w : 16.w,),
+      padding: EdgeInsets.symmetric(
+        vertical: isMobile ? 8.h : 12.h,
+        horizontal: isMobile ? 10.w : 16.w,
+      ),
       decoration: BoxDecoration(
         color: AppColors.backGroundColor,
         borderRadius: BorderRadius.circular(isMobile ? 70.r : 40.r),
-        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), blurRadius: isMobile ? 6.r : 10.r, offset:  Offset(0, 4),
-        ),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.2),
+            blurRadius: isMobile ? 6.r : 10.r,
+            offset: Offset(0, 4),
+          ),
         ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Expanded(child: _buildItem(icon: Icons.wallet, title: "Carbon Reward", value: "Carbon Reward", isMobile: isMobile,),),
+          Expanded(
+            child: _buildItem(
+              icon: Icons.wallet,
+              title: "Carbon Reward",
+              value: "Carbon Reward",
+              isMobile: isMobile,
+            ),
+          ),
           Container(height: isMobile ? 20.h : 30.h, width: 1.w, color: AppColors.buttonColor),
-          Expanded(child: _buildItem(icon: Icons.confirmation_num, title: "Vouchers", value: "234", isMobile: isMobile,),
+          Expanded(
+            child: _buildItem(
+              icon: Icons.confirmation_num,
+              title: "Vouchers",
+              value: "234",
+              isMobile: isMobile,
+            ),
           ),
         ],
       ),
@@ -475,18 +498,14 @@ class RewardVoucherCard extends StatelessWidget {
               CommonText(
                 text: title,
                 color: AppColors.buttonColor,
-                fontSize: isMobile
-                    ? AppDimensions.fontSmall - 4
-                    : AppDimensions.fontSmall - 2,
+                fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontSmall - 2,
                 fontWeight: AppFontWeights.medium,
               ),
               Spacing.height(2),
               CommonText(
                 text: value,
                 color: AppColors.buttonColor,
-                fontSize: isMobile
-                    ? AppDimensions.fontSmall - 2
-                    : AppDimensions.fontSmall,
+                fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontSmall,
                 fontWeight: AppFontWeights.bold,
               ),
             ],
@@ -558,9 +577,7 @@ class BestSellersScreen extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
         color: AppColors.backGroundColor,
-        boxShadow: [
-          BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)
-        ],
+        boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)],
       ),
       padding: EdgeInsets.all(10),
       child: Column(

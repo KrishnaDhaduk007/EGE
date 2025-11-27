@@ -26,10 +26,10 @@ class CustomTextField extends StatefulWidget {
   final Widget? suffixIconWidget;
   final int? maxLines;
   final bool videoScreen;
-  /// Added 16/09
   final bool readOnly;
   final TextStyle? hintStyle;
   final List<TextInputFormatter>? inputFormatters;
+  final TextCapitalization textCapitalization;
   // final Color? suffixIconColor;
   // final Color? focusedSuffixIconColor;
 
@@ -58,6 +58,7 @@ class CustomTextField extends StatefulWidget {
     this.hintStyle,
     this.inputFormatters,
     this.readOnly = false,
+    this.textCapitalization = TextCapitalization.none,
     // this.suffixIconColor,
     // this.focusedSuffixIconColor,
   });
@@ -93,18 +94,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    // Determine icon colors based on focus state
-    Color prefixIconColor =
-        _isFocused ? (widget.focusedPrefixIconColor ?? AppColors.buttonColor) : (widget.prefixIconColor ?? AppColors.blueLightGray);
-
-    // Color suffixIconColor =
-    //     _isFocused ? (widget.focusedSuffixIconColor ?? AppColors.buttonColor) : (widget.suffixIconColor ?? AppColors.blueLightGray);
+    Color prefixIconColor = _isFocused ? (widget.focusedPrefixIconColor ?? AppColors.buttonColor) : (widget.prefixIconColor ?? AppColors.blueLightGray);
 
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focusNode ?? _focusNode,
       obscureText: widget.isPassword ? _obscureText : false,
       keyboardType: widget.keyboardType,
+      textCapitalization: widget.textCapitalization,
       validator: widget.validator,
       readOnly: widget.readOnly,
       onChanged: widget.onChanged,
@@ -118,13 +115,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
       decoration: InputDecoration(
         filled: true,
         fillColor: kIsWeb
-            ? (widget.fillColor ?? AppColors.gray) // Web-specific fill color
+            ? (widget.fillColor ?? AppColors.gray)
             : widget.fillColor ?? Colors.transparent,
         hintText: widget.hintText,
-        hintStyle: widget.hintStyle ?? TextStyle(
-          color: widget.videoScreen == true ? AppColors.backGroundColor : AppColors.blueGrey,
-          fontSize: AppDimensions.fontXMedium.sp,
-        ),
+        hintStyle: widget.hintStyle ??
+            TextStyle(
+              color: widget.videoScreen == true ? AppColors.backGroundColor : AppColors.blueGrey,
+              fontSize: AppDimensions.fontXMedium.sp,
+            ),
         prefixIcon: widget.prefixIcon != null
             ? Padding(
                 padding: const EdgeInsets.only(left: 8.0),
@@ -140,7 +138,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 icon: Icon(
                   _obscureText ? Icons.visibility_off : Icons.visibility,
                   color: widget.videoScreen == true ? AppColors.backGroundColor : AppColors.blueLightGray,
-                  size: 21,
+                  size: 21
                 ),
                 onPressed: () {
                   setState(() {
@@ -151,66 +149,43 @@ class _CustomTextFieldState extends State<CustomTextField> {
             : widget.suffixIconWidget,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(kIsWeb ? 15 : widget.borderRadius),
-          borderSide: BorderSide(
-            color: widget.borderColor ?? AppColors.lightGray,
-            width: 1.5,
-          ),
+          borderSide: BorderSide(color: widget.borderColor ?? AppColors.lightGray, width: 1.5),
         ),
         enabledBorder: kIsWeb
             ? OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15.r),
-                borderSide: BorderSide(
-                  color: Colors.transparent,
-                ),
+                borderSide: BorderSide(color: Colors.transparent),
               )
             : OutlineInputBorder(
                 borderRadius: BorderRadius.circular(widget.borderRadius),
-                borderSide: BorderSide(
-                  color: widget.borderColor ?? AppColors.lightGray,
-                  width: 1.5,
-                ),
+                borderSide: BorderSide(color: widget.borderColor ?? AppColors.lightGray, width: 1.5),
               ),
         focusedBorder: kIsWeb
             ? OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15.r),
-                borderSide: BorderSide(
-                  color: AppColors.pinkMagenta,
-                ),
+                borderSide: BorderSide(color: AppColors.pinkMagenta),
               )
             : OutlineInputBorder(
                 borderRadius: BorderRadius.circular(widget.borderRadius),
-                borderSide: BorderSide(
-                  color: widget.videoScreen == true ? AppColors.backGroundColor : widget.focusedBorderColor ?? AppColors.pinkMagenta,
-                  width: 2,
-                ),
+                borderSide: BorderSide(color: widget.videoScreen == true ? AppColors.backGroundColor : widget.focusedBorderColor ?? AppColors.pinkMagenta, width: 2),
               ),
         errorBorder: kIsWeb
             ? OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15.r),
-                borderSide: BorderSide(
-                  color: Colors.transparent,
-                ),
+                borderSide: BorderSide(color: Colors.transparent),
               )
             : OutlineInputBorder(
                 borderRadius: BorderRadius.circular(widget.borderRadius),
-                borderSide: const BorderSide(
-                  color: Colors.red,
-                  width: 1.5,
-                ),
+                borderSide: const BorderSide(color: Colors.red, width: 1.5),
               ),
         focusedErrorBorder: kIsWeb
             ? OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15.r),
-                borderSide: BorderSide(
-                  color: Colors.transparent,
-                ),
+                borderSide: BorderSide(color: Colors.transparent),
               )
             : OutlineInputBorder(
                 borderRadius: BorderRadius.circular(widget.borderRadius),
-                borderSide: const BorderSide(
-                  color: Colors.red,
-                  width: 2,
-                ),
+                borderSide: const BorderSide(color: Colors.red, width: 2),
               ),
       ),
     );

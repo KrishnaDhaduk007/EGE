@@ -1,6 +1,6 @@
-/// add new N. 01/06
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/pin_point_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -19,10 +19,10 @@ class NewAddressScreen extends StatefulWidget {
   const NewAddressScreen({super.key, this.isEditAddress = false});
 
   @override
-  _NewAddressScreenState createState() => _NewAddressScreenState();
+  NewAddressScreenState createState() => NewAddressScreenState();
 }
 
-class _NewAddressScreenState extends State<NewAddressScreen> {
+class NewAddressScreenState extends State<NewAddressScreen> {
   final SettingsController controller = Get.put(SettingsController());
 
   @override
@@ -30,15 +30,12 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        title: widget.isEditAddress ? "Edit Address" : "New Address",
+        title: widget.isEditAddress ? AppTexts.editAddress : AppTexts.newAddress,
         leading: InkWell(
           onTap: () {
             Get.back();
           },
-          child: const Icon(
-            Icons.arrow_back,
-            color: AppColors.buttonColor,
-          ),
+          child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
       ),
@@ -50,15 +47,16 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(24),
               CustomTextField(
                 controller: controller.fullNameController,
-                hintText: 'Full Name',
+                hintText: AppTexts.fullName,
                 focusedPrefixIconColor: AppColors.buttonColor,
+                textCapitalization: TextCapitalization.words,
                 keyboardType: TextInputType.name,
-                validator: (Name) {
-                  if (Name == null || Name.trim().isEmpty) {
-                    return 'Full Name is required';
+                validator: (name) {
+                  if (name == null || name.trim().isEmpty) {
+                    return AppTexts.fullNameIsRequired;
                   }
-                  if (Name.trim().length < 3) {
-                    return 'Full Name must be at least 3 characters';
+                  if (name.trim().length < 3) {
+                    return AppTexts.fullNameMustBeAtLeast;
                   }
                   return null;
                 },
@@ -66,7 +64,7 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(16),
               CustomTextField(
                 controller: controller.phoneController,
-                hintText: 'Phone number',
+                hintText: AppTexts.phoneNumber,
                 focusedPrefixIconColor: AppColors.buttonColor,
                 keyboardType: TextInputType.number,
                 suffixIconWidget: Padding(
@@ -75,10 +73,10 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
                 ),
                 validator: (phone) {
                   if (phone == null || phone.isEmpty) {
-                    return 'Please enter Phone number';
+                    return AppTexts.pleaseEnterPhoneNumber;
                   }
                   if (phone.length < 10) {
-                    return 'Please enter valid Phone number';
+                    return AppTexts.pleaseEnterValidPhoneNumber;
                   }
                   return null;
                 },
@@ -86,15 +84,16 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(16),
               CustomTextField(
                 controller: controller.addressController,
-                hintText: 'Full address',
+                hintText: AppTexts.fullAddress,
                 focusedPrefixIconColor: AppColors.buttonColor,
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.streetAddress,
+                textCapitalization: TextCapitalization.words,
                 validator: (address) {
                   if (address == null || address.isEmpty) {
-                    return 'Please enter address';
+                    return AppTexts.pleaseEnterAddress;
                   }
                   if (address.length < 5) {
-                    return 'Please enter a valid address';
+                    return AppTexts.pleaseEnterAValidAddress;
                   }
                   return null;
                 },
@@ -102,15 +101,16 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(16),
               CustomTextField(
                 controller: controller.cityController,
-                hintText: 'City',
+                hintText: AppTexts.city,
                 prefixIconColor: AppColors.blueLightGray,
-                keyboardType: TextInputType.number,
+                keyboardType: TextInputType.text,
+                textCapitalization: TextCapitalization.words,
                 validator: (city) {
                   if (city == null || city.isEmpty) {
-                    return 'Please enter city';
+                    return AppTexts.pleaseEnterCity;
                   }
                   if (city.length < 2) {
-                    return 'Please enter a valid city';
+                    return AppTexts.pleaseEnterAValidCity;
                   }
                   return null;
                 },
@@ -118,12 +118,13 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Spacing.height(16),
               CustomTextField(
                 controller: controller.stateNAController,
-                hintText: 'State',
+                hintText: AppTexts.state,
                 focusedPrefixIconColor: AppColors.buttonColor,
+                textCapitalization: TextCapitalization.words,
                 keyboardType: TextInputType.text,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter state';
+                    return AppTexts.pleaseEnterState;
                   }
                   return null;
                 },
@@ -136,8 +137,8 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
               Obx(() => CommonButton(
                 width: double.infinity,
                 text: controller.isAddingAddress.value 
-                  ? (widget.isEditAddress ? 'Updating...' : 'Saving...') 
-                  : 'Save',
+                  ? (widget.isEditAddress ? '${AppTexts.updating}...' : '${AppTexts.saving}...')
+                  : AppTexts.save,
                 onPressed: controller.isAddingAddress.value ? null : () {
                   if (widget.isEditAddress) {
                     controller.updateAddress();
@@ -216,7 +217,7 @@ class _NewAddressScreenState extends State<NewAddressScreen> {
             getSvgImage("location.svg", color: AppColors.buttonColor),
             Spacing.width(10),
             CommonText(
-              text: "Select pin point",
+              text: AppTexts.selectPinPoint,
               color: AppColors.buttonColor,
               fontSize: AppDimensions.fontMedium,
               fontWeight: FontWeight.w500,

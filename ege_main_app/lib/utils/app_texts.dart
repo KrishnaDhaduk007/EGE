@@ -35,6 +35,8 @@ class AppTexts {
   static const String apple = "Apple";
   static const String getStarted = "Get Started";
   static const String guestUser = "Guest User";
+  static const String user = "User";
+  static const String switchToBusiness = "Switch to Business";
   static const String loginToYourAccount = "Login to your account";
   static const String ege = "EGE";
   static const String mobileNumber = "Mobile number";
@@ -70,6 +72,8 @@ class AppTexts {
   
   // Common Action Texts
   static const String save = "Save";
+  static const String selectPinPoint = "Select pin point";
+  static const String noCategoriesFound = "No Categories Found";
   static const String cancel = "Cancel";
   static const String delete = "Delete";
   static const String edit = "Edit";
@@ -151,6 +155,20 @@ class AppTexts {
   static const String gender = "Gender";
   static const String addAddress = "Add Address";
   static const String editAddress = "Edit Address";
+  static const String newAddress = "New Address";
+  static const String fullNameIsRequired = "Full Name is required";
+  static const String fullNameMustBeAtLeast = "Full Name must be at least 3 characters";
+  static const String pleaseEnterPhoneNumber = "Please enter phone number";
+  static const String pleaseEnterValidPhoneNumber = "Please enter valid Phone number";
+  static const String fullName = "Full Name";
+  static const String fullAddress = "Full address";
+  static const String pleaseEnterAddress = "Please enter address";
+  static const String pleaseEnterAValidAddress = "Please enter a valid address";
+  static const String pleaseEnterCity = "Please enter city";
+  static const String updating = "Updating";
+  static const String saving = "Saving";
+  static const String pleaseEnterAValidCity = "Please enter a valid city";
+  static const String pleaseEnterState = "Please enter state";
   static const String deleteAddress = "Delete Address";
   static const String defaultAddress = "Default Address";
   static const String homeAddress = "Home";
@@ -185,6 +203,7 @@ class AppTexts {
   static const String promotionalNotifications = "Promotional Notifications";
   static const String search = "Search";
   static const String searchProducts = "Search Products";
+  static const String flashSale = "Flash Sale";
   static const String searchResults = "Search Results";
   static const String noResults = "No Results Found";
   static const String recentSearches = "Recent Searches";
