@@ -10,6 +10,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/menu_list/common_menu_item_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,9 +61,9 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
               Obx(() {
                 final profileImageUrl = deliveryProfileController.profileImageUrl.value;
                 final hasError = deliveryProfileController.profileImageError.value;
-          
+
                 final isLoading = deliveryProfileController.isProfileLoading.value;
-                
+
                 if (isLoading) {
                   return Center(
                     child: Container(
@@ -73,15 +74,12 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                         shape: BoxShape.circle,
                       ),
                       child: Center(
-                        child: CircularProgressIndicator(
-                          color: AppColors.buttonColor,
-                          strokeWidth: 2,
-                        ),
+                        child: CommonLoader()
                       ),
                     ),
                   );
                 }
-                
+
                 return Center(
                   child: Container(
                     height: 100.h,
@@ -125,7 +123,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
               Obx(() {
                 final profileData = deliveryProfileController.profileData.value;
                 final isLoading = deliveryProfileController.isProfileLoading.value;
-                
+
                 if (isLoading) {
                   return Container(
                     height: 20.h,
@@ -136,7 +134,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                     ),
                   );
                 }
-                
+
                 final name = profileData != null ? '${profileData.firstName} ${profileData.lastName}'.trim() : '';
                 return Text(
                   name,
@@ -151,7 +149,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
               Obx(() {
                 final profileData = deliveryProfileController.profileData.value;
                 final isLoading = deliveryProfileController.isProfileLoading.value;
-                
+
                 if (isLoading) {
                   return Container(
                     height: 23.h,
@@ -162,10 +160,10 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                     ),
                   );
                 }
-                
-                final rating = profileData?.profileRating != null 
+
+                final rating = profileData?.profileRating != null
                     ? (profileData!.profileRating is double ? profileData.profileRating : double.tryParse(profileData.profileRating.toString()) ?? 0.0): 0.0;
-                
+
                 return CustomRatingBar(
                   currentRating: rating,
                   onRatingChanged: (rating) {},
@@ -181,6 +179,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 image: "profile.svg",
                 title: "Edit Profile",
                 onTap: () {
+                  final controller = Get.put(deliveryProfileController, permanent: true);
                   Get.to(() => DeliveryEditProfileScreen());
                 },
               ),

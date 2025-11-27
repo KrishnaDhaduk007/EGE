@@ -27,6 +27,7 @@ class DeliveryProfileController extends GetxController {
   RxString profileImageUrl = ''.obs;
   Rx<File?> profileImageFile = Rx<File?>(null);
   RxString governmentIdImageUrl = ''.obs;
+  RxBool isProfileImageUploading = false.obs;
   RxBool profileImageError = false.obs;
 
   @override
@@ -37,11 +38,36 @@ class DeliveryProfileController extends GetxController {
 
 
   Future<void> pickProfileImage() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickImage(source: ImageSource.gallery);
-    if (picked != null) {
-      profileImageFile.value = File(picked.path);
-      profileImageError.value = false;
+    if (isProfileImageUploading.value) return;
+    
+    try {
+      final picker = ImagePicker();
+      final picked = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 50
+      );
+      
+      if (picked != null) {
+        final file = File(picked.path);
+        final fileSize = await file.length();
+
+        if (fileSize > 2 * 1024 * 1024) {
+          Constant().showCommonSnackBar(
+              message: "Image size too large (${(fileSize / 1024 / 1024).toStringAsFixed(1)}MB). Please choose a smaller image.", 
+              isError: true);
+          return;
+        }
+        
+        profileImageFile.value = file;
+        profileImageError.value = false;
+        
+        await uploadProfileImage();
+      }
+    } catch (e) {
+      Constant().showCommonSnackBar(message: "Failed to pick image. Please try again.", isError: true);
+      debugPrint("pickProfileImage error: $e");
     }
   }
 
@@ -175,6 +201,72 @@ class DeliveryProfileController extends GetxController {
     }
   }
 
+  Future<void> uploadProfileImage() async {
+    final file = profileImageFile.value;
+    if (file == null) {
+      Constant().showCommonSnackBar(message: "Please select a profile image", isError: true);
+      return;
+    }
+    
+    isProfileImageUploading(true);
+    
+    try {
+      if (!await file.exists()) {
+        Constant().showCommonSnackBar(message: "Image file not found. Please try again.", isError: true);
+        isProfileImageUploading(false);
+        return;
+      }
+      
+      final fileSize = await file.length();
+      if (fileSize > 2 * 1024 * 1024) {
+        Constant().showCommonSnackBar(message: "Image too large for upload. Please try again.", isError: true);
+        isProfileImageUploading(false);
+        return;
+      }
+
+      final multipart = await ApiClient().createMultipartFile(file.path);
+      
+      await ApiClient().postMultipartSingleFile(
+        url: ApiConstant.uploadProfileImage,
+        fieldName: 'profileImage',
+        file: multipart,
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            try {
+              Constant().showCommonSnackBar(message: "Profile image uploaded successfully");
+              
+              if (data is Map && data['imageUrl'] != null) {
+                profileImageUrl.value = data['imageUrl'].toString();
+              }
+              
+              profileImageFile.value = null;
+              profileImageError.value = false;
+              
+              getProfileData(showLoading: false);
+              isProfileImageUploading(false);
+              
+            } catch (e) {
+              isProfileImageUploading(false);
+            }
+          },
+          onErrorCallback: (error, code) {
+            try {
+              Constant().showCommonSnackBar(message: error, isError: true);
+              profileImageFile.value = null;
+              isProfileImageUploading(false);
+            } catch (e) {
+              isProfileImageUploading(false);
+            }
+          },
+        ),
+      );
+    } catch (e) {
+      Constant().showCommonSnackBar(message: "Upload failed. Please try again.", isError: true);
+      profileImageFile.value = null;
+      isProfileImageUploading(false);
+    }
+  }
+
   void deleteProfileImage() {
     profileImageFile.value = null;
   }
@@ -193,12 +285,7 @@ class DeliveryProfileController extends GetxController {
       governmentIdImage.value = null;
       
       final picker = ImagePicker();
-      final picked = await picker.pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 800,
-        maxHeight: 800,
-        imageQuality: 50
-      );
+      final picked = await picker.pickImage(source: ImageSource.gallery, maxWidth: 800, maxHeight: 800, imageQuality: 50);
       
       if (picked == null) {
         isGovIdUploading(false);
@@ -223,7 +310,7 @@ class DeliveryProfileController extends GetxController {
     } catch (e) {
       isGovIdUploading(false);
       governmentIdImage.value = null;
-      Constant().showCommonSnackBar(message: "Gallery error. Please try again.", isError: true);
+      // Constant().showCommonSnackBar(message: "Gallery error. Please try again.", isError: true);
     }
   }
 
@@ -269,8 +356,10 @@ class DeliveryProfileController extends GetxController {
     );
   }
 
-  void getProfileData() {
-    isProfileLoading(true);
+  void getProfileData({bool showLoading = true}) {
+    if (showLoading) {
+      isProfileLoading(true);
+    }
 
     ApiClient().getRequest<Map<String, dynamic>>(
       url: ApiConstant.profile,
@@ -299,10 +388,14 @@ class DeliveryProfileController extends GetxController {
             profileImageFile.value = null;
           }
 
-          isProfileLoading(false);
+          if (showLoading) {
+            isProfileLoading(false);
+          }
         },
         onErrorCallback: (message, code) {
-          isProfileLoading(false);
+          if (showLoading) {
+            isProfileLoading(false);
+          }
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),
@@ -363,6 +456,7 @@ class DeliveryProfileController extends GetxController {
       governmentIdImage.value = null;
       profileImageFile.value = null;
       isGovIdUploading.value = false;
+      isProfileImageUploading.value = false;
       isUpdateProfileLoading.value = false;
       profileImageError.value = false;
     } catch (e) {

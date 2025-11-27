@@ -38,6 +38,7 @@ class ApiConstant {
   ///  Profile Section :-
   static const String profile = "${ApiConstant.baseUrl}profile";
   static const String updateProfile = "${ApiConstant.baseUrl}profile/update-profile";
+  static const String uploadProfileImage = "${ApiConstant.baseUrl}profile/upload-profile-image";
   static const String getAddresses = "${ApiConstant.baseUrl}profile/addresses";
   static const String addAddress = "${ApiConstant.baseUrl}profile/add-address";
   static String updateAddress(String addressId) => "${ApiConstant.baseUrl}profile/update-address/$addressId";

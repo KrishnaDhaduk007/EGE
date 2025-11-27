@@ -570,7 +570,7 @@ class ProfileController extends GetxController {
     {
       'icon': 'setting.svg',
       'title': 'Settings',
-      'onTap': () => Get.to(CSettingsScreen()),
+      'onTap': () => Get.to(CustomerSettingsScreen()),
     },
     {
       'icon': 'question-circle-outlined.svg',

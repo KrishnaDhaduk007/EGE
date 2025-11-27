@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
@@ -20,6 +22,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
@@ -37,11 +40,24 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final SubscriptionController cSubscriptionController = Get.put(SubscriptionController());
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
+  late final ProfileController profileController;
   RxBool rxValue = false.obs;
 
   @override
   void initState() {
     super.initState();
+    try {
+      profileController = Get.find<ProfileController>();
+    } catch (e) {
+      profileController = Get.put(ProfileController(), permanent: true);
+    }
+    
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (profileController.profileData.value == null) {
+        profileController.getProfileData();
+      }
+    });
+    
     homeController.initData();
     homeController.getAllProductList();
     homeController.updateTime();
@@ -70,19 +86,51 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      CircleAvatar(
-                        radius: 20.r,
-                        backgroundColor: AppColors.grayDarkColor,
-                        child:getSvgImage(ImagePath.userLogo,color: AppColors.backGroundColor),
+                      InkWell(
+                        onTap: () {
+                          Get.to(()=> CustomerProfileScreen());
+                        },
+                        child: Obx(() {
+                          if (profileController.isProfileLoading.value) {
+                            return CircleAvatar(
+                              radius: 20.r,
+                              backgroundColor: AppColors.textFiledColor,
+                              child: CommonLoader(),
+                            );
+                          }
+                          
+                          final profileImage = profileController.profileImageUrl.value;
+                          
+                          return CircleAvatar(
+                            radius: 20.r,
+                            backgroundColor: AppColors.textFiledColor,
+                            backgroundImage: profileImage.isNotEmpty
+                                ? NetworkImage(profileImage)
+                                : null,
+                            child: profileImage.isEmpty
+                                ? getSvgImage(ImagePath.userLogo, color: AppColors.backGroundColor)
+                                : null,
+                          );
+                        }),
                       ),
                      Column(
                        children: [
-                         CommonText(
-                           text: "Hi, John Doe",
-                           fontSize: AppDimensions.fontXMedium,
-                           fontWeight: AppFontWeights.bold,
-                           color: AppColors.backGroundColor,
-                         ),
+                         Obx(() {
+                           final profile = profileController.profileData.value;
+                           final fName = profile?.firstName ?? '';
+                           final lName = profile?.lastName ?? '';
+                           final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
+                           final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
+                           
+                           final displayName = firstName.isNotEmpty && lastName.isNotEmpty ? '$firstName $lastName' : firstName.isNotEmpty ? firstName : 'User';
+                           
+                           return CommonText(
+                             text: "Hi, $displayName",
+                             fontSize: AppDimensions.fontMedium,
+                             fontWeight: AppFontWeights.bold,
+                             color: AppColors.backGroundColor,
+                           );
+                         }),
                          Row(
                            children: [
                              Icon(Icons.location_on,color: AppColors.backGroundColor,size: 16.sp,),
@@ -107,9 +155,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                              clipBehavior: Clip.none,
                              children: [
                                CircleAvatar(
-                                 radius: 20.r,
+                                 radius: 16.r,
                                  backgroundColor: AppColors.backGroundColor,
-                                 child:getSvgImage(ImagePath.bagImage,color: AppColors.buttonColor),
+                                 child:getSvgImage(ImagePath.bagImage,color: AppColors.buttonColor,height: 20),
                                ),
                                Positioned(top: -4.h, right: -4.h,
                                  child: Obx(() {
@@ -139,9 +187,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                          ),
                          Spacing.width(8),
                          CircleAvatar(
-                           radius: 20.r,
+                           radius: 16.r,
                            backgroundColor: AppColors.backGroundColor,
-                           child:getSvgImage(ImagePath.notification,color: AppColors.buttonColor),
+                           child:getSvgImage(ImagePath.notification,color: AppColors.buttonColor,height: 20)
                          ),
                        ],
                      )

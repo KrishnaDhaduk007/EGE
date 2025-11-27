@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/states/error_404_widget.dart';
 import 'package:ege_main_app/customer/states/no_connection_widget.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/states/server_down_widget.dart';
+import 'package:ege_main_app/delivery/controller/profile/delivery_edit_profile_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -16,8 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CSettingsScreen extends StatelessWidget {
-  const CSettingsScreen({super.key});
+class CustomerSettingsScreen extends StatelessWidget {
+  const CustomerSettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,9 @@ class CSettingsScreen extends StatelessWidget {
               ..._buildSettingItem(
                 "person.svg",
                 AppTexts.accountSetting,
-                onTap: () {},
+                onTap: () {
+                  Get.to(()=> DeliveryEditProfileScreen());
+                },
               ),
               ..._buildSettingItem(
                 "location.svg",
