@@ -18,6 +18,8 @@ class SettingsController extends GetxController {
   final RxList<GetAddressModel> addressList = <GetAddressModel>[].obs;
   final RxList<GetAddressModel> allAddressList = <GetAddressModel>[].obs;
   final RxList<GetAddressModel> filteredAddressList = <GetAddressModel>[].obs;
+  final RxDouble selectedLatitude = 0.0.obs;
+  final RxDouble selectedLongitude = 0.0.obs;
 
   void clearSearch() {
     searchController.clear();

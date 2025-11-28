@@ -165,6 +165,10 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
   }
 
   Widget _addressCard({String? title, String? address, String? phone, bool? isSelected, double? latitude, double? longitude}) {
+    // Handle null latitude/longitude with default values if needed
+    final lat = latitude ?? 0.0;
+    final lng = longitude ?? 0.0;
+    
     return Container(
       padding: AppDimensions.paddingAllXMedium,
       decoration: BoxDecoration(
