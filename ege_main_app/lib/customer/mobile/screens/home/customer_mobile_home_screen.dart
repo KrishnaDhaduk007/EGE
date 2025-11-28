@@ -125,21 +125,26 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             color: AppColors.backGroundColor,
                           );
                         }),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.location_on,
-                              color: AppColors.backGroundColor,
-                              size: 16.sp,
-                            ),
-                            CommonText(
-                              text: "Nikol, Ahmedabad,",
-                              fontSize: AppDimensions.fontSmall - 2.sp,
-                              fontWeight: AppFontWeights.medium,
-                              color: AppColors.backGroundColor,
-                            ),
-                            Icon(Icons.keyboard_arrow_down_outlined, color: AppColors.backGroundColor, size: 16.sp),
-                          ],
+                        InkWell(
+                          onTap: () {
+                            Get.to(() => CustomerAddressScreen());
+                          },
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.location_on,
+                                color: AppColors.backGroundColor,
+                                size: 16.sp,
+                              ),
+                              CommonText(
+                                text: "Nikol, Ahmedabad,",
+                                fontSize: AppDimensions.fontSmall - 2.sp,
+                                fontWeight: AppFontWeights.medium,
+                                color: AppColors.backGroundColor,
+                              ),
+                              Icon(Icons.keyboard_arrow_down_outlined, color: AppColors.backGroundColor, size: 16.sp),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -215,15 +220,6 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           )),
                     ),
                     onPressed: () {}),
-              ),
-              Spacing.height(14),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: InkWell(
-                    onTap: () {
-                      Get.to(() => CAddressScreen());
-                    },
-                    child: Text("Address Screen")),
               ),
               Spacing.height(14),
               Padding(

@@ -4,6 +4,9 @@ class ApiConstant {
   // static const String baseUrl = "https://ege-platform.onrender.com/api/";
   static const String baseUrl = "https://ege-be-l758.onrender.com/api/";
 
+  /// Google Places API Key :-
+  static const String googlePlacesApiKey = "AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw";
+
   /// Image Path :-
   // static const String imageUrlPath = "https://ege-platform.onrender.com/uploads/";
   static const String imageUrlPath = "https://ege-be-l758.onrender.com/uploads/";

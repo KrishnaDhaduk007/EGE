@@ -231,19 +231,25 @@ class NewAddressScreenState extends State<NewAddressScreen> {
   }
 
   Widget _mapPreviewCard() {
-    return Container(
+    return Obx(() => Container(
       height: 150.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(color: Colors.grey[300]!, width: 1),
       ),
       child: MapPreviewCard(
-        latitude: 28.6139,
-        longitude: 77.2090,
-        // markerLabel: 'Delhi',
+        latitude: controller.selectedLatitude.value != 0.0 
+            ? controller.selectedLatitude.value 
+            : 28.6139,
+        longitude: controller.selectedLongitude.value != 0.0 
+            ? controller.selectedLongitude.value 
+            : 77.2090,
+        // markerLabel: controller.selectedLatitude.value != 0.0
+        //     ? 'Selected Location'
+        //     : 'Default Location',
         height: 150,
         borderRadius: 12,
       ),
-    );
+    ));
   }
 }

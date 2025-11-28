@@ -62,7 +62,7 @@ class CustomerSettingsScreen extends StatelessWidget {
                 "location.svg",
                 AppTexts.addressList,
                 onTap: () {
-                  Get.to(CAddressScreen());
+                  Get.to(CustomerAddressScreen());
                 },
               ),
               ..._buildSettingItem("payment_card.svg", AppTexts.managePayment, onTap: () {}, isLast: true),

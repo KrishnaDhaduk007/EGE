@@ -9,6 +9,8 @@ class GetAddressModel {
   final String postalCode;
   final String country;
   final String phone;
+  final double? latitude;
+  final double? longitude;
   final DateTime createdAt;
   final DateTime updatedAt;
 
@@ -23,6 +25,8 @@ class GetAddressModel {
     required this.postalCode,
     required this.country,
     required this.phone,
+    this.latitude,
+    this.longitude,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -39,6 +43,8 @@ class GetAddressModel {
       postalCode: json['postalCode'] ?? '',
       country: json['country'] ?? '',
       phone: json['phone'] ?? '',
+      latitude: json['latitude'] != null ? (json['latitude'] as num).toDouble() : null,
+      longitude: json['longitude'] != null ? (json['longitude'] as num).toDouble() : null,
       createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : DateTime.now(),
       updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : DateTime.now(),
     );

@@ -26,6 +26,11 @@
         android:requestLegacyExternalStorage="true"
         android:icon="@mipmap/ic_launcher">
 
+        <!-- Support 16 KB memory page sizes for Android 15+ -->
+        <meta-data
+            android:name="android.app.property.pagesize"
+            android:value="16384" />
+
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyBQt7HJCycgWW3BVYKMwpMnpHxaAzjjBTg"/>

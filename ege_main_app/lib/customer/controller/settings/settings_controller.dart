@@ -1,6 +1,7 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -70,15 +71,16 @@ class SettingsController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.addAddress,
       body: {
-        "type": "shipping",
-        "label": fullNameController.text.trim(),
-        "address": addressController.text.trim(),
-        "city": cityController.text.trim(),
-        "province": stateNAController.text.trim(),
-        "postalCode": "10001",
-        // "postalCode": "",
-        "country": selectedCountry.value,
-        "phone": phoneController.text.trim(),
+         ApiParams.type: "shipping",
+         ApiParams.label: fullNameController.text.trim(),
+         ApiParams.address: addressController.text.trim(),
+         ApiParams.city: cityController.text.trim(),
+         ApiParams.province: stateNAController.text.trim(),
+         ApiParams.postalCode: "10001",
+         ApiParams.country: selectedCountry.value,
+         ApiParams.phone: phoneController.text.trim(),
+         ApiParams.latitude: selectedLatitude.value,
+         ApiParams.longitude: selectedLongitude.value,
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
@@ -118,6 +120,8 @@ class SettingsController extends GetxController {
         "city": cityController.text.trim(),
         "province": stateNAController.text.trim(),
         "postalCode": selectedAddressForEdit.value!.postalCode,
+        ApiParams.latitude: selectedLatitude.value,
+        ApiParams.longitude: selectedLongitude.value,
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
@@ -165,6 +169,8 @@ class SettingsController extends GetxController {
     stateNAController.text = address.province;
     phoneController.text = address.phone;
     selectedCountry.value = address.country;
+    selectedLatitude.value = address.latitude ?? 0.0;
+    selectedLongitude.value = address.longitude ?? 0.0;
   }
 
   void clearAddressForm() {
@@ -174,6 +180,8 @@ class SettingsController extends GetxController {
     stateNAController.clear();
     phoneController.clear();
     selectedAddressForEdit.value = null;
+    selectedLatitude.value = 0.0;
+    selectedLongitude.value = 0.0;
   }
 
   /// Add New Address Section
@@ -187,6 +195,10 @@ class SettingsController extends GetxController {
   RxBool isAddingAddress = false.obs;
   RxBool isDeletingAddress = false.obs;
   Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);
+  
+  /// Location fields
+  RxDouble selectedLatitude = 0.0.obs;
+  RxDouble selectedLongitude = 0.0.obs;
 
   /// Pin Point Section
   final TextEditingController searchLocationController = TextEditingController();

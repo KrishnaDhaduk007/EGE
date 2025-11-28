@@ -99,11 +99,9 @@ class HomeController extends GetxController {
       body: body,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
-          print("POST Success: $data");
           isLoading(false);
         },
         onErrorCallback: (statusCode, message) {
-          print("POST Error: $statusCode, $message");
           isLoading(false);
         },
       ),
@@ -116,8 +114,7 @@ class HomeController extends GetxController {
         url: ApiConstant.productsUrl,
         listener: CommonApiResponseListener(
           onSuccessCallback: (data) {
-            productList.value = (data as List).map(
-                  (element) {
+            productList.value = (data as List).map((element) {
                 return GetAllProductModel.fromJson(element);
               },
             ).toList();

@@ -13,14 +13,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CAddressScreen extends StatefulWidget {
-  const CAddressScreen({super.key});
+class CustomerAddressScreen extends StatefulWidget {
+  const CustomerAddressScreen({super.key});
 
   @override
-  State<CAddressScreen> createState() => _CAddressScreenState();
+  State<CustomerAddressScreen> createState() => _CustomerAddressScreenState();
 }
 
-class _CAddressScreenState extends State<CAddressScreen> {
+class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
   final SettingsController controller = Get.put(SettingsController());
 
   @override
@@ -133,7 +133,14 @@ class _CAddressScreenState extends State<CAddressScreen> {
                             final isSelected = controller.selectedAddIndex.value == index;
                             return Padding(
                               padding:EdgeInsets.only(bottom: 14.0.h),
-                              child: _addressCard(title: item.label, address: fullAddress, phone: item.phone, isSelected: isSelected,),
+                              child: _addressCard(
+                                title: item.label, 
+                                address: fullAddress, 
+                                phone: item.phone, 
+                                isSelected: isSelected,
+                                latitude: item.latitude,
+                                longitude: item.longitude,
+                              ),
                             );
                           }),
                         );
@@ -157,7 +164,7 @@ class _CAddressScreenState extends State<CAddressScreen> {
     );
   }
 
-  Widget _addressCard({String? title, String? address, String? phone, bool? isSelected}) {
+  Widget _addressCard({String? title, String? address, String? phone, bool? isSelected, double? latitude, double? longitude}) {
     return Container(
       padding: AppDimensions.paddingAllXMedium,
       decoration: BoxDecoration(
@@ -213,9 +220,9 @@ class _CAddressScreenState extends State<CAddressScreen> {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: MapPreviewCard(
-                  latitude: 19.0760,
-                  longitude: 72.8777,
-                  // markerLabel: "Office",
+                  latitude: latitude ?? 19.0760,
+                  longitude: longitude ?? 72.8777,
+                  markerLabel: title ?? "Address",
                   height: 180,
                   borderRadius: 16,
                 ),

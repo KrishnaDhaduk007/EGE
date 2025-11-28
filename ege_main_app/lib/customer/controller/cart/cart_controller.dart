@@ -1,3 +1,4 @@
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:get/get.dart';
 import '../../../model/rating/rating_model.dart';
 import '../../../utils/constant.dart';
@@ -35,8 +36,8 @@ class CartController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.cartUrl,
       body: {
-        "product": productId,
-        "quantity": quantity,
+        ApiParams.product: productId,
+        ApiParams.quantity: quantity,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -68,8 +69,8 @@ class CartController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.cartUrl,
       body: {
-        "productId": productId,
-        "quantity": quantity,
+        ApiParams.productId: productId,
+        ApiParams.quantity: quantity,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -95,8 +96,8 @@ class CartController extends GetxController {
     ApiClient().putRequest(
       url: "${ApiConstant.cartUrl}/$cartId",
       body: {
-        "productId": productId,
-        "quantity": quantity,
+        ApiParams.productId: productId,
+        ApiParams.quantity: quantity,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -117,8 +118,8 @@ class CartController extends GetxController {
     ApiClient().deleteRequestWithBody(
       url: "${ApiConstant.cartUrl}/$cartId",
       body: {
-        "productId": productId,
-        "quantity": quantity,
+         ApiParams.productId: productId,
+         ApiParams.quantity: quantity,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -138,8 +139,8 @@ class CartController extends GetxController {
     ApiClient().deleteRequestWithBody(
       url: "${ApiConstant.cartUrl}/clear",
       body: {
-        "productId": productId,
-        "quantity": quantity,
+        ApiParams.productId: productId,
+        ApiParams.quantity: quantity,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -188,10 +189,10 @@ class CartController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.ratingUrl,
       body: {
-        "productId": productId,
-        "userId": userId,
-        "rating": rating,
-        "review": review,
+        ApiParams.productId: productId,
+        ApiParams.userId: userId,
+        ApiParams.rating: rating,
+        ApiParams.review: review,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -216,10 +217,10 @@ class CartController extends GetxController {
     ApiClient().putRequest(
       url: "${ApiConstant.ratingUrl}/$ratingId",
       body: {
-        "productId": productId,
-        "userId": userId,
-        "rating": rating,
-        "review": review,
+        ApiParams.productId: productId,
+        ApiParams.userId: userId,
+        ApiParams.rating: rating,
+        ApiParams.review: review,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
@@ -282,8 +283,8 @@ class CartController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.userLocationUrl,
       body: {
-        "latitude": latitude,
-        "longitude": longitude,
+        ApiParams.latitude: latitude,
+        ApiParams.longitude: longitude,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {

@@ -1,6 +1,7 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/model/user_location_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
@@ -15,8 +16,8 @@ class LocationController extends GetxController {
     sendUserLocationLoading(true);
 
     Map<String, dynamic> body = {
-      "latitude": latitude,
-      "longitude": longitude,
+      ApiParams.latitude: latitude,
+      ApiParams.longitude: longitude,
     };
 
     ApiClient().postRequest(
