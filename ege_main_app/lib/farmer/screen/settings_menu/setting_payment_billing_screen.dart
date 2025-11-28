@@ -494,7 +494,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
 
   Widget _buildBalanceBox(String balance, String growthRate) {
     return Container(
-      width: 178.w,
+      width: 185.w,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.borderColor),
@@ -527,13 +527,13 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
               children: [
                 CommonText(
                   text: '$growthRate ',
-                  fontSize: AppDimensions.fontSmall,
+                  fontSize: AppDimensions.fontSmall-2.sp,
                   color: AppColors.pinkMagenta,
                   fontWeight: AppFontWeights.semiBold,
                 ),
                 CommonText(
                   text: 'from last month',
-                  fontSize: AppDimensions.fontSmall,
+                  fontSize: AppDimensions.fontSmall-2.sp,
                   color: AppColors.slateGray,
                 ),
               ],

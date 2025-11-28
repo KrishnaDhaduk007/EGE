@@ -125,6 +125,12 @@ class FSignUpController extends GetxController {
 
           GetStorageData().saveStorage(GetStorageData.authToken, parsedData["token"]);
           GetStorageData().saveStorage("userPassword", passwordController.text.trim());
+
+          if (parsedData["user"] != null && parsedData["user"]["id"] != null) {
+            String userId = parsedData["user"]["id"].toString();
+            GetStorageData().saveStorage("userId", userId);
+          }
+
           /// Added 28/08
           // Get.to(FEgeOnboardingFlow());
           showVerificationDialog(context);

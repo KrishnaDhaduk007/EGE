@@ -1139,7 +1139,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                       ),
                       Spacing.height(8),
                       Obx(() => Container(
-                        height: 50.h,
+                        height: 55.h,
                         decoration: BoxDecoration(
                           color: AppColors.backGroundColor,
                           borderRadius: BorderRadius.circular(8.r),

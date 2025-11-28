@@ -647,7 +647,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                final fullName = fReferralController.fullNameController.text.trim();
                final mobile = fReferralController.phoneController.text.trim();
                final email = fReferralController.emailController.text.trim();
-               final password = fReferralController.passwordController.text.trim();
+               // final password = fReferralController.passwordController.text.trim();
 
                if (fullName.isEmpty || mobile.isEmpty ) {
                  Constant().showCommonSnackBar(message: "Please fill all required fields", isError: true);
@@ -665,7 +665,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                  lastName: lastName,
                  mobile: mobile,
                  email: email,
-                 password: password,
+                 // password: password,
                );
              },
            );

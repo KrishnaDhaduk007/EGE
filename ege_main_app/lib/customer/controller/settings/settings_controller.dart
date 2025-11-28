@@ -198,9 +198,7 @@ class SettingsController extends GetxController {
   RxBool isDeletingAddress = false.obs;
   Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);
   
-  /// Location fields
-  RxDouble selectedLatitude = 0.0.obs;
-  RxDouble selectedLongitude = 0.0.obs;
+  /// Location fields are already declared above
 
   /// Pin Point Section
   final TextEditingController searchLocationController = TextEditingController();

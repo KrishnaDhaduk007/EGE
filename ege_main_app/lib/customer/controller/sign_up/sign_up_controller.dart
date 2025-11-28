@@ -155,10 +155,12 @@ class DSignUpController extends GetxController {
           issSgnUpLogin(false);
 
           if (data is Map<String, dynamic>) {
-            GetStorageData()
-                .saveStorage(GetStorageData.authToken, data["token"]);
-            GetStorageData()
-                .saveStorage("userPassword", passwordController.text.trim());
+            GetStorageData().saveStorage(GetStorageData.authToken, data["token"]);
+            GetStorageData().saveStorage("userPassword", passwordController.text.trim());
+            if (data["user"] != null && data["user"]["id"] != null) {
+              String userId = data["user"]["id"].toString();
+              GetStorageData().saveStorage("userId", userId);
+            }
           }
 
           Get.to(() => VerificationCodeScreen1(

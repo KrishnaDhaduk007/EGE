@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/new_address_screen.dart';
+import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';

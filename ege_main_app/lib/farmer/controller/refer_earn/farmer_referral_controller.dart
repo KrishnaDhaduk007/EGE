@@ -4,6 +4,7 @@ import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/farmer/models/refer_earn/f_referra_lInfo_model.dart';
 import 'package:ege_main_app/farmer/models/refer_earn/f_referral_share_urls_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -104,10 +105,12 @@ class FReferralController extends GetxController {
     required String lastName,
     required String mobile,
     required String email,
-    required String password,
+    // required String password,
     String role = "farmer",
   }) {
     isAddReferralLoading(true);
+
+    final userPassword = GetStorageData().getStorage("userPassword") ?? "";
 
     ApiClient().postRequest(
       url: ApiConstant.addReferrerUrl,
@@ -116,7 +119,7 @@ class FReferralController extends GetxController {
         "referredUserData": {
           "firstName": firstName, "lastName": lastName,
           "mobile": mobile, "email": email,
-          "password": password, "role": role,
+          "password": userPassword, "role": role,
         }
       },
       listener: CommonApiResponseListener(
