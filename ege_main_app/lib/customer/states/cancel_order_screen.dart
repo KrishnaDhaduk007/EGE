@@ -14,7 +14,9 @@ import 'package:get/get.dart';
 /// add new N. 01/06
 class CancelOrderScreen extends StatefulWidget {
   final bool isCancelOrderDialog;
-  const CancelOrderScreen({super.key, this.isCancelOrderDialog = false});
+  final String? orderId;
+  final String? sourceScreen;
+  const CancelOrderScreen({super.key, this.isCancelOrderDialog = false, this.orderId, this.sourceScreen});
 
   @override
   State<CancelOrderScreen> createState() => _CancelOrderScreenState();
@@ -191,7 +193,6 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
               Obx(() {
                 return CommonButton(
                   text: 'Confirm Cancellation',
-                  // text: 'Confirm',
                   fontSize: AppDimensions.fontMedium,
                   backgroundColor: AppColors.pinkMagenta,//buttonColor,
                   isLoading: dHomeController.declineOrderLoading.value,
@@ -204,7 +205,11 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
                     }
 
                     final reason = selectedReason == "Others" ? _otherReasonController.text.trim() : selectedReason ?? _otherReasonController.text.trim();
-                    dHomeController.declineOrder(orderId: "6856a03bad78b12070d30bdc", reason: reason);
+                    if (widget.orderId != null) {
+                      dHomeController.declineOrder(orderId: widget.orderId!, reason: reason, sourceScreen: widget.sourceScreen);
+                    } else {
+                      Constant().showCommonSnackBar(message: "Order ID not available", isError: true);
+                    }
                   },     );
               },),
               Spacing.height(32),

@@ -1,10 +1,13 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.dart';
 import 'package:ege_main_app/delivery/model/home/delivery_order_model.dart';
 import 'package:ege_main_app/delivery/model/home/delivery_statistics_model.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
+import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 /// Added 01/09
@@ -28,9 +31,7 @@ class DHomeController extends GetxController {
   void getDeliveryOrders({required String status}) {
     isOrdersLoading(true);
 
-    final url = status.toLowerCase() == "all"
-        ? ApiConstant.deliveryPartnerOrdersUrl
-        : "${ApiConstant.deliveryPartnerOrdersUrl}?status=$status";
+    final url = status.toLowerCase() == "all" ? ApiConstant.deliveryPartnerOrdersUrl : "${ApiConstant.deliveryPartnerOrdersUrl}?status=$status";
 
     ApiClient().getRequest<Map<String, dynamic>>(
       url: url,
@@ -205,6 +206,7 @@ class DHomeController extends GetxController {
   void declineOrder({
     required String orderId,
     required String reason,
+    String? sourceScreen,
   }) {
     declineOrderLoading(true);
 
@@ -220,10 +222,18 @@ class DHomeController extends GetxController {
           final message = data['message']?.toString() ?? "Order declined successfully";
           Constant().showCommonSnackBar(message: message);
 
-          /// optional: refresh orders list after decline
           if (selectStatusIndex.value < deliveryHeaderList.length) {
             final status = deliveryHeaderList[selectStatusIndex.value].toLowerCase();
             getDeliveryOrders(status: status);
+          }
+
+          if (sourceScreen == ApiParams.deliveryHomeScreen) {
+          // if (sourceScreen == "delivery_home_screen") {
+            Get.off(() => DeliveryHomeScreen());
+          } else if (sourceScreen == ApiParams.deliverScreen) {
+            Get.off(() => DeliveryScreen());
+          } else {
+            Get.off(() => DeliveryHomeScreen());
           }
         },
         onErrorCallback: (message, code) {
@@ -250,7 +260,7 @@ class DHomeController extends GetxController {
           /// Refresh orders list after collect
           final status = _getStatusFromIndex(selectStatusIndex.value);
           getDeliveryOrders(status: status);
-          Get.to(() => OrderCheckScreen());
+          Get.offAll(() => DeliveryScreen(isStartDelivery: true));
         },
         onErrorCallback: (message, code) {
           collectOrderLoading(false);

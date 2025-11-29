@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
@@ -18,8 +19,9 @@ import 'package:get/get.dart';
 
 class DOrderSummaryScreen extends StatefulWidget {
   final String orderId;
-  
-  const DOrderSummaryScreen({super.key, required this.orderId});
+  final String? sourceScreen;
+
+  const DOrderSummaryScreen({super.key, required this.orderId, this.sourceScreen});
 
   @override
   State<DOrderSummaryScreen> createState() => _DOrderSummaryScreenState();
@@ -267,56 +269,61 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
     return Obx(() {
       final deliveryLatitude = customerLatitude.value;
       final deliveryLongitude = customerLongitude.value;
-      
-      return Row(
-        children: [
-          SizedBox(
-            height: 64.h,
-            width: 74.w,
-            child: isGeocodingLoading.value
-                ? Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8.r),
-                      color: Colors.grey[300],
-                    ),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
+
+      return InkWell(
+        onTap: () {
+          Get.to(() => OrderCheckScreen(orderId: orderDetail.id));
+        },
+        child: Row(
+          children: [
+            SizedBox(
+              height: 64.h,
+              width: 74.w,
+              child: isGeocodingLoading.value
+                  ? Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8.r),
+                        color: Colors.grey[300],
                       ),
-                    ),
-                  )
-                : deliveryLatitude != null && deliveryLongitude != null
-                    ? MapPreviewCard(
-                        latitude: deliveryLatitude,
-                        longitude: deliveryLongitude,
-                        // markerLabel: 'Customer',
-                      )
-                    : Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8.r),
-                          color: Colors.grey[300]
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
                         ),
-                        child: Center(
-                          child: Icon(
-                            Icons.location_off,
-                            color: AppColors.blueLightGray,
-                            size: 24.sp,
+                      ),
+                    )
+                  : deliveryLatitude != null && deliveryLongitude != null
+                      ? MapPreviewCard(
+                          latitude: deliveryLatitude,
+                          longitude: deliveryLongitude,
+                          // markerLabel: 'Customer',
+                        )
+                      : Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8.r),
+                            color: Colors.grey[300]
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.location_off,
+                              color: AppColors.blueLightGray,
+                              size: 24.sp,
+                            ),
                           ),
                         ),
-                      ),
-          ),
-          Spacing.width(12),
-          Expanded(
-            child: CommonText(
-              text: orderDetail.deliveryAddress.isNotEmpty ? orderDetail.deliveryAddress : 'Address not available',
-              fontSize: AppDimensions.fontSmall,
-              fontWeight: AppFontWeights.semiBold,
-              color: AppColors.buttonColor,
             ),
-          ),
-          Icon(Icons.chevron_right, color: AppColors.buttonColor),
-        ],
+            Spacing.width(12),
+            Expanded(
+              child: CommonText(
+                text: orderDetail.deliveryAddress.isNotEmpty ? orderDetail.deliveryAddress : 'Address not available',
+                fontSize: AppDimensions.fontSmall,
+                fontWeight: AppFontWeights.semiBold,
+                color: AppColors.buttonColor,
+              ),
+            ),
+            Icon(Icons.chevron_right, color: AppColors.buttonColor),
+          ],
+        ),
       );
     });
   }
@@ -343,7 +350,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
       textColor: AppColors.pinkMagenta,
       borderColor: AppColors.pinkMagenta,
       onPressed: () {
-        Get.back();
+        Get.to(() => CancelOrderScreen(orderId: widget.orderId, sourceScreen: widget.sourceScreen));
       },
     );
   }

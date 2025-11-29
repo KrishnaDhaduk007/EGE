@@ -1,9 +1,11 @@
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -271,13 +273,14 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
           return DeliverOrderCard(
             orderName: "Order #${order.id}",
             status: order.trackingStatus,
-            productName: product?.name ?? "Unknown",
+            productName: product?.name ?? "-",
             imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
             quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
             totalPrice: order.totalAmount,
             isMoreItems: order.products.length > 1,
             onPayNow: () {
-              Get.to(() => CancelOrderScreen());
+              Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliveryHomeScreen));
+              // Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: "delivery_home_screen"));
             },
           );
         },

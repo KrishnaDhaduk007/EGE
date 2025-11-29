@@ -1,3 +1,4 @@
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
@@ -26,7 +27,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   @override
   void initState() {
     super.initState();
-    dHomeController = Get.put(DHomeController(), tag: 'delivery_screen');
+    dHomeController = Get.put(DHomeController(), tag: ApiParams.deliverScreen);
     dHomeController.selectStatusIndex.value = 0;
     dHomeController.getDeliveryOrders(status: 'all');
   }
@@ -111,14 +112,14 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
           return DeliverOrderCard(
             orderName: "Order #${order.id}",
             status: order.trackingStatus,
-            productName: product?.name ?? "Unknown",
+            productName: product?.name ?? "-",
             imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
             quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
             totalPrice: order.totalAmount,
             // isMoreItems: false,
             isMoreItems: order.products.length > 1,
             onPayNow: () {
-              Get.to(() => DOrderSummaryScreen(orderId: order.id));
+              Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
             },
           );
         },

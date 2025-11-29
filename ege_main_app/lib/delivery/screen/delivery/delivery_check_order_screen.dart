@@ -1,28 +1,50 @@
 import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
-import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
+import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_swipe/common_swipe_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
+import 'dart:math';
 
 class OrderCheckScreen extends StatelessWidget {
   final bool isStartDelivery;
+  final String? orderId;
 
-  OrderCheckScreen({super.key,this.isStartDelivery = false});
-   final pickup = LatLng(48.8584, 2.2945);
+  OrderCheckScreen({super.key, this.isStartDelivery = false, this.orderId});
+   final pickup = LatLng(21.1702, 72.8311);
+   final destination = LatLng(21.2345, 72.8890);
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
+  final DHomeController dHomeController = Get.find<DHomeController>();
   final TextEditingController _writeReviewController = TextEditingController();
+
+  double _calculateBearing(LatLng start, LatLng end) {
+    double lat1 = start.latitude * (pi / 180);
+    double lon1 = start.longitude * (pi / 180);
+    double lat2 = end.latitude * (pi / 180);
+    double lon2 = end.longitude * (pi / 180);
+
+    double dLon = lon2 - lon1;
+    double y = sin(dLon) * cos(lat2);
+    double x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(dLon);
+
+    double bearing = atan2(y, x);
+    bearing = bearing * (180 / pi);
+    bearing = (bearing + 360) % 360;
+
+    return bearing * (pi / 180);
+  }
 
 
   @override
@@ -43,12 +65,69 @@ class OrderCheckScreen extends StatelessWidget {
   }
 
   Widget _mapPreview(BuildContext context) {
-    return MapPreviewCard(
-      latitude: pickup.latitude,
-      longitude: pickup.longitude,
-      markerLabel: "Pickup",
-      height: MediaQuery.of(context).size.height,
-      borderRadius: 0,
+    return FlutterMap(
+      options: MapOptions(
+        initialCenter: LatLng((pickup.latitude + destination.latitude) / 2, (pickup.longitude + destination.longitude) / 2),
+        initialZoom: 12.0,
+        minZoom: 2.0,
+        maxZoom: 18.0,
+        interactionOptions: const InteractionOptions(
+          flags: InteractiveFlag.all,
+        ),
+      ),
+      children: [
+        TileLayer(
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.example.ege_main_app',
+        ),
+        PolylineLayer(
+          polylines: [
+            Polyline(
+              points: [pickup, destination],
+              strokeWidth: 4.0,
+              color: AppColors.buttonColor,
+            ),
+          ],
+        ),
+        MarkerLayer(
+          markers: [
+            Marker(
+              point: pickup,
+              width: 40.w,
+              height: 40.h,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,color: AppColors.buttonColor
+                ),
+                  child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 20.r),
+              )),
+            ),
+            Marker(
+              point: destination,
+              width: 40.w,
+              height: 40.h,
+              child: SizedBox(
+                width: 40.w,
+                height: 40.h,
+                child: Transform.rotate(
+                  angle: _calculateBearing(pickup, destination),
+                  child: Icon(Icons.local_shipping, color: Colors.red, size: 25.r),
+                ),
+              ),
+            ),
+          ],
+        ),
+        RichAttributionWidget(
+          attributions: [
+            TextSourceAttribution(
+              'OpenStreetMap contributors',
+              textStyle: TextStyle(fontSize: 8.sp, color: Colors.grey[600]),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -112,20 +191,24 @@ class OrderCheckScreen extends StatelessWidget {
   }
 
   Widget _collectAcceptDeliveryButton() {
-    return Positioned(
+    return Obx(() => Positioned(
       bottom: 25.h,
       left: 20.w,
       right: 20.w,
       child: CommonButton(
         width: double.infinity,
-        text: 'Collect & Accept Delivery',
+        text: dHomeController.collectOrderLoading.value ? 'Processing...' : 'Collect & Accept Delivery',
         backgroundColor: AppColors.pinkMagenta,
         textColor: AppColors.backGroundColor,
         onPressed: () {
-          Get.offAll(() => DeliveryScreen(isStartDelivery: true));
-          },
+          if (orderId != null) {
+            dHomeController.collectOrder(orderId: orderId!);
+          } else {
+            Constant().showCommonSnackBar(message: "Order ID not available", isError: true);
+          }
+        },
       ),
-    );
+    ));
   }
 
   Widget _swipeToSStartDeliveryButton() {
