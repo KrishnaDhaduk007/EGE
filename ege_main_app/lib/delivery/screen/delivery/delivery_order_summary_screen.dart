@@ -4,27 +4,59 @@ import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
+import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class DOrderSummaryScreen extends StatelessWidget {
-  DOrderSummaryScreen({super.key});
+class DOrderSummaryScreen extends StatefulWidget {
+  final String orderId;
+  
+  const DOrderSummaryScreen({super.key, required this.orderId});
 
-  final List<String> productImages = [
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRILWelhEoa4LPmTBqtAJPE3ORWAo8rzHi96Q&s",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTQz6aCMdkfjpMfdq-Ot4gUDNFoeDzIbqiIg&s"
-  ];
+  @override
+  State<DOrderSummaryScreen> createState() => _DOrderSummaryScreenState();
+}
 
-  final List<Map<String, dynamic>> details = [
-    {"label": "Customer Name", "value": "Jackson Carter", "hasIcon": false},
-    {"label": "Contact Number", "value": "+1(256) 254 8596", "hasIcon": true},
-    {"label": "Total Distance", "value": "4.26km", "hasIcon": false},
-    {"label": "Payment Collection", "value": "\$0.00", "hasIcon": false},
-  ];
+class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
+  late final DHomeController dHomeController;
+  
+  var customerLatitude = Rx<double?>(null);
+  var customerLongitude = Rx<double?>(null);
+  var isGeocodingLoading = false.obs;
+
+  @override
+  void initState() {
+    super.initState();
+    dHomeController = Get.find<DHomeController>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      dHomeController.getOrderDetails(orderId: widget.orderId);
+    });
+  }
+
+  Future<void> _getCustomerLocationFromAddress(String address) async {
+    if (address.isEmpty) return;
+    
+    isGeocodingLoading(true);
+    try {
+      List<Location> locations = await locationFromAddress(address);
+      if (locations.isNotEmpty) {
+        customerLatitude.value = locations.first.latitude;
+        customerLongitude.value = locations.first.longitude;
+      }
+    } catch (e) {
+      print("Geocoding error: $e");
+    } finally {
+      isGeocodingLoading(false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,48 +72,76 @@ class DOrderSummaryScreen extends StatelessWidget {
         title: "Order Summary",
         actions: [],
       ),
-      body: Padding(
-        padding: EdgeInsets.all(20.w),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Spacing.height(30),
-              _productImages(),
-              Divider(color: AppColors.lightXGray),
-              Spacing.height(4),
-              CommonText(
-                text: 'Customer & Order details',
-                fontSize: AppDimensions.fontMedium,
-                fontWeight: AppFontWeights.bold,
-                color: AppColors.buttonColor,
-              ),
-              Spacing.height(16),
-              _customerDetails(),
-              Spacing.height(18),
-              CommonText(
-                text: 'Delivery Address',
-                fontSize: AppDimensions.fontMedium,
-                fontWeight: AppFontWeights.bold,
-                color: AppColors.buttonColor,
-              ),
-              Spacing.height(20),
-              _deliveryAddress(),
-              Spacing.height(35),
-              _collectAcceptDeliveryButton(),
-              Spacing.height(16),
-              _declineDeliveryButton(),
-              Spacing.height(20),
-            ],
+      body: Obx(() {
+        if (dHomeController.isOrderDetailLoading.value) {
+          return Center(
+            child: Padding(
+              padding: EdgeInsets.only(top: 40.0.h),
+              child: CommonLoader(),
+            ),
+          );
+        }
+
+        final orderDetail = dHomeController.orderDetail.value?.order;
+        if (orderDetail == null) {
+          return Center(
+            child:NoDataFound(message:"Order details not available")
+          );
+        }
+
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _getCustomerLocationFromAddress(orderDetail.deliveryAddress);
+        });
+
+        return Padding(
+          padding: EdgeInsets.all(20.w),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(
+                  text: 'Purchased Item',
+                  fontSize: AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacing.height(20),
+                _productImages(orderDetail),
+                Divider(color: AppColors.lightXGray),
+                Spacing.height(4),
+                CommonText(
+                  text: 'Customer & Order details',
+                  fontSize: AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacing.height(16),
+                _customerDetails(orderDetail),
+                Spacing.height(18),
+                CommonText(
+                  text: 'Delivery Address',
+                  fontSize: AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacing.height(20),
+                _deliveryAddress(orderDetail),
+                Spacing.height(35),
+                _collectAcceptDeliveryButton(orderDetail),
+                Spacing.height(16),
+                _declineDeliveryButton(),
+                Spacing.height(20),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
     );
   }
 
-  Widget _productImages() {
+  Widget _productImages(OrderDetail orderDetail) {
     return Column(
-      children: productImages.map((path) {
+      children: orderDetail.products.map((product) {
         return Padding(
           padding: EdgeInsets.only(bottom: 12.h),
           child: Row(
@@ -95,16 +155,9 @@ class DOrderSummaryScreen extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
-                  child: path.isEmpty
-                      ? Container(
-                          color: Colors.grey[300],
-                          child: Icon(
-                            Icons.image_outlined,
-                            color: AppColors.blueLightGray,
-                          ),
-                        )
-                      : Image.network(
-                          path,
+                  child: product.product.images.isNotEmpty
+                      ? Image.network(
+                          product.product.images.first,
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) => Container(
                             color: Colors.grey[300],
@@ -128,6 +181,13 @@ class DOrderSummaryScreen extends StatelessWidget {
                               ),
                             );
                           },
+                        )
+                      : Container(
+                          color: Colors.grey[300],
+                          child: Icon(
+                            Icons.image_outlined,
+                            color: AppColors.blueLightGray,
+                          ),
                         ),
                 ),
               ),
@@ -137,19 +197,19 @@ class DOrderSummaryScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CommonText(
-                    text: 'Celery',
+                    text: product.product.name,
                     fontSize: AppDimensions.fontSmall+2,
-                      color: AppColors.buttonColor,
+                    color: AppColors.buttonColor,
                     fontWeight: AppFontWeights.bold
                   ),
                   CommonText(
-                      text: 'Quantity: 4 kg',
+                      text: 'Quantity: ${product.quantity} kg',
                       fontSize: AppDimensions.fontSmall,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.medium
                   ),
                   CommonText(
-                      text: 'Earning on order: \$2.6',
+                      text: 'Earning on order: \$${product.price.toStringAsFixed(2)}',
                       fontSize: AppDimensions.fontSmall+1,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.bold
@@ -163,7 +223,14 @@ class DOrderSummaryScreen extends StatelessWidget {
     );
   }
 
-  Widget _customerDetails() {
+  Widget _customerDetails(OrderDetail orderDetail) {
+    final details = [
+      {"label": "Customer Name", "value": orderDetail.user.fullName, "hasIcon": false},
+      {"label": "Contact Number", "value": orderDetail.customerContactNumber ?? orderDetail.user.mobile, "hasIcon": true},
+      {"label": "Total Distance", "value": "${orderDetail.deliveryDistance?.toStringAsFixed(2) ?? '0.0'}km", "hasIcon": false},
+      {"label": "Payment Collection", "value": "\$${orderDetail.totalAmount.toStringAsFixed(2)}", "hasIcon": false},
+    ];
+
     return Column(
       children: details.map((item) {
         return Padding(
@@ -172,16 +239,17 @@ class DOrderSummaryScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
-                text: item['label'],
+                text: "${item['label']}",
                 fontSize: AppDimensions.fontSmall,
                 fontWeight: AppFontWeights.medium,
                 color: AppColors.buttonColor,
               ),
               Row(
                 children: [
-                  if (item['hasIcon'] ?? false)Padding(padding: EdgeInsets.only(right: 4.w), child: getSvgImage("call.svg")),
+                  if (item['hasIcon'] == true) 
+                    Padding(padding: EdgeInsets.only(right: 4.w), child: getSvgImage("call.svg")),
                   CommonText(
-                    text: item['value'],
+                    text: "${item['value']}",
                     fontSize: AppDimensions.fontSmall,
                     fontWeight: AppFontWeights.semiBold,
                     color: AppColors.buttonColor,
@@ -195,44 +263,76 @@ class DOrderSummaryScreen extends StatelessWidget {
     );
   }
 
-  Widget _deliveryAddress() {
-    return Row(
-      children: [
-        SizedBox(
-          height: 64.h,
-          width: 74.w,
-          child: MapPreviewCard(
-            latitude: 28.6139,
-            longitude: 77.2090,
-            markerLabel: 'Delhi',
+  Widget _deliveryAddress(OrderDetail orderDetail) {
+    return Obx(() {
+      final deliveryLatitude = customerLatitude.value;
+      final deliveryLongitude = customerLongitude.value;
+      
+      return Row(
+        children: [
+          SizedBox(
+            height: 64.h,
+            width: 74.w,
+            child: isGeocodingLoading.value
+                ? Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8.r),
+                      color: Colors.grey[300],
+                    ),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
+                      ),
+                    ),
+                  )
+                : deliveryLatitude != null && deliveryLongitude != null
+                    ? MapPreviewCard(
+                        latitude: deliveryLatitude,
+                        longitude: deliveryLongitude,
+                        // markerLabel: 'Customer',
+                      )
+                    : Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8.r),
+                          color: Colors.grey[300]
+                        ),
+                        child: Center(
+                          child: Icon(
+                            Icons.location_off,
+                            color: AppColors.blueLightGray,
+                            size: 24.sp,
+                          ),
+                        ),
+                      ),
           ),
-        ),
-        Spacing.width(12),
-        Expanded(
-          child: CommonText(
-            text: '1234 Oakwood Drive, Springfield,\nIL 62701 - United States',
-            fontSize: AppDimensions.fontSmall,
-            fontWeight: AppFontWeights.semiBold,
-            color: AppColors.buttonColor,
+          Spacing.width(12),
+          Expanded(
+            child: CommonText(
+              text: orderDetail.deliveryAddress.isNotEmpty ? orderDetail.deliveryAddress : 'Address not available',
+              fontSize: AppDimensions.fontSmall,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.buttonColor,
+            ),
           ),
-        ),
-        Icon(Icons.chevron_right, color: AppColors.buttonColor),
-      ],
-    );
+          Icon(Icons.chevron_right, color: AppColors.buttonColor),
+        ],
+      );
+    });
   }
 
-  Widget _collectAcceptDeliveryButton() {
-    return CommonButton(
-      width: double.infinity,
-      text: 'Collect & Accept Delivery',
-      backgroundColor: AppColors.pinkMagenta,
-      textColor: AppColors.backGroundColor,
-      onPressed: () {
-        // dHomeController.collectOrder(orderId: order.id);
-
-        Get.to(() => OrderCheckScreen());
-        },
-    );
+  Widget _collectAcceptDeliveryButton(OrderDetail orderDetail) {
+    return Obx(() {
+      return CommonButton(
+        width: double.infinity,
+        text: dHomeController.collectOrderLoading.value ? 'Processing...' : 'Collect & Accept Delivery',
+        backgroundColor: AppColors.pinkMagenta,
+        textColor: AppColors.backGroundColor,
+        onPressed:() {
+         dHomeController.collectOrder(orderId: orderDetail.id);
+              },
+      );
+    });
   }
 
   Widget _declineDeliveryButton() {

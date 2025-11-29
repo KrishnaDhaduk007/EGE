@@ -115,10 +115,10 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
             quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
             totalPrice: order.totalAmount,
-            isMoreItems: false,
-            // isMoreItems: order.products.length > 1,
+            // isMoreItems: false,
+            isMoreItems: order.products.length > 1,
             onPayNow: () {
-              Get.to(() => DOrderSummaryScreen());
+              Get.to(() => DOrderSummaryScreen(orderId: order.id));
             },
           );
         },

@@ -1,6 +1,7 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/farmer/models/refer_earn/f_referra_lInfo_model.dart';
 import 'package:ege_main_app/farmer/models/refer_earn/f_referral_share_urls_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -104,41 +105,73 @@ class FReferralController extends GetxController {
     required String firstName,
     required String lastName,
     required String mobile,
-    required String email,
-    // required String password,
-    String role = "farmer",
+    String? email,
+    String? password,
+    String role = "customer",
   }) {
+    print("sdfgh123456 - addReferrer method called");
     isAddReferralLoading(true);
 
-    final userPassword = GetStorageData().getStorage("userPassword") ?? "";
+    final userPassword = password ?? GetStorageData().getStorage("userPassword") ?? "";
+
+    if (userPassword.isEmpty) {
+      isAddReferralLoading(false);
+      Constant().showCommonSnackBar(message: "Password is required", isError: true);
+      return;
+    }
+
+    print('Sending request to: ${ApiConstant.addReferrerUrl}');
+
+    final Map<String, dynamic> requestBody = {
+      'referralCode': referralCode,
+      ApiParams.referredUserData: {
+        ApiParams.firstName: firstName,
+        ApiParams.lastName: lastName,
+        ApiParams.mobile: mobile,
+        ApiParams.password: userPassword,
+        ApiParams.role: role,
+      }
+    };
+
+    if (email != null && email.isNotEmpty) {
+      requestBody['referredUserData']['email'] = email;
+    }
+
+    print('Request body: $requestBody');
 
     ApiClient().postRequest(
       url: ApiConstant.addReferrerUrl,
-      body: {
-        "referralCode": referralCode,
-        "referredUserData": {
-          "firstName": firstName, "lastName": lastName,
-          "mobile": mobile, "email": email,
-          "password": userPassword, "role": role,
-        }
-      },
+      body: requestBody,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           isAddReferralLoading(false);
+          print('API Response: $data');
 
           final message = (data is Map<String, dynamic>)
               ? data["message"] ?? "Referral added successfully!"
               : "Referral added successfully!";
+
+          Get.back();
           Constant().showCommonSnackBar(message: message, isError: false);
 
           fullNameController.clear();
           phoneController.clear();
           emailController.clear();
-          passwordController.clear();
+
+          getReferralInfo();
         },
         onErrorCallback: (message, statusCode) {
           isAddReferralLoading(false);
-          Constant().showCommonSnackBar(message: message, isError: true);
+          print('API Error: $message, Status: $statusCode'); // Debug print
+
+          String errorMessage = message;
+          if (statusCode == 400 || statusCode == 404) {
+            errorMessage = "Invalid referral code or user already exists";
+          } else if (statusCode == 500) {
+            errorMessage = "Server error. Please try again later.";
+          }
+
+          Constant().showCommonSnackBar(message: errorMessage, isError: true);
         },
       ),
     );

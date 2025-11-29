@@ -1,8 +1,10 @@
 import 'package:ege_main_app/apiservice/api_client.dart';
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.dart';
 import 'package:ege_main_app/delivery/model/home/delivery_order_model.dart';
 import 'package:ege_main_app/delivery/model/home/delivery_statistics_model.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 /// Added 01/09
@@ -17,6 +19,8 @@ class DHomeController extends GetxController {
   var collectOrderLoading = false.obs;
   var acceptOrderLoading = false.obs;
 
+  var orderDetail = Rx<OrderDetailModel?>(null);
+  var isOrderDetailLoading = false.obs;
   /// Added 16/09
   var deliveryOrders = <DeliveryOrderModel>[].obs;
   var isOrdersLoading = false.obs;
@@ -246,6 +250,7 @@ class DHomeController extends GetxController {
           /// Refresh orders list after collect
           final status = _getStatusFromIndex(selectStatusIndex.value);
           getDeliveryOrders(status: status);
+          Get.to(() => OrderCheckScreen());
         },
         onErrorCallback: (message, code) {
           collectOrderLoading(false);
@@ -277,6 +282,26 @@ class DHomeController extends GetxController {
         },
         onErrorCallback: (message, code) {
           acceptOrderLoading(false);
+          Constant().showCommonSnackBar(message: "Error: $message", isError: true);
+        },
+      ),
+    );
+  }
+
+  /// Get Order Details API
+  void getOrderDetails({required String orderId}) {
+    isOrderDetailLoading(true);
+    orderDetail.value = null;
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: "${ApiConstant.ordersUrl}/$orderId",
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isOrderDetailLoading(false);
+          orderDetail.value = OrderDetailModel.fromJson(data);
+        },
+        onErrorCallback: (message, code) {
+          isOrderDetailLoading(false);
           Constant().showCommonSnackBar(message: "Error: $message", isError: true);
         },
       ),

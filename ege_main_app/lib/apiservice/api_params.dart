@@ -27,5 +27,7 @@ class ApiParams {
   static const String phone = "phone";
   static const String type = "type";
   static const String label = "label";
+  static const String referralCode = "referralCode";
+  static const String referredUserData = "referredUserData";
 
 }
