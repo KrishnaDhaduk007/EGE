@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -63,14 +64,14 @@ class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
                     children: [
                       Spacing.height(30),
                       CommonText(
-                        text: 'Create new password',
+                        text: AppTexts.createNewPassword,
                         fontSize: AppDimensions.fontXLarge,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.blueColor,
                       ),
                       Spacing.height(16),
                       CommonText(
-                        text: 'Please enter a new password. Your new password must be different from previous password.',
+                        text: AppTexts.pleaseEnterNewPassword,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.slateGray,
@@ -78,7 +79,7 @@ class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
                       Spacing.height(25),
                       FCustomTextField(
                         controller: loginController.newPasswordController,
-                        hintText: 'New Password',
+                        hintText: AppTexts.newPassword,
                         suffixIconColor: AppColors.slateGray,
                         isPassword: true,
                         fillColorCheck: true,
@@ -103,7 +104,7 @@ class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
                       Spacing.height(15),
                       FCustomTextField(
                         controller: loginController.confirmPasswordController,
-                        hintText: 'Confirm password',
+                        hintText: AppTexts.confirmPassword,
                         isPassword: true,
                         fillColorCheck: true,
                         fillColor: AppColors.gray,
@@ -116,10 +117,10 @@ class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please confirm your password';
+                            return AppTexts.pleaseConfirmYourPassword;
                           }
                           if (value != loginController.newPasswordController.text) {
-                            return 'Passwords do not match';
+                            return AppTexts.passwordMismatch;
                           }
                           return null;
                         },

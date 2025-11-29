@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_performance_card.dart';
@@ -105,7 +106,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CommonText(
-                  text: 'Statistics',
+                  text: AppTexts.statistics,
                   fontSize: AppDimensions.fontXMedium,
                   color: AppColors.backGroundColor,
                   fontWeight: AppFontWeights.bold,
@@ -123,7 +124,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               children: [
                 Expanded(
                   child: PerformanceCard(
-                    title: "Net Income",
+                    title: AppTexts.netIncome,
                     value: "₹${getStatisticsData?.netIncome ?? '0'}",
                     // value: "\$8,245.00",
                     change: 0,
@@ -134,7 +135,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                 Spacing.width(15),
                 Expanded(
                   child: PerformanceCard(
-                    title: "Total deliveries",
+                    title: AppTexts.totalDeliveries,
                     value: "₹${getStatisticsData?.totalDeliveries ?? '0'}",
                     change: 0,
                     changeColor: AppColors.primaryPink,
@@ -148,7 +149,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               children: [
                 Expanded(
                   child: PerformanceCard(
-                    title: "Pending",
+                    title: AppTexts.pending,
                     value: "₹${getStatisticsData?.pendingDeliveries ?? '0'}",
                     change: 0,
                     changeColor: AppColors.pinkMagenta,
@@ -158,7 +159,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                 Spacing.width(15),
                 Expanded(
                   child: PerformanceCard(
-                    title: "Completed",
+                    title: AppTexts.completed,
                     value: "₹${getStatisticsData?.completedDeliveries ?? '0'}",//value: "12",
                     change: 0,
                     changeColor: AppColors.primaryPink,
@@ -197,7 +198,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
           child: Row(
             children: [
               CommonText(
-                text: "Daily Deliveries Capacity",
+                text: AppTexts.dailyDeliveriesCapacity,
                 color: AppColors.pinkMagenta,
                 fontWeight: AppFontWeights.bold,
                 fontSize: AppDimensions.fontMedium,
@@ -258,7 +259,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
       if (dHomeController.deliveryOrders.isEmpty) {
         return Padding(
           padding:EdgeInsets.only(top: 40.0.h),
-          child:NoDataFound(message:"No orders found")
+          child:NoDataFound(message:AppTexts.noOrders)
         );
       }
 

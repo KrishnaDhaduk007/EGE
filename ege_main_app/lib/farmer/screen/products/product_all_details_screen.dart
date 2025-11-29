@@ -207,6 +207,7 @@ import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -246,7 +247,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
           icon: Icon(Icons.arrow_back, color: AppColors.backGroundColor),
           onPressed: () => Navigator.pop(context),
         ),
-        title: productsController.getIdByProductData.value?.name ?? "Product Details",
+        title: productsController.getIdByProductData.value?.name ?? AppTexts.productDetails,
         // title: widget.product.name ?? "Product Details",
       ),
       body: BackgroundContainer(
@@ -263,7 +264,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
             }
 
             if (product == null) {
-              return const Center(child: Text("No product found"));
+              return const Center(child: Text(AppTexts.noProductFound));
             }
 
             return productsController.isProductUpdating.value ?
@@ -317,7 +318,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                               ),
                               children: [
                                 const TextSpan(
-                                  text: "Name: ",
+                                  text: "${AppTexts.name}: ",
                                 ),
                                 TextSpan(
                                   text: product.name!.isNotEmpty ? "${product.name?[0].toUpperCase()}${product.name?.substring(1)}" : "",
@@ -331,21 +332,21 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                             ),
                           ),
                           Spacing.height(10),
-                          _buildLabelValue("Description", product.description ?? "-"),
+                          _buildLabelValue(AppTexts.description, product.description ?? "-"),
                           _editableCapacity(context, product),
                           Spacing.height(12),
-                          _buildLabelValue("Price per Kg", "\$${product.pricePerKg ?? "-"}"),
-                          _buildLabelValue("Total Stock", "${product.totalStockKg ?? "-"} Kg"),
-                          _buildLabelValue("Sold", "${product.soldKg ?? "-"} Kg"),
+                          _buildLabelValue(AppTexts.pricePerKg, "\$${product.pricePerKg ?? "-"}"),
+                          _buildLabelValue(AppTexts.totalStock, "${product.totalStockKg ?? "-"} Kg"),
+                          _buildLabelValue(AppTexts.sold, "${product.soldKg ?? "-"} Kg"),
                           // _buildLabelValue("Seasonal Capacity", "${product.seasonalCapacity ?? "-"}"),
-                          _buildLabelValue("SKU", product.productSKUs?.join(', ') ?? "-"),
-                          _buildLabelValue("Status", product.status ?? "-"),
-                          _buildLabelValue("Average Rating", "${product.averageRating ?? "-"}"),
-                          _buildLabelValue("Rating Count", "${product.ratingCount ?? "-"}"),
-                          _buildLabelValue("Notify", "${product.notify ?? false}"),
-                          _buildLabelValue("Most Selling", "${product.isMostSelling ?? false}"),
-                          _buildLabelValue("Created At", product.createdAt != null ? DateFormat('dd/MM/yyyy, h:mm a').format(product.createdAt!) : "-",),
-                          _buildLabelValue("Updated At", product.updatedAt != null ? DateFormat('dd/MM/yyyy, h:mm a').format(product.updatedAt!) : "-",),
+                          _buildLabelValue(AppTexts.sKU, product.productSKUs?.join(', ') ?? "-"),
+                          _buildLabelValue(AppTexts.status, product.status ?? "-"),
+                          _buildLabelValue(AppTexts.averageRating, "${product.averageRating ?? "-"}"),
+                          _buildLabelValue(AppTexts.ratingCount, "${product.ratingCount ?? "-"}"),
+                          _buildLabelValue(AppTexts.notify, "${product.notify ?? false}"),
+                          _buildLabelValue(AppTexts.mostSelling, "${product.isMostSelling ?? false}"),
+                          _buildLabelValue(AppTexts.createdAt, product.createdAt != null ? DateFormat('dd/MM/yyyy, h:mm a').format(product.createdAt!) : "-",),
+                          _buildLabelValue(AppTexts.updatedAt, product.updatedAt != null ? DateFormat('dd/MM/yyyy, h:mm a').format(product.updatedAt!) : "-",),
                         ],
                       ),
                     ),
@@ -367,7 +368,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CommonText(
-                            text: "Barcode",
+                            text: AppTexts.barcode,
                             fontSize: AppDimensions.fontLarge,
                             fontWeight: AppFontWeights.black,
                             color: AppColors.buttonColor,
@@ -405,7 +406,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
     return Row(
       children: [
         CommonText(
-          text: "Seasonal Capacity:  ",
+          text: "${AppTexts.seasonalCapacity}:  ",
           fontSize: AppDimensions.fontMedium+2,
           fontWeight: AppFontWeights.bold,
           color: AppColors.buttonColor,
@@ -427,7 +428,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                 return AlertDialog(
                   backgroundColor: Colors.white,
                   title:CommonText(
-                    text: "Seasonal Capacity",
+                    text: AppTexts.seasonalCapacity,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.buttonColor,
@@ -436,14 +437,14 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                     controller: capacityController,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      hintText: "Enter capacity",
+                      hintText: AppTexts.enterCapacity,
                     ),
                   ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.pop(ctx),
                       child: CommonText(
-                        text: "Cancel",
+                        text: AppTexts.cancel,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.buttonColor,

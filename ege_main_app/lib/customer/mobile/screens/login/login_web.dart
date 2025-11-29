@@ -413,14 +413,14 @@ class _LoginWebState extends State<LoginWeb> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CommonText(
-                        text: 'Create new password',
+                        text: AppTexts.createNewPassword,
                         fontSize: AppDimensions.fontXLarge,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.blueColor,
                       ),
                       Spacing.height(16),
                       CommonText(
-                        text: 'Please enter a new password. Your new password must be different from previous password.',
+                        text: AppTexts.pleaseEnterNewPassword,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.slateGray,
@@ -428,7 +428,7 @@ class _LoginWebState extends State<LoginWeb> {
                       Spacing.height(20),
                       CustomTextField(
                         controller: loginController.newPasswordController,
-                        hintText: 'New Password',
+                        hintText: AppTexts.newPassword,
                         isPassword: true,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -480,7 +480,7 @@ class _LoginWebState extends State<LoginWeb> {
                           getSvgImage(ImagePath.appLogoPinkMagenta, height: 40, width: 40),
                           Spacing.width(12),
                           CommonText(
-                            text: 'EGE',
+                            text: AppTexts.ege,
                             fontSize: AppDimensions.fontXLarge,
                             fontWeight: AppFontWeights.bold,
                           ),
@@ -488,7 +488,7 @@ class _LoginWebState extends State<LoginWeb> {
                       ),
                       Spacing.height(32),
                       CommonText(
-                        text: 'Reset your password',
+                        text: AppTexts.resetYourPassword,
                         fontSize: AppDimensions.fontXLarge,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.blueColor,

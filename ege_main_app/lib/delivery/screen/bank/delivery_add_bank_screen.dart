@@ -292,7 +292,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           hint: CommonText(
-            text: "Select Bank",
+            text: AppTexts.selectBank,
             fontSize: AppDimensions.fontMedium ,
             fontWeight: AppFontWeights.medium ,
             color: AppColors.buttonColor,
@@ -342,7 +342,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                   ),
                 ),
                 Text(
-                  "Edit Bank Account",
+                  AppTexts.editBankAccount,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -354,7 +354,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                 Spacing.height(16),
                 CustomTextField(
                   controller: addBankController.ifscController,
-                  hintText: 'IFSC Code',
+                  hintText: AppTexts.iFSCCode,
                   validator: validateIfsc,
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
@@ -364,14 +364,14 @@ class _AddBankScreenState extends State<AddBankScreen> {
                 Spacing.height(16),
                 CustomTextField(
                   controller: addBankController.accountHolderController,
-                  hintText: 'Account Holder Name',
+                  hintText: AppTexts.accountHolderName,
                   validator: (value) =>
-                      validateName(value, fieldName: "Account Holder Name"),
+                      validateName(value, fieldName: AppTexts.accountHolderName),
                 ),
                 Spacing.height(16),
                 CustomTextField(
                   controller: addBankController.accountNumberController,
-                  hintText: 'Account Number',
+                  hintText: AppTexts.accountNumber,
                   validator: validateAccountNumber,
                   keyboardType: TextInputType.number,
                   inputFormatters: [
@@ -382,7 +382,7 @@ class _AddBankScreenState extends State<AddBankScreen> {
                 Spacing.height(20),
                 Obx(() => CommonButton(
                   width: double.infinity,
-                  text: "Update Bank Account",
+                  text: AppTexts.updateBankAccount,
                   backgroundColor: AppColors.pinkMagenta,
                   isLoading: addBankController.isUpdateBankLoading.value,
                   onPressed: () {

@@ -133,12 +133,17 @@ class AppTexts {
   static const String outOfStock = "Out of Stock";
   static const String inStock = "In Stock";
   static const String productDetails = "Product Details";
+  static const String noProductFound = "No product found";
   static const String reviews = "Reviews";
   static const String rating = "Rating";
   static const String price = "Price";
   static const String quantity = "Quantity";
   static const String description = "Description";
   static const String checkOrder = "Check Order";
+  static const String pricePerKg = "Price per Kg";
+  static const String totalStock = "Total Stock";
+  static const String sold = "Sold";
+  static const String sKU = "SKU";
   static const String moreItem = "more item";
   static const String earningOnOrder = "Earning on Order";
 
@@ -157,6 +162,7 @@ class AppTexts {
   static const String editAddress = "Edit Address";
   static const String newAddress = "New Address";
   static const String fullNameIsRequired = "Full Name is required";
+  static const String name = "Name";
   static const String fullNameMustBeAtLeast = "Full Name must be at least 3 characters";
   static const String pleaseEnterPhoneNumber = "Please enter phone number";
   static const String pleaseEnterValidPhoneNumber = "Please enter valid Phone number";
@@ -220,6 +226,11 @@ class AppTexts {
   static const String deliveryTime = "Delivery Time";
   static const String deliveryDate = "Delivery Date";
   static const String deliveryStatus = "Delivery Status";
+  static const String averageRating = "Average Rating";
+  static const String ratingCount = "Rating Count";
+  static const String notify = "Notify";
+  static const String mostSelling = "Most Selling";
+  static const String status = "Status";
   static const String deliveryPartner = "Delivery Partner";
   static const String trackDelivery = "Track Delivery";
   static const String deliveryInstructions = "Delivery Instructions";
@@ -419,6 +430,8 @@ class AppTexts {
   static const String november = "November";
   static const String december = "December";
   static const String createNewPassword = "Create new password";
+  static const String newPassword = "New Password";
+  static const String pleaseConfirmYourPassword = "Please confirm your password";
 
   static const String pleaseEnterNewPassword = "Please enter a new password. Your new password must be different from the previous password.";
   static const String resetYourPassword = "Reset your password";
@@ -427,9 +440,19 @@ class AppTexts {
   static const String ifsc = "IFSC";
   static const String accountNumber = "Account Number";
   static const String createdAt = "Created At";
+  static const String updatedAt = "Updated At";
   static const String selectBank = "Select Bank";
   static const String addBankAccount = "Add Bank Account";
+  static const String editBankAccount = "Edit Bank Account";
+  static const String updateBankAccount = "Update Bank Account";
   static const String noBankSAccountsFound = "No bank accounts found";
+  static const String statistics = "Statistics";
+  static const String barcode = "Barcode";
+  static const String seasonalCapacity = "Seasonal Capacity";
+  static const String enterCapacity = "Enter capacity";
+  static const String netIncome = "Net Income";
+  static const String totalDeliveries = "Total deliveries";
+  static const String dailyDeliveriesCapacity = "Daily Deliveries Capacity";
 
 
 }
