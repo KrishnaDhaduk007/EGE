@@ -5,7 +5,6 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
-import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -20,8 +19,10 @@ import 'dart:math';
 class OrderCheckScreen extends StatelessWidget {
   final bool isStartDelivery;
   final String? orderId;
+  final double? deliveryLatitude;
+  final double? deliveryLongitude;
 
-  OrderCheckScreen({super.key, this.isStartDelivery = false, this.orderId});
+  OrderCheckScreen({super.key, this.isStartDelivery = false, this.orderId, this.deliveryLatitude, this.deliveryLongitude});
    final pickup = LatLng(21.1702, 72.8311);
    final destination = LatLng(21.2345, 72.8890);
 
@@ -46,9 +47,9 @@ class OrderCheckScreen extends StatelessWidget {
     return bearing * (pi / 180);
   }
 
-
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       body: Stack(
         children: [
@@ -56,8 +57,8 @@ class OrderCheckScreen extends StatelessWidget {
           _backArrowButton(),
           if(isStartDelivery)
           _reachTime(),
-          /// Temp
-          _orderDeliveredButton(),
+          // /// Temp
+          // _orderDeliveredButton(),
           isStartDelivery ? _swipeToSStartDeliveryButton() : _collectAcceptDeliveryButton(),
         ],
       ),
@@ -65,9 +66,19 @@ class OrderCheckScreen extends StatelessWidget {
   }
 
   Widget _mapPreview(BuildContext context) {
+    final orderDetail = dHomeController.orderDetail.value?.order;
+    final pickupLocation = deliveryLatitude != null && deliveryLongitude != null
+        ? LatLng(deliveryLatitude!, deliveryLongitude!)
+        : pickup;
+    
+    final currentLocation = orderDetail?.currentLocation;
+    final truckLocation = currentLocation?.latitude != null && currentLocation?.longitude != null
+        ? LatLng(currentLocation!.latitude!, currentLocation.longitude!)
+        : destination;
+    
     return FlutterMap(
       options: MapOptions(
-        initialCenter: LatLng((pickup.latitude + destination.latitude) / 2, (pickup.longitude + destination.longitude) / 2),
+        initialCenter: LatLng((pickupLocation.latitude + destination.latitude) / 2, (pickupLocation.longitude + destination.longitude) / 2),
         initialZoom: 12.0,
         minZoom: 2.0,
         maxZoom: 18.0,
@@ -92,7 +103,7 @@ class OrderCheckScreen extends StatelessWidget {
         MarkerLayer(
           markers: [
             Marker(
-              point: pickup,
+              point: pickupLocation,
               width: 40.w,
               height: 40.h,
               child: Container(
@@ -105,15 +116,31 @@ class OrderCheckScreen extends StatelessWidget {
               )),
             ),
             Marker(
-              point: destination,
+              point: truckLocation,
               width: 40.w,
               height: 40.h,
               child: SizedBox(
                 width: 40.w,
                 height: 40.h,
                 child: Transform.rotate(
-                  angle: _calculateBearing(pickup, destination),
+                  angle: _calculateBearing(truckLocation, destination),
                   child: Icon(Icons.local_shipping, color: Colors.red, size: 25.r),
+                ),
+              ),
+            ),
+            Marker(
+              point: destination,
+              width: 40.w,
+              height: 40.h,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.pinkMagenta,
+                  border: Border.all(color: AppColors.backGroundColor, width: 2),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Icon(Icons.location_on, color: AppColors.backGroundColor, size: 20.r),
                 ),
               ),
             ),
@@ -191,13 +218,13 @@ class OrderCheckScreen extends StatelessWidget {
   }
 
   Widget _collectAcceptDeliveryButton() {
-    return Obx(() => Positioned(
+    return Positioned(
       bottom: 25.h,
       left: 20.w,
       right: 20.w,
       child: CommonButton(
         width: double.infinity,
-        text: dHomeController.collectOrderLoading.value ? 'Processing...' : 'Collect & Accept Delivery',
+        text: 'Collect & Accept Delivery',
         backgroundColor: AppColors.pinkMagenta,
         textColor: AppColors.backGroundColor,
         onPressed: () {
@@ -208,7 +235,7 @@ class OrderCheckScreen extends StatelessWidget {
           }
         },
       ),
-    ));
+    );
   }
 
   Widget _swipeToSStartDeliveryButton() {
@@ -243,9 +270,9 @@ class OrderCheckScreen extends StatelessWidget {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
             ),
-            builder: (context) => Obx(() {
+            builder: (context) {
               return DeliveryReviewSheet(
-                isReviewLoading: deliveryController.isReviewLoading.value,
+                isReviewLoading: false,
                 writeReviewController: _writeReviewController,
                 reviewOnPressed: (photo, reviewText) {
                   if (reviewText.isEmpty) {
@@ -258,7 +285,7 @@ class OrderCheckScreen extends StatelessWidget {
                   deliveryController.submitDeliveryReview(orderId: orderId, review: reviewText, photo: photo);
                 },
               );
-            },),
+            },
           );
         },
       ),

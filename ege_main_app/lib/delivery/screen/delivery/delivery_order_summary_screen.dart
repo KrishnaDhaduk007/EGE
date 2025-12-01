@@ -272,7 +272,11 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
 
       return InkWell(
         onTap: () {
-          Get.to(() => OrderCheckScreen(orderId: orderDetail.id));
+          Get.to(() => OrderCheckScreen(
+            orderId: orderDetail.id,
+            deliveryLatitude: deliveryLatitude,
+            deliveryLongitude: deliveryLongitude,
+          ));
         },
         child: Row(
           children: [

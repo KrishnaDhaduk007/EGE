@@ -11,6 +11,8 @@ class DeliveryOrderModel {
   final String paymentStatus;
   final String paymentType;
   final String? stripePaymentIntentId;
+  final String? razorpayOrderId;
+  final String? razorpayPaymentId;
   final String? deliveryPartner;
   final String? cancellationReason;
   final String? estimatedDeliveryTime;
@@ -19,8 +21,6 @@ class DeliveryOrderModel {
   final List<OrderProduct> products;
   final String createdAt;
   final String updatedAt;
-  final String? razorpayOrderId;
-  final String? razorpayPaymentId;
   final String? customerContactNumber;
   final String? alternateContactNumber;
   final String? deliveryInstructions;
@@ -30,6 +30,14 @@ class DeliveryOrderModel {
   final String? customerNotes;
   final LastUpdatedBy? lastUpdatedBy;
   final List<dynamic>? updateHistory;
+  final double? deliveryDistance;
+  final double? co2SavedGrams;
+  final String? co2CalculatedAt;
+  final String orderType;
+  final String? subscriptionId;
+  final dynamic coupon;
+  final String? couponCode;
+  final double discountAmount;
 
   DeliveryOrderModel({
     required this.id,
@@ -43,6 +51,8 @@ class DeliveryOrderModel {
     required this.paymentStatus,
     required this.paymentType,
     this.stripePaymentIntentId,
+    this.razorpayOrderId,
+    this.razorpayPaymentId,
     this.deliveryPartner,
     this.cancellationReason,
     this.estimatedDeliveryTime,
@@ -51,8 +61,6 @@ class DeliveryOrderModel {
     required this.products,
     required this.createdAt,
     required this.updatedAt,
-    this.razorpayOrderId,
-    this.razorpayPaymentId,
     this.customerContactNumber,
     this.alternateContactNumber,
     this.deliveryInstructions,
@@ -62,6 +70,14 @@ class DeliveryOrderModel {
     this.customerNotes,
     this.lastUpdatedBy,
     this.updateHistory,
+    this.deliveryDistance,
+    this.co2SavedGrams,
+    this.co2CalculatedAt,
+    required this.orderType,
+    this.subscriptionId,
+    this.coupon,
+    this.couponCode,
+    required this.discountAmount,
   });
 
   static String? _extractString(dynamic value, {String? mapKey}) {
@@ -86,6 +102,8 @@ class DeliveryOrderModel {
       paymentStatus: json["paymentStatus"] ?? "",
       paymentType: json["paymentType"] ?? "",
       stripePaymentIntentId: _extractString(json["stripePaymentIntentId"]),
+      razorpayOrderId: _extractString(json["razorpayOrderId"]),
+      razorpayPaymentId: _extractString(json["razorpayPaymentId"]),
       deliveryPartner: _extractString(json["deliveryPartner"]),
       cancellationReason: _extractString(json["cancellationReason"]),
       estimatedDeliveryTime: _extractString(json["estimatedDeliveryTime"]),
@@ -98,8 +116,6 @@ class DeliveryOrderModel {
           .toList(),
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
-      razorpayOrderId: _extractString(json["razorpayOrderId"]),
-      razorpayPaymentId: _extractString(json["razorpayPaymentId"]),
       customerContactNumber: _extractString(json["customerContactNumber"]),
       alternateContactNumber: _extractString(json["alternateContactNumber"]),
       deliveryInstructions: _extractString(json["deliveryInstructions"]),
@@ -111,6 +127,14 @@ class DeliveryOrderModel {
           ? LastUpdatedBy.fromJson(json["lastUpdatedBy"])
           : null,
       updateHistory: json["updateHistory"] as List<dynamic>?,
+      deliveryDistance: json["deliveryDistance"]?.toDouble(),
+      co2SavedGrams: json["co2SavedGrams"]?.toDouble(),
+      co2CalculatedAt: _extractString(json["co2CalculatedAt"]),
+      orderType: json["orderType"] ?? "regular",
+      subscriptionId: _extractString(json["subscriptionId"]),
+      coupon: json["coupon"],
+      couponCode: _extractString(json["couponCode"]),
+      discountAmount: (json["discountAmount"] ?? 0).toDouble(),
     );
   }
 }
@@ -136,11 +160,13 @@ class OrderProduct {
   final ProductModel product;
   final int quantity;
   final double price;
+  final String id;
 
   OrderProduct({
     required this.product,
     required this.quantity,
     required this.price,
+    required this.id,
   });
 
   factory OrderProduct.fromJson(Map<String, dynamic> json) {
@@ -148,6 +174,7 @@ class OrderProduct {
       product: ProductModel.fromJson(json["product"] ?? {}),
       quantity: json["quantity"] ?? 0,
       price: (json["price"] ?? 0).toDouble(),
+      id: json["_id"] ?? "",
     );
   }
 }
@@ -171,6 +198,7 @@ class ProductModel {
   final String? sourceLocation;
   final double averageRating;
   final int ratingCount;
+  final List<dynamic> ratings;
   final bool notify;
   final bool isMostSelling;
   final String? expiryDate;
@@ -179,6 +207,9 @@ class ProductModel {
   final NutritionInfo? nutritionInfo;
   final String createdAt;
   final String updatedAt;
+  final int v;
+  final double retailMarkupPercent;
+  final dynamic barcodeMetadata;
 
   ProductModel({
     required this.id,
@@ -199,6 +230,7 @@ class ProductModel {
     this.sourceLocation,
     required this.averageRating,
     required this.ratingCount,
+    required this.ratings,
     required this.notify,
     required this.isMostSelling,
     this.expiryDate,
@@ -207,6 +239,9 @@ class ProductModel {
     this.nutritionInfo,
     required this.createdAt,
     required this.updatedAt,
+    required this.v,
+    required this.retailMarkupPercent,
+    this.barcodeMetadata,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -253,6 +288,7 @@ class ProductModel {
       sourceLocation: json["source_location"],
       averageRating: (json["average_rating"] ?? 0).toDouble(),
       ratingCount: json["rating_count"] ?? 0,
+      ratings: json["ratings"] as List<dynamic>? ?? [],
       notify: json["notify"] ?? false,
       isMostSelling: json["isMostSelling"] ?? false,
       expiryDate: json["expiryDate"],
@@ -265,6 +301,9 @@ class ProductModel {
           : null,
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
+      v: json["__v"] ?? 0,
+      retailMarkupPercent: (json["retailMarkupPercent"] ?? 0).toDouble(),
+      barcodeMetadata: json["barcode_metadata"],
     );
   }
 }

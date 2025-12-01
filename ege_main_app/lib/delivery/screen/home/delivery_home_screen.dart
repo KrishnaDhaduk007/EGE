@@ -34,7 +34,9 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   @override
   void initState() {
     super.initState();
-    initData();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      initData();
+    });
   }
 
   initData() {
@@ -279,6 +281,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
             totalPrice: order.totalAmount,
             isMoreItems: order.products.length > 1,
+            distance: order.deliveryDistance,
             onPayNow: () {
               Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliveryHomeScreen));
               // Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: "delivery_home_screen"));

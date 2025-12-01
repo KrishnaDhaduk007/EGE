@@ -19,6 +19,7 @@ class DeliverOrderCard extends StatelessWidget {
   final bool isMoreItems;
   final bool isCarbonShowImage;
   final String buttonText;
+  final double? distance;
 
   const DeliverOrderCard({
     super.key,
@@ -32,6 +33,7 @@ class DeliverOrderCard extends StatelessWidget {
      this.isMoreItems = false,
      this.isCarbonShowImage = false,
     this.buttonText = AppTexts.checkOrder,
+    this.distance,
   });
 
   @override
@@ -135,7 +137,7 @@ class DeliverOrderCard extends StatelessWidget {
                             color: AppColors.buttonColor,
                           ),
                           CommonText(
-                            text: '3.8km',
+                            text: '${(distance ?? 0.0).toStringAsFixed(1)}km',
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.extraBold,
                             color: AppColors.buttonColor,

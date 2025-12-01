@@ -118,6 +118,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             totalPrice: order.totalAmount,
             // isMoreItems: false,
             isMoreItems: order.products.length > 1,
+            distance: order.deliveryDistance,
             onPayNow: () {
               Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
             },
