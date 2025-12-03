@@ -10,12 +10,15 @@ import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.da
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:latlong2/latlong.dart';
 
 class DOrderSummaryScreen extends StatefulWidget {
   final String orderId;
@@ -45,11 +48,15 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
 
   Future<void> _getCustomerLocationFromAddress(String address) async {
     if (address.isEmpty) return;
-    
-    isGeocodingLoading(true);
+    print("address====${address}");
+
+        isGeocodingLoading(true);
     try {
       List<Location> locations = await locationFromAddress(address);
       if (locations.isNotEmpty) {
+        print("locations====${locations}");
+        print("locations.first.latitude====${locations.first.latitude}");
+        print("locations.first.longitude====${locations.first.longitude}");
         customerLatitude.value = locations.first.latitude;
         customerLongitude.value = locations.first.longitude;
       }
@@ -92,6 +99,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
         }
 
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          print("orderDetail.deliveryAddress====${orderDetail.deliveryAddress}");
           _getCustomerLocationFromAddress(orderDetail.deliveryAddress);
         });
 
@@ -274,8 +282,9 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
         onTap: () {
           Get.to(() => OrderCheckScreen(
             orderId: orderDetail.id,
-            deliveryLatitude: deliveryLatitude,
-            deliveryLongitude: deliveryLongitude,
+            deliveryLocation: (deliveryLatitude != null && deliveryLongitude != null) ? LatLng(deliveryLatitude, deliveryLongitude)
+                : const LatLng(21.229640, 72.8904008),
+            deliveryLatitude:deliveryLatitude ,deliveryLongitude: deliveryLongitude,
           ));
         },
         child: Row(

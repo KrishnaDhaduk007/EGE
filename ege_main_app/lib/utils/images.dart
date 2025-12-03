@@ -138,5 +138,6 @@ class ImagePath {
   static const String twitter = "twitter.svg";
   static const String instagram = "instagram.svg";
   static const String linkedin = "linkedin.svg";
+  static const String deliveryBoyMarker = "delivery-boy-marker.svg";
 
 }

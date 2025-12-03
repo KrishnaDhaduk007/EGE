@@ -8,10 +8,12 @@ import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.d
 import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_swipe/common_swipe_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 import 'dart:math';
@@ -21,10 +23,29 @@ class OrderCheckScreen extends StatelessWidget {
   final String? orderId;
   final double? deliveryLatitude;
   final double? deliveryLongitude;
+  final LatLng? deliveryLocation;
 
-  OrderCheckScreen({super.key, this.isStartDelivery = false, this.orderId, this.deliveryLatitude, this.deliveryLongitude});
-   final pickup = LatLng(21.1702, 72.8311);
-   final destination = LatLng(21.2345, 72.8890);
+  OrderCheckScreen({
+    super.key,
+    this.isStartDelivery = false,
+    this.orderId,
+    this.deliveryLatitude,
+    this.deliveryLongitude,
+    this.deliveryLocation,
+  });
+
+  final LatLng defaultPickup = const LatLng(21.229640, 72.8904008);
+  final LatLng defaultDestination = const LatLng(21.2006491, 72.7979383);
+
+  LatLng get pickupLocation {
+    if (deliveryLocation != null) return deliveryLocation!;
+
+    if (deliveryLatitude != null && deliveryLongitude != null) {
+      return LatLng(deliveryLatitude!, deliveryLongitude!);
+    }
+
+    return defaultPickup;
+  }
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
   final DHomeController dHomeController = Get.find<DHomeController>();
@@ -49,14 +70,14 @@ class OrderCheckScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
+    print("object====${{"deliveryLatitude====$deliveryLatitude" "deliveryLongitude====$deliveryLongitude"
+    }}");
     return Scaffold(
       body: Stack(
         children: [
           _mapPreview(context),
           _backArrowButton(),
-          if(isStartDelivery)
-          _reachTime(),
+          if (isStartDelivery) _reachTime(),
           // /// Temp
           // _orderDeliveredButton(),
           isStartDelivery ? _swipeToSStartDeliveryButton() : _collectAcceptDeliveryButton(),
@@ -67,18 +88,12 @@ class OrderCheckScreen extends StatelessWidget {
 
   Widget _mapPreview(BuildContext context) {
     final orderDetail = dHomeController.orderDetail.value?.order;
-    final pickupLocation = deliveryLatitude != null && deliveryLongitude != null
-        ? LatLng(deliveryLatitude!, deliveryLongitude!)
-        : pickup;
-    
     final currentLocation = orderDetail?.currentLocation;
-    final truckLocation = currentLocation?.latitude != null && currentLocation?.longitude != null
-        ? LatLng(currentLocation!.latitude!, currentLocation.longitude!)
-        : destination;
-    
+    final truckLocation = currentLocation?.latitude != null && currentLocation?.longitude != null ? LatLng(currentLocation!.latitude!, currentLocation.longitude!) : defaultDestination;
+
     return FlutterMap(
       options: MapOptions(
-        initialCenter: LatLng((pickupLocation.latitude + destination.latitude) / 2, (pickupLocation.longitude + destination.longitude) / 2),
+        initialCenter: LatLng((pickupLocation.latitude + defaultDestination.latitude) / 2, (pickupLocation.longitude + defaultDestination.longitude) / 2),
         initialZoom: 12.0,
         minZoom: 2.0,
         maxZoom: 18.0,
@@ -94,7 +109,7 @@ class OrderCheckScreen extends StatelessWidget {
         PolylineLayer(
           polylines: [
             Polyline(
-              points: [pickup, destination],
+              points: [pickupLocation, defaultDestination],
               strokeWidth: 4.0,
               color: AppColors.buttonColor,
             ),
@@ -107,13 +122,11 @@ class OrderCheckScreen extends StatelessWidget {
               width: 40.w,
               height: 40.h,
               child: Container(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,color: AppColors.buttonColor
-                ),
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.buttonColor),
                   child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 20.r),
-              )),
+                    padding: const EdgeInsets.all(8.0),
+                    child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 20.r),
+                  )),
             ),
             Marker(
               point: truckLocation,
@@ -123,24 +136,26 @@ class OrderCheckScreen extends StatelessWidget {
                 width: 40.w,
                 height: 40.h,
                 child: Transform.rotate(
-                  angle: _calculateBearing(truckLocation, destination),
-                  child: Icon(Icons.local_shipping, color: Colors.red, size: 25.r),
+                  angle: _calculateBearing(truckLocation, defaultDestination),
+                  child:  Image.asset("assets/images/delivery_marker.png"),
+                  // child: Icon(Icons.local_shipping, color: Colors.red, size: 25.r),
                 ),
               ),
             ),
             Marker(
-              point: destination,
-              width: 40.w,
-              height: 40.h,
+              point: defaultDestination,
+              width: 160.w,
+              height: 160.h,
               child: Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: AppColors.pinkMagenta,
-                  border: Border.all(color: AppColors.backGroundColor, width: 2),
+                  // color: AppColors.pinkMagenta,
+                  // border: Border.all(color: AppColors.backGroundColor, width: 2),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
-                  child: Icon(Icons.location_on, color: AppColors.backGroundColor, size: 20.r),
+                  child: Image.asset("assets/images/delivery_marker.png"),
+                  // child: Icon(Icons.location_on, color: AppColors.backGroundColor, size: 20.r),
                 ),
               ),
             ),
@@ -195,10 +210,7 @@ class OrderCheckScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
-                child: getSvgImage("delivery-boy.svg")),
+            Container(padding: EdgeInsets.all(14.r), decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle), child: getSvgImage("delivery-boy.svg")),
             Spacing.width(12),
             CommonText(
               text: 'Reach in 10 minutes',
@@ -207,10 +219,7 @@ class OrderCheckScreen extends StatelessWidget {
               color: AppColors.buttonColor,
             ),
             Spacer(),
-            Container(
-                padding: EdgeInsets.all(10.r),
-                decoration: BoxDecoration(color: AppColors.buttonColor, shape: BoxShape.circle),
-                child: getSvgImage("call.svg",color: AppColors.backGroundColor,height: 20.h)),
+            Container(padding: EdgeInsets.all(10.r), decoration: BoxDecoration(color: AppColors.buttonColor, shape: BoxShape.circle), child: getSvgImage("call.svg", color: AppColors.backGroundColor, height: 20.h)),
           ],
         ),
       ),
@@ -246,7 +255,7 @@ class OrderCheckScreen extends StatelessWidget {
       child: SwipeToStartButton(
         onSwipe: () {
           Get.to(() => CancelOrderScreen(isCancelOrderDialog: false));
-          },
+        },
       ),
     );
   }
@@ -292,5 +301,3 @@ class OrderCheckScreen extends StatelessWidget {
     );
   }
 }
-
-

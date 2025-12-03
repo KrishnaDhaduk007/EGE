@@ -272,18 +272,22 @@ class OrderProductDetail {
 }
 
 class ProductDetail {
+  final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
   final double retailMarkupPercent;
   final String id;
   final String name;
   final double totalStockKg;
+  final double reservedKg;
   final double soldKg;
   final double seasonalCapacity;
   final List<String> productSKUs;
   final double pricePerKg;
   final double b2bDiscountPercent;
   final List<String> images;
-  final dynamic barcodeMetadata;
+  final Map<String, dynamic>? barcodeMetadata;
+  final String? barcodeValue;
+  final String? barcodeImage;
   final String? description;
   final String status;
   final String category;
@@ -294,15 +298,19 @@ class ProductDetail {
   final List<dynamic> ratings;
   final bool notify;
   final bool isMostSelling;
+  final String? expiryDate;
+  final String? coldStorageId;
   final String createdAt;
   final String updatedAt;
 
   ProductDetail({
+    this.carbonFootprint,
     this.nutritionInfo,
     required this.retailMarkupPercent,
     required this.id,
     required this.name,
     required this.totalStockKg,
+    required this.reservedKg,
     required this.soldKg,
     required this.seasonalCapacity,
     required this.productSKUs,
@@ -310,6 +318,8 @@ class ProductDetail {
     required this.b2bDiscountPercent,
     required this.images,
     this.barcodeMetadata,
+    this.barcodeValue,
+    this.barcodeImage,
     this.description,
     required this.status,
     required this.category,
@@ -320,12 +330,17 @@ class ProductDetail {
     required this.ratings,
     required this.notify,
     required this.isMostSelling,
+    this.expiryDate,
+    this.coldStorageId,
     required this.createdAt,
     required this.updatedAt,
   });
 
   factory ProductDetail.fromJson(Map<String, dynamic> json) {
     return ProductDetail(
+      carbonFootprint: json["carbon_footprint"] != null
+          ? CarbonFootprint.fromJson(json["carbon_footprint"])
+          : null,
       nutritionInfo: json["nutrition_info"] != null
           ? NutritionInfo.fromJson(json["nutrition_info"])
           : null,
@@ -333,6 +348,7 @@ class ProductDetail {
       id: json["_id"] ?? "",
       name: json["name"] ?? "",
       totalStockKg: (json["total_stock_kg"] ?? 0).toDouble(),
+      reservedKg: (json["reserved_kg"] ?? 0).toDouble(),
       soldKg: (json["sold_kg"] ?? 0).toDouble(),
       seasonalCapacity: (json["seasonalCapacity"] ?? 0).toDouble(),
       productSKUs: (json["productSKUs"] as List<dynamic>? ?? [])
@@ -344,6 +360,8 @@ class ProductDetail {
           .map((e) => e.toString())
           .toList(),
       barcodeMetadata: json["barcode_metadata"],
+      barcodeValue: json["barcode_value"],
+      barcodeImage: json["barcode_image"],
       description: json["description"],
       status: json["status"] ?? "",
       category: json["category"] ?? "",
@@ -354,21 +372,58 @@ class ProductDetail {
       ratings: json["ratings"] as List<dynamic>? ?? [],
       notify: json["notify"] ?? false,
       isMostSelling: json["isMostSelling"] ?? false,
+      expiryDate: json["expiryDate"],
+      coldStorageId: json["coldStorageId"],
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
     );
   }
 }
 
+class CarbonFootprint {
+  final int rating;
+  final String tag;
+
+  CarbonFootprint({
+    required this.rating,
+    required this.tag,
+  });
+
+  factory CarbonFootprint.fromJson(Map<String, dynamic> json) {
+    return CarbonFootprint(
+      rating: json["rating"] ?? 0,
+      tag: json["tag"] ?? "",
+    );
+  }
+}
+
 class NutritionInfo {
+  final double energyKj;
+  final double proteinG;
+  final double carbohydrateG;
+  final double sugarsG;
+  final double dietaryFiberG;
+  final double sodiumMg;
   final double servingSizeG;
 
   NutritionInfo({
+    required this.energyKj,
+    required this.proteinG,
+    required this.carbohydrateG,
+    required this.sugarsG,
+    required this.dietaryFiberG,
+    required this.sodiumMg,
     required this.servingSizeG,
   });
 
   factory NutritionInfo.fromJson(Map<String, dynamic> json) {
     return NutritionInfo(
+      energyKj: (json["energy_kj"] ?? 0).toDouble(),
+      proteinG: (json["protein_g"] ?? 0).toDouble(),
+      carbohydrateG: (json["carbohydrate_g"] ?? 0).toDouble(),
+      sugarsG: (json["sugars_g"] ?? 0).toDouble(),
+      dietaryFiberG: (json["dietary_fiber_g"] ?? 0).toDouble(),
+      sodiumMg: (json["sodium_mg"] ?? 0).toDouble(),
       servingSizeG: (json["serving_size_g"] ?? 0).toDouble(),
     );
   }
