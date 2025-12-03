@@ -8,7 +8,6 @@ import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.d
 import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_swipe/common_swipe_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -16,16 +15,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:geolocator/geolocator.dart';
+import 'dart:async';
 import 'dart:math';
 
-class OrderCheckScreen extends StatelessWidget {
+class OrderCheckScreen extends StatefulWidget {
   final bool isStartDelivery;
   final String? orderId;
   final double? deliveryLatitude;
   final double? deliveryLongitude;
   final LatLng? deliveryLocation;
 
-  OrderCheckScreen({
+  const OrderCheckScreen({
     super.key,
     this.isStartDelivery = false,
     this.orderId,
@@ -34,14 +35,27 @@ class OrderCheckScreen extends StatelessWidget {
     this.deliveryLocation,
   });
 
+  @override
+  State<OrderCheckScreen> createState() => _OrderCheckScreenState();
+}
+
+class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProviderStateMixin {
+  LatLng? currentTruckLocation;
+  LatLng? previousTruckLocation;
+  Timer? locationUpdateTimer;
+  Position? currentPosition;
+  double currentBearing = 0.0;
+  bool isTracking = false;
+  late AnimationController _animationController;
+
   final LatLng defaultPickup = const LatLng(21.229640, 72.8904008);
   final LatLng defaultDestination = const LatLng(21.2006491, 72.7979383);
 
   LatLng get pickupLocation {
-    if (deliveryLocation != null) return deliveryLocation!;
+    if (widget.deliveryLocation != null) return widget.deliveryLocation!;
 
-    if (deliveryLatitude != null && deliveryLongitude != null) {
-      return LatLng(deliveryLatitude!, deliveryLongitude!);
+    if (widget.deliveryLatitude != null && widget.deliveryLongitude != null) {
+      return LatLng(widget.deliveryLatitude!, widget.deliveryLongitude!);
     }
 
     return defaultPickup;
@@ -50,6 +64,72 @@ class OrderCheckScreen extends StatelessWidget {
   final DeliveryController deliveryController = Get.put(DeliveryController());
   final DHomeController dHomeController = Get.find<DHomeController>();
   final TextEditingController _writeReviewController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      duration: Duration(seconds: 1),
+      vsync: this,
+    );
+    _initializeLocationTracking();
+    
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _animationController.repeat(reverse: true);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _stopLocationTracking();
+    _animationController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _initializeLocationTracking() async {
+    if (widget.isStartDelivery) {
+      _startApiLocationTracking();
+    }
+  }
+
+  void _startApiLocationTracking() {
+    setState(() {
+      isTracking = true;
+    });
+
+    locationUpdateTimer = Timer.periodic(const Duration(seconds: 2), (timer) async {
+      try {
+         dHomeController.getOrderDetails(orderId: widget.orderId ?? "");
+
+        print("API Location Updated: ${truckLocation.latitude}, ${truckLocation.longitude}");
+      } catch (e) {
+        print("API location update error: $e");
+      }
+    });
+  }
+
+  void _stopLocationTracking() {
+    locationUpdateTimer?.cancel();
+    setState(() {
+      isTracking = false;
+    });
+  }
+
+  LatLng get truckLocation {
+    if (currentTruckLocation != null && widget.isStartDelivery) {
+      return currentTruckLocation!;
+    }
+    
+    final orderDetail = dHomeController.orderDetail.value?.order;
+    final currentLocation = orderDetail?.currentLocation;
+    if (currentLocation?.latitude != null && currentLocation?.longitude != null) {
+      return LatLng(currentLocation!.latitude!, currentLocation.longitude!);
+    }
+    
+    return defaultDestination;
+  }
 
   double _calculateBearing(LatLng start, LatLng end) {
     double lat1 = start.latitude * (pi / 180);
@@ -70,17 +150,17 @@ class OrderCheckScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print("object====${{"deliveryLatitude====$deliveryLatitude" "deliveryLongitude====$deliveryLongitude"
+    print("object====${{"deliveryLatitude====${widget.deliveryLatitude}" "deliveryLongitude====${widget.deliveryLongitude}"
     }}");
     return Scaffold(
       body: Stack(
         children: [
           _mapPreview(context),
           _backArrowButton(),
-          if (isStartDelivery) _reachTime(),
+          if (widget.isStartDelivery) _reachTime(),
           // /// Temp
           // _orderDeliveredButton(),
-          isStartDelivery ? _swipeToSStartDeliveryButton() : _collectAcceptDeliveryButton(),
+          widget.isStartDelivery ? _swipeToSStartDeliveryButton() : _collectAcceptDeliveryButton(),
         ],
       ),
     );
@@ -88,13 +168,11 @@ class OrderCheckScreen extends StatelessWidget {
 
   Widget _mapPreview(BuildContext context) {
     final orderDetail = dHomeController.orderDetail.value?.order;
-    final currentLocation = orderDetail?.currentLocation;
-    final truckLocation = currentLocation?.latitude != null && currentLocation?.longitude != null ? LatLng(currentLocation!.latitude!, currentLocation.longitude!) : defaultDestination;
 
     return FlutterMap(
       options: MapOptions(
-        initialCenter: LatLng((pickupLocation.latitude + defaultDestination.latitude) / 2, (pickupLocation.longitude + defaultDestination.longitude) / 2),
-        initialZoom: 12.0,
+        initialCenter: truckLocation,
+        initialZoom: 15.0,
         minZoom: 2.0,
         maxZoom: 18.0,
         interactionOptions: const InteractionOptions(
@@ -132,14 +210,37 @@ class OrderCheckScreen extends StatelessWidget {
               point: truckLocation,
               width: 40.w,
               height: 40.h,
-              child: SizedBox(
-                width: 40.w,
-                height: 40.h,
-                child: Transform.rotate(
-                  angle: _calculateBearing(truckLocation, defaultDestination),
-                  child:  Image.asset("assets/images/delivery_marker.png"),
-                  // child: Icon(Icons.local_shipping, color: Colors.red, size: 25.r),
-                ),
+              child: AnimatedBuilder(
+                animation: _animationController,
+                builder: (context, child) {
+                  return Transform.scale(
+                    scale: 1.0 + (_animationController.value * 0.2),
+                    child: Transform.rotate(
+                      angle: _calculateBearing(truckLocation, widget.isStartDelivery ? defaultDestination : pickupLocation),
+                      child: Container(
+                        width: 40.w,
+                        height: 40.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColors.buttonColor.withOpacity(0.9),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.buttonColor.withOpacity(0.5),
+                              blurRadius: 10 * _animationController.value + 5,
+                              spreadRadius: 2 * _animationController.value,
+                            ),
+                          ],
+                        ),
+                        child: SvgPicture.asset(
+                          'assets/svg_image/delivery-boy-marker.svg',
+                          color: AppColors.backGroundColor,
+                          width: 20.r,
+                          height: 20.r,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
             Marker(
@@ -237,8 +338,8 @@ class OrderCheckScreen extends StatelessWidget {
         backgroundColor: AppColors.pinkMagenta,
         textColor: AppColors.backGroundColor,
         onPressed: () {
-          if (orderId != null) {
-            dHomeController.collectOrder(orderId: orderId!);
+          if (widget.orderId != null) {
+            dHomeController.collectOrder(orderId: widget.orderId!);
           } else {
             Constant().showCommonSnackBar(message: "Order ID not available", isError: true);
           }
@@ -289,9 +390,7 @@ class OrderCheckScreen extends StatelessWidget {
                     return;
                   }
 
-                  final orderId = "68c8361f8f92c4aa8bd08f6a";
-
-                  deliveryController.submitDeliveryReview(orderId: orderId, review: reviewText, photo: photo);
+                  deliveryController.submitDeliveryReview(orderId: widget.orderId ?? "", review: reviewText, photo: photo);
                 },
               );
             },

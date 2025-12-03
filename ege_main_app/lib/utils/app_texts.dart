@@ -140,6 +140,7 @@ class AppTexts {
   static const String quantity = "Quantity";
   static const String description = "Description";
   static const String checkOrder = "Check Order";
+  static const String startDelivery = "Start Delivery";
   static const String pricePerKg = "Price per Kg";
   static const String totalStock = "Total Stock";
   static const String sold = "Sold";

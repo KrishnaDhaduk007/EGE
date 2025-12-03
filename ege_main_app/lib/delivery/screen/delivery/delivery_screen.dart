@@ -2,8 +2,10 @@ import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
@@ -14,8 +16,9 @@ import 'package:get/get.dart';
 
 class DeliveryScreen extends StatefulWidget {
   final bool isStartDelivery;
+  final String? orderId;
 
-  const DeliveryScreen({super.key,this.isStartDelivery = false});
+  const DeliveryScreen({super.key, this.isStartDelivery = false, this.orderId});
 
   @override
   State<DeliveryScreen> createState() => _DeliveryScreenState();
@@ -119,8 +122,18 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             // isMoreItems: false,
             isMoreItems: order.products.length > 1,
             distance: order.deliveryDistance,
+            buttonText: widget.isStartDelivery ? AppTexts.startDelivery : AppTexts.checkOrder,
             onPayNow: () {
-              Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
+              if (widget.isStartDelivery) {
+                Get.to(() => OrderCheckScreen(
+                  isStartDelivery: true,
+                  orderId: order.id,
+                  deliveryLatitude: order.currentLocation?.latitude,
+                  deliveryLongitude: order.currentLocation?.longitude,
+                ));
+              } else {
+                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
+              }
             },
           );
         },
