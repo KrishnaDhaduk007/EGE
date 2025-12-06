@@ -29,7 +29,7 @@ class DeliveryHomeScreen extends StatefulWidget {
 }
 
 class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
-  final DHomeController dHomeController = Get.put(DHomeController());
+  final DHomeController dHomeController = Get.put(DHomeController(), tag: ApiParams.deliveryHomeScreen);
 
   @override
   void initState() {

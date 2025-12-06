@@ -1,3 +1,4 @@
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -40,7 +41,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
   @override
   void initState() {
     super.initState();
-    dHomeController = Get.find<DHomeController>();
+    dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       dHomeController.getOrderDetails(orderId: widget.orderId);
     });
@@ -285,6 +286,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
             deliveryLocation: (deliveryLatitude != null && deliveryLongitude != null) ? LatLng(deliveryLatitude, deliveryLongitude)
                 : const LatLng(21.229640, 72.8904008),
             deliveryLatitude:deliveryLatitude ,deliveryLongitude: deliveryLongitude,
+            sourceScreen: widget.sourceScreen,
           ));
         },
         child: Row(
@@ -347,6 +349,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
         width: double.infinity,
         text: dHomeController.collectOrderLoading.value ? 'Processing...' : 'Collect & Accept Delivery',
         backgroundColor: AppColors.pinkMagenta,
+        isLoading: dHomeController.collectOrderLoading.value,
         textColor: AppColors.backGroundColor,
         onPressed:() {
          dHomeController.collectOrder(orderId: orderDetail.id);

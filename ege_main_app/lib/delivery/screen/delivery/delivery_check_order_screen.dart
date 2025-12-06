@@ -1,3 +1,4 @@
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -25,6 +26,7 @@ class OrderCheckScreen extends StatefulWidget {
   final double? deliveryLatitude;
   final double? deliveryLongitude;
   final LatLng? deliveryLocation;
+  final String? sourceScreen;
 
   const OrderCheckScreen({
     super.key,
@@ -33,6 +35,7 @@ class OrderCheckScreen extends StatefulWidget {
     this.deliveryLatitude,
     this.deliveryLongitude,
     this.deliveryLocation,
+    this.sourceScreen,
   });
 
   @override
@@ -47,6 +50,8 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   double currentBearing = 0.0;
   bool isTracking = false;
   late AnimationController _animationController;
+  var showSwipeButton = true.obs;
+  var estimatedMinutes = 10.obs; // Reactive variable for estimated time
 
   final LatLng defaultPickup = const LatLng(21.229640, 72.8904008);
   final LatLng defaultDestination = const LatLng(21.2006491, 72.7979383);
@@ -61,18 +66,74 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
     return defaultPickup;
   }
 
+  // Calculate distance between two points in meters
+  double calculateDistance(LatLng point1, LatLng point2) {
+    return Geolocator.distanceBetween(
+      point1.latitude,
+      point1.longitude,
+      point2.latitude,
+      point2.longitude,
+    );
+  }
+
+  // Calculate estimated delivery time based on distance and traffic
+  void calculateEstimatedTime() {
+    try {
+      // Calculate distance from current truck location to destination
+      LatLng currentLocation = currentTruckLocation ?? pickupLocation;
+      double distanceInMeters = calculateDistance(currentLocation, defaultDestination);
+      double distanceInKm = distanceInMeters / 1000;
+
+      // Average delivery speed (25-30 km/h for city delivery)
+      double avgSpeed = 28.0; // km/h
+      double baseTimeInMinutes = (distanceInKm / avgSpeed) * 60;
+
+      // Add traffic factor based on current time
+      DateTime now = DateTime.now();
+      int hour = now.hour;
+      double trafficFactor = 1.0;
+
+      // Rush hour timing: 8-10 AM and 5-7 PM
+      if ((hour >= 8 && hour <= 10) || (hour >= 17 && hour <= 19)) {
+        trafficFactor = 1.5; // 50% more time during rush hour
+      } else if (hour >= 11 && hour <= 16) {
+        trafficFactor = 1.2; // 20% more time during midday
+      }
+      // Evening (8 PM - 10 PM) is normal traffic
+      // Late night (10 PM - 6 AM) is light traffic
+
+      // Add preparation time (5-10 minutes for order readiness)
+      double preparationTime = 8.0;
+
+      // Calculate final estimated time
+      double totalTime = (baseTimeInMinutes * trafficFactor) + preparationTime;
+      int finalMinutes = totalTime.round();
+
+      // Update reactive variable
+      estimatedMinutes.value = finalMinutes.clamp(5, 60); // Min 5 mins, Max 60 mins
+
+    } catch (e) {
+      print("Error calculating estimated time: $e");
+      estimatedMinutes.value = 10; // Fallback to 10 minutes
+    }
+  }
+
   final DeliveryController deliveryController = Get.put(DeliveryController());
-  final DHomeController dHomeController = Get.find<DHomeController>();
+  late final DHomeController dHomeController;
   final TextEditingController _writeReviewController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
+    dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
     _animationController = AnimationController(
       duration: Duration(seconds: 1),
       vsync: this,
     );
     _initializeLocationTracking();
+    
+    // Calculate initial estimated time
+    calculateEstimatedTime();
     
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
@@ -102,6 +163,9 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
     locationUpdateTimer = Timer.periodic(const Duration(seconds: 2), (timer) async {
       try {
          dHomeController.getOrderDetails(orderId: widget.orderId ?? "");
+
+        // Update estimated time when location changes
+        calculateEstimatedTime();
 
         print("API Location Updated: ${truckLocation.latitude}, ${truckLocation.longitude}");
       } catch (e) {
@@ -291,7 +355,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   }
 
   Widget _reachTime() {
-    return Positioned(
+    return Obx(() => Positioned(
       top: 110.h,
       left: 20.w,
       right: 20.w,
@@ -314,7 +378,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
             Container(padding: EdgeInsets.all(14.r), decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle), child: getSvgImage("delivery-boy.svg")),
             Spacing.width(12),
             CommonText(
-              text: 'Reach in 10 minutes',
+              text: 'Reach in ${estimatedMinutes.value} minutes',
               fontSize: AppDimensions.fontSmall,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
@@ -324,7 +388,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
           ],
         ),
       ),
-    );
+    ));
   }
 
   Widget _collectAcceptDeliveryButton() {
@@ -349,16 +413,16 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   }
 
   Widget _swipeToSStartDeliveryButton() {
-    return Positioned(
+    return Obx(() => showSwipeButton.value ? Positioned(
       bottom: 25.h,
       left: 20.w,
       right: 20.w,
       child: SwipeToStartButton(
         onSwipe: () {
-          Get.to(() => CancelOrderScreen(isCancelOrderDialog: false));
+          showSwipeButton.value = false;
         },
       ),
-    );
+    ) : SizedBox.shrink());
   }
 
   Widget _orderDeliveredButton() {

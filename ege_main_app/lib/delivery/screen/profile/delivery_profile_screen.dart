@@ -219,14 +219,14 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                   Get.to(() => GetHelpScreen());
                 },
               ),
-              CommonMenuItemBar(
+              Obx(() => CommonMenuItemBar(
                 image: "logout.svg",
-                title: "Logout",
+                title: deliveryProfileController.isLogOutLoading.value ? "Logging out..." : "Logout",
                 isLast: true,
-                onTap: () {
+                onTap: deliveryProfileController.isLogOutLoading.value ? null : () {
                   deliveryProfileController.logoutUser();
                 },
-              )
+              ))
             ],
           ),
         ),

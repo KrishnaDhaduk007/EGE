@@ -53,8 +53,12 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
               Spacing.height(18),
               EarningCardView(
                 title: "This month earning",
-                amount:  "₹${dEarningsController.earningsData.value?.totalEarnings}",//"₹3,086",
-                percent: "${dEarningsController.earningsData.value?.earningsChange}",
+                amount: "₹${(dEarningsController.earningsData.value?.totalEarnings?.toString().isNotEmpty ?? false)
+                    ? dEarningsController.earningsData.value!.totalEarnings
+                    : "00"}",
+                percent: "${(dEarningsController.earningsData.value?.earningsChange?.toString().isNotEmpty ?? false)
+                    ? dEarningsController.earningsData.value!.earningsChange
+                    : "00"}",
                 color: AppColors.pinkMagenta,
                 isExpanded: true,
                 chartType: ChartType.earnings,
@@ -66,8 +70,13 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                   Expanded(
                     child: EarningCardView(
                       title: "Bonus",
-                      amount: "₹${dEarningsController.earningsData.value?.bonus}",//"₹120",
-                      percent: "${dEarningsController.earningsData.value?.bonusChange}",
+                      amount: "₹${(dEarningsController.earningsData.value?.bonus?.toString().isNotEmpty ?? false)
+                          ? dEarningsController.earningsData.value!.bonus
+                          : "00"}",
+
+                      percent: "${(dEarningsController.earningsData.value?.bonusChange?.toString().isNotEmpty ?? false)
+                          ? dEarningsController.earningsData.value!.bonusChange
+                          : "00"}",
                       color: Colors.pink,
                       chartType: ChartType.bonus,
                       controller: dEarningsController,
@@ -77,9 +86,12 @@ class _DeliveryEarningsScreenState extends State<DeliveryEarningsScreen> {
                   Expanded(
                     child: EarningCardView(
                       title: "Delivery",
-                      amount:"${dEarningsController.earningsData.value?.deliveryCount}",//"60",
-                      percent: "${dEarningsController.earningsData.value?.deliveriesChange}",
-                      // percent: "23.5%",
+                      amount: "${(dEarningsController.earningsData.value?.deliveryCount?.toString().isNotEmpty ?? false)
+                          ? dEarningsController.earningsData.value!.deliveryCount
+                          : "00"}",
+                      percent: "${(dEarningsController.earningsData.value?.deliveriesChange?.toString().isNotEmpty ?? false)
+                          ? dEarningsController.earningsData.value!.deliveriesChange
+                          : "00"}",
                       color: AppColors.pinkMagenta,
                       chartType: ChartType.delivery,
                       controller: dEarningsController,
