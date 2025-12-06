@@ -748,6 +748,7 @@ import 'package:ege_main_app/farmer/controller/products/farmer_products_controll
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -1040,7 +1041,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                               Spacing.height(8),
                               FCustomTextField(
                                 controller: productsController.productNameCtrl,
-                                hintText: 'Product Name',
+                                hintText: AppTexts.productName,
                                 fillColor: AppColors.gray,
                                 fillColorCheck: true,
                                 focusedPrefixIconColor: AppColors.buttonColor,
@@ -1049,14 +1050,14 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                 onChanged: (val) => _updateFormValidation(),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Please enter product name';
+                                    return AppTexts.pleaseEnterProductName;
                                   }
                                   return null;
                                 },
                               ),
                               Spacing.height(15),
                               CommonText(
-                                text: 'Total Available Stock(in kg)',
+                                text: AppTexts.totalAvailableStockInKg,
                                 fontSize: AppDimensions.fontXMedium,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.blueColor,
@@ -1073,14 +1074,14 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                 onChanged: (val) => _updateFormValidation(),
                                 validator: (value) {
                                   if (value == null || value.isEmpty) {
-                                    return 'Please enter value';
+                                    return AppTexts.pleaseEnterValue;
                                   }
                                   return null;
                                 },
                               ),
                               Spacing.height(15),
                               CommonText(
-                                text: 'Seasonal Capacity(in kg)',
+                                text: AppTexts.seasonalCapacityInKg,
                                 fontSize: AppDimensions.fontXMedium,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.blueColor,
@@ -1112,7 +1113,7 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                               Spacing.height(8),
                               FCustomTextField(
                                 controller: productsController.carrotsCtrl,
-                                hintText: 'Carrots',
+                                hintText: AppTexts.carrots,
                                 fillColor: AppColors.gray,
                                 fillColorCheck: true,
                                 focusedPrefixIconColor: AppColors.buttonColor,

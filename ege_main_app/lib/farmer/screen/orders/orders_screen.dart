@@ -1166,6 +1166,7 @@ import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/farmer/widgets/farmer_order_overview_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -1897,7 +1898,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
                                   child: FCustomTextField(
                                     controller:
                                         fOrdersController.searchController,
-                                    hintText: 'Search...',
+                                    hintText: AppTexts.searchDot,
                                     fillColor: AppColors.gray,
                                     prefixIcon: Icons.search_sharp,
                                     fillColorCheck: true,

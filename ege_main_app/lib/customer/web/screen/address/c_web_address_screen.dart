@@ -222,6 +222,7 @@ import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_address_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -392,15 +393,15 @@ class CWebAddressScreen extends StatelessWidget {
                     groupValue: selectedReason,
                     onChanged: (value) => setState(() => selectedReason = value),
                   ),
-                  if (selectedReason == "Others")
+                  if (selectedReason == AppTexts.others)
                     TextField(
                       controller: messageController,
-                      decoration: InputDecoration(hintText: "Write a message..."),
+                      decoration: InputDecoration(hintText: AppTexts.writeAMessage),
                     ),
                   const SizedBox(height: 16),
                   if (selectedReason == null)
                     Text(
-                      "⚠️ Please select a reason for cancelling the order.",
+                      AppTexts.pleaseSelectAReasonForCancellingTheOrder,
                       style: TextStyle(color: Colors.red),
                     ),
                 ],
@@ -410,7 +411,7 @@ class CWebAddressScreen extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text("Cancel"),
+              child: Text(AppTexts.cancel),
             ),
             ElevatedButton(
               onPressed: () {

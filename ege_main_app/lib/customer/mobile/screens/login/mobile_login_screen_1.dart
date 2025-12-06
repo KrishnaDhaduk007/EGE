@@ -75,7 +75,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                    (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
                             ? CustomTextField(
                                 controller: loginController.emailController,
-                                hintText: 'Email or Mobile',
+                                hintText: AppTexts.emailOrMobile,
                                 videoScreen: true,
                                 prefixIcon: Icons.person_outline,
                                 prefixIconColor: AppColors.backGroundColor,
@@ -86,7 +86,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                               )
                             : CustomTextField(
                                 controller: loginController.emailController,
-                                hintText: 'Email',
+                                hintText: AppTexts.email,
                                 videoScreen: true,
                                 prefixIcon: Icons.email_outlined,
                                 prefixIconColor: AppColors.backGroundColor,
@@ -98,14 +98,14 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                                   if (email == null ||
                                       (!isValidEmail(email,
                                           isRequired: true))) {
-                                    return 'Please enter valid email';
+                                    return AppTexts.pleaseEnterValidEmail;
                                   }
                                   return null;
                                 }),
                     Spacing.height(15),
                     CustomTextField(
                       controller: loginController.passwordController,
-                      hintText: 'Password',
+                      hintText: AppTexts.password,
                       videoScreen: true,
                       prefixIcon: Icons.lock_outline,
                       isPassword: true,

@@ -398,7 +398,7 @@ class _LoginWebState extends State<LoginWeb> {
                         ),
                         Spacing.height(10),
                         CommonText(
-                          text: 'Commodo gravida eget ultricies sed in lacus.\nCommodo, tellus duis eros pellentesque.',
+                          text: AppTexts.commodoGravidaEgetUltriciesSedIn,
                           fontSize: AppDimensions.fontXMedium,
                           textAlign: TextAlign.center,
                           fontWeight: AppFontWeights.medium,
@@ -432,10 +432,10 @@ class _LoginWebState extends State<LoginWeb> {
                         isPassword: true,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
+                            return AppTexts.pleaseEnterYourPassword;
                           }
                           if (value.length < 8) {
-                            return 'Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer';
+                            return AppTexts.yourPasswordNeedsToBeAtLeast8CharactersLongIncludes;
                           }
                           return null;
                         },
@@ -443,14 +443,14 @@ class _LoginWebState extends State<LoginWeb> {
                       Spacing.height(15),
                       CustomTextField(
                         controller: loginController.confirmPasswordController,
-                        hintText: 'Confirm password',
+                        hintText: AppTexts.confirmPassword,
                         isPassword: true,
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please confirm your password';
+                            return AppTexts.pleaseConfirmYourPassword;
                           }
                           if (value != loginController.newPasswordController.text) {
-                            return 'Passwords do not match';
+                            return AppTexts.passwordMismatch;
                           }
                           return null;
                         },
@@ -495,7 +495,7 @@ class _LoginWebState extends State<LoginWeb> {
                       ),
                       Spacing.height(16),
                       CommonText(
-                        text: 'Enter the email address associated with your account and we\'ll send you a link to reset your password.',
+                        text: AppTexts.enterTheEmailAddressAssociatedWithYour,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.slateGray,
@@ -504,7 +504,7 @@ class _LoginWebState extends State<LoginWeb> {
                       CustomTextField(
                         controller: loginController.mobileController,
                         focusNode: loginController.mobileFocusNode,
-                        hintText: 'Mobile number',
+                        hintText: AppTexts.mobileNumber,
                         focusedPrefixIconColor: AppColors.buttonColor,
                         keyboardType: TextInputType.number,
                         onChanged: (value) {
@@ -512,10 +512,10 @@ class _LoginWebState extends State<LoginWeb> {
                         },
                         validator: (phone) {
                           if (phone == null || phone.isEmpty) {
-                            return 'Please enter mobile number';
+                            return AppTexts.pleaseEnterMobileNumber;
                           }
                           if (phone.length < 10) {
-                            return 'Please enter valid mobile number';
+                            return AppTexts.pleaseEnterValidMobileNumber;
                           }
                           return null;
                         },
@@ -524,7 +524,7 @@ class _LoginWebState extends State<LoginWeb> {
                       InkWell(
                         onTap: onReturnToLogin ?? () => Get.back(),
                         child: CommonText(
-                          text: 'Return to login',
+                          text: AppTexts.returnToLogin,
                           fontSize: AppDimensions.fontSmall,
                           fontWeight: AppFontWeights.bold,
                           color: AppColors.pinkMagenta,

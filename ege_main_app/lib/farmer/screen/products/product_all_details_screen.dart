@@ -475,7 +475,7 @@ class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
                         }
                       },
                       child: CommonText(
-                        text: "Save",
+                        text: AppTexts.save,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.pinkMagenta,

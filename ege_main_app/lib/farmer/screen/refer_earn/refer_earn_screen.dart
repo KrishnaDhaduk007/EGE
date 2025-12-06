@@ -335,6 +335,7 @@ import 'package:ege_main_app/farmer/models/refer_earn/f_referra_lInfo_model.dart
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -393,7 +394,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CommonText(
-                text: 'Refer & Earn',
+                text: AppTexts.referAndEarn,
                 fontSize: AppDimensions.fontLarge,
                 fontWeight: AppFontWeights.black,
                 color: AppColors.backGroundColor,
@@ -417,10 +418,10 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildTitleText('Refer & Earn'),
+          _buildTitleText(AppTexts.referAndEarn),
           Spacing.height(4),
           CommonText(
-            text: 'For every friend that you refer, You get ₹100 for free.',
+            text: AppTexts.forEveryFriendThatYouRefer,
             fontSize: AppDimensions.fontMedium,
             color: AppColors.slateGray,
           ),
@@ -459,7 +460,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
         children: [
           Row(
             children: [
-              CommonText(text: 'Total refer earning', fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
+              CommonText(text: AppTexts.totalReferEarning, fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
               const Spacer(),
               Icon(Icons.info_outline, color: Colors.grey[400], size: 18),
             ],
@@ -500,9 +501,9 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildTitleText('Refer Easily Via'),
+            _buildTitleText(AppTexts.referEasilyVia),
             Spacing.height(10),
-            CommonText(text: 'Your invite code', fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
+            CommonText(text: AppTexts.yourInviteCode, fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
             Spacing.height(12),
             Container(
               padding: AppDimensions.paddingAllMedium,
@@ -533,7 +534,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
               ),
             ),
             Spacing.height(16),
-            CommonText(text: 'Or share via WhatsApp', fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
+            CommonText(text: AppTexts.orShareViaWhatsApp, fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
             Spacing.height(12),
             GestureDetector(
               onTap: () async {
@@ -561,7 +562,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                     getSvgImage(ImagePath.whatsApp, width: 22.w, height: 22.h),
                     Spacing.width(12),
                     CommonText(
-                      text: "Share via WhatsApp",
+                      text: AppTexts.orShareViaWhatsApp,
                       fontWeight: FontWeight.w700,
                       color: AppColors.backGroundColor,
                       fontSize: AppDimensions.fontMedium,
@@ -571,7 +572,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
               ),
             ),
             Spacing.height(16),
-            CommonText(text: 'Or Text Message', fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
+            CommonText(text: AppTexts.orTextMessage, fontSize: AppDimensions.fontMedium, color: AppColors.slateGray),
             Spacing.height(12),
             GestureDetector(
               onTap: () async {
@@ -602,7 +603,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                     getSvgImage(ImagePath.sendMessage, width: 22.w, height: 22.h,color: AppColors.buttonColor),
                     Spacing.width(12),
                     CommonText(
-                      text: "Send Message",
+                      text: AppTexts.sendMessage,
                       fontWeight: FontWeight.w700,
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontMedium,

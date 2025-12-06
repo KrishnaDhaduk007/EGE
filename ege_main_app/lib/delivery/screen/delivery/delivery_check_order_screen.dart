@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_swipe/common_swipe_button.dart';
@@ -378,7 +379,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
             Container(padding: EdgeInsets.all(14.r), decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle), child: getSvgImage("delivery-boy.svg")),
             Spacing.width(12),
             CommonText(
-              text: 'Reach in ${estimatedMinutes.value} minutes',
+              text: '${AppTexts.reachIn} ${estimatedMinutes.value} ${AppTexts.minutes}',
               fontSize: AppDimensions.fontSmall,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,

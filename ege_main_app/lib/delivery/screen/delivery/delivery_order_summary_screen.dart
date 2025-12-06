@@ -9,6 +9,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -111,7 +112,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonText(
-                  text: 'Purchased Item',
+                  text: AppTexts.purchasedItem,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.buttonColor,
@@ -121,7 +122,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                 Divider(color: AppColors.lightXGray),
                 Spacing.height(4),
                 CommonText(
-                  text: 'Customer & Order details',
+                  text: AppTexts.customerAndOrderDetails,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.buttonColor,
@@ -130,7 +131,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                 _customerDetails(orderDetail),
                 Spacing.height(18),
                 CommonText(
-                  text: 'Delivery Address',
+                  text: AppTexts.deliveryAddress,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.buttonColor,
@@ -214,13 +215,13 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                     fontWeight: AppFontWeights.bold
                   ),
                   CommonText(
-                      text: 'Quantity: ${product.quantity} kg',
+                      text: '${AppTexts.quantity}: ${product.quantity} kg',
                       fontSize: AppDimensions.fontSmall,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.medium
                   ),
                   CommonText(
-                      text: 'Earning on order: \$${product.price.toStringAsFixed(2)}',
+                      text: '${AppTexts.earningOnOrder}: \$${product.price.toStringAsFixed(2)}',
                       fontSize: AppDimensions.fontSmall+1,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.bold

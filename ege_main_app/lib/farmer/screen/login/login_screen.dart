@@ -425,6 +425,7 @@ import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -480,7 +481,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Spacing.height(20),
                   FCustomTextField(
                     controller: loginController.emailController,
-                    hintText: 'Mobile Number',
+                    hintText: AppTexts.mobileNumber,
                     keyboardType: TextInputType.number,
                     maxLength: 10,
                     fillColor: AppColors.gray,
@@ -495,10 +496,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                     validator: (phone) {
                       if (phone == null || phone.isEmpty) {
-                        return 'Please enter mobile number';
+                        return AppTexts.pleaseEnterMobileNumber;
                       }
                       if (phone.length < 10) {
-                        return 'Please enter valid mobile number';
+                        return AppTexts.pleaseEnterValidMobileNumber;
                       }
                       return null;
                     },
@@ -506,7 +507,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Spacing.height(10),
                   FCustomTextField(
                     controller: loginController.passwordController,
-                    hintText: 'Password',
+                    hintText: AppTexts.password,
                     fillColor: AppColors.gray,
                     fillColorCheck: true,
                     focusedBorderColor: AppColors.pinkMagenta,
@@ -519,22 +520,22 @@ class _LoginScreenState extends State<LoginScreen> {
                     /// for testing
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your password';
+                        return AppTexts.pleaseEnterYourPassword;
                       }
                       if (value.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return AppTexts.passwordAtLeast6Chars;
                       }
                       if (!RegExp(r'[A-Z]').hasMatch(value)) {
-                        return 'Password must contain at least one uppercase letter';
+                        return AppTexts.passwordMustContainUppercase;
                       }
                       if (!RegExp(r'[a-z]').hasMatch(value)) {
-                        return 'Password must contain at least one lowercase letter';
+                        return AppTexts.passwordMustContainLowercase;
                       }
                       if (!RegExp(r'\d').hasMatch(value)) {
-                        return 'Password must contain at least one number';
+                        return AppTexts.passwordMustContainNumber;
                       }
                       if (!RegExp(r'[!@#\$&*~]').hasMatch(value)) {
-                        return 'Password must contain at least one special character (!@#\$&*~)';
+                        return AppTexts.passwordMustContainSpecialChar;
                       }
                       return null;
                     },
@@ -809,7 +810,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   Spacing.height(18),
                   FCustomTextField(
                     controller: loginController.mobileController,
-                    hintText: 'Mobile number',
+                    hintText: AppTexts.mobileNumber,
                     fillColorCheck: true,
                     fillColor: AppColors.gray,
                     focusedPrefixIconColor: AppColors.buttonColor,

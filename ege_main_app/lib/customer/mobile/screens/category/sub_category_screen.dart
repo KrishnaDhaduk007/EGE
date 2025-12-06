@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/category/c_category_contoller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -262,7 +263,7 @@ class SubCategoryCard extends StatelessWidget {
                             Spacing.width(isMobile ? 0 : 4),
                             Flexible(
                               child: CommonText(
-                                text: "MRP ${product['mrp'] ?? ""}",
+                                text: "${AppTexts.mRP} ${product['mrp'] ?? ""}",
                                 fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.medium,
                                 color: AppColors.blueLightGray,
@@ -305,7 +306,7 @@ class SubCategoryCard extends StatelessWidget {
       ),
       child: Center(
         child: CommonText(
-          text: "Add to Bag",
+          text: AppTexts.addToBag,
           fontSize: isMobile ? 10.sp : AppDimensions.fontNenoSmall,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,
@@ -334,7 +335,7 @@ class SubCategoryCard extends StatelessWidget {
               width: isMobile ? 14.w : 18.w),
           Spacing.width(2),
           CommonText(
-            text: "Low Carbon Product",
+            text: AppTexts.lowCarbonProduct,
             fontSize: isMobile ? 5.sp : AppDimensions.fontSmall - 4,
             fontWeight: AppFontWeights.semiBold,
             color: AppColors.backGroundColor,

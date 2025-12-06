@@ -1,4 +1,5 @@
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -60,7 +61,7 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonText(
-                      text: "Reason for Cancellation",
+                      text: AppTexts.reasonForCancellation,
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontLarge,
                       fontWeight: FontWeight.bold,
@@ -93,7 +94,7 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
             children: [
               Spacing.height(15),
               CommonText(
-                text: "Why do you want to cancel the order?",
+                text: AppTexts.whyDoYouWantToCancelTheOrder,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontMedium,
                 fontWeight: FontWeight.w500,
@@ -150,16 +151,16 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
               Spacing.height(18),
               CustomTextField(
                 controller: _otherReasonController,
-                hintText: 'Write a message...',
+                hintText: AppTexts.writeAMessage,
                 keyboardType: TextInputType.multiline,
                 borderRadius: 12.r,
                 maxLines: 4,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'Message is required';
+                    return AppTexts.messageIsRequired;
                   }
                   if (value.trim().length < 3) {
-                    return 'Message must be at least 3 characters';
+                    return AppTexts.messageMustBeAtLeast3Characters;
                   }
                   return null;
                 },
@@ -179,8 +180,7 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
                     Spacing.width(8),
                     Expanded(
                       child: CommonText(
-                        text:
-                            "Please select the reason for cancelling the order. This action will cancel all products in this order. This action cannot be undone.",
+                        text:AppTexts.pleaseSelectTheReasonForCancelling ,
                         color: AppColors.darkOrange,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: FontWeight.w500,

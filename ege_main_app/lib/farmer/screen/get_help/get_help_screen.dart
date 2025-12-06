@@ -239,6 +239,7 @@ import 'package:ege_main_app/farmer/controller/get_help/f_get_help_controller.da
 import 'package:ege_main_app/farmer/models/get_help/f_get_help_model.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
@@ -291,7 +292,7 @@ class _GetHelpScreenState extends State<GetHelpScreen> {
                   padding: AppDimensions.paddingAllMedium,
                   child: FCustomTextField(
                     controller: searchController,
-                    hintText: 'Search for article...',
+                    hintText: AppTexts.searchForArticle,
                     fillColor: AppColors.backGroundColor,
                     prefixIcon: Icons.search_sharp,
                     fillColorCheck: true,

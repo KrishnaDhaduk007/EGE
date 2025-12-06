@@ -19,6 +19,7 @@ class AppTexts {
   static const String passwordMustContainLowercase = "Password must contain at least one lowercase letter";
   static const String passwordMustContainNumber = "Password must contain at least one number";
   static const String passwordMustContainSpecialChar = "Password must contain at least one special character (!@#\$&*~)";
+  static const String yourPasswordNeedsToBeAtLeast8CharactersLongIncludes = "Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer";
 
   static const String rememberMe = "Remember Me";
   static const String dontHaveAccount = "Don't have an account?";
@@ -39,11 +40,20 @@ class AppTexts {
   static const String switchToBusiness = "Switch to Business";
   static const String loginToYourAccount = "Login to your account";
   static const String ege = "EGE";
+  static const String searchForArticle = "Search for article...";
   static const String mobileNumber = "Mobile number";
+  static const String emailOrMobile = "Email or Mobile";
   static const String general = "General";
+  static const String pleaseSelectAReasonForCancellingTheOrder = "⚠️ Please select a reason for cancelling the order.";
+  static const String pleaseEnterValidEmail = "Please enter valid email";
+  static const String messageMustBeAtLeast3Characters = "Message must be at least 3 characters";
+  static const String messageIsRequired = "Message is required";
+  static const String writeAMessage = "Write a message...";
   static const String pleaseEnterMobileNumber = "Please enter mobile number";
   static const String pleaseEnterValidMobileNumber = "Please enter valid mobile number";
   static const String passwordChangedSuccess = "Your successfully changed\nyour password";
+  static const String enterTheEmailAddressAssociatedWithYour = "Enter the email address associated with your account and we\'ll send you a link to reset your password.";
+  static const String commodoGravidaEgetUltriciesSedIn = "Commodo gravida eget ultricies sed in lacus.\nCommodo, tellus duis eros pellentesque.";
 
 
 
@@ -137,6 +147,8 @@ class AppTexts {
   static const String reviews = "Reviews";
   static const String rating = "Rating";
   static const String price = "Price";
+  static const String purchasedItem = "Purchased Item";
+  static const String customerAndOrderDetails = "Customer & Order details";
   static const String quantity = "Quantity";
   static const String description = "Description";
   static const String checkOrder = "Check Order";
@@ -147,6 +159,24 @@ class AppTexts {
   static const String sKU = "SKU";
   static const String moreItem = "more item";
   static const String earningOnOrder = "Earning on Order";
+  static const String reasonForCancellation = "Reason for Cancellation";
+  static const String whyDoYouWantToCancelTheOrder = "Why do you want to cancel the order?";
+  static const String pleaseSelectTheReasonForCancelling = "Please select the reason for cancelling the order. This action will cancel all products in this order. This action cannot be undone.";
+  static const String mRP = "MRP";
+  static const String forEveryFriendThatYouRefer = "For every friend that you refer, You get ₹100 for free.";
+  static const String minutes = "minutes";
+  static const String returnToLogin = "Return to login";
+  static const String sendMessage = "Send Message";
+  static const String orTextMessage = "Or Text Message";
+  static const String orShareViaWhatsApp = "Or share via WhatsApp";
+  static const String yourInviteCode = "Your invite code";
+  static const String totalReferEarning = "Total refer earning";
+  static const String referAndEarn = "Refer & Earn";
+  static const String reachIn = "Reach in";
+  static const String referEasilyVia = "Refer Easily Via";
+  static const String addToBag = "Add to Bag";
+  static const String lowCarbonProduct = "Low Carbon Product";
+  static const String swipeToStartDelivery = "Swipe to “Start Delivery”";
 
   // Profile Related Texts
   static const String editProfile = "Edit Profile";
@@ -295,7 +325,13 @@ class AppTexts {
   static const String referralCode = "Referral Code";
   static const String subscriptionPlan = "Subscription Plan";
   static const String productName = "Product Name";
+  static const String searchDot = "Search...";
+  static const String carrots = "Carrots";
+  static const String pleaseEnterProductName = "Please enter product name";
+  static const String totalAvailableStockInKg = "Total Available Stock(in kg)";
+  static const String seasonalCapacityInKg = "Seasonal Capacity(in kg)";
   static const String productCategory = "Product Category";
+  static const String pleaseEnterValue = "Please enter value";
   static const String productPrice = "Product Price";
   static const String productWeight = "Product Weight";
   static const String productImage = "Product Image";

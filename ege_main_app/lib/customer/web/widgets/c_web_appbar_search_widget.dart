@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -497,7 +498,7 @@ class _CommonWebAppBarSearchWidgetState extends State<CommonWebAppBarSearchWidge
         focusNode: _searchFocusNode,
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
-          hintText: 'Search',
+          hintText: AppTexts.search,
           hintStyle: TextStyle(
             color: AppColors.blueGrey,
             fontSize: AppDimensions.fontMedium,

@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -43,7 +44,7 @@ class _SwipeToStartButtonState extends State<SwipeToStartButton> {
         children: [
           Center(
             child: CommonText(
-              text:"Swipe to “Start Delivery”",
+              text:AppTexts.swipeToStartDelivery,
               fontSize: AppDimensions.fontMedium,
               fontWeight: AppFontWeights.semiBold,
               color: AppColors.backGroundColor,
