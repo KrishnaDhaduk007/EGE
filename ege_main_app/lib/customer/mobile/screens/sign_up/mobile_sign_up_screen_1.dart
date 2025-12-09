@@ -238,6 +238,7 @@
 import 'package:ege_main_app/customer/controller/sign_up/sign_up_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -283,7 +284,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                       ),
                       Spacing.height(20),
                       CommonText(
-                        text: 'Welcome!',
+                        text: AppTexts.welcome,
                         fontSize: 24.sp,
                         videoScreenCheck: true,
                         fontWeight: FontWeight.bold,
@@ -291,20 +292,20 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                       Spacing.height(5),
                       CommonText(
                         videoScreenCheck: true,
-                        text: 'Let’s get started with a free EGE account.',
+                        text: AppTexts.letsGetStarted,
                         fontSize: 14.sp,
                         color: AppColors.blueLightGray,
                       ),
                       Spacing.height(30),
                       CustomTextField(
                         controller: dSignUpController.fullNameController,
-                        hintText: 'Full Name',
+                        hintText: AppTexts.fullName,
                         prefixIcon: Icons.person,
                         prefixIconColor: AppColors.backGroundColor,
                         focusedPrefixIconColor: AppColors.backGroundColor,
                         keyboardType: TextInputType.name,
                         videoScreen: true,
-                        validator: (value) => validateName(value, fieldName: "First name"),
+                        validator: (value) => validateName(value, fieldName: AppTexts.firstName),
                         onChanged: (value) {
                           dSignUpController.validateSignUpFields();
                         },
@@ -330,7 +331,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                       // ),
                       CustomTextField(
                         controller: dSignUpController.emailOrMobileController,
-                        hintText: 'Email or Mobile',
+                        hintText: AppTexts.emailOrMobile,
                         videoScreen: true,
                         prefixIcon: Icons.email_outlined,
                         prefixIconColor: AppColors.backGroundColor,
@@ -344,7 +345,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                       Spacing.height(15),
                       CustomTextField(
                         controller: dSignUpController.passwordController,
-                        hintText: 'Password',
+                        hintText: AppTexts.password,
                         videoScreen: true,
                         prefixIcon: Icons.lock_outline,
                         isPassword: true,
@@ -359,7 +360,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                       Obx(() {
                         return CommonButton(
                             width: double.infinity,
-                            text: 'Sign Up',
+                            text: AppTexts.signUp,
                             videoScreenCheck: true,
                             textColor: AppColors.buttonColor,
                             isLoading: dSignUpController.issSgnUpLogin.value,
@@ -398,7 +399,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium),
                             child: CommonText(
-                              text: "Or sign up with",
+                              text: AppTexts.orSignUpWith,
                               fontSize: 14,
                               videoScreenCheck: true,
                             ),
@@ -426,7 +427,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                         children: [
                           Expanded(
                             child: CommonButton(
-                              text: 'Google',
+                              text: AppTexts.google,
                               backgroundColor: Colors.transparent,
                               textColor: AppColors.backGroundColor,
                               borderColor: AppColors.lightGray,
@@ -439,7 +440,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           Spacing.width(12),
                           Expanded(
                             child: CommonButton(
-                              text: 'Apple',
+                              text: AppTexts.apple,
                               backgroundColor: Colors.transparent,
                               textColor: AppColors.backGroundColor,
                               borderColor: AppColors.lightGray,
@@ -448,9 +449,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                                 color: Colors.black,
                                 size: 26,
                               ),
-                              onPressed: () {
-                                print('Continue with Apple');
-                              },
+                              onPressed: () {},
                             ),
                           ),
                         ],
@@ -460,7 +459,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           CommonText(
-                            text: 'Don’t have an account? ',
+                            text: AppTexts.donTHaveAnAccount,
                             fontSize: 14.sp,
                             videoScreenCheck: true,
                           ),
@@ -470,7 +469,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                               Get.to(MobileLoginScreen1());
                             },
                             child: CommonText(
-                              text: 'Sign In',
+                              text: AppTexts.signIn,
                               fontSize: 14.sp,
                               fontWeight: FontWeight.w600,
                               color: AppColors.darkOrange,

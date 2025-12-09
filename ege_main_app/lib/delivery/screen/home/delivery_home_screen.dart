@@ -261,7 +261,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
       if (dHomeController.deliveryOrders.isEmpty) {
         return Padding(
           padding:EdgeInsets.only(top: 40.0.h),
-          child:NoDataFound(message:AppTexts.noOrders)
+          child:NoDataFound(message:AppTexts.noOrdersFound)
         );
       }
 

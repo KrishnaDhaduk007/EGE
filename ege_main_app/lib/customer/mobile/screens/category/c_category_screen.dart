@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/controller/category/c_category_contoller.d
 import 'package:ege_main_app/customer/mobile/screens/category/sub_category_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -14,10 +15,10 @@ class CCategoryScreen extends StatefulWidget {
   const CCategoryScreen({super.key});
 
   @override
-  _CCategoryScreenState createState() => _CCategoryScreenState();
+  CCategoryScreenState createState() => CCategoryScreenState();
 }
 
-class _CCategoryScreenState extends State<CCategoryScreen>
+class CCategoryScreenState extends State<CCategoryScreen>
     with SingleTickerProviderStateMixin {
   final CCategoryController controller = Get.put(CCategoryController());
 
@@ -38,7 +39,7 @@ class _CCategoryScreenState extends State<CCategoryScreen>
           },
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
-        title: "Category",
+        title: AppTexts.category,
         actions: [getSvgImage("more.svg"), Spacing.width(10)],
       ),
       body: Padding(
@@ -49,7 +50,7 @@ class _CCategoryScreenState extends State<CCategoryScreen>
               padding: AppDimensions.paddingAllMedium,
               child: CustomTextField(
                 // controller: searchController,
-                hintText: 'Search for article...',
+                hintText: AppTexts.searchForArticle,
                 fillColor: AppColors.backGroundColor,
                 prefixIcon: Icons.search_sharp,
                 focusedPrefixIconColor: AppColors.buttonColor,

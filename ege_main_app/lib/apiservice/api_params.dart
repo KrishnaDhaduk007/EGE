@@ -31,5 +31,6 @@ class ApiParams {
   static const String referredUserData = "referredUserData";
   static const String deliveryHomeScreen = "delivery_home_screen";
   static const String deliverScreen = "delivery_screen";
+  static const String decrease = "decrease";
 
 }

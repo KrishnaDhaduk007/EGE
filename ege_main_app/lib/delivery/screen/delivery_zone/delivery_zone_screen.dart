@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/delivery_zone/delivery_zone_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +27,7 @@ class DeliveryZoneScreen extends StatelessWidget {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         showGradient: true,
-        title: "Delivery Zone",
+        title: AppTexts.deliveryZone,
         actions: [],
       ),
       body: Padding(
@@ -37,7 +38,7 @@ class DeliveryZoneScreen extends StatelessWidget {
             Obx(
               () => CustomTextField(
                 controller: deliveryZoneController.pinController.value,
-                hintText: 'pinCode',
+                hintText: AppTexts.pincode,
                 hintStyle: TextStyle(
                   color: AppColors.blueLightGray,
                   fontSize: AppDimensions.fontXMedium,
@@ -85,7 +86,7 @@ class DeliveryZoneScreen extends StatelessWidget {
             Obx(() {
               return CommonButton(
                 width: double.infinity,
-                text: "Set Delivery Zone",
+                text: AppTexts.setDeliveryZone,
                 backgroundColor: AppColors.pinkMagenta,
                 isLoading: deliveryZoneController.isLoading.value,
                 onPressed: () {

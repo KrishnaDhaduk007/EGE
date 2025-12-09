@@ -86,6 +86,7 @@ class AppTexts {
   static const String emptyWishlist = "Your wishlist is empty";
 
   // Product
+  static const String product = "Product";
   static const String products = "Products";
   static const String noProductFound = "No product found";
   static const String addToCart = "Add to Cart";
@@ -205,6 +206,8 @@ class AppTexts {
   static const String remove = "Remove";
   static const String update = "Update";
   static const String submit = "Submit";
+  static const String emailAddress = "Email Address";
+  static const String pleaseEnterYourEmail = "Please enter your email";
   static const String confirm = "Confirm";
   static const String back = "Back";
   static const String next = "Next";
@@ -272,12 +275,15 @@ class AppTexts {
   static const String firstName = "First Name";
   static const String lastName = "Last Name";
   static const String phoneNumber = "Phone Number";
+  static const String pleaseEnterYourPhoneNumber = "Please enter your phone number";
   static const String email = "Email";
   static const String dateOfBirth = "Date of Birth";
   static const String gender = "Gender";
   static const String fullNameIsRequired = "Full Name is required";
+  static const String nameIsRequired = "Name is required";
   static const String name = "Name";
   static const String fullNameMustBeAtLeast = "Full Name must be at least 3 characters";
+  static const String nameMustBeAtLeast = "Name must be at least 3 characters";
   static const String pleaseEnterPhoneNumber = "Please enter phone number";
   static const String pleaseEnterValidPhoneNumber = "Please enter valid Phone number";
   static const String fullName = "Full Name";
@@ -346,8 +352,8 @@ class AppTexts {
   static const String customerDetails = "Customer Details";
   static const String customerSupport = "Customer Support";
   static const String customerReviews = "Customer Reviews";
-  static const String noOrders = "No orders found";
-  static const String noProducts = "No products found";
+  static const String noOrdersFound = "No orders found";
+  static const String noProductsFound = "No products found";
   static const String noNotifications = "No notifications";
   static const String today = "Today";
   static const String yesterday = "Yesterday";
@@ -387,6 +393,7 @@ class AppTexts {
   static const String totalAvailableStockInKg = "Total Available Stock(in kg)";
   static const String seasonalCapacityInKg = "Seasonal Capacity(in kg)";
   static const String productCategory = "Product Category";
+  static const String category = "Category";
   static const String pleaseEnterValue = "Please enter value";
   static const String productWeight = "Product Weight";
   static const String productImage = "Product Image";
@@ -444,6 +451,9 @@ class AppTexts {
   static const String discountApplied = "Discount Applied";
   static const String validTill = "Valid Till";
   static const String termsApply = "Terms & Conditions Apply";
+  static const String apply = "Apply";
+  static const String checkout = "Checkout";
+  static const String placeYourOrder = "Place Your Order";
   static const String limitedTimeOffer = "Limited Time Offer";
   static const String firstOrderDiscount = "First Order Discount";
   static const String referralBonus = "Referral Bonus";
@@ -471,6 +481,7 @@ class AppTexts {
   static const String moreOptions = "More Options";
   static const String quickActions = "Quick Actions";
   static const String recentActivity = "Recent Activity";
+  static const String recent = "Recent";
   static const String popularItems = "Popular Items";
   static const String recommended = "Recommended";
   static const String trending = "Trending";
@@ -509,4 +520,84 @@ class AppTexts {
   static const String netIncome = "Net Income";
   static const String totalDeliveries = "Total deliveries";
   static const String dailyDeliveriesCapacity = "Daily Deliveries Capacity";
+  static const String setDeliveryZone = "Set Delivery Zone";
+  static const String deliveryZone = "Delivery Zone";
+  static const String startTypingToSearch = "Start typing to search";
+  static const String pleaseEnterYourAddress = "Please enter your address";
+  static const String trySearchingWithDifferentKeywords = "Try searching with different keywords";
+  static const String ecoFriendly = "Eco-Friendly";
+  static const String orderOverview = "Orders Overview";
+  static const String allTime = "All Time";
+  static const String transactions = "Transactions";
+  static const String requestToEdit = "Request to Edit";
+  static const String viewBarcode = "View Barcode";
+  static const String todaySRate = "Today's rate";
+  static const String bag = "Bag";
+  static const String recommendedProducts = "Recommended Products";
+  static const String noProductDetailsAvailable = "No product details available";
+  static const String noOrdersFoundForYourSearch = "No orders found for your search";
+  static const String searchByNameVariantDot = "Search by name, variant...";
+  static const String invalidProductID = "Invalid product ID";
+  static const String availableQuantity = "Available Quantity";
+  static const String billingAddress = "Billing Address";
+  static const String addNew = "Add New";
+  static const String enterPromoCode = "Enter promo code";
+  static const String pricePerUnit = "Price per unit";
+  static const String notifiedCollectToday = "Notified - Collect today";
+  static const String welcome = "Welcome!";
+  static const String letsGetStarted = "Let’s get started with a free EGE account.";
+  static const String viewAndUpdateAccountDetails = "View and update your account details, profile, and more.";
+  static const String pleaseEnterFirstName = "Please enter first name";
+  static const String pleaseEnterLastName = "Please enter last name";
+  static const String change = "Change";
+  static const String number = "Number";
+  static const String phoneNumberOptional = "Phone Number (Optional)";
+  static const String createAccount = "Create Account";
+  static const String saveChanges = "Save Changes";
+  static const String personalInformations = "Personal Informations";
+  static const String uploadYourPhoto = "Upload your photo";
+  static const String onlySupportImageFiles = "We only support .JPG, .JPEG, or .PNG file.";
+  static const String deleteImage = "Delete Image";
+  static const String starRatedProfile = "Star rated profile";
+  static const String pointsEarned = "Points earned";
+  static const String personalAddress = "Personal Address";
+  static const String countryOrRegion = "Country or Region";
+  static const String selectCity = "Select city";
+  static const String noCitiesAvailable = "No cities available";
+  static const String sampleAddress = "39 Southend Avenue";
+  static const String postalCode = "Postal code";
+  static const String pleaseEnterPostalCode = "Please enter postal code";
+  static const String savingInProgress = "Saving...";
+  static const String saveProfile = "Save Profile";
+  static const String storeName = "Store name";
+  static const String pleaseEnterStoreName = "Please enter store name";
+  static const String industry = "Industry";
+  static const String storeCurrency = "Store currency";
+  static const String timezone = "Timezone";
+  static const String weightUnit = "Weight unit";
+  static const String storeAddress = "Store Address";
+  static const String addressOnInvoices = "This address will appear on your invoices.";
+  static const String legalCompanyName = "Legal name of company";
+  static const String hoodStoneFarm = "Hoodstone Farm";
+  static const String pleaseEnterLegalCompanyName = "Please enter legal company name";
+  static const String apartmentSuiteEtc = "Apartment, suite, or etc.";
+  static const String makoStore = "Makostore";
+  static const String pleaseEnterApartmentSuiteEtc = "Please enter apartment, suite, or etc.";
+  static const String storeDetails = "Store Details";
+  static const String storeDetailsDescription = "EGE and your customers will use this information to contact you.";
+  static const String changeOrViewPassword = "Change or view your password.";
+  static const String oldPassword = "Old password";
+  static const String minimum6Characters = "Minimum 6 characters";
+
+
+
+
+  static String youAreSavingCO2OnThisOrder(double value) {
+    return "You're saving ${value}kg CO₂ on this order";
+  }
+
+  static String vouchersUsed(int count) {
+    return "$count Voucher${count > 1 ? 's' : ''} Used";
+  }
+
 }

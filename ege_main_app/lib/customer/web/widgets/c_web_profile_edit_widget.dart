@@ -223,6 +223,7 @@
 // }
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -297,7 +298,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CommonText(
-              text: 'Edit Profile',
+              text: AppTexts.editProfile,
               color: AppColors.buttonColor,
               fontSize: AppDimensions.fontXMedium+2,
               fontWeight: AppFontWeights.bold,
@@ -339,7 +340,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             ),
             Spacing.height(24),
             CommonText(
-              text: 'Name',
+              text: AppTexts.name,
               color: AppColors.blueLightGray,
               fontSize: AppDimensions.fontMedium,
               fontWeight: FontWeight.w700,
@@ -347,24 +348,24 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             Spacing.height(12),
             CustomTextField(
               controller: _nameController,
-              hintText: 'Full Name',
+              hintText: AppTexts.fullName,
               prefixIcon: Icons.person_2_outlined,
               prefixIconColor: AppColors.blueLightGray,
               focusedPrefixIconColor: AppColors.buttonColor,
               keyboardType: TextInputType.name,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Name is required';
+                  return AppTexts.nameIsRequired;
                 }
                 if (value.trim().length < 3) {
-                  return 'Name must be at least 3 characters';
+                  return AppTexts.nameMustBeAtLeast;
                 }
                 return null;
               },
             ),
             Spacing.height(24),
             CommonText(
-              text: 'Email',
+              text: AppTexts.email,
               color: AppColors.blueLightGray,
               fontSize: AppDimensions.fontMedium,
               fontWeight: FontWeight.w700,
@@ -372,7 +373,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             Spacing.height(12),
             CustomTextField(
               controller: _emailController,
-              hintText: 'Email Address',
+              hintText: AppTexts.emailAddress,
               prefixIcon: Icons.email_outlined,
               prefixIconColor: AppColors.blueLightGray,
               focusedPrefixIconColor: AppColors.buttonColor,
@@ -380,18 +381,18 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               borderRadius: 60.r,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter your email';
+                  return AppTexts.pleaseEnterYourEmail;
                 }
                 if (!RegExp(r'^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$')
                     .hasMatch(value)) {
-                  return 'Please enter a valid email';
+                  return AppTexts.invalidEmail;
                 }
                 return null;
               },
             ),
             Spacing.height(24),
             CommonText(
-              text: 'Phone Number',
+              text: AppTexts.phoneNumber,
               color: AppColors.blueLightGray,
               fontSize: AppDimensions.fontMedium,
               fontWeight: FontWeight.w700,
@@ -399,14 +400,14 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             Spacing.height(12),
             CustomTextField(
               controller: _phoneController,
-              hintText: 'Phone Number',
+              hintText: AppTexts.phoneNumber,
               prefixIcon: Icons.phone_outlined,
               prefixIconColor: AppColors.blueLightGray,
               focusedPrefixIconColor: AppColors.buttonColor,
               keyboardType: TextInputType.phone,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter your phone number';
+                  return AppTexts.pleaseEnterYourPhoneNumber;
                 }
                 return null;
               },
@@ -414,7 +415,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             if (widget.isShowAddress) ...[
               Spacing.height(24),
               CommonText(
-                text: 'Address',
+                text: AppTexts.address,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontMedium,
                 fontWeight: FontWeight.w700,
@@ -422,7 +423,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               Spacing.height(12),
               CustomTextField(
                 controller: _addressController,
-                hintText: 'Address',
+                hintText: AppTexts.address,
                 prefixIcon: Icons.home_outlined,
                 prefixIconColor: AppColors.blueLightGray,
                 focusedPrefixIconColor: AppColors.buttonColor,
@@ -430,7 +431,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 maxLines: 3,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Please enter your address';
+                    return AppTexts.pleaseEnterYourAddress;
                   }
                   return null;
                 },
@@ -449,7 +450,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       children: [
         Expanded(
           child: CommonButton(
-            text: 'Cancel',
+            text: AppTexts.cancel,
             backgroundColor: AppColors.lightGray,
             textColor: AppColors.buttonColor,
             onPressed: () {
@@ -462,7 +463,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         Spacing.width(16),
         Expanded(
           child: CommonButton(
-            text: 'Update',
+            text: AppTexts.update,
             backgroundColor: AppColors.buttonColor,
             textColor: AppColors.backGroundColor,
             onPressed: () {

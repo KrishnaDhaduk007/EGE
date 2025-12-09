@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -204,7 +205,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                     child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          CommonText(text: 'Personal Informations', fontSize: AppDimensions.fontLarge, fontWeight: AppFontWeights.bold),
+                                          CommonText(text: AppTexts.personalInformations, fontSize: AppDimensions.fontLarge, fontWeight: AppFontWeights.bold),
                                           Spacing.height(10),
                                           Divider(color: AppColors.borderColor),
                                           Spacing.height(10),
@@ -283,7 +284,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           Spacing.height(24),
                                           Center(
                                             child: CommonText(
-                                              text: 'We only support .JPG, .JPEG, or .PNG file.',
+                                              text: AppTexts.onlySupportImageFiles,
                                               fontSize: AppDimensions.fontMedium,
                                               fontWeight: AppFontWeights.medium,
                                               color: AppColors.slateGray
@@ -294,7 +295,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             children: [
                                               CommonButton(
                                                 width: 170,
-                                                text: "Upload your photo",
+                                                text: AppTexts.uploadYourPhoto,
                                                 fontSize: 13,
                                                 backgroundColor: AppColors.pinkMagenta,
                                                 onPressed: () {
@@ -305,7 +306,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                               ),
                                               Spacer(),
                                               CommonButton(
-                                                text: "Delete Image",
+                                                text: AppTexts.deleteImage,
                                                 fontSize: 14,
                                                 backgroundColor: AppColors.transparent,
                                                 textColor: AppColors.pinkMagenta,
@@ -338,7 +339,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                       ),
                                                     ),
                                                     CommonText(
-                                                      text: 'Star rated profile',
+                                                      text: AppTexts.starRatedProfile,
                                                       fontSize: AppDimensions.fontXMedium,
                                                       fontWeight: AppFontWeights.semiBold,
                                                       color: AppColors.backGroundColor,
@@ -349,7 +350,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                       final profile = profileController.profileData.value;
                                                       final points = profile?.referralEarnings ?? 0;
                                                       return CommonText(
-                                                        text: '$points points earned',//'524 points earned',
+                                                        text: '$points ${AppTexts.pointsEarned}',//'524 points earned',
                                                         fontSize: AppDimensions.fontSmall,
                                                         fontWeight: AppFontWeights.medium,
                                                         color: AppColors.backGroundColor,
@@ -362,7 +363,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           ),
                                           Spacing.height(30),
                                           CommonText(
-                                            text: 'First Name',
+                                            text: AppTexts.firstName,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -371,7 +372,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           FCustomTextField(
                                             readOnly: !profileController.isEditMode.value,
                                             controller: profileController.fFirstNameController,
-                                            hintText: 'First name',
+                                            hintText: AppTexts.firstName,
                                             fillColor: AppColors.gray,
                                             fillColorCheck: true,
                                             focusedPrefixIconColor: AppColors.buttonColor,
@@ -379,14 +380,14 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             keyboardType: TextInputType.name,
                                             validator: (value) {
                                               if (value == null || value.isEmpty) {
-                                                return 'Please enter first name';
+                                                return AppTexts.pleaseEnterFirstName;
                                               }
                                               return null;
                                             },
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Last Name',
+                                            text: AppTexts.lastName,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -395,7 +396,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           FCustomTextField(
                                             readOnly: !profileController.isEditMode.value,
                                             controller: profileController.fLastNameController,
-                                            hintText: 'Last name',
+                                            hintText: AppTexts.lastName,
                                             fillColor: AppColors.gray,
                                             fillColorCheck: true,
                                             focusedPrefixIconColor: AppColors.buttonColor,
@@ -403,14 +404,14 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             keyboardType: TextInputType.name,
                                             validator: (value) {
                                               if (value == null || value.isEmpty) {
-                                                return 'Please enter last name';
+                                                return AppTexts.pleaseEnterLastName;
                                               }
                                               return null;
                                             },
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Email',
+                                            text: AppTexts.email,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -419,7 +420,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           FCustomTextField(
                                             readOnly: !profileController.isEditMode.value,
                                             controller: profileController.fEmailController,
-                                            hintText: 'Email',
+                                            hintText: AppTexts.email,
                                             fillColor: AppColors.gray,
                                             fillColorCheck: true,
                                             focusedPrefixIconColor: AppColors.buttonColor,
@@ -428,7 +429,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Phone Number (Optional)',
+                                            text:AppTexts.phoneNumberOptional,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -437,7 +438,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           FCustomTextField(
                                             readOnly: !profileController.isEditMode.value,
                                             controller: profileController.fNumberController,
-                                            hintText: 'Number',
+                                            hintText: AppTexts.number,
                                             fillColor: AppColors.gray,
                                             fillColorCheck: true,
                                             focusedPrefixIconColor: AppColors.buttonColor,
@@ -446,13 +447,13 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Personal Address',
+                                            text: AppTexts.personalAddress,
                                             fontSize: AppDimensions.fontLarge,
                                             fontWeight: FontWeight.bold,
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Country or Region',
+                                            text: AppTexts.countryOrRegion,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -466,7 +467,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             ),
                                             child: CountryCodePicker(
                                               onChanged: (country) {
-                                                final name = country.name ?? 'Unknown';
+                                                final name = country.name ?? '-';
                                                 profileController.onCountrySelected(name);
                                                 setState(() {});
                                               },
@@ -499,7 +500,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'City',
+                                            text: AppTexts.city,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -549,7 +550,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                   contentPadding: EdgeInsets.zero,
                                                 ),
                                                 hint: CommonText(
-                                                  text: isEnabled ? 'Select city' : 'No cities available',
+                                                  text: isEnabled ? AppTexts.selectCity : AppTexts.noCitiesAvailable,
                                                   fontSize: AppDimensions.fontSmall,
                                                   fontWeight: AppFontWeights.medium,
                                                   color: AppColors.slateGray,
@@ -559,7 +560,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           }),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Address',
+                                            text: AppTexts.address,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -568,7 +569,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           FCustomTextField(
                                             readOnly: !profileController.isEditMode.value,
                                             controller: profileController.fAddressController,
-                                            hintText: '39 Southend Avenue',
+                                            hintText: AppTexts.sampleAddress,
                                             fillColor: AppColors.gray,
                                             fillColorCheck: true,
                                             focusedPrefixIconColor: AppColors.buttonColor,
@@ -576,14 +577,14 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             keyboardType: TextInputType.name,
                                             validator: (value) {
                                               if (value == null || value.isEmpty) {
-                                                return 'Please enter address';
+                                                return AppTexts.pleaseEnterAddress;
                                               }
                                               return null;
                                             },
                                           ),
                                           Spacing.height(20),
                                           CommonText(
-                                            text: 'Postal code',
+                                            text: AppTexts.postalCode,
                                             fontSize: AppDimensions.fontMedium,
                                             fontWeight: AppFontWeights.medium,
                                             color: AppColors.slateGray,
@@ -600,7 +601,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                             keyboardType: TextInputType.name,
                                             validator: (value) {
                                               if (value == null ||value.isEmpty) {
-                                                return 'Please enter postal code';
+                                                return AppTexts.pleaseEnterPostalCode;
                                               }
                                               return null;
                                             },
@@ -609,7 +610,7 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                           Obx(() {
                                             return CommonButton(
                                                 width: double.infinity,
-                                                text: profileController.isEditMode.value ? (profileController.isProfileLoading.value ? "Saving..." : "Save Profile") : "Edit Profile",
+                                                text: profileController.isEditMode.value ? (profileController.isProfileLoading.value ? AppTexts.savingInProgress : AppTexts.saveProfile) : AppTexts.editProfile,
                                                 fontSize: 13,
                                                 backgroundColor:
                                                 AppColors.pinkMagenta,

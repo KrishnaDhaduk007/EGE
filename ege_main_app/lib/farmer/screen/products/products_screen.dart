@@ -1,4 +1,5 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
+import 'package:ege_main_app/apiservice/api_params.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -12,6 +13,7 @@ import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -453,7 +455,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                         children: [
                           FCustomTextField(
                             controller: productsController.searchController,
-                            hintText: 'Search by name, variant...',
+                            hintText: AppTexts.searchByNameVariantDot,
                             fillColor: AppColors.gray,
                             prefixIcon: Icons.search,
                             fillColorCheck: true,
@@ -474,7 +476,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                             if (productsController.farmerProductList.isEmpty) {
                               return Center(
                                 child: CommonText(
-                                  text: "No products found",
+                                  text: AppTexts.noProductsFound,
                                   fontSize: AppDimensions.fontMedium,
                                   fontWeight: AppFontWeights.medium,
                                   color: AppColors.slateGray,
@@ -506,7 +508,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                     productSKU: product.productSKUs!.isEmpty ? "S-0":product.productSKUs?.join(', ') ??  "S-0",
                                     onNotifyTap: () {
                                       if (product.id == null) {
-                                        Constant().showCommonSnackBar(message: "Invalid product ID", isError: true);
+                                        Constant().showCommonSnackBar(message: AppTexts.invalidProductID, isError: true);
                                         return;
                                       }
                                       final itemId = product.name;
@@ -520,7 +522,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                             title: Row(
                                               children: [
                                                 CommonText(
-                                                  text: product.name ?? 'Product',
+                                                  text: product.name ?? AppTexts.product,
                                                   fontSize: AppDimensions.fontMedium,
                                                   fontWeight: AppFontWeights.bold,
                                                   maxLines: 1,
@@ -540,7 +542,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
                                                     CommonText(
-                                                      text: 'Available Quantity',
+                                                      text: AppTexts.availableQuantity,
                                                       fontSize: AppDimensions.fontSmall,
                                                       fontWeight: AppFontWeights.semiBold,
                                                       color: AppColors.slateGray,
@@ -548,7 +550,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                     Obx(() {
                                                       final currentQuantity = productsController.farmerItemQuantities[itemId] ?? 0;
                                                       return CommonText(
-                                                        text: '$currentQuantity kg',
+                                                        text: '$currentQuantity ${AppTexts.kg}',
                                                         fontSize: AppDimensions.fontSmall,
                                                         fontWeight: AppFontWeights.bold,
                                                       );
@@ -561,7 +563,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                     children: [
                                                       CommonText(
-                                                        text: 'Price per unit',
+                                                        text: AppTexts.pricePerUnit,
                                                         fontSize: AppDimensions.fontSmall,
                                                         fontWeight: AppFontWeights.semiBold,
                                                         color: AppColors.slateGray,
@@ -577,7 +579,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                                 Spacing.height(25),
                                                 Obx(() {
                                                   return CommonButton(
-                                                    text: 'Notify',
+                                                    text: AppTexts.notify,
                                                     width: double.infinity,
                                                     backgroundColor: AppColors.pinkMagenta,
                                                     textColor: AppColors.backGroundColor,
@@ -635,7 +637,6 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                     },
                                     onTap: () {
                                       Get.to(() => ProductAllDetailsScreen(productId: product.id ?? ""));
-                                      // Get.to(() => ProductAllDetailsScreen(product: product));
                                     },
                                     viewBarcodeOnTap: () {
                                       showDialog(
@@ -725,7 +726,7 @@ class ProductCard extends StatelessWidget {
                             color: AppColors.mediumGreen,
                             borderRadius: BorderRadius.circular(8.r),
                           ),
-                          child: Text("Most Selling",
+                          child: Text(AppTexts.mostSelling,
                               style: TextStyle(
                                   color: AppColors.pinkMagenta,
                                   fontSize: AppDimensions.fontSmall,
@@ -749,7 +750,7 @@ class ProductCard extends StatelessWidget {
                       children: [
                         Flexible(
                           child: CommonText(
-                            text: "SKU: ",
+                            text: "${AppTexts.sKU}: ",
                             fontSize: 8.sp,
                             color: AppColors.slateGray,
                             fontWeight: AppFontWeights.semiBold,
@@ -768,7 +769,7 @@ class ProductCard extends StatelessWidget {
                         InkWell(
                           onTap: viewBarcodeOnTap,
                           child: CommonText(
-                            text: "View Barcode",
+                            text: AppTexts.viewBarcode,
                             fontSize: 9.sp,
                             fontWeight: AppFontWeights.semiBold,
                             color: AppColors.pinkMagenta,
@@ -806,15 +807,8 @@ class ProductCard extends StatelessWidget {
                             onTap: () {
                               final newQuantity = currentQuantity - 1;
                               if (newQuantity >= 0) {
-                                // Update local quantity
                                 productsController.updateFarmerQuantity(itemId!, newQuantity);
-
-                                // Call API with dynamic stock
-                                productsController.updateProductStock(
-                                  productId: product!.id!,
-                                  action: "decrease",
-                                  stock: 1, // decrease by 1 per tap
-                                );
+                                productsController.updateProductStock(productId: product!.id!, action: ApiParams.decrease, stock: 1);
                               }
                             },
                             child: Container(
@@ -868,7 +862,7 @@ class ProductCard extends StatelessWidget {
                     Obx(() {
                       return CommonButton(
                         width: double.infinity,
-                        text: (isNotify ?? false) ? "Notified - Collect today" : "Notify",
+                        text: (isNotify ?? false) ? AppTexts.notifiedCollectToday : AppTexts.notify,
                         fontSize: 9.sp,
                         padding: EdgeInsets.all(0),
                         isLoading: productsController.isProductUpdating.value,

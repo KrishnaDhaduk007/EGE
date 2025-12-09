@@ -865,6 +865,7 @@ import 'package:ege_main_app/farmer/screen/product_details/product_order_details
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -890,7 +891,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   final FProductsController fProductsController = Get.put(FProductsController());
 
   final TextEditingController searchController = TextEditingController();
-  String selectedTimeFilter = 'All Time';
+  String selectedTimeFilter = AppTexts.allTime;
   int selectedPage = 2;
 
   final List<Order> orders = [
@@ -955,7 +956,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CommonText(
-                text: 'Transactions',
+                text: AppTexts.transactions,
                 fontSize: AppDimensions.fontLarge,
                 fontWeight: AppFontWeights.bold,
                 color: AppColors.backGroundColor,
@@ -964,7 +965,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               Obx(() {
                 return CommonButton(
                   width: double.infinity,
-                  text: "Request to Edit",
+                  text: AppTexts.requestToEdit,
                   fontSize: AppDimensions.fontSmall + 1,
                   backgroundColor: AppColors.pinkMagenta,
                   isLoading: fProductsController.isEditReqLoading.value,
@@ -1007,7 +1008,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         fProductsController.adminOrdersList.first.products.isEmpty) {
       return Center(
         child: CommonText(
-          text: "No product details available",
+          text: AppTexts.noProductDetailsAvailable,
           color: AppColors.slateGray,
           fontSize: AppDimensions.fontMedium,
           fontWeight: AppFontWeights.medium,
@@ -1046,7 +1047,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               ),
               Spacing.width(12),
               CommonText(
-                text: 'Product Details',
+                text: AppTexts.productDetails,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: AppFontWeights.semiBold,
                 color: AppColors.pinkMagenta,
@@ -1073,7 +1074,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 Row(
                   children: [
                     CommonText(
-                      text: 'SKU: ${firstProduct.productSKUs.first}',
+                      text: '${AppTexts.sKU}: ${firstProduct.productSKUs.first}',
                       color: AppColors.slateGray,
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.semiBold,
@@ -1098,7 +1099,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         );
                       },
                       child: CommonText(
-                        text: 'View Barcode',
+                        text: AppTexts.viewBarcode,
                         color: AppColors.pinkMagenta,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.bold,
@@ -1110,14 +1111,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ),
                 Spacing.height(12),
                 CommonText(
-                  text: "Today's rate: ₹${firstProduct.pricePerKg ?? 0}",
+                  text: "${AppTexts.todaySRate}: ₹${firstProduct.pricePerKg ?? 0}",
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.extraBold,
                   color: AppColors.buttonColor,
                 ),
                 Spacing.height(4),
                 CommonText(
-                  text: 'Seasonal Capacity: ${firstProduct.seasonalCapacity ?? 0}kg',
+                  text: '${AppTexts.seasonalCapacity}: ${firstProduct.seasonalCapacity ?? 0}${AppTexts.kg}',
                   color: AppColors.slateGray,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.semiBold,
@@ -1138,7 +1139,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         }
 
         if (fProductsController.adminOrdersList.isEmpty) {
-          return NoDataFound(message: "No orders found");
+          return NoDataFound(message: AppTexts.noOrdersFound);
         }
 
         return Container(
@@ -1162,7 +1163,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ),
                         Spacing.width(11),
                         CommonText(
-                          text: 'Orders Overview',
+                          text: AppTexts.orderOverview,
                           fontSize: AppDimensions.fontXMedium + 2,
                           fontWeight: AppFontWeights.bold,
                         ),
@@ -1171,7 +1172,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     Spacing.height(16),
                     FCustomTextField(
                       controller: searchController,
-                      hintText: 'Search...',
+                      hintText: AppTexts.searchDot,
                       fillColor: AppColors.gray,
                       prefixIcon: Icons.search_sharp,
                       fillColorCheck: true,
@@ -1216,7 +1217,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               if(fProductsController.filteredAdminOrdersList.isEmpty)
               SizedBox(
                 height: 30.h,
-                  child: Center(child: NoDataFound(message: "No orders found for your search"))),
+                  child: Center(child: NoDataFound(message: AppTexts.noOrdersFoundForYourSearch))),
               ...fProductsController.filteredAdminOrdersList.map((order) {
                 return _buildOrderCard(context, order);
               }),
@@ -1321,7 +1322,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       );
                     },
                     child: CommonText(
-                      text: 'View Barcode',
+                      text: AppTexts.viewBarcode,
                       color: AppColors.pinkMagenta,
                       fontSize: AppDimensions.fontSmall - 2,
                       fontWeight: AppFontWeights.bold,

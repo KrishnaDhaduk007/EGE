@@ -5,6 +5,7 @@ import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -102,20 +103,20 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   CommonText(
-                                    text: "Account Setting", //'Get Paid',
+                                    text: AppTexts.accountSetting, //'Get Paid',
                                     fontSize: AppDimensions.fontLarge,
                                     fontWeight: FontWeight.bold,
                                   ),
                                   Spacing.height(5),
                                   CommonText(
-                                    text: "View and update your account details, profile, and more.", //'Direct to Local Bank (GBP) - Account ending in 3230',
+                                    text: AppTexts.viewAndUpdateAccountDetails, //'Direct to Local Bank (GBP) - Account ending in 3230',
                                     fontSize: AppDimensions.fontMedium,
                                     color: AppColors.slateGray,
                                     fontWeight: AppFontWeights.medium,
                                   ),
                                   Spacing.height(25),
                                   CommonText(
-                                    text: 'First name',
+                                    text: AppTexts.firstName,
                                     fontSize: AppDimensions.fontMedium,
                                     fontWeight: AppFontWeights.medium,
                                     color: AppColors.slateGray,
@@ -124,7 +125,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   FCustomTextField(
                                     controller:
                                         fSettingController.aFirstNameCtrl,
-                                    hintText: 'First name',
+                                    hintText: AppTexts.firstName,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
                                     focusedPrefixIconColor:
@@ -133,7 +134,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                     keyboardType: TextInputType.name,
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return 'Please enter first name';
+                                        return AppTexts.pleaseEnterFirstName;
                                       }
                                       return null;
                                     },
@@ -142,7 +143,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   ),
                                   Spacing.height(20),
                                   CommonText(
-                                    text: 'Last Name',
+                                    text: AppTexts.lastName,
                                     fontSize: AppDimensions.fontMedium,
                                     fontWeight: AppFontWeights.medium,
                                     color: AppColors.slateGray,
@@ -151,7 +152,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   FCustomTextField(
                                     controller:
                                         fSettingController.aLastNameController,
-                                    hintText: 'Last name',
+                                    hintText: AppTexts.lastName,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
                                     focusedPrefixIconColor:
@@ -160,7 +161,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                     keyboardType: TextInputType.name,
                                     validator: (value) {
                                       if (value == null || value.isEmpty) {
-                                        return 'Please enter last name';
+                                        return AppTexts.pleaseEnterLastName;
                                       }
                                       return null;
                                     },
@@ -173,7 +174,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       CommonText(
-                                        text: 'Email',
+                                        text: AppTexts.email,
                                         fontSize: AppDimensions.fontMedium,
                                         fontWeight: AppFontWeights.medium,
                                         color: AppColors.slateGray,
@@ -183,7 +184,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                           fSettingController.isEmailEditable.value = !fSettingController.isEmailEditable.value;
                                         },
                                         child: Obx(() => CommonText(
-                                          text: fSettingController.isEmailEditable.value ? "Cancel" : "Change",
+                                          text: fSettingController.isEmailEditable.value ? AppTexts.cancel : AppTexts.change,
                                           // text: 'Change',
                                           fontSize: AppDimensions.fontMedium,
                                           fontWeight: AppFontWeights.bold,
@@ -196,7 +197,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   FCustomTextField(
                                     controller:
                                         fSettingController.aEmailController,
-                                    hintText: 'Email',
+                                    hintText: AppTexts.email,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
                                     focusedPrefixIconColor:
@@ -209,16 +210,15 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   ),
                                   Spacing.height(20),
                                   CommonText(
-                                    text: 'Phone Number (Optional)',
+                                    text: AppTexts.phoneNumberOptional,
                                     fontSize: AppDimensions.fontMedium,
                                     fontWeight: AppFontWeights.medium,
                                     color: AppColors.slateGray,
                                   ),
                                   Spacing.height(8),
                                   FCustomTextField(
-                                    controller:
-                                        fSettingController.aMobileNubCtrl,
-                                    hintText: 'Number',
+                                    controller: fSettingController.aMobileNubCtrl,
+                                    hintText: AppTexts.number,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
                                     focusedPrefixIconColor:
@@ -231,7 +231,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   Spacing.height(20),
                                   Obx(() => CommonButton(
                                         width: double.infinity,
-                                        text: fSettingController.fAccountSettingList.value == null ? "Create Account" : "Save Changes",
+                                        text: fSettingController.fAccountSettingList.value == null ? AppTexts.createAccount : AppTexts.saveChanges,
                                         backgroundColor: fSettingController.isChangedMode.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
                                       onPressed: () {
                                         if(fSettingController.isChangedMode.value){

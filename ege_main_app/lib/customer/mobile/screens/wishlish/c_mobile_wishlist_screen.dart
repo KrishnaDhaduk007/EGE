@@ -2,8 +2,6 @@ import 'package:ege_main_app/customer/controller/favorite/favorite_controller.da
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
-import 'package:ege_main_app/customer/models/home/get_all_product_model.dart';
-import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -12,19 +10,20 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CWishlistScreen extends StatefulWidget {
-  const CWishlistScreen({super.key});
+class CustomerMobileWishlistScreen extends StatefulWidget {
+  const CustomerMobileWishlistScreen({super.key});
 
   @override
-  State<CWishlistScreen> createState() => _CWishlistScreenState();
+  State<CustomerMobileWishlistScreen> createState() => _CustomerMobileWishlistScreenState();
 }
 
-class _CWishlistScreenState extends State<CWishlistScreen> {
+class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScreen> {
   final FavoriteController favoriteController = Get.put(FavoriteController());
   final WishListController wishListController = Get.put(WishListController());
   final HomeController homeController = Get.put(HomeController());
@@ -35,23 +34,6 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
     favoriteController.productListCheck.value = false;
     wishListController.getWishlist();
     super.initState();
-  }
-
-  // Helper method to convert WishlistProductModel to GetAllProductModel
-  GetAllProductModel convertToProductModel(WishlistProductModel wishlistProduct) {
-    return GetAllProductModel(
-      id: wishlistProduct.id,
-      name: wishlistProduct.name,
-      pricePerKg: wishlistProduct.pricePerKg,
-      images: wishlistProduct.images,
-      description: wishlistProduct.description,
-      status: wishlistProduct.status,
-      category: null, // WishlistProductModel has category as String, not CategoryModel
-      averageRating: wishlistProduct.averageRating,
-      ratingCount: wishlistProduct.ratingCount,
-      totalStockKg: wishlistProduct.totalStockKg,
-      barcodeValue: wishlistProduct.barcodeValue,
-    );
   }
 
   @override
@@ -171,7 +153,10 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
             Spacing.height(5),
             Obx(
               () {
-                // Show empty state if no filtered results
+                if(wishListController.isLoadingWishlist.value){
+                  return CommonLoader();
+                }
+
                 if (wishListController.filteredWishlistItems.isEmpty) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 50.h),
@@ -256,7 +241,6 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                                   ),
 
                                   Spacing.width(12),
-                                  // Content section
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,7 +260,6 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                                       ],
                                     ),
                                   ),
-                                  // Favorite icon (filled because it's in wishlist)
                                   InkWell(
                                     onTap: () {
                                       wishListController.removeFromWishlist(item.id);
@@ -308,6 +291,7 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                         'mrp': '₹${(p.pricePerKg * 1.2).toStringAsFixed(2)}',
                         'discount': '20% OFF',
                         'offer': (p.isMostSelling == true) ? '10%\noff' : '',
+                        'rating': p.averageRating.toString() ?? '0.0',
                       };
                     }).toList();
 
@@ -318,6 +302,37 @@ class _CWishlistScreenState extends State<CWishlistScreen> {
                     );
                   }),
                 );
+                // Padding(
+                //   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                //   child: Obx(() {
+                //     final products = wishListController.filteredWishlistItems
+                //         .where((item) => item.product != null)
+                //         .map((item) {
+                //       final p = item.product!;
+                //       return {
+                //         'name': p.name ?? '',
+                //         'image': (p.images != null && p.images.isNotEmpty) ? p.images.first : '',
+                //         'weight': p.weight ?? '0 kg',
+                //         'price': (p.displayPrice != null && p.displayPrice != 0)
+                //             ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                //             : (p.pricePerKg != null && p.pricePerKg != 0)
+                //             ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                //             : '₹0.00',
+                //         'mrp': p.mrp ?? '00',
+                //         'discount': p.offer ?? '00',
+                //         'offer': p.offer ?? '00',
+                //         'rating': p.averageRating?.toString() ?? '0.0',
+                //         'isLiked': p.isLiked?.toString() ?? 'false'
+                //       };
+                //     }).toList();
+                //
+                //     return ProductRecommendationsView(
+                //       showHeader: false,
+                //       productsOverride: products,
+                //       showFavoriteAsFilled: true,
+                //     );
+                //   }),
+                // );
               },
             ),
             Spacing.height(20),

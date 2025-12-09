@@ -459,6 +459,7 @@ import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -536,20 +537,20 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: 'Store Details',
+                              text: AppTexts.storeDetails,
                               fontSize: AppDimensions.fontLarge,
                               fontWeight: FontWeight.bold,
                             ),
                             Spacing.height(5),
                             CommonText(
-                              text: 'EGE and your customers will use this information to contact you.',
+                              text: AppTexts.storeDetailsDescription,
                               fontSize: AppDimensions.fontMedium,
                               color: AppColors.slateGray,
                               fontWeight: AppFontWeights.medium,
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Store name',
+                              text: AppTexts.storeName,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -557,7 +558,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(8),
                             FCustomTextField(
                               controller: fSettingController.storeNameCtrl,
-                              hintText: 'Store name',
+                              hintText: AppTexts.storeName,
                               fillColor: AppColors.gray,
                               fillColorCheck: true,
                               focusedPrefixIconColor: AppColors.buttonColor,
@@ -565,14 +566,14 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.name,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter store name';
+                                  return AppTexts.pleaseEnterStoreName;
                                 }
                                 return null;
                               },
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Industry',
+                              text: AppTexts.industry,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -588,7 +589,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Store currency',
+                              text: AppTexts.storeCurrency,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -605,7 +606,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Timezone',
+                              text: AppTexts.timezone,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -622,7 +623,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Weight unit',
+                              text:AppTexts.weightUnit,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -639,20 +640,20 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             ),
                             Spacing.height(30),
                             CommonText(
-                              text: 'Store Address',
+                              text: AppTexts.storeAddress,
                               fontSize: AppDimensions.fontLarge,
                               fontWeight: FontWeight.bold,
                             ),
                             Spacing.height(5),
                             CommonText(
-                              text: 'This address will appear on your invoices.',
+                              text: AppTexts.addressOnInvoices,
                               fontSize: AppDimensions.fontMedium,
                               color: AppColors.slateGray,
                               fontWeight: AppFontWeights.medium,
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Legal name of company',
+                              text: AppTexts.legalCompanyName,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -660,7 +661,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(8),
                             FCustomTextField(
                               controller: fSettingController.companyCtrl,
-                              hintText: 'Hoodstone Farm',
+                              hintText: AppTexts.hoodStoneFarm,
                               fillColor: AppColors.gray,
                               fillColorCheck: true,
                               focusedPrefixIconColor: AppColors.buttonColor,
@@ -668,14 +669,14 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.name,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter legal company name';
+                                  return AppTexts.pleaseEnterLegalCompanyName;
                                 }
                                 return null;
                               },
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Apartment, suite, or etc.',
+                              text: AppTexts.apartmentSuiteEtc,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -683,7 +684,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(8),
                             FCustomTextField(
                               controller: fSettingController.apartmentOrEtcCtrl,
-                              hintText: 'Makostore',
+                              hintText: AppTexts.makoStore,
                               fillColor: AppColors.gray,
                               fillColorCheck: true,
                               focusedPrefixIconColor: AppColors.buttonColor,
@@ -691,14 +692,14 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.name,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter apartment, suite, or etc.';
+                                  return AppTexts.pleaseEnterApartmentSuiteEtc;
                                 }
                                 return null;
                               },
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Address',
+                              text: AppTexts.address,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -706,7 +707,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(8),
                             FCustomTextField(
                               controller: fSettingController.addressCtrl,
-                              hintText: '39 Southend Avenue',
+                              hintText: AppTexts.sampleAddress,
                               fillColor: AppColors.gray,
                               fillColorCheck: true,
                               focusedPrefixIconColor: AppColors.buttonColor,
@@ -714,14 +715,14 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.name,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter address';
+                                  return AppTexts.pleaseEnterAddress;
                                 }
                                 return null;
                               },
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'City',
+                              text: AppTexts.city,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -729,7 +730,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(8),
                             FCustomTextField(
                               controller: fSettingController.cityCtrl,
-                              hintText: 'City',
+                              hintText: AppTexts.city,
                               fillColor: AppColors.gray,
                               fillColorCheck: true,
                               focusedPrefixIconColor: AppColors.buttonColor,
@@ -737,14 +738,14 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.name,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter city';
+                                  return AppTexts.pleaseEnterCity;
                                 }
                                 return null;
                               },
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Country or region',
+                              text: AppTexts.countryOrRegion,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -760,7 +761,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               child: CountryCodePicker(
                                 onChanged: (country) {
                                   fSettingController.countryName =
-                                      country.name ?? 'Unknown';
+                                      country.name ?? '-';
                                   fSettingController.checkFormValidity();
                                   setState(() {});
                                 },
@@ -791,7 +792,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             ),
                             Spacing.height(20),
                             CommonText(
-                              text: 'Postal code',
+                              text: AppTexts.postalCode,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                               color: AppColors.slateGray,
@@ -807,7 +808,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                               keyboardType: TextInputType.number,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return 'Please enter postal code';
+                                  return AppTexts.pleaseEnterPostalCode;
                                 }
                                 return null;
                               },
@@ -815,7 +816,7 @@ class _SettingGeneralScreenState extends State<SettingGeneralScreen> {
                             Spacing.height(20),
                             Obx(() => CommonButton(
                               width: double.infinity,
-                              text: "Save Changes",
+                              text: AppTexts.saveChanges,
                               backgroundColor: fSettingController.isGeneralFormValid.value
                                   ? AppColors.pinkMagenta
                                   : AppColors.lightPinkMagenta,

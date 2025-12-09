@@ -6,6 +6,7 @@ import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -82,20 +83,20 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CommonText(
-                          text: 'Password',
+                          text:AppTexts.password,
                           fontSize: AppDimensions.fontLarge,
                           fontWeight: FontWeight.bold,
                         ),
                         Spacing.height(5),
                         CommonText(
-                          text: 'Change or view your password.',
+                          text: AppTexts.changeOrViewPassword,
                           fontSize: AppDimensions.fontMedium,
                           color: AppColors.slateGray,
                           fontWeight: AppFontWeights.medium,
                         ),
                         Spacing.height(30),
                         CommonText(
-                          text: 'Old password',
+                          text: AppTexts.oldPassword,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -111,10 +112,10 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                           focusedBorderColor:AppColors.pinkMagenta,// AppColors.greenColor,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
+                              return AppTexts.pleaseEnterYourPassword;
                             }
                             if (value.length < 8) {
-                              return 'Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer';
+                              return AppTexts.yourPasswordNeedsToBeAtLeast8CharactersLongIncludes;
                             }
                             return null;
                           },
@@ -132,7 +133,7 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                             : SizedBox.shrink()),
                         Spacing.height(20),
                         CommonText(
-                          text: 'New password',
+                          text: AppTexts.newPassword,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -148,10 +149,10 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                           focusedBorderColor: AppColors.pinkMagenta,//AppColors.greenColor,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your password';
+                              return AppTexts.pleaseEnterYourPassword;
                             }
                             if (value.length < 8) {
-                              return 'Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer';
+                              return AppTexts.yourPasswordNeedsToBeAtLeast8CharactersLongIncludes;
                             }
                             return null;
                           },
@@ -167,14 +168,14 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                           ),
                         )
                             : CommonText(
-                          text: 'Minimum 6 characters',
+                          text: AppTexts.minimum6Characters,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
                         )),
                         Spacing.height(20),
                         CommonText(
-                          text: 'Confirm password',
+                          text: AppTexts.confirmPassword,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -190,10 +191,10 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                           focusedBorderColor: AppColors.pinkMagenta,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please confirm your password';
+                              return AppTexts.pleaseConfirmYourPassword;
                             }
                             if (value != fSettingController.newPasswordCtrl.text) {
-                              return 'Passwords do not match';
+                              return AppTexts.passwordMismatch;
                             }
                             return null;
                           },
@@ -213,7 +214,7 @@ class _SettingPasswordScreenState extends State<SettingPasswordScreen> {
                         Spacing.height(30),
                         Obx(() => CommonButton(
                           width: double.infinity,
-                          text: "Save Changes",
+                          text: AppTexts.saveChanges,
                           fontSize: 13,
                           isLoading: fSettingController.isPasswordLoading.value,
                           backgroundColor: fSettingController.isSaveEnabled.value

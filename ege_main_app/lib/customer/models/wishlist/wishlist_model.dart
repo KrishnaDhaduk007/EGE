@@ -1,3 +1,52 @@
+class CarbonFootprint {
+  final int rating;
+  final String tag;
+
+  CarbonFootprint({
+    required this.rating,
+    required this.tag,
+  });
+
+  factory CarbonFootprint.fromJson(Map<String, dynamic> json) {
+    return CarbonFootprint(
+      rating: json['rating'] ?? 0,
+      tag: json['tag'] ?? '',
+    );
+  }
+}
+
+class NutritionInfo {
+  final int energyKj;
+  final double proteinG;
+  final double carbohydrateG;
+  final double sugarsG;
+  final double dietaryFiberG;
+  final int sodiumMg;
+  final int servingSizeG;
+
+  NutritionInfo({
+    required this.energyKj,
+    required this.proteinG,
+    required this.carbohydrateG,
+    required this.sugarsG,
+    required this.dietaryFiberG,
+    required this.sodiumMg,
+    required this.servingSizeG,
+  });
+
+  factory NutritionInfo.fromJson(Map<String, dynamic> json) {
+    return NutritionInfo(
+      energyKj: json['energy_kj'] ?? 0,
+      proteinG: (json['protein_g'] ?? 0).toDouble(),
+      carbohydrateG: (json['carbohydrate_g'] ?? 0).toDouble(),
+      sugarsG: (json['sugars_g'] ?? 0).toDouble(),
+      dietaryFiberG: (json['dietary_fiber_g'] ?? 0).toDouble(),
+      sodiumMg: json['sodium_mg'] ?? 0,
+      servingSizeG: json['serving_size_g'] ?? 0,
+    );
+  }
+}
+
 class WishlistProductModel {
   final String id;
   final String name;
@@ -11,7 +60,22 @@ class WishlistProductModel {
   final bool isMostSelling;
   final String? expiryDate;
   final double totalStockKg;
+  final double reservedKg;
+  final double soldKg;
+  final int seasonalCapacity;
+  final List<String> productSKUs;
   final String barcodeValue;
+  final String? barcodeImage;
+  final String? barcodeMetadata;
+  final String userId;
+  final String sourceLocation;
+  final bool notify;
+  final CarbonFootprint carbonFootprint;
+  final NutritionInfo nutritionInfo;
+  final int retailMarkupPercent;
+  final String? coldStorageId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
 
   WishlistProductModel({
     required this.id,
@@ -26,7 +90,22 @@ class WishlistProductModel {
     required this.isMostSelling,
     this.expiryDate,
     required this.totalStockKg,
+    required this.reservedKg,
+    required this.soldKg,
+    required this.seasonalCapacity,
+    required this.productSKUs,
     required this.barcodeValue,
+    this.barcodeImage,
+    this.barcodeMetadata,
+    required this.userId,
+    required this.sourceLocation,
+    required this.notify,
+    required this.carbonFootprint,
+    required this.nutritionInfo,
+    required this.retailMarkupPercent,
+    this.coldStorageId,
+    required this.createdAt,
+    required this.updatedAt,
   });
 
   factory WishlistProductModel.fromJson(Map<String, dynamic> json) {
@@ -43,7 +122,30 @@ class WishlistProductModel {
       isMostSelling: json['isMostSelling'] ?? false,
       expiryDate: json['expiryDate'],
       totalStockKg: (json['total_stock_kg'] ?? 0).toDouble(),
+      reservedKg: (json['reserved_kg'] ?? 0).toDouble(),
+      soldKg: (json['sold_kg'] ?? 0).toDouble(),
+      seasonalCapacity: json['seasonalCapacity'] ?? 0,
+      productSKUs: json['productSKUs'] != null ? List<String>.from(json['productSKUs']) : [],
       barcodeValue: json['barcode_value'] ?? '',
+      barcodeImage: json['barcode_image'],
+      barcodeMetadata: json['barcode_metadata'],
+      userId: json['userId'] ?? '',
+      sourceLocation: json['source_location'] ?? '',
+      notify: json['notify'] ?? false,
+      carbonFootprint: json['carbon_footprint'] != null ? CarbonFootprint.fromJson(json['carbon_footprint']) : CarbonFootprint(rating: 0, tag: ''),
+      nutritionInfo: json['nutrition_info'] != null ? NutritionInfo.fromJson(json['nutrition_info']) : NutritionInfo(
+        energyKj: 0,
+        proteinG: 0.0,
+        carbohydrateG: 0.0,
+        sugarsG: 0.0,
+        dietaryFiberG: 0.0,
+        sodiumMg: 0,
+        servingSizeG: 0,
+      ),
+      retailMarkupPercent: (json['retailMarkupPercent'] ?? 0).toInt(),
+      coldStorageId: json['coldStorageId'],
+      createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : DateTime.now(),
+      updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : DateTime.now(),
     );
   }
 }

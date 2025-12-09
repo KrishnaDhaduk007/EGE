@@ -789,6 +789,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -875,7 +876,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: "Bag",
+                              text: AppTexts.bag,
                               fontSize: AppDimensions.fontMedium,
                               color: AppColors.buttonColor,
                               fontWeight: AppFontWeights.bold,
@@ -896,7 +897,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                             ),
                             Spacing.height(20),
                             TrendingNowSection(
-                              titleText: "Recommended Products",
+                              titleText: AppTexts.recommendedProducts,
                               isGridView: true,
                               isCarbonView: false,
                             ),
@@ -1156,14 +1157,14 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
               Row(
                 children: [
                   CommonText(
-                    text: 'Payment Method',
+                    text: AppTexts.paymentMethod,
                     fontSize: AppDimensions.fontXMedium + 2,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.buttonColor,
                   ),
                   Spacer(),
                   CommonText(
-                    text: 'View All',
+                    text: AppTexts.viewAll,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.darkOrange,
@@ -1247,12 +1248,12 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CommonText(
-                    text: 'Billing Address',
+                    text: AppTexts.billingAddress,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
                   CommonText(
-                    text: 'Add New',
+                    text: AppTexts.addNew,
                     fontSize: AppDimensions.fontMedium,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.darkOrange,
@@ -1370,36 +1371,24 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                   keyboardType: TextInputType.text,
                   onChanged: (value) {},
                   decoration: InputDecoration(
-                    hintText: 'Enter promo code',
+                    hintText: AppTexts.enterPromoCode,
                     hintStyle: TextStyle(
                       color: AppColors.grayColorWild,
                       fontSize: AppDimensions.fontMedium,
-                      fontWeight: AppFontWeights.normal,
+                      fontWeight: AppFontWeights.normal
                     ),
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 20.w,
-                      vertical: 12.h,
-                    ),
+                    contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(
-                        color: AppColors.lightXGray,
-                        width: 1.w,
-                      ),
+                      borderSide: BorderSide(color: AppColors.lightXGray, width: 1.w),
                     ),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(
-                        color: AppColors.lightXGray,
-                        width: 1.w,
-                      ),
+                      borderSide: BorderSide(color: AppColors.lightXGray, width: 1.w),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(
-                        color: AppColors.buttonColor,
-                        width: 1.w,
-                      ),
+                      borderSide: BorderSide(color: AppColors.buttonColor, width: 1.w),
                     ),
                   ),
                 ),
@@ -1410,7 +1399,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
               height: 54.h,
               width: 141.w,
               child: CommonButton(
-                text: 'Apply',
+                text: AppTexts.apply,
                 textColor: AppColors.backGroundColor,
                 backgroundColor: AppColors.lightGray,
                 onPressed: () {},
@@ -1425,8 +1414,8 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
             backgroundColor: AppColors.buttonColor,
             width: double.infinity,
             text: isTapped
-                ? 'Place Your Order'
-                : 'Checkout (${wishListController.products.length})',
+                ? AppTexts.placeYourOrder
+                : '${AppTexts.checkout} (${wishListController.products.length})',
             textColor: AppColors.backGroundColor,
             onPressed: () {
               wishListController.isCheckoutTapped.value = !isTapped;
@@ -1460,7 +1449,8 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
           getSvgImage("carbon.svg"),
           Spacing.width(8),
           CommonText(
-            text: "You're saving 2.5kg CO₂ on this order",
+            text:AppTexts.youAreSavingCO2OnThisOrder(2.4),
+            // text: "You're saving 2.5kg CO₂ on this order",
             color: AppColors.backGroundColor,
             fontSize: AppDimensions.fontMedium,
             fontWeight: FontWeight.w500,
@@ -1490,7 +1480,8 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
           getSvgImage("ticket-discount.svg", color: AppColors.darkOrange),
           Spacing.width(12),
           CommonText(
-            text: "1 Voucher Used",
+            text: AppTexts.vouchersUsed(1),
+            // text: "1 Voucher Used",
             color: AppColors.buttonColor,
             fontSize: AppDimensions.fontXMedium - 2,
             fontWeight: AppFontWeights.bold,
@@ -1507,7 +1498,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
               ),
             ),
             child: CommonText(
-              text: "Discount \$10",
+              text: "${AppTexts.discount} \$10",
               color: AppColors.successGreen,
               fontSize: AppDimensions.fontMedium - 2,
               fontWeight: AppFontWeights.medium,

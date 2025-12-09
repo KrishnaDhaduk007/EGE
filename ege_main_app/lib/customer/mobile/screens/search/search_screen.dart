@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -130,7 +131,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     controller: searchController.searchValueController,
                     focusNode: searchController.searchFocusNode,
                     decoration: InputDecoration(
-                      hintText: 'Search',
+                      hintText: AppTexts.search,
                       hintStyle: TextStyle(
                         color: Colors.grey[500],
                         fontSize: 16,
@@ -168,7 +169,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: "Products",
+                        text: AppTexts.products,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.blueLightGray,
@@ -249,13 +250,13 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                           const SizedBox(height: 16),
                           CommonText(
-                            text: 'No results found',
+                            text: AppTexts.noResults,
                             fontSize: AppDimensions.fontXMedium,
                             color: AppColors.blueLightGray,
                           ),
                           const SizedBox(height: 8),
                           CommonText(
-                            text: 'Try searching with different keywords',
+                            text: AppTexts.trySearchingWithDifferentKeywords,
                             fontSize: AppDimensions.fontSmall,
                             color: AppColors.blueLightGray,
                           ),
@@ -269,7 +270,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   child: Row(
                     children: [
                       CommonText(
-                        text: "Recent",
+                        text: AppTexts.recent,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
@@ -277,7 +278,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       InkWell(
                         onTap: searchController.clearAllRecentSearches,
                         child: CommonText(
-                          text: "Delete",
+                          text: AppTexts.delete,
                           fontSize: AppDimensions.fontXMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.blueLightGray,
@@ -340,7 +341,7 @@ class _SearchScreenState extends State<SearchScreen> {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Start typing to search',
+                          AppTexts.startTypingToSearch,
                           style: TextStyle(
                             fontSize: 18,
                             color: Colors.grey[500],
@@ -358,7 +359,7 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  String selectedSortOption = 'Eco-Friendly';
+  String selectedSortOption = AppTexts.ecoFriendly;
 
   final List<String> sortOptions = [
     'Eco-Friendly',
@@ -406,7 +407,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                           Spacer(),
                           CommonText(
-                            text: 'Sort By',
+                            text: AppTexts.sortBy,
                             fontSize: AppDimensions.fontMedium,
                             fontWeight: AppFontWeights.bold,
                           ),
@@ -427,7 +428,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0.h),
                       child: CommonButton(
                           width: double.infinity,
-                          text: 'Save',
+                          text: AppTexts.save,
                           onPressed: () {
                             Get.back();
                           }),
