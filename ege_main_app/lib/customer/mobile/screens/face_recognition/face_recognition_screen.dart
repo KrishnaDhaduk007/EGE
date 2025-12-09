@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -69,21 +70,21 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
             getSvgImage("face_image.svg", height: 120, width: 120),
             Spacing.height(10),
             CommonText(
-              text: 'Face Recognition',
+              text: AppTexts.faceRecognition,
               fontSize: AppDimensions.fontXLarge,
               color: AppColors.buttonColor,
               fontWeight: AppFontWeights.bold,
             ),
             Spacing.height(8),
             CommonText(
-              text: 'For security reasons, we need to verify\nyour personal data',
+              text: AppTexts.verifyPersonalData,
               textAlign: TextAlign.center,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.blueLightGray,
             ),
             Spacer(),
             Spacing.height(16),
-            CommonButton(width: double.infinity, text: 'Face Verification', onPressed: () {
+            CommonButton(width: double.infinity, text: AppTexts.faceVerification, onPressed: () {
               Get.to(CustomerMobileHomeScreen());
             }),
             Spacing.height(30),

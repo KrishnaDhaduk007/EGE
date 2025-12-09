@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/add_debit_card_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -36,7 +37,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
-        title: "Payment Method",
+        title: AppTexts.paymentMethod,
       ),
       body: SingleChildScrollView(
         padding: AppDimensions.paddingAllXMedium,
@@ -44,7 +45,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CommonText(
-              text: 'UPI Payment',
+              text: AppTexts.uPIPayment,
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.bold,
             ),
@@ -81,13 +82,13 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CommonText(
-                          text: "UPI",
+                          text: AppTexts.upi,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.bold,
                         ),
                         SizedBox(height: 4.h),
                         CommonText(
-                          text: "Add New UPI",
+                          text: AppTexts.addNewUpi,
                           fontSize: AppDimensions.fontSmall,
                           color: AppColors.blueLightGray,
                         ),
@@ -185,7 +186,7 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
             ),
             Spacing.height(15),
             CommonText(
-              text: 'Debit/Credit Card',
+              text: AppTexts.debitCreditCard,
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.bold,
             ),

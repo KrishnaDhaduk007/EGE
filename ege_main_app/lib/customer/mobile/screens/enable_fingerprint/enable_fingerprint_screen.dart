@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/face_recognition/face_recognition_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -86,14 +87,14 @@ class _FingerprintEnableScreenState extends State<FingerprintEnableScreen> with 
                   children: [
                     Spacing.height(20),
                     CommonText(
-                      text: 'Enable Fingerprint',
+                      text: AppTexts.enableFingerprint,
                       fontSize: AppDimensions.fontXLarge,
                       fontWeight: FontWeight.bold,
                     ),
                     Spacing.height(8),
                     CommonText(
                       textAlign: TextAlign.center,
-                      text: 'Enable your fingerprint authentication\nas your security.',
+                      text: AppTexts.enableFingerprintAuth,
                       fontSize: AppDimensions.fontMedium,
                       color: AppColors.blueLightGray,
                     ),
@@ -102,14 +103,14 @@ class _FingerprintEnableScreenState extends State<FingerprintEnableScreen> with 
                     Spacing.height(30),
                     CommonButton(
                         width: double.infinity,
-                        text: 'Enable Fingerprint',
+                        text: AppTexts.enableFingerprint,
                         onPressed: () {
                           Get.to(FaceRecognitionScreen());
                         }),
                     Spacing.height(16),
                     CommonText(
                       textAlign: TextAlign.center,
-                      text: 'I’ll do this later',
+                      text: AppTexts.illDoThisLater,
                       fontSize: AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.bold,
                     ),

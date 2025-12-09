@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/success_new_password_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -40,54 +41,54 @@ class _EnterNewPasswordScreenState extends State<EnterNewPasswordScreen> {
           children: [
             Spacing.height(20),
             CommonText(
-              text: 'New Password',
+              text: AppTexts.newPassword,
               fontSize: AppDimensions.fontXLarge,
               fontWeight: FontWeight.bold,
             ),
             Spacing.height(10),
             CommonText(
-              text: 'Your password must different from previous password.',
+              text: AppTexts.passwordMustBeDifferent,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.blueLightGray,
             ),
             Spacing.height(32),
             CustomTextField(
               controller: loginController.newPasswordController,
-              hintText: 'New Password',
+              hintText: AppTexts.newPassword,
               prefixIcon: Icons.lock_outline,
               isPassword: true,
               prefixIconColor: AppColors.blueLightGray,
               focusedPrefixIconColor: AppColors.buttonColor,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please enter your password';
+                  return AppTexts.pleaseEnterYourPassword;
                 }
                 if (value.length < 8) {
-                  return 'Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer';
+                  return AppTexts.yourPasswordNeedsToBeAtLeast8CharactersLongIncludes;
                 }
                 return null;
               },
             ),
             Spacing.height(8),
             CommonText(
-              text: "Your password needs to be at least 8 characters long. Includes some words and phrases to make it even safer",
+              text:AppTexts.yourPasswordNeedsToBeAtLeast8CharactersLongIncludes,
               color: AppColors.blueLightGray,
               fontSize: AppDimensions.fontSmall,
             ),
             Spacing.height(15),
             CustomTextField(
               controller: loginController.confirmPasswordController,
-              hintText: 'Confirm password',
+              hintText: AppTexts.confirmPassword,
               prefixIcon: Icons.lock_outline,
               isPassword: true,
               prefixIconColor: AppColors.blueLightGray,
               focusedPrefixIconColor: AppColors.buttonColor,
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Please confirm your password';
+                  return AppTexts.pleaseConfirmYourPassword;
                 }
                 if (value != loginController.newPasswordController.text) {
-                  return 'Passwords do not match';
+                  return AppTexts.passwordMismatch;
                 }
                 return null;
               },
@@ -95,7 +96,7 @@ class _EnterNewPasswordScreenState extends State<EnterNewPasswordScreen> {
             const Spacer(),
             CommonButton(
                 width: double.infinity,
-                text: 'Continue',
+                text: AppTexts.continueText,
                 onPressed: () {
                   Get.to(PasswordUpdatedScreen());
                 }),

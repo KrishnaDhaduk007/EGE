@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -42,14 +43,14 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                 children: [
                   getAssetImage("checkout_success.png", height: 120, width: 120),
                   CommonText(
-                    text: 'Payment Success!',
+                    text: AppTexts.paymentSuccess,
                     fontSize: AppDimensions.fontXLarge,
                     color: AppColors.buttonColor,
                     fontWeight: AppFontWeights.bold,
                   ),
                   Spacing.height(8),
                   CommonText(
-                    text: 'The order will be forwarded to the seller. Please check the status of your order in the transaction list.',
+                    text: AppTexts.orderForwardedMessage,
                     textAlign: TextAlign.center,
                     fontSize: AppDimensions.fontMedium,
                     color: AppColors.blueLightGray,
@@ -73,7 +74,7 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                 children: [
                   CommonButton(
                     width: double.infinity,
-                    text: "Buy Again",
+                    text: AppTexts.buyAgain,
                     fontSize: 13,
                     onPressed: () {
                       Get.to(MyOrderScreen());
@@ -81,7 +82,7 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                   ),
                   Spacing.height(15),
                   CommonButton(
-                    text: 'Track Order',
+                    text: AppTexts.trackOrder,
                     width: double.infinity,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,

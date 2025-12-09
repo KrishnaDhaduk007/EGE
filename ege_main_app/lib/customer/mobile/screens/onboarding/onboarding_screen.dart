@@ -1,6 +1,7 @@
 import 'package:ege_main_app/apiservice/api_const.dart';
 import 'package:ege_main_app/customer/controller/onboarding/onboarding_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/lets_get_started/lets_get_started_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -100,7 +101,7 @@ class OnboardingScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
       child: CommonButton(
         width: double.infinity,
-        text: 'Get Started',
+        text: AppTexts.getStarted,
         onPressed: () {
           if (controller.currentPage.value < controller.onboardingPages.length - 1) {
             pageController.animateToPage(
@@ -121,19 +122,19 @@ class OnboardingScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
       child: Text.rich(
         TextSpan(
-          text: 'By tapping "Get Started" and using the EGE app, you’re agreeing to our ',
+          text: AppTexts.getStartedAgreement,
           style: TextStyle(fontSize: 11.sp, color: AppColors.buttonColor),
           children: [
             TextSpan(
-              text: 'terms of service',
+              text: AppTexts.termsOfService,
               style: TextStyle(color: AppColors.darkOrange),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
                   launchURL(ApiConstant.termsOfServiceUrl);},
             ),
-            TextSpan(text: ' and '),
+            TextSpan(text: ' ${AppTexts.and} '),
             TextSpan(
-              text: 'privacy policy.',
+              text: '${AppTexts.privacyPolicy}.',
               style: TextStyle(color: AppColors.darkOrange),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {

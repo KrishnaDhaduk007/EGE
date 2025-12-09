@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -45,7 +46,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             },
           ),
         ],
-        title: "Checkout",
+        title: AppTexts.checkout,
       ),
       body: Stack(
         children: [
@@ -58,7 +59,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonText(
-                      text: 'Payment Method',
+                      text: AppTexts.paymentMethod,
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: AppFontWeights.bold,
                     ),
@@ -67,7 +68,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         Get.to(SelectPaymentMethodScreen());
                       },
                       child: CommonText(
-                        text: 'View All',
+                        text: AppTexts.viewAll,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.darkOrange,
@@ -162,12 +163,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonText(
-                      text: 'Billing Address',
+                      text: AppTexts.billingAddress,
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: AppFontWeights.bold,
                     ),
                     CommonText(
-                      text: 'View All',
+                      text: AppTexts.viewAll,
                       fontSize: AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.bold,
                       color: AppColors.darkOrange,
@@ -255,34 +256,34 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
                 Spacing.height(20),
                 CommonText(
-                  text: 'Order Summary',
+                  text: AppTexts.orderSummary,
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.bold,
                 ),
                 Spacing.height(15),
                 OrderSummaryRow(
-                  label: 'Subtotal',
+                  label: AppTexts.subTotal,
                   value: '\$96.97',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Discount',
+                  label: AppTexts.discount,
                   value: '-\$10.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Subscription Benefit',
+                  label: AppTexts.subscriptionBenefit,
                   value: '\$0.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Delivery Fee',
+                  label: AppTexts.deliveryFee,
                   value: 'Free',
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Carbon Impact',
+                  label: AppTexts.carbonImpact,
                   value: '-\$5.00',
                   image: "carbon.svg",
                   valueColor: AppColors.pinkMagenta,
@@ -306,7 +307,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 children: [
                   CommonButton(
                     width: double.infinity,
-                    text: "You're saving 2.5kg CO₂ on this order",
+                    text:AppTexts.youAreSavingCO2OnThisOrder(2.5),
+                    // text: "You're saving 2.5kg CO₂ on this order",
                     fontSize: 13,
                     backgroundColor: AppColors.pinkMagenta,
                     icon: getSvgImage(
@@ -324,7 +326,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CommonText(
-                            text: 'Order Total',
+                            text: AppTexts.orderTotal,
                             fontSize: AppDimensions.fontSmall,
                             color: AppColors.blueLightGray,
                           ),
@@ -338,7 +340,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       CommonButton(
                         width: 150,
                         height: 50,
-                        text: "Place Your Order",
+                        text:AppTexts.placeYourOrder,
                         fontSize: 13,
                         onPressed: () {
                           Get.to(CheckoutScreen());

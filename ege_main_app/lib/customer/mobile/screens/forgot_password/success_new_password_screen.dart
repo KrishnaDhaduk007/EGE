@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -13,10 +14,10 @@ class PasswordUpdatedScreen extends StatefulWidget {
   const PasswordUpdatedScreen({super.key});
 
   @override
-  _PasswordUpdatedScreenState createState() => _PasswordUpdatedScreenState();
+  PasswordUpdatedScreenState createState() => PasswordUpdatedScreenState();
 }
 
-class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
+class PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
   final LoginController controller = Get.find();
   @override
   void initState() {
@@ -51,14 +52,14 @@ class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
             /// Added 01/09
             getSvgImage("password_updated.svg"),
             CommonText(
-              text: 'Password Updated!',
+              text: AppTexts.passwordUpdated,
               fontSize: AppDimensions.fontXLarge,
               color: AppColors.buttonColor,
               fontWeight: AppFontWeights.bold,
             ),
             Spacing.height(8),
             CommonText(
-              text: 'Your password has been set up\nsuccessfully.',
+              text: AppTexts.passwordSetupSuccess,
               textAlign: TextAlign.center,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.blueLightGray,
@@ -74,7 +75,7 @@ class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
                       fontWeight: FontWeight.normal,
                     ),
                     children: [
-                      TextSpan(text: 'Redirecting sign in page in '),
+                      TextSpan(text: AppTexts.redirectingToSignIn),
                       TextSpan(
                         text: '${controller.secondsRemaining.value}',
                         style: TextStyle(
@@ -82,7 +83,7 @@ class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      TextSpan(text: ' sec'),
+                      TextSpan(text: AppTexts.sec),
                     ],
                   ),
                 );
@@ -91,7 +92,7 @@ class _PasswordUpdatedScreenState extends State<PasswordUpdatedScreen> {
             Spacing.height(16),
             CommonButton(
                 width: double.infinity,
-                text: 'Back to Sign In',
+                text: AppTexts.backToSignIn,
                 onPressed: () {
                   Get.to(LoginResponsive());
                 }),

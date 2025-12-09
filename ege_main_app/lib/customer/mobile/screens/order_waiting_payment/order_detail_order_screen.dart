@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_tracking_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -45,7 +46,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
             },
           ),
         ],
-        title: "Detail Order",
+        title: AppTexts.detailOrder,
       ),
       body: Stack(
         children: [
@@ -77,13 +78,13 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CommonText(
-                                text: 'In Progress',
+                                text: AppTexts.inProgress,
                                 fontSize: AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.darkOrange,
                               ),
                               CommonText(
-                                text: 'Orders will be received 24 July 2025',
+                                text: AppTexts.ordersWillBeReceived,
                                 fontSize: 10,
                                 fontWeight: AppFontWeights.medium,
                               ),
@@ -99,13 +100,13 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       CommonText(
-                        text: 'Purchase number',
+                        text: AppTexts.purchaseNumber,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                       ),
                       Spacer(),
                       CommonText(
-                        text: '2509226632',
+                        text: AppTexts.hintText2509226632,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.blueLightGray,
@@ -119,7 +120,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       CommonText(
-                        text: 'Order date',
+                        text: AppTexts.orderDate,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                       ),
@@ -134,7 +135,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   ),
                   Spacing.height(30),
                   CommonText(
-                    text: 'Purchased Item',
+                    text: AppTexts.purchasedItem,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
@@ -191,7 +192,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                                       ),
                                       Spacing.height(6),
                                       CommonText(
-                                        text: "Quantity: ${item['quantity_text']}",
+                                        text: "${AppTexts.quantity}: ${item['quantity_text']}",
                                         fontSize: AppDimensions.fontSmall,
                                         fontWeight: AppFontWeights.medium,
                                       ),
@@ -213,74 +214,74 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   ),
                   Spacing.height(15),
                   CommonText(
-                    text: 'Shipping Information',
+                    text: AppTexts.shippingInformation,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
                   Spacing.height(15),
                   OrderSummaryRow(
-                    label: 'Shipment',
+                    label: AppTexts.shipment,
                     value: 'Sameday',
                   ),
                   Spacing.height(15),
                   OrderSummaryRow(
-                    label: 'Receipt',
+                    label: AppTexts.receipt,
                     image: "copy.svg",
                     imageColor: AppColors.blueLightGray,
                     value: '000458679674',
                   ),
                   Spacing.height(15),
                   OrderSummaryRow(
-                    label: 'Delivery Address',
+                    label: AppTexts.deliveryAddress,
                     value: 'Home',
                   ),
                   Spacing.height(20),
                   CommonText(
-                    text: 'Payment Information',
+                    text: AppTexts.paymentInformation,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
                   Spacing.height(15),
                   OrderSummaryRow(
-                    label: 'Payment',
+                    label: AppTexts.payment,
                     value: 'random@upi',
                     endImage: "upi.svg",
                   ),
                   Spacing.height(20),
                   CommonText(
-                    text: 'Payment Information',
+                    text: AppTexts.paymentInformation,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
                   Spacing.height(15),
                   OrderSummaryRow(
-                    label: 'Payment',
+                    label:AppTexts.payment,
                     value: 'random@upi',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
-                    label: 'Subtotal',
+                    label: AppTexts.subTotal,
                     value: '\$96.97',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
-                    label: 'Discount',
+                    label: AppTexts.discount,
                     value: '-\$10.00',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
-                    label: 'Subscription Benefit',
+                    label: AppTexts.subscriptionBenefit,
                     value: '\$0.00',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
-                    label: 'Delivery Fee',
+                    label: AppTexts.deliveryFee,
                     value: 'Free',
                     valueColor: AppColors.alertRed,
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
-                    label: 'Carbon Impact',
+                    label: AppTexts.carbonImpact,
                     value: '-\$5.00',
                     image: "carbon.svg",
                     valueColor: AppColors.pinkMagenta,
@@ -291,7 +292,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   Divider(color: AppColors.lightXGray),
                   Spacing.height(5),
                   OrderSummaryRow(
-                    label: 'Total',
+                    label: AppTexts.total,
                     value: '\$79.97',
                     valueColor: AppColors.buttonColor,
                     labelColor: AppColors.buttonColor,
@@ -313,7 +314,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,
-                text: "Track Order",
+                text: AppTexts.trackOrder,
                 fontSize: 13,
                 onPressed: () {
                   // Get.to(OrderDetailInvoiceScreen());

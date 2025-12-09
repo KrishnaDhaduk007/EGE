@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -44,7 +45,7 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
             },
           ),
         ],
-        title: "My Order",
+        title:AppTexts.myOrder,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -134,12 +135,12 @@ class OrderCard extends StatelessWidget {
                     ),
                     child: CommonText(
                       text: myOrderController.selectedFilterIndex.value == 3
-                          ? "Canceled"
+                          ? AppTexts.canceled
                           : myOrderController.selectedFilterIndex.value == 2
-                              ? "Completed"
+                              ? AppTexts.completed
                               : myOrderController.selectedFilterIndex.value == 1
-                                  ? "In Progress"
-                                  : "Waiting Payment",
+                                  ? AppTexts.inProgress
+                                  : AppTexts.waitingPayment,
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.bold,
                       color: myOrderController.selectedFilterIndex.value == 3
@@ -185,7 +186,7 @@ class OrderCard extends StatelessWidget {
                     ),
                     Spacing.height(4),
                     CommonText(
-                      text: 'Quantity: ${order.quantity}',
+                      text: '${AppTexts.quantity}: ${order.quantity}',
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.medium,
                     ),
@@ -214,7 +215,8 @@ class OrderCard extends StatelessWidget {
                             : Row(
                                 children: [
                                   CommonText(
-                                    text: '2 more item',
+                                    text: AppTexts.moreItemDynamic(2),
+                                    // text: '2 more item',
                                     fontSize: 10,
                                     fontWeight: AppFontWeights.medium,
                                   ),
@@ -244,7 +246,7 @@ class OrderCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: 'Canceled date',
+                              text: AppTexts.canceledDate,
                               fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
@@ -261,7 +263,7 @@ class OrderCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             CommonText(
-                              text: 'Order Total',
+                              text: AppTexts.orderTotal,
                               fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
@@ -282,7 +284,7 @@ class OrderCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: 'Order Total',
+                              text: AppTexts.orderTotal,
                               fontSize: AppDimensions.fontSmall,
                               color: AppColors.blueLightGray,
                             ),
@@ -302,8 +304,8 @@ class OrderCard extends StatelessWidget {
                               text: myOrderController.selectedFilterIndex.value == 2
                                   ? order.status
                                   : myOrderController.selectedFilterIndex.value == 1
-                                      ? "Track Order"
-                                      : "Pay Now",
+                                      ? AppTexts.trackOrder
+                                      : AppTexts.payNow,
                               fontSize: 13,
                               onPressed: () {
                                 Get.to(OrderDetailOrderScreen());

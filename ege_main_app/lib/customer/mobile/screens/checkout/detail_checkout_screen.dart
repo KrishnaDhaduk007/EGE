@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -37,7 +38,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
-        title: "Detail Checkout",
+        title: AppTexts.detailCheckout,
       ),
       body: Stack(
         children: [
@@ -47,7 +48,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonText(
-                  text: 'Purchased Item',
+                  text: AppTexts.purchasedItem,
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.bold,
                 ),
@@ -104,7 +105,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                                     ),
                                     Spacing.height(6),
                                     CommonText(
-                                      text: "Quantity: ${item['quantity_text']}",
+                                      text: "${AppTexts.quantity}: ${item['quantity_text']}",
                                       fontSize: AppDimensions.fontSmall,
                                       fontWeight: AppFontWeights.medium,
                                     ),
@@ -126,7 +127,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 ),
                 Spacing.height(20),
                 CommonText(
-                  text: 'Delivery Address',
+                  text: AppTexts.deliveryAddress,
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.bold,
                 ),
@@ -153,14 +154,14 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                         children: [
                           // Static content (no Obx needed)
                           CommonText(
-                            text: "Home",
+                            text: AppTexts.home,
                             fontSize: AppDimensions.fontMedium,
                             fontWeight: AppFontWeights.bold,
                           ),
                           Spacing.height(6),
                           SizedBox(height: 4.h),
                           CommonText(
-                            text: "1234 Oakwood Drive,Springfield, IL 62701 - United States",
+                            text: AppTexts.hintFullAddress,
                             fontSize: AppDimensions.fontSmall,
                             color: AppColors.blueLightGray,
                           ),
@@ -171,7 +172,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 ),
                 Spacing.height(20),
                 CommonText(
-                  text: 'Payment Method',
+                  text: AppTexts.paymentMethod,
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.bold,
                 ),
@@ -202,13 +203,13 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
 
                       // Title & Subtitle
                       CommonText(
-                        text: "UPI",
+                        text: AppTexts.upi,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
                       Spacer(),
                       CommonText(
-                        text: "random123@upi",
+                        text: AppTexts.random123upi,
                         fontSize: AppDimensions.fontSmall,
                         color: AppColors.blueLightGray,
                       ),
@@ -218,28 +219,28 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 ),
                 Spacing.height(20),
                 OrderSummaryRow(
-                  label: 'Subtotal',
+                  label: AppTexts.subTotal,
                   value: '\$96.97',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Discount',
+                  label: AppTexts.discount,
                   value: '-\$10.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Subscription Benefit',
+                  label: AppTexts.subscriptionBenefit,
                   value: '\$0.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Delivery Fee',
+                  label: AppTexts.deliveryFee,
                   value: 'Free',
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Carbon Impact',
+                  label: AppTexts.carbonImpact,
                   value: '-\$5.00',
                   image: "carbon.svg",
                   valueColor: AppColors.pinkMagenta,
@@ -247,13 +248,13 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
-                  label: 'Total',
+                  label: AppTexts.total,
                   value: '\$79.97',
                   valueColor: AppColors.buttonColor,
                   labelColor: AppColors.buttonColor,
                 ),
                 Spacing.height(30),
-                TrendingNowSection(titleText: "You might also like"),
+                TrendingNowSection(titleText: AppTexts.youMightAlsoLike),
               ],
             ),
           ),
@@ -269,7 +270,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,
-                text: "Confirm Order",
+                text: AppTexts.confirmOrder,
                 fontSize: 13,
                 onPressed: () {
                   Get.to(CheckoutSuccessScreen());

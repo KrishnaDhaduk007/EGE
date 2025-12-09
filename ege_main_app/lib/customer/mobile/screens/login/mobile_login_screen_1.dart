@@ -143,7 +143,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                     Obx(
                       () => CommonButton(
                           width: double.infinity,
-                          text: 'Sign in',
+                          text: AppTexts.signIn,
                           isLoading: loginController.isLoading.value,
                           textColor: AppColors.buttonColor,
                           videoScreenCheck: true,

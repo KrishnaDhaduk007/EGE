@@ -113,8 +113,11 @@ class AppTexts {
   static const String payment = "Payment";
   static const String payNow = "Pay Now";
   static const String paymentMethod = "Payment Method";
+  static const String totalPayment = "Total Payment";
   static const String paymentSuccessful = "Payment Successful";
   static const String paymentFailed = "Payment Failed";
+  static const String paymentSuccess = "Payment Success!";
+  static const String paymentInformation = "Payment Information";
   static const String paymentStatus = "Payment Status";
 
   // Delivery
@@ -141,7 +144,7 @@ class AppTexts {
   // success messages
   static const String profileUpdated = "Profile updated successfully";
   static const String orderPlacedSuccess = "Order placed successfully";
-  static const String paymentSuccess = "Payment completed successfully";
+  static const String paymentCompletedSuccess = "Payment completed successfully";
   static const String addressAdded = "Address added successfully";
   static const String productAdded = "Product added successfully";
 
@@ -226,6 +229,8 @@ class AppTexts {
   static const String pleaseWait = "Please wait...";
   static const String processing = "Processing...";
   static const String completed = "Completed";
+  static const String inProgress = "In Progress";
+  static const String waitingPayment = "Waiting Payment";
   static const String pending = "Pending";
   static const String cancelled = "Cancelled";
   static const String failed = "Failed";
@@ -235,12 +240,15 @@ class AppTexts {
   static const String passwordMismatch = "Passwords do not match";
   static const String invalidPhoneNumber = "Please enter a valid phone number";
   static const String totalAmount = "Total Amount";
-  static const String subTotal = "Sub Total";
+  static const String subTotal = "Subtotal";
   static const String tax = "Tax";
   static const String discount = "Discount";
   static const String deliveryCharges = "Delivery Charges";
   static const String price = "Price";
   static const String purchasedItem = "Purchased Item";
+  static const String shipment = "Shipment";
+  static const String receipt = "Receipt";
+  static const String shippingInformation = "Shipping Information";
   static const String customerAndOrderDetails = "Customer & Order details";
   static const String quantity = "Quantity";
   static const String description = "Description";
@@ -413,6 +421,7 @@ class AppTexts {
   static const String specialInstructions = "Special Instructions";
   static const String deliverySlot = "Delivery Slot";
   static const String orderStatus = "Order Status";
+  static const String orderId = "Order id";
   static const String totalEarnings = "Total Earnings";
   static const String monthlyEarnings = "Monthly Earnings";
   static const String weeklyEarnings = "Weekly Earnings";
@@ -446,6 +455,7 @@ class AppTexts {
   static const String subscriptionExpired = "Subscription Expired";
   static const String renewSubscription = "Renew Subscription";
   static const String cancelSubscription = "Cancel Subscription";
+  static const String subscriptionBenefit = "Subscription Benefit";
   static const String subscriptionBenefits = "Subscription Benefits";
   static const String offerCode = "Offer Code";
   static const String discountApplied = "Discount Applied";
@@ -550,6 +560,7 @@ class AppTexts {
   static const String pleaseEnterFirstName = "Please enter first name";
   static const String pleaseEnterLastName = "Please enter last name";
   static const String change = "Change";
+  static const String and = "and";
   static const String number = "Number";
   static const String phoneNumberOptional = "Phone Number (Optional)";
   static const String createAccount = "Create Account";
@@ -599,5 +610,170 @@ class AppTexts {
   static String vouchersUsed(int count) {
     return "$count Voucher${count > 1 ? 's' : ''} Used";
   }
+
+  static String arrivedInMinutes (int value) {
+    return "Arrived in $value minutes";
+  }
+
+  static String moreItemDynamic (int value) {
+    return "$value more item";
+  }
+
+  static const String savePlanet = "Save planet";
+  static const String vouchers = "Vouchers";
+  static const String carbonReward = "Carbon Reward";
+  static const String freshVegetables = "Fresh Vegetables";
+  static const String freshFruits = "Fresh Fruits";
+  static const String addReview = "Add Review";
+  static const String fromLastWeek = "from last week";
+  static const String noVehiclesFound = "No vehicles found";
+  static const String registered = "Registered";
+  static const String registerYourVehicle = "Register Your Vehicle";
+  static const String viewDetails = "View Details";
+  static const String selectVehicleType = "Select Vehicle Type";
+  static const String bikeOrMoped = "Bike or Moped";
+  static const String heavyDuty = "Heavy Duty";
+  static const String vehicleRegistration = "Vehicle Registration";
+  static const String vehiclePhotos = "Vehicle Photos";
+  static const String uploadRCBook = "Upload RC Book";
+  static const String rcBookVerified = "RC Book Verified";
+  static const String trendingRightNow = "Trending Right Now";
+  static const String lowCarbon = "Low Carbon";
+  static const String flashSaleLimitedTimeOnly = "Flash Sale Limited Time Only";
+  static const String freeShippingOnAllOrderOver = "Free Shipping On All Order Over ₹150";
+  static const String contactUs247 = "Contact Us 24/7 : +1800 4548 98745";
+  static const String english = "English";
+  static const String generalSans = "GeneralSans";
+  static const String canceled = "Canceled";
+  static const String creditCard = "Credit Card";
+  static const String debitCard = "Debit Card";
+  static const String upi = "UPI";
+  static const String pleaseEnterIFSCCode = "Please enter IFSC Code";
+  static const String enterAValidIFSCCode = "Enter a valid IFSC Code";
+  static const String pleaseEnterAccountNumber = "Please enter Account Number";
+  static const String accountNumberShouldOnlyContainDigits = "Account number should only contain digits";
+  static const String copied = "Copied";
+  static const String inviteCodeCopiedToClipboard = "Invite code copied to clipboard";
+  static const String addedToFavorites = "Added to favorites!";
+  static const String totalPrice = "Total Price";
+  static const String businessPrice = "Business Price";
+  static const String carbonImpact = "Carbon Impact";
+  static const String addPaymentCard = "Add Payment Card";
+  static const String hintCardNumber = "1111 9087 6785 9009";
+  static const String hintExpiryDate = "12/2026";
+  static const String hint334 = "334";
+  static const String jacksonCarter = "Jackson Carter";
+  static const String savePaymentCardToAccount = "Save payment card to account.";
+  static const String addCreditCard = "Add Credit Card";
+  static const String addUpi = "Add UPI";
+  static const String forRegistrationNeedToUpload = "For registration need to upload Bike or Heavy Duty vehicle photo and RC book.";
+  static const String bankDetail = "Bank Detail";
+  static const String loggingOut = "Logging out...";
+  static const String availabilityOn = "Availability \"ON\"";
+  static const String thisMonthEarning = "This month earning";
+  static const String topProductsInThisCategory = "Top products in this category";
+  static const String buyFreshVegetables = "Buy Fresh Vegetables";
+  static const String whiteOnion = "White onion";
+  static const String whiteOnions = "White onions";
+  static const String centralAsia = "Central Asia";
+  static const String share = "Share";
+  static const String wrongUPI = "Wrong UPI";
+  static const String uPIVerified = "UPI Verified";
+  static const String verifyUPI = "Verify UPI";
+
+  // Additional Missing Strings
+  static const String subscriptionVitamin = "Subscription Vitamin";
+  static const String detailsOfProduct = "Details of Product";
+  static const String cancelPlan = "Cancel Plan";
+  static const String selectedRange = "Selected range";
+  static const String notificationsSettings = "Notifications settings";
+  static const String perWeek = " per week";
+  static const String fourProducts = "4 Products";
+  static const String vitaminADeficiency = "Vitamin A Deficiency";
+  static const String weeklyPlan = "Weekly plan";
+  static const String subscription = "Subscription";
+  static const String manageSubscription = "Manage Subscription";
+  static const String carbonImpactTitle = "Carbon Impact";
+  static const String productReview = "Product Review";
+  static const String cO2Review = "CO₂ Review";
+  static const String pleaseEnterThe4DigitCode = "Please enter the 4-digit code";
+  static const String invalidRoleSelected = "Invalid role selected";
+  static const String pleaseAcceptTermsAndConditions = "Please accept Terms & Conditions";
+  
+  // Farmer/Order Related Missing Strings
+  static const String totalOrder = "Total Order";
+  static const String newOrderCollections = "New Order Collections";
+  static const String completedOrders = "Completed Orders";
+  static const String cancelOrders = "Cancel Orders";
+  static const String placedANewOrderFor = " placed a new order for ";
+  
+  // More Missing Strings Found
+  static const String markAllRead = "Mark all read";
+  static const String noUpdatesYet = "No updates yet";
+  static const String setPinpointLocation = "Set Pinpoint Location";
+  static const String backToLogin = "Back to Login";
+  static const String addNewUpi = "Add New UPI";
+  static const String uPIPayment = "UPI Payment";
+  static const String liveTrackOrder = "Live Track Order";
+  static const String confirmOrder = "Confirm Order";
+  static const String youReSavingCO2OnThisOrder = "You're saving 2.5kg CO₂ on this order";
+  static const String detailOrder = "Detail Order";
+  static const String invoice = "Invoice";
+  static const String invoiceNumber = "Invoice number";
+  static const String hintText220615V5UTVXJ = "#220615V5UTVXJ";
+  static const String myOrder = "My Order";
+  static const String orderTotal = "Order Total";
+  static const String total = "Total";
+  static const String detailCheckout = "Detail Checkout";
+  static const String createYourEGEId = "Create your EGE ID";
+  static const String gettingLocation = "Getting location...";
+  static const String buyAgain = "Buy Again";
+  static const String random123upi = "random123@upi";
+  static const String enableFingerprint = "Enable Fingerprint";
+  static const String useMyCurrentLocation = "Use my current location";
+  static const String orderForwardedMessage = "The order will be forwarded to the seller. Please check the status of your order in the transaction list.";
+  static const String hintFullAddress = "1234 Oakwood Drive, Springfield, IL 62701 - United States";
+  static const String youMightAlsoLike = "You might also like";
+  static const String enableFingerprintAuth = "Enable your fingerprint authentication\nas your security.";
+  static const String illDoThisLater = "I’ll do this later";
+  static const String faceRecognition = "Face Recognition";
+  static const String verifyPersonalData = "For security reasons, we need to verify\nyour personal data";
+  static const String faceVerification = "Face Verification";
+  static const String passwordMustBeDifferent = "Your password must be different from previous password.";
+  static const String debitCreditCard = "Debit/Credit Card";
+  static const String passwordUpdated = "Password Updated!";
+  static const String passwordSetupSuccess = "Your password has been set up\nsuccessfully.";
+  static const String donTWorrySelectContact = "Don't worry! it happens. Please select your email or phone number so we can send you a code.";
+  static const String redirectingToSignIn = "Redirecting sign in page in ";
+  static const String sec = "sec";
+  static const String backToSignIn = "Back to Sign In";
+  static const String nikolAhmedabad = "Nikol, Ahmedabad,";
+  static const String saveCO2 = "Save CO₂";
+  static const String pickup = "Pickup";
+  static const String oneBestAppForAllNeeds  = "One best app for all your needs";
+
+  static const String orderCarbonImpactedProducts = "Order carbon\nimpacted products";
+  static const String continueWithEmail  = "Continue with Email";
+  static const String continueWithGoogle   = "Continue with Google";
+  static const String continueWithApple    = "Continue with Apple";
+  static const String termsOfService = "terms of service";
+  static const String broadBeans = "Broad Beans";
+  static const String purchaseNumber = "Purchase number";
+  static const String hintText2509226632 = "2509226632";
+  static const String ordersWillBeReceived  = "Orders will be received 24 July 2025";
+  static const String purchaseTime = "Purchase time";
+  static const String canceledDate = "Canceled date";
+  static const String getStartedAgreement = 'By tapping "Get Started" and using the EGE app, you’re agreeing to our ';
+
+  static const String packagesPackedAndSorting  = "Packages are packed and sorting at warehouse";
+  static const String packageHandedToCourier  = "The package is handed over to the courier";
+  static const String orderOnWayToDeliver  = "Order is on way to deliver";
+  static const String packageArrivingSoon  = "Package has been arrive soon";
+  static const String use  = "Use";
+  static const String useVoucher  = "Use Voucher";
+  static const String userReviews  = "User Reviews";
+  static const String details  = "Details";
+  static const String emilyCarter  = "Emily Carter";
+
 
 }

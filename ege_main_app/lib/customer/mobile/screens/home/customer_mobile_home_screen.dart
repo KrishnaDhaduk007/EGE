@@ -137,7 +137,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                 size: 16.sp,
                               ),
                               CommonText(
-                                text: "Nikol, Ahmedabad,",
+                                text: AppTexts.nikolAhmedabad,
                                 fontSize: AppDimensions.fontSmall - 2.sp,
                                 fontWeight: AppFontWeights.medium,
                                 color: AppColors.backGroundColor,
@@ -393,14 +393,14 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CommonText(
-                  text: "Save planet".tr,
+                  text: AppTexts.savePlanet.tr,
                   color: AppColors.backGroundColor,
                   fontSize: isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.medium,
                 ),
                 Spacing.height(isMobile ? 4.h : 6.h),
                 CommonText(
-                  text: "Order carbon\nimpacted products".tr,
+                  text: AppTexts.orderCarbonImpactedProducts.tr,
                   color: AppColors.backGroundColor,
                   fontSize: isMobile ? AppDimensions.fontXMedium : AppDimensions.fontXLarge,
                   fontWeight: AppFontWeights.bold,
@@ -413,7 +413,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingXMedium),
                   backgroundColor: AppColors.buttonColor,
                   fontSize: isMobile ? 10.sp : 12.sp,
-                  text: 'Save CO₂',
+                  text: AppTexts.saveCO2,
                   onPressed: () {
                     Get.to(BestSellersScreen());
                   },
@@ -457,8 +457,8 @@ class RewardVoucherCard extends StatelessWidget {
           Expanded(
             child: _buildItem(
               icon: Icons.wallet,
-              title: "Carbon Reward",
-              value: "Carbon Reward",
+              title: AppTexts.carbonReward,
+              value:AppTexts.carbonReward,
               isMobile: isMobile,
             ),
           ),
@@ -466,7 +466,7 @@ class RewardVoucherCard extends StatelessWidget {
           Expanded(
             child: _buildItem(
               icon: Icons.confirmation_num,
-              title: "Vouchers",
+              title: AppTexts.vouchers,
               value: "234",
               isMobile: isMobile,
             ),
@@ -543,11 +543,11 @@ class BestSellersScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Bestsellers',
+                    AppTexts.bestSellers,
                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   Text(
-                    'See All',
+                    AppTexts.seeAll,
                     style: TextStyle(color: Colors.blue, fontSize: 14),
                   ),
                 ],
@@ -627,11 +627,11 @@ class BestSellersScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _buildNavItem(Icons.home, "Home", true),
-          _buildNavItem(Icons.search, "Search", false),
-          _buildNavItem(Icons.dashboard_customize, "Category", false),
-          _buildNavItem(Icons.subscriptions, "Subscription", false),
-          _buildNavItem(Icons.favorite_border, "Wishlist", false),
+          _buildNavItem(Icons.home, AppTexts.home, true),
+          _buildNavItem(Icons.search, AppTexts.search, false),
+          _buildNavItem(Icons.dashboard_customize, AppTexts.category, false),
+          _buildNavItem(Icons.subscriptions, AppTexts.subscription, false),
+          _buildNavItem(Icons.favorite_border, AppTexts.wishlist, false),
         ],
       ),
     );

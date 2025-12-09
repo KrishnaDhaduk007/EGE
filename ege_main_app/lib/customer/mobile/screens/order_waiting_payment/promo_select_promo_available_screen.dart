@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -109,7 +110,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                                 searchPromoCodes(value);
                               },
                               decoration: InputDecoration(
-                                hintText: 'Enter promo code',
+                                hintText: AppTexts.enterPromoCode,
                                 hintStyle: TextStyle(
                                   color: Colors.grey.shade500,
                                   fontSize: 16,
@@ -144,7 +145,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                         SizedBox(width: 8),
                         if (showResults)
                           CommonButton(
-                            text: 'Use',
+                            text:AppTexts.use,
                             width: 100.w,
                             // height: 50,
                             onPressed: () {},
@@ -207,7 +208,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CommonText(
-                        text: 'Discount',
+                        text: AppTexts.discount,
                         fontSize: AppDimensions.fontSmall,
                         color: AppColors.blueLightGray,
                       ),
@@ -222,7 +223,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                   CommonButton(
                     width: 160,
                     height: 50,
-                    text: "Use Voucher",
+                    text: AppTexts.useVoucher,
                     fontSize: 13,
                     onPressed: () {},
                   ),
@@ -305,7 +306,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                       ),
                       Spacer(),
                       CommonText(
-                        text: "Details",
+                        text:AppTexts.details,
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.darkOrange,

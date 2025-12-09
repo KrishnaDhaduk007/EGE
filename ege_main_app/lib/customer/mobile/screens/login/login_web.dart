@@ -539,10 +539,10 @@ class _LoginWebState extends State<LoginWeb> {
             Obx(() => CommonButton(
                   width: double.infinity,
                   text: loginController.webResetPassCheck.value == true
-                      ? "Back to Login"
+                      ? AppTexts.backToLogin
                       : loginController.webNewPassCheck.value
-                          ? 'Reset Password'
-                          : 'Continue',
+                          ? AppTexts.resetPassword
+                          : AppTexts.continueText,
                   backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
                   // backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightGreen,
                   onPressed: loginController.isMobileValid.value

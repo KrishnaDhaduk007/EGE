@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -51,7 +52,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
                     CommonText(
-                      text: 'EGE',
+                      text: AppTexts.ege,
                       textAlign: TextAlign.center,
                       fontSize: 27,
                       fontWeight: FontWeight.w800,
@@ -63,7 +64,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
               ),
             ),
             CommonText(
-              text: 'One best app for all your needs',
+              text: AppTexts.oneBestAppForAllNeeds,
               textAlign: TextAlign.center,
               fontSize: 13,
               color: AppColors.blueLightGray,
@@ -79,7 +80,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
 
                   CommonButton(
                     width: double.infinity,
-                    text: 'Continue with Email',
+                    text: AppTexts.continueWithEmail,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,
@@ -95,7 +96,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                   const SizedBox(height: 20),
                   CommonButton(
                     width: double.infinity,
-                    text: 'Continue with Google',
+                    text:AppTexts.continueWithGoogle,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,
@@ -107,7 +108,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                   const SizedBox(height: 20),
                   CommonButton(
                     width: double.infinity,
-                    text: 'Continue with Apple',
+                    text: AppTexts.continueWithApple ,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,
@@ -125,13 +126,11 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
             ),
 
             const SizedBox(height: 50),
-
-            // Already have account text
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CommonText(
-                  text: 'Already have an account? ',
+                  text: '${AppTexts.alreadyHaveAccount} ',
                   fontSize: 14,
                 ),
                 GestureDetector(
@@ -140,7 +139,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                     Get.to(LoginResponsive());
                   },
                   child: CommonText(
-                    text: 'Sign In',
+                    text: AppTexts.signIn,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.darkOrange,

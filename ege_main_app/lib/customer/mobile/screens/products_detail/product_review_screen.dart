@@ -1,3 +1,4 @@
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -11,13 +12,13 @@ import 'package:get/get.dart';
 class ProductReviewScreen extends StatefulWidget {
   final String reviewType;
 
-  const ProductReviewScreen({Key? key, required this.reviewType}) : super(key: key);
+  const ProductReviewScreen({super.key, required this.reviewType});
 
   @override
-  _ProductReviewScreenState createState() => _ProductReviewScreenState();
+  ProductReviewScreenState createState() => ProductReviewScreenState();
 }
 
-class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTickerProviderStateMixin {
+class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -38,7 +39,7 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
           },
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
-        title: "Reviews",
+        title: AppTexts.reviews,
         actions: [],
       ),
       body: Column(
@@ -73,13 +74,13 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
                 Tab(
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    child: Text('Product Review'),
+                    child: Text(AppTexts.productReview),
                   ),
                 ),
                 Tab(
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    child: Text('CO₂ Review'),
+                    child: Text(AppTexts.cO2Review),
                   ),
                 ),
               ],
@@ -176,7 +177,7 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
-                text: 'User Reviews',
+                text: AppTexts.userReviews,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: AppFontWeights.semiBold,
               ),
@@ -188,7 +189,7 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
 
           // Reviews List
           _buildReviewItem(
-            'Emily Carter',
+            AppTexts.emilyCarter,
             '2 days ago',
             'Very fresh and crisp! Perfect for salads and cooking.',
             4.5,
@@ -274,7 +275,7 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
-                text: 'User Reviews',
+                text: AppTexts.userReviews,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: AppFontWeights.semiBold,
               ),
@@ -285,7 +286,7 @@ class _ProductReviewScreenState extends State<ProductReviewScreen> with SingleTi
 
           // CO2 Reviews List
           _buildReviewItem(
-            'Emily Carter',
+            AppTexts.emilyCarter,
             '2 days ago',
             'Love that the product shows its CO2 rating. Makes eco-friendly choices easier!',
             4.5,

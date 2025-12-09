@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -43,7 +44,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
-        title: "Add UPI",
+        title: AppTexts.addUpi,
       ),
       body: Stack(
         children: [
@@ -83,10 +84,10 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                   child: CommonButton(
                     width: double.infinity,
                     text: checkOutController.upiCheck.value == true
-                        ? "Wrong UPI"
+                        ? AppTexts.wrongUPI
                         : checkOutController.verifyUPICheck.value == true
-                            ? "UPI Verified"
-                            : "Verify UPI",
+                            ? AppTexts.uPIVerified
+                            : AppTexts.verifyUPI,
                     fontSize: 13,
                     backgroundColor: checkOutController.upiCheck.value == true
                         ? AppColors.errorOrangeRed

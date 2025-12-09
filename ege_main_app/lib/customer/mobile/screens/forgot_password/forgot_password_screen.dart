@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/forgot_password/enter_new_password_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -42,13 +43,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           children: [
             Spacing.height(20),
             CommonText(
-              text: 'Forgot Password',
+              text: AppTexts.forgotPassword,
               fontSize: AppDimensions.fontXLarge,
               fontWeight: FontWeight.bold,
             ),
             Spacing.height(10),
             CommonText(
-              text: 'Dont worry! it happens. Please select your email or phone number so we can send you a code.',
+              text: AppTexts.donTWorrySelectContact,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.blueLightGray,
             ),
@@ -148,7 +149,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             const Spacer(),
             CommonButton(
                 width: double.infinity,
-                text: 'Confirm',
+                text: AppTexts.confirm,
                 onPressed: () {
                   Get.to(EnterNewPasswordScreen());
                 }),

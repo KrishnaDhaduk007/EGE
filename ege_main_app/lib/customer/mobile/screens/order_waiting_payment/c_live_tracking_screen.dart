@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -35,7 +36,7 @@ class CLiveTrackingScreen extends StatelessWidget {
     return MapPreviewCard(
       latitude: pickup.latitude,
       longitude: pickup.longitude,
-      markerLabel: "Pickup",
+      markerLabel:AppTexts.pickup,
       height: MediaQuery.of(context).size.height,
       borderRadius: 0,
     );
@@ -84,7 +85,8 @@ class CLiveTrackingScreen extends StatelessWidget {
                 child: getSvgImage("delivery-boy.svg")),
             Spacing.width(12),
             CommonText(
-              text: 'Arrived in 10 minutes',
+              text: AppTexts.arrivedInMinutes(10),
+              // text: 'Arrived in 10 minutes',
               fontSize: AppDimensions.fontSmall-2,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
@@ -93,7 +95,7 @@ class CLiveTrackingScreen extends StatelessWidget {
             Container(
                 padding: EdgeInsets.all(10.r),
                 decoration: BoxDecoration(color: AppColors.buttonColor,borderRadius: BorderRadius.circular(10.r)),
-                child: CommonText(text: "Order Status",color: AppColors.backGroundColor,
+                child: CommonText(text: AppTexts.orderStatus,color: AppColors.backGroundColor,
                  fontSize: AppDimensions.fontSmall - 4,fontWeight: AppFontWeights.extraBold,
                 )
                 // getSvgImage("call.svg",color: AppColors.backGroundColor,height: 20.h)

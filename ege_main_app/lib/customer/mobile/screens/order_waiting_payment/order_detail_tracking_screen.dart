@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_invoice_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -34,7 +35,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
-        title: "Order Status",
+        title: AppTexts.orderStatus,
       ),
       body: Stack(
         children: [
@@ -87,13 +88,13 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               CommonText(
-                                text: 'Track Order',
+                                text: AppTexts.trackOrder,
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
                                 color: Colors.black,
                               ),
                               CommonText(
-                                text: 'Order id #2509226632',
+                                text: '${AppTexts.orderId} #2509226632',
                                 fontSize: 14,
                                 color: AppColors.lightGray,
                               ),
@@ -108,25 +109,25 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                               child: Column(
                                 children: [
                                   _buildTimelineItem(
-                                    'Packages are packed and sorting at warehouse',
+                                    AppTexts.packagesPackedAndSorting ,
                                     '09:00 PM, 20 July 2025',
                                     true,
                                     false,
                                   ),
                                   _buildTimelineItem(
-                                    'The package is handed over to the courier',
+                                    AppTexts.packageHandedToCourier ,
                                     '09:15 PM, 20 July 2025',
                                     false,
                                     false,
                                   ),
                                   _buildTimelineItem(
-                                    'Order is on way to deliver',
+                                    AppTexts.orderOnWayToDeliver ,
                                     '09:18 PM, 20 July 2025',
                                     false,
                                     false,
                                   ),
                                   _buildTimelineItem(
-                                    'Package has been arrive soon',
+                                    AppTexts.packageArrivingSoon,
                                     '09:25 PM, 20 July 2025',
                                     false,
                                     true,
@@ -156,7 +157,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
               child: CommonButton(
                 width: double.infinity,
                 height: 50,
-                text: "Live Track Order",
+                text: AppTexts.liveTrackOrder,
                 fontSize: 13,
                 onPressed: () {
                   Get.to(OrderDetailInvoiceScreen());

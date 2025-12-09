@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -44,7 +45,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
             child: getSvgImage("download.svg"),
           ),
         ],
-        title: "Invoice",
+        title: AppTexts.invoice,
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -69,13 +70,13 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               CommonText(
-                                text: "Invoice number",
+                                text: AppTexts.invoiceNumber,
                                 fontSize: AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.medium,
                                 color: AppColors.blueLightGray,
                               ),
                               CommonText(
-                                text: '#220615V5UTVXJ',
+                                text: AppTexts.hintText220615V5UTVXJ,
                                 fontSize: AppDimensions.fontXMedium,
                                 fontWeight: AppFontWeights.bold,
                               ),
@@ -114,7 +115,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   CommonText(
-                                    text: "Total Payment",
+                                    text: AppTexts.totalPayment,
                                     fontSize: AppDimensions.fontSmall,
                                     fontWeight: AppFontWeights.medium,
                                     color: AppColors.blueLightGray,
@@ -132,7 +133,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   CommonText(
-                                    text: "Purchase time",
+                                    text: AppTexts.purchaseTime,
                                     fontSize: AppDimensions.fontSmall,
                                     fontWeight: AppFontWeights.medium,
                                     color: AppColors.blueLightGray,
@@ -151,7 +152,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       ),
                       Spacing.height(20),
                       CommonText(
-                        text: 'Purchased Item',
+                        text: AppTexts.purchasedItem,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
@@ -166,72 +167,72 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       ),
                       Spacing.height(3),
                       CommonText(
-                        text: "Quantity: 4 kg",
+                        text: "${AppTexts.quantity}: 4 kg",
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.blueLightGray,
                       ),
                       Spacing.height(12),
                       OrderSummaryRow(
-                        label: 'Broad Beans',
+                        label: AppTexts.broadBeans,
                         value: '\$4.36',
                         fontSize: AppDimensions.fontSmall,
                         labelColor: AppColors.buttonColor,
                       ),
                       Spacing.height(3),
                       CommonText(
-                        text: "Quantity: 1 kg",
+                        text: "${AppTexts.quantity}: 1 kg",
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.blueLightGray,
                       ),
                       Spacing.height(24),
                       CommonText(
-                        text: 'Payment Method',
+                        text: AppTexts.paymentMethod,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
                       Spacing.height(12),
                       OrderSummaryRow(
-                        label: 'Payment',
+                        label: AppTexts.payment,
                         value: 'random@upi',
                         endImage: "upi.svg",
                       ),
                       Spacing.height(24),
                       CommonText(
-                        text: 'Order Summary',
+                        text: AppTexts.orderSummary,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
                       Spacing.height(15),
                       OrderSummaryRow(
-                        label: 'Payment',
+                        label: AppTexts.payment,
                         value: 'random@upi',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
-                        label: 'Subtotal',
+                        label: AppTexts.subTotal,
                         value: '\$96.97',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
-                        label: 'Discount',
+                        label: AppTexts.discount,
                         value: '-\$10.00',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
-                        label: 'Subscription Benefit',
+                        label: AppTexts.subscriptionBenefit,
                         value: '\$0.00',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
-                        label: 'Delivery Fee',
+                        label: AppTexts.deliveryFee,
                         value: 'Free',
                         valueColor: AppColors.alertRed,
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
-                        label: 'Carbon Impact',
+                        label: AppTexts.carbonImpact,
                         value: '-\$5.00',
                         image: "carbon.svg",
                         valueColor: AppColors.pinkMagenta,
@@ -242,7 +243,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Divider(color: AppColors.lightXGray),
                       Spacing.height(5),
                       OrderSummaryRow(
-                        label: 'Order Total',
+                        label: AppTexts.orderTotal,
                         value: '\$79.97',
                         valueColor: AppColors.buttonColor,
                         labelColor: AppColors.buttonColor,
