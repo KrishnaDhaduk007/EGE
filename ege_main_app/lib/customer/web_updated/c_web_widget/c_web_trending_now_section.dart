@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -212,26 +213,18 @@ class ProductCard extends StatelessWidget {
                 Positioned(
                   top: 8.h,
                   right: 8.w,
-                  child: isFavorite != null
-                      ? InkWell(
-                          onTap: () => controller.toggleFavorite(product['name'] ?? ""),
-                          child: Icon(
-                            isFavorite! ? Icons.favorite : Icons.favorite_border,
-                            color: isFavorite! ? AppColors.pinkMagenta : AppColors.darkGray,
-                            size: isMobile! ? 16.sp : 20.sp,
-                          ),
-                        )
-                      : Obx(() {
-                          final isFav = controller.isFavorite(product['name'] ?? "");
-                          return InkWell(
-                            onTap: () => controller.toggleFavorite(product['name'] ?? ""),
-                            child: Icon(
-                              isFav ? Icons.favorite : Icons.favorite_border,
-                              color: isFav ? AppColors.pinkMagenta : AppColors.darkGray,
-                              size: isMobile! ? 16.sp : 20.sp,
-                            ),
-                          );
-                        }),
+                  child: InkWell(
+                    onTap: () => controller.toggleFavorite(product['name'] ?? ""),
+                    child: Icon(
+                      (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
+                          ? Icons.favorite 
+                          : Icons.favorite_border,
+                      color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) 
+                          ? AppColors.pinkMagenta 
+                          : AppColors.darkGray,
+                      size: isMobile! ? 16.sp : 20.sp,
+                    ),
+                  ),
                 ),
                 // if(isCarbonView??false)
                 if (isShowCarbonProduct??false && !isMobile!)
@@ -266,13 +259,39 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       Spacing.width(4),
-                      getSvgImage("carbon.svg", color: AppColors.darkGreen),
+                      getSvgImage("carbon.svg", color: AppColors.darkGreen,height: 8.h,width: 8.w),
                       Spacer(),
                       CommonText(
                         text: product['weight'] ?? "",
-                        fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontMedium,
+                        fontSize: (isMobile ?? false)
+                            ? AppDimensions.fontSmall - 8
+                            : AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.extraBold,
                         color: AppColors.buttonColor,
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                  Row(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: 3.h),
+                        child: CustomRatingBar(
+                          currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
+                          onRatingChanged: (rating) {},
+                          allowHalfRating: true,
+                          size: 8.sp,
+                          activeColor: AppColors.darkOrange,
+                          isReadOnly: true,
+                        ),
+                      ),
+                      Spacing.width(2),
+                      CommonText(
+                        text: product['rating'] ?? "0",
+                        fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 5 : AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.semiBold,
+                        color: AppColors.buttonColor,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),

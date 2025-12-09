@@ -58,7 +58,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     });
 
     homeController.initData();
-    homeController.getAllProductList();
+    // homeController.getAllProductList();
     homeController.updateTime();
     homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
   }
@@ -308,17 +308,25 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
+
+                  if (homeController.isProductLoading.value) {
+                    return CommonLoader();
+                  }
+
                   final products = homeController.productList
                       .map((p) => {
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                            'weight': '4kg',
-                            'price': (p.pricePerKg != null) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '',
-                            'mrp': (p.pricePerKg != null) ? '₹${(p.pricePerKg! * 1.2).toStringAsFixed(2)}' : '',
-                            'discount': (p.pricePerKg != null) ? '20% OFF' : '',
-                            'offer': (p.isMostSelling == true) ? '10%\noff' : '',
-                          })
-                      .toList();
+                            'weight': p.weight ?? '0 kg',
+                            'price': (p.displayPrice != null && p.displayPrice != 0) ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'mrp': p.mrp ?? '00',
+                            'discount': p.offer ?? '00',
+                            //  'discount': p.offer ?? (p.displayPrice != null && p.pricePerKg != null && p.pricePerKg != 0 ?
+                            // '${((p.pricePerKg - p.displayPrice) / p.pricePerKg * 100).toStringAsFixed(0)}% OFF' : ''),
+                            'offer': p.offer ?? '00',
+                            'rating': p.averageRating?.toString() ?? '0.0',
+                            'isLiked': p.isLiked?.toString() ?? 'false'
+                  }).toList();
 
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,

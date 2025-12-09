@@ -31,6 +31,15 @@ class GetAllProductModel {
   final bool? isMostSelling;
   final String? coldStorageId;
   final Map<String, dynamic>? barcodeMetadata;
+  final DateTime? expiryDate;
+  final dynamic displayPrice;
+  final dynamic basePrice;
+  final dynamic b2bPrice;
+  final dynamic b2cPrice;
+  final String? offer;
+  final String? weight;
+  final String? mrp;
+  final bool? isLiked;
 
   GetAllProductModel({
     this.id,
@@ -61,6 +70,15 @@ class GetAllProductModel {
     this.isMostSelling,
     this.coldStorageId,
     this.barcodeMetadata,
+    this.expiryDate,
+    this.displayPrice,
+    this.basePrice,
+    this.b2bPrice,
+    this.b2cPrice,
+    this.offer,
+    this.weight,
+    this.mrp,
+    this.isLiked,
   });
 
   factory GetAllProductModel.fromJson(Map<String, dynamic>? json) {
@@ -75,16 +93,16 @@ class GetAllProductModel {
       soldKg: json['sold_kg'],
       pricePerKg: json['price_per_kg'],
       seasonalCapacity: json['seasonalCapacity'],
-      productSKUs: (json['productSKUs'] as List?)?.map((e) => e.toString()).toList(),
-      images: (json['images'] as List?)?.map((e) => e.toString()).toList(),
+      productSKUs: json['productSKUs'] is List ? (json['productSKUs'] as List).map((e) => e.toString()).toList() : null,
+      images: json['images'] is List ? (json['images'] as List).map((e) => e.toString()).toList() : null,
       description: json['description'] as String?,
       status: json['status'] as String?,
       category: CategoryModel.fromJson(json['category'] as Map<String, dynamic>?),
       userId: json['userId'] as String?,
       sourceLocation: json['source_location'] as String?,
-      averageRating: json['average_rating'],
-      ratingCount: json['rating_count'],
-      ratings: json['ratings'] as List<dynamic>?,
+      averageRating: json['average_rating'] is int ? (json['average_rating'] as int).toDouble() : json['average_rating'],
+      ratingCount: json['rating_count'] is int ? json['rating_count'] : json['rating_count'],
+      ratings: json['ratings'] is List ? json['ratings'] as List<dynamic> : null,
       carbonFootprint: CarbonFootprint.fromJson(json['carbon_footprint'] as Map<String, dynamic>?),
       nutritionInfo: NutritionInfo.fromJson(json['nutrition_info'] as Map<String, dynamic>?),
       barcodeValue: json['barcode_value'] as String?,
@@ -96,6 +114,15 @@ class GetAllProductModel {
       isMostSelling: json['isMostSelling'] as bool?,
       coldStorageId: json['coldStorageId'] as String?,
       barcodeMetadata: json['barcode_metadata'] as Map<String, dynamic>?,
+      expiryDate: json['expiryDate'] != null ? DateTime.tryParse(json['expiryDate']) : null,
+      displayPrice: json['displayPrice'] is int ? (json['displayPrice'] as int).toDouble() : json['displayPrice'],
+      basePrice: json['basePrice'] is int ? (json['basePrice'] as int).toDouble() : json['basePrice'],
+      b2bPrice: json['b2bPrice'] is int ? (json['b2bPrice'] as int).toDouble() : json['b2bPrice'],
+      b2cPrice: json['b2cPrice'] is int ? (json['b2cPrice'] as int).toDouble() : json['b2cPrice'],
+      offer: json['offer'] as String?,
+      weight: json['weight'] as String?,
+      mrp: json['mrp'] as String?,
+      isLiked: json['isLiked'] as bool?,
     );
     } catch (e) {
       print('Error parsing GetAllProductModel: $e');
@@ -134,6 +161,15 @@ class GetAllProductModel {
       'isMostSelling': isMostSelling,
       'coldStorageId': coldStorageId,
       'barcode_metadata': barcodeMetadata,
+      'expiryDate': expiryDate?.toIso8601String(),
+      'displayPrice': displayPrice,
+      'basePrice': basePrice,
+      'b2bPrice': b2bPrice,
+      'b2cPrice': b2cPrice,
+      'offer': offer,
+      'weight': weight,
+      'mrp': mrp,
+      'isLiked': isLiked,
     };
   }
 }

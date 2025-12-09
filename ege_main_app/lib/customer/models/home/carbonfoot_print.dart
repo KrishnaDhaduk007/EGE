@@ -1,5 +1,5 @@
 class CarbonFootprint {
-  final int? rating;
+  final dynamic rating;
   final String? tag;
 
   CarbonFootprint({this.rating, this.tag});
@@ -7,7 +7,7 @@ class CarbonFootprint {
   factory CarbonFootprint.fromJson(Map<String, dynamic>? json) {
     if (json == null) return CarbonFootprint();
     return CarbonFootprint(
-      rating: json['rating'] as int?,
+      rating: json['rating'],
       tag: json['tag'] as String?,
     );
   }
