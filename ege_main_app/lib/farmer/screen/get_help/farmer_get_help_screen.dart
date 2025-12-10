@@ -4,7 +4,7 @@
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/controller/get_help/f_get_help_controller.dart';
 // import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
-// import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
+// import 'package:ege_main_app/farmer/screen/notifications/farmer_notifications_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -248,14 +248,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class GetHelpScreen extends StatefulWidget {
-  const GetHelpScreen({super.key});
+class FarmerGetHelpScreen extends StatefulWidget {
+  const FarmerGetHelpScreen({super.key});
 
   @override
-  State<GetHelpScreen> createState() => _GetHelpScreenState();
+  State<FarmerGetHelpScreen> createState() => _FarmerGetHelpScreenState();
 }
 
-class _GetHelpScreenState extends State<GetHelpScreen> {
+class _FarmerGetHelpScreenState extends State<FarmerGetHelpScreen> {
   final TextEditingController searchController = TextEditingController();
   final GetHelpController getHelpController = Get.put(GetHelpController());
 

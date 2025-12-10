@@ -486,14 +486,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
-class FNotificationsScreen extends StatefulWidget {
-  const FNotificationsScreen({super.key});
+class FarmerNotificationsScreen extends StatefulWidget {
+  const FarmerNotificationsScreen({super.key});
 
   @override
-  _FNotificationsScreenState createState() => _FNotificationsScreenState();
+  FarmerNotificationsScreenState createState() => FarmerNotificationsScreenState();
 }
 
-class _FNotificationsScreenState extends State<FNotificationsScreen> with SingleTickerProviderStateMixin {
+class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   final NotificationController _notificationController = Get.put(NotificationController());
 

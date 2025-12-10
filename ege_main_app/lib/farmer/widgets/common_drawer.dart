@@ -1,11 +1,11 @@
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/farmer/screen/get_help/get_help_screen.dart';
-import 'package:ege_main_app/farmer/screen/orders/orders_screen.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
-import 'package:ege_main_app/farmer/screen/products/products_screen.dart';
-import 'package:ege_main_app/farmer/screen/refer_earn/refer_earn_screen.dart';
+import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
+import 'package:ege_main_app/farmer/screen/orders/farmer_orders_screen.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
+import 'package:ege_main_app/farmer/screen/products/farmer_products_screen.dart';
+import 'package:ege_main_app/farmer/screen/refer_earn/farmer_refer_earn_screen.dart';
 import 'package:ege_main_app/farmer/screen/settings_menu/settings_menu_screen.dart';
-import 'package:ege_main_app/farmer/screen/transaction/transaction_screen.dart';
+import 'package:ege_main_app/farmer/screen/transaction/farmer_transaction_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,7 +25,7 @@ class CommonDrawer1 extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Future.delayed(const Duration(milliseconds: 200), () {
-                Get.to(() => const ProductsScreen());
+                Get.to(() => const FarmerProductsScreen());
               });
               // Get.to(() => const ProductsScreen());
               // Get.to(() => ProductsPage());
@@ -46,7 +46,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(GetHelpScreen());
+              Get.to(FarmerGetHelpScreen());
             },
             title: CommonText(
               text: "Get Help",
@@ -55,7 +55,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(ReferEarnScreen());
+              Get.to(FarmerReferEarnScreen());
             },
             title: CommonText(
               text: "Refer & Earn",
@@ -64,7 +64,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(TransactionScreen());
+              Get.to(FarmerTransactionScreen());
               // Get.to(ProductScreen());
             },
             title: CommonText(
@@ -74,7 +74,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(ProductDetailsScreen());
+              Get.to(FarmerProductDetailsScreen());
               // Get.to(ProductScreen());
             },
             title: CommonText(
@@ -85,7 +85,7 @@ class CommonDrawer1 extends StatelessWidget {
           ListTile(
             onTap: () {
               // Get.to(OrdersScreenNew());
-              Get.to(OrdersScreen());
+              Get.to(FarmerOrdersScreen());
               // Get.to(ProductScreen());
             },
             title: CommonText(
@@ -121,7 +121,7 @@ class CommonDrawer extends StatelessWidget {
             onTap: () {
               Navigator.pop(context);
               Future.delayed(Duration(milliseconds: 200), () {
-                Get.to(() => ProductsScreen());
+                Get.to(() => FarmerProductsScreen());
               });
             },
             title: CommonText(
@@ -142,7 +142,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.help_outline),
             onTap: () {
-              Get.to(GetHelpScreen());
+              Get.to(FarmerGetHelpScreen());
             },
             title: CommonText(
                 text: "Get Help",
@@ -152,7 +152,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.card_giftcard),
             onTap: () {
-              Get.to(ReferEarnScreen());
+              Get.to(FarmerReferEarnScreen());
             },
             title: CommonText(
                 text: "Refer & Earn",
@@ -162,7 +162,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.receipt_long),
             onTap: () {
-              Get.to(TransactionScreen());
+              Get.to(FarmerTransactionScreen());
             },
             title: CommonText(
                 text: "Transaction",
@@ -172,7 +172,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.info_outline),
             onTap: () {
-              Get.to(ProductDetailsScreen());
+              Get.to(FarmerProductDetailsScreen());
             },
             title: CommonText(
                 text: "Product Details",
@@ -182,7 +182,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.shopping_cart_outlined),
             onTap: () {
-              Get.to(OrdersScreen());
+              Get.to(FarmerOrdersScreen());
             },
             title: CommonText(
                 text: "Order Details",

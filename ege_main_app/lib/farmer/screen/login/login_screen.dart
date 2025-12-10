@@ -1,6 +1,6 @@
 // import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
 // import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
-// import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
+// import 'package:ege_main_app/farmer/screen/sign_up/farmer_sign_up_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 // import 'package:ege_main_app/utils/colors.dart';
@@ -422,7 +422,7 @@
 // }
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
-import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_screen.dart';
+import 'package:ege_main_app/farmer/screen/sign_up/farmer_sign_up_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -586,7 +586,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           GestureDetector(
                             onTap: () {
                               _showResetPasswordDialog(context);
-                              print('Forgot Password tapped');
                             },
                             child: CommonText(
                               text: "Forgot Password?",
@@ -693,8 +692,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          print('Sign up');
-                          Get.to(FSignUpScreen());
+                          Get.to(FarmerSignUpScreen());
                         },
                         child: CommonText(
                           text: 'Get Started',
@@ -715,18 +713,17 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
-  bool _isGoogleInitialized = false;
-
-  Future<void> _initializeGoogleSignIn() async {
-    await _googleSignIn.initialize();
-    _isGoogleInitialized = true;
-  }
+  // final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+  // bool _isGoogleInitialized = false;
+  //
+  // Future<void> _initializeGoogleSignIn() async {
+  //   await _googleSignIn.initialize();
+  //   _isGoogleInitialized = true;
+  // }
 
 
 
   void _showResetPasswordDialog(BuildContext context) {
-    // Unfocus any currently focused text field to prevent pixel overflow
     FocusScope.of(context).unfocus();
     
     showDialog(

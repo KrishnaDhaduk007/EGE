@@ -746,7 +746,7 @@ import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/controller/tell_us_about_your_self/tell_us_about_your_self_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
-import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -1209,7 +1209,8 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                           controller.selectedCity.value == 'Please choose one'
                           ? 'Please choose one'
                           : controller.selectedCity.value,
-                      controller.cities.value,
+                      controller.cities,
+                      // controller.cities.value,
                           (value) {
                         controller.selectedCity.value = value!;
                       },
@@ -1394,7 +1395,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
   }
 
   Widget _buildCheckboxGrid(List<String> options, List<String> selected) {
-    return Container(
+    return SizedBox(
       width: 500.w,
       child: GridView.builder(
         shrinkWrap: true,

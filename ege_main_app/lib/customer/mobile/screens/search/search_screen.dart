@@ -1,5 +1,5 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -115,7 +115,7 @@ class _SearchScreenState extends State<SearchScreen> {
               Spacing.height(14),
               InkWell(
                   onTap: () {
-                    Get.to(()=> CSubscriptionScreen());
+                    Get.to(()=> CustomerMobileSubscriptionScreen());
                   },
                   child: Text("Subscription")),
               Spacing.height(14),
@@ -228,10 +228,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             color: Colors.grey[400],
                             size: 20,
                           ),
-                          onTap: () {
-                            // Handle item tap
-                            print('Tapped on: ${result.title}');
-                          },
+                          onTap: () {},
                         );
                       },
                     ),

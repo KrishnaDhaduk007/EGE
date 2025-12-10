@@ -89,7 +89,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
               padding: AppDimensions.paddingAllXMedium,
               child: Column(
                 children: [
-                  Container(
+                  SizedBox(
                     child: Row(
                       children: [
                         Expanded(

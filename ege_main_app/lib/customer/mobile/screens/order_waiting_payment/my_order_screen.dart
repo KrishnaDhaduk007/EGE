@@ -40,9 +40,7 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
         actions: [
           IconButton(
             icon: getSvgImage('notification.svg', color: AppColors.buttonColor),
-            onPressed: () {
-              print('Filter/Settings pressed');
-            },
+            onPressed: () {},
           ),
         ],
         title:AppTexts.myOrder,
@@ -65,7 +63,6 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
                           isHighlighted: myOrderController.selectedFilterIndex.value == index,
                           onTap: () {
                             myOrderController.selectedFilterIndex.value = index;
-                            print("index==>${myOrderController.selectedFilterIndex.value}");
                           },
                         )),
                   );

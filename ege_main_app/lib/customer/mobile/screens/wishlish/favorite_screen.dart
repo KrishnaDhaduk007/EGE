@@ -103,8 +103,6 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                           icon: filter['icon'],
                           isHighlighted: favoriteController.selectedFilterIndex.value == index,
                           onTap: () {
-                            print("index==>${index}");
-
                             if (index == 1) {
                               _showSortBottomSheet();
                             } else if (index == 3) {
@@ -134,7 +132,6 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                         splashColor: AppColors.transparent,
                         onTap: () {
                           favoriteController.productListCheck.value = !favoriteController.productListCheck.value;
-                          print("object====>${favoriteController.productListCheck.value}");
                         },
                         child: favoriteController.productListCheck.value ? getSvgImage("layout_list.svg") : getSvgImage("more.svg"),
                       );
@@ -356,11 +353,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
       ),
       builder: (context) => const FilterBottomSheet(),
     ).then((result) {
-      // Handle the returned filter results
-      if (result != null) {
-        print('Selected filters: $result');
-        // You can process the selected filters here
-      }
+      if (result != null) {}
     });
   }
 

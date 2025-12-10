@@ -1,7 +1,7 @@
 import 'package:ege_main_app/customer/mobile/screens/category/c_category_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/home_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/subscription_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/customer_mobile_wishlist_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -86,7 +86,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
         HomeResponsive(),
         SearchScreen(),
         CCategoryScreen(),
-        CSubscriptionScreen(),
+        CustomerMobileSubscriptionScreen(),
         CustomerMobileWishlistScreen(),
       ];
     }

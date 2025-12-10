@@ -3,7 +3,7 @@
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/background_container_screen.dart';
 // import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
-// import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+// import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/utils/colors.dart';
 // import 'package:ege_main_app/utils/constant.dart';
@@ -164,6 +164,8 @@
 //   }
 // }
 /// Nutrition Info Card
+library;
+
 // if (product.nutritionInfo != null) ...[
 //   Spacing.height(10),
 //   Card(
@@ -205,7 +207,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -216,18 +218,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-class ProductAllDetailsScreen extends StatefulWidget {
+class FarmerProductAllDetailsScreen extends StatefulWidget {
   // final FarmerProductModel product;
   final String productId;
 
-  const ProductAllDetailsScreen({super.key, required this.productId});
+  const FarmerProductAllDetailsScreen({super.key, required this.productId});
   // const ProductAllDetailsScreen({super.key, required this.product});
 
   @override
-  State<ProductAllDetailsScreen> createState() => _ProductAllDetailsScreenState();
+  State<FarmerProductAllDetailsScreen> createState() => _FarmerProductAllDetailsScreenState();
 }
 
-class _ProductAllDetailsScreenState extends State<ProductAllDetailsScreen> {
+class _FarmerProductAllDetailsScreenState extends State<FarmerProductAllDetailsScreen> {
   final FProductsController productsController = Get.put(FProductsController());
 
   @override

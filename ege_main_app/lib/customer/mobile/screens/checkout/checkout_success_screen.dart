@@ -87,9 +87,7 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,
-                    onPressed: () {
-                      print('Continue with Google');
-                    },
+                    onPressed: () {},
                   ),
                 ],
               ),

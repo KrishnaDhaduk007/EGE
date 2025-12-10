@@ -297,9 +297,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                       textColor: AppColors.buttonColor,
                       borderColor: AppColors.lightGray,
                       icon: getSvgImage(ImagePath.googleIcons, height: 30.h, width: 30.w),
-                      onPressed: () {
-                        print('Continue with Google');
-                      },
+                      onPressed: () {},
                     ),
                   ),
                   Spacing.width(12),
@@ -314,9 +312,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                         color: Colors.black,
                         size: 26.h,
                       ),
-                      onPressed: () {
-                        print('Continue with Apple');
-                      },
+                      onPressed: () {},
                     ),
                   ),
                 ],
@@ -332,7 +328,6 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                   GestureDetector(
                     onTap: () {
                       Get.to(LoginResponsive());
-                      print('Sign In');
                     },
                     child: CommonText(
                       text: 'Sign In',

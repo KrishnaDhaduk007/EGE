@@ -9,8 +9,8 @@
 // import '../../../customer/mobile/screens/home/customer_mobile_home_screen.dart';
 // import '../../../delivery/screen/home/delivery_home_screen.dart';
 // import '../../../utils/constant.dart';
-// import '../../screen/home/f_home_screen.dart';
-// import '../../screen/login/f_enter_new_password_screen.dart';
+// import '../../screen/home/farmer_home_screen.dart';
+// import '../../screen/login/farmer_enter_new_password_screen.dart';
 // import '../../tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 //
 // class FLoginController extends GetxController {
@@ -145,9 +145,9 @@ import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_bottom_nav.dart';
-import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
-import 'package:ege_main_app/farmer/screen/login/f_enter_new_password_screen.dart';
-import 'package:ege_main_app/farmer/screen/sign_up/f_success_state_screen.dart';
+import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/login/farmer_enter_new_password_screen.dart';
+import 'package:ege_main_app/farmer/screen/sign_up/farmer_success_state_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -345,7 +345,7 @@ class FLoginController extends GetxController {
           onSuccessCallback: (data) {
             isForgotPassLoading(false);
             Constant().showCommonSnackBar(message: "$data");
-            Get.to(FEnterNewPasswordScreen());
+            Get.to(FarmerEnterNewPasswordScreen());
             mobileController.clear();
           },
           onErrorCallback: (message, statusCode) {
@@ -372,7 +372,7 @@ class FLoginController extends GetxController {
           final response = data as Map<String, dynamic>;
           isResetLoading.value = false;
           Constant().showCommonSnackBar(message: "${response['message']}");
-          Get.to(FSuccessStateScreen());
+          Get.to(FarmerSuccessStateScreen());
         },
         onErrorCallback: (message, statusCode) {
           isResetLoading.value = false;

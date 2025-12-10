@@ -2,7 +2,7 @@ import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/splash/splash_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
-import 'package:ege_main_app/farmer/screen/home/f_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';

@@ -1,4 +1,5 @@
 /// Added 22/09
+library;
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -10,14 +11,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CManageSubscriptionScreen extends StatefulWidget {
-  const CManageSubscriptionScreen({super.key});
+class CustomerMobileManageSubscriptionScreen extends StatefulWidget {
+  const CustomerMobileManageSubscriptionScreen({super.key});
 
   @override
-  State<CManageSubscriptionScreen> createState() => _CManageSubscriptionScreenState();
+  State<CustomerMobileManageSubscriptionScreen> createState() => _CustomerMobileManageSubscriptionScreenState();
 }
 
-class _CManageSubscriptionScreenState extends State<CManageSubscriptionScreen> {
+class _CustomerMobileManageSubscriptionScreenState extends State<CustomerMobileManageSubscriptionScreen> {
   final SubscriptionController controller = Get.put(SubscriptionController());
   @override
   Widget build(BuildContext context) {

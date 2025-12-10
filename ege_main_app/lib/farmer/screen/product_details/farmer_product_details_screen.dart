@@ -2,7 +2,7 @@
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+// import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -861,7 +861,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/order/farmer_admin_orders_model.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -872,7 +872,6 @@ import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -880,14 +879,14 @@ import 'package:intl/intl.dart';
 import '../../background_container_screen.dart';
 
 /// Added 15/09
-class ProductDetailsScreen extends StatefulWidget {
-  const ProductDetailsScreen({super.key});
+class FarmerProductDetailsScreen extends StatefulWidget {
+  const FarmerProductDetailsScreen({super.key});
 
   @override
-  State<ProductDetailsScreen> createState() => _ProductDetailsScreenState();
+  State<FarmerProductDetailsScreen> createState() => _FarmerProductDetailsScreenState();
 }
 
-class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+class _FarmerProductDetailsScreenState extends State<FarmerProductDetailsScreen> {
   final FProductsController fProductsController = Get.put(FProductsController());
 
   final TextEditingController searchController = TextEditingController();
@@ -1065,7 +1064,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonText(
-                  text: firstProduct.name ?? "Unknown",
+                  text: firstProduct.name,
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.extraBold,
                   color: AppColors.buttonColor,
@@ -1082,7 +1081,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     Spacing.width(8),
                     GestureDetector(
                       onTap: () {
-                        final createdAtString = firstProduct.createdAt.toString() ?? "";
+                        final createdAtString = firstProduct.createdAt.toString();
                         final dateString = Constant().formatDate(createdAtString);
                         final timeString = Constant().formatTime(createdAtString);
 
@@ -1090,10 +1089,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                           context: context,
                           builder: (BuildContext context) {
                             return ProductOrderDetailsDialogNew(
-                              userId: firstProduct.userId ?? "-",
+                              userId: firstProduct.userId,
                               date: dateString,
                               time: timeString,
-                              barcode: firstProduct.barcodeImage ?? "",
+                              barcode: firstProduct.barcodeImage,
                             );
                           },
                         );
@@ -1111,14 +1110,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 ),
                 Spacing.height(12),
                 CommonText(
-                  text: "${AppTexts.todaySRate}: ₹${firstProduct.pricePerKg ?? 0}",
+                  text: "${AppTexts.todaySRate}: ₹${firstProduct.pricePerKg}",
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.extraBold,
                   color: AppColors.buttonColor,
                 ),
                 Spacing.height(4),
                 CommonText(
-                  text: '${AppTexts.seasonalCapacity}: ${firstProduct.seasonalCapacity ?? 0}${AppTexts.kg}',
+                  text: '${AppTexts.seasonalCapacity}: ${firstProduct.seasonalCapacity}${AppTexts.kg}',
                   color: AppColors.slateGray,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.semiBold,
@@ -1304,8 +1303,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       showDialog(
                         context: context,
                         builder: (BuildContext context) {
-                          final createdAtString = adminOrder.createdAt.toIso8601String() ??
-                                  DateTime.now().toIso8601String();
+                          final createdAtString = adminOrder.createdAt.toIso8601String();
 
                           final dateString =
                               Constant().formatDate(createdAtString);

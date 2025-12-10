@@ -1,6 +1,6 @@
 // import 'dart:io';
 //
-// import 'package:ege_main_app/farmer/screen/products/products_screen.dart';
+// import 'package:ege_main_app/farmer/screen/products/farmer_products_screen.dart';
 // import 'package:flutter/cupertino.dart';
 // import 'package:get/get.dart';
 //
@@ -320,7 +320,7 @@ import 'dart:io';
 
 import 'package:ege_main_app/farmer/controller/order/farmer_admin_orders_model.dart';
 import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
-import 'package:ege_main_app/farmer/screen/products/products_screen.dart';
+import 'package:ege_main_app/farmer/screen/products/farmer_products_screen.dart';
 import 'package:ege_main_app/model/pagination/pagination_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/cupertino.dart';
@@ -539,7 +539,7 @@ class ProductsController1 extends GetxController {
 
           clearForm();
 
-          Get.to(() => ProductsScreen());
+          Get.to(() => FarmerProductsScreen());
         },
         successMessage: "Product created successfully",
         onErrorCallback: (code, message) {
@@ -873,7 +873,7 @@ class FProductsController extends GetxController {
 
           clearForm();
 
-          Get.to(() => ProductsScreen());
+          Get.to(() => FarmerProductsScreen());
         },
         successMessage: "Product created successfully",
         onErrorCallback: (code, message) {

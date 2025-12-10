@@ -15,14 +15,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class FSignUpScreen extends StatefulWidget {
-  const FSignUpScreen({super.key});
+class FarmerSignUpScreen extends StatefulWidget {
+  const FarmerSignUpScreen({super.key});
 
   @override
-  State<FSignUpScreen> createState() => _FSignUpScreenState();
+  State<FarmerSignUpScreen> createState() => _FarmerSignUpScreenState();
 }
 
-class _FSignUpScreenState extends State<FSignUpScreen> {
+class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
   final FSignUpController signUpController = FSignUpController();
 
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();

@@ -89,9 +89,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       color: Colors.black,
                       size: 22,
                     ),
-                    onPressed: () {
-                      print('Continue with Email pressed');
-                    },
+                    onPressed: () {},
                   ),
                   const SizedBox(height: 20),
                   CommonButton(
@@ -101,9 +99,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,
                     icon: getSvgImage("google_icons.svg", height: 23.h, width: 23.w),
-                    onPressed: () {
-                      print('Continue with Google');
-                    },
+                    onPressed: () {},
                   ),
                   const SizedBox(height: 20),
                   CommonButton(
@@ -117,9 +113,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                       color: Colors.black,
                       size: 26,
                     ),
-                    onPressed: () {
-                      print('Continue with Apple');
-                    },
+                    onPressed: () {},
                   ),
                 ],
               ),
@@ -135,7 +129,6 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    print('Sign In');
                     Get.to(LoginResponsive());
                   },
                   child: CommonText(

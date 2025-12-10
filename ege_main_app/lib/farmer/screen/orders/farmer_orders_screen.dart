@@ -1161,7 +1161,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/order/f_orders_controller.dart';
 import 'package:ege_main_app/farmer/models/order/f_order_stats_model.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -1808,14 +1808,14 @@ import 'package:get/get.dart';
 //   );
 // }
 
-class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key});
+class FarmerOrdersScreen extends StatefulWidget {
+  const FarmerOrdersScreen({super.key});
 
   @override
-  State<OrdersScreen> createState() => _OrdersScreenState();
+  State<FarmerOrdersScreen> createState() => _FarmerOrdersScreenState();
 }
 
-class _OrdersScreenState extends State<OrdersScreen> {
+class _FarmerOrdersScreenState extends State<FarmerOrdersScreen> {
   final FOrdersController fOrdersController = Get.put(FOrdersController());
 
   final List<Map<String, dynamic>> dummyOrders = List.generate(
@@ -1823,7 +1823,7 @@ class _OrdersScreenState extends State<OrdersScreen> {
     (index) => {
       "name": "Tomatoes",
       "id": "#32${50000 + index}",
-      "price": "₹10.${index}/kg",
+      "price": "₹10.$index/kg",
       "stock": "${200 + index}kg",
       "billing": "₹${2000 + index * 10}.00",
       "date": "Apr ${10 + (index % 20)}, 2025",

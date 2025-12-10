@@ -1,6 +1,5 @@
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/new_address_screen.dart';
-import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -166,10 +165,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
   }
 
   Widget _addressCard({String? title, String? address, String? phone, bool? isSelected, double? latitude, double? longitude}) {
-    // Handle null latitude/longitude with default values if needed
-    final lat = latitude ?? 0.0;
-    final lng = longitude ?? 0.0;
-    
+
     return Container(
       padding: AppDimensions.paddingAllXMedium,
       decoration: BoxDecoration(

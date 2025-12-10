@@ -239,12 +239,12 @@ import 'package:get/get.dart';
 //     );
 //   }
 // }
-class FEgeVerificationDialog extends StatefulWidget {
+class FarmerEgeVerificationDialog extends StatefulWidget {
   final String phoneNumber;
   final Function(String)? onVerify;
   final VoidCallback? onResendCode;
 
-  const FEgeVerificationDialog({
+  const FarmerEgeVerificationDialog({
     super.key,
     required this.phoneNumber,
     this.onVerify,
@@ -252,10 +252,10 @@ class FEgeVerificationDialog extends StatefulWidget {
   });
 
   @override
-  State<FEgeVerificationDialog> createState() => _FEgeVerificationDialogState();
+  State<FarmerEgeVerificationDialog> createState() => _FarmerEgeVerificationDialogState();
 }
 
-class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
+class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialog> {
   final List<TextEditingController> _controllers =
   List.generate(4, (index) => TextEditingController()); // 4 digit
   final List<FocusNode> _focusNodes =

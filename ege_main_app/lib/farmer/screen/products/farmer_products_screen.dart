@@ -7,8 +7,8 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
-import 'package:ege_main_app/farmer/screen/products/product_all_details_screen.dart';
-import 'package:ege_main_app/farmer/screen/products/products_add_new_screen.dart';
+import 'package:ege_main_app/farmer/screen/products/farmer_product_all_details_screen.dart';
+import 'package:ege_main_app/farmer/screen/products/farmer_products_add_new_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -21,7 +21,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../background_container_screen.dart';
-import '../product_details/product_order_details_dialog.dart';
+import '../product_details/farmer_product_order_details_dialog.dart';
 // leading: IconButton(
 //   icon: Icon(
 //     Icons.menu,
@@ -265,14 +265,14 @@ import '../product_details/product_order_details_dialog.dart';
 //   ),
 // ),
 
-class ProductsScreen extends StatefulWidget {
-  const ProductsScreen({super.key});
+class FarmerProductsScreen extends StatefulWidget {
+  const FarmerProductsScreen({super.key});
 
   @override
-  State<ProductsScreen> createState() => _ProductsScreenState();
+  State<FarmerProductsScreen> createState() => _FarmerProductsScreenState();
 }
 
-class _ProductsScreenState extends State<ProductsScreen> {
+class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
   final FProductsController productsController = Get.put(FProductsController());
   
   final HomeController homeController = Get.put(HomeController());
@@ -440,7 +440,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                       color: AppColors.backGroundColor,
                     ),
                     onPressed: () {
-                      Get.to(() => ProductsAddNewScreen());
+                      Get.to(() => FarmerProductsAddNewScreen());
                     },
                   ),
                   Spacing.height(30),
@@ -636,7 +636,7 @@ class _ProductsScreenState extends State<ProductsScreen> {
                                       );
                                     },
                                     onTap: () {
-                                      Get.to(() => ProductAllDetailsScreen(productId: product.id ?? ""));
+                                      Get.to(() => FarmerProductAllDetailsScreen(productId: product.id ?? ""));
                                     },
                                     viewBarcodeOnTap: () {
                                       showDialog(

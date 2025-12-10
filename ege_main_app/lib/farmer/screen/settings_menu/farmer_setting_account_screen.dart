@@ -13,14 +13,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../background_container_screen.dart';
 
-class SettingAccountScreen extends StatefulWidget {
-  const SettingAccountScreen({super.key});
+class FarmerSettingAccountScreen extends StatefulWidget {
+  const FarmerSettingAccountScreen({super.key});
 
   @override
-  State<SettingAccountScreen> createState() => _SettingAccountScreenState();
+  State<FarmerSettingAccountScreen> createState() => _FarmerSettingAccountScreenState();
 }
 
-class _SettingAccountScreenState extends State<SettingAccountScreen> {
+class _FarmerSettingAccountScreenState extends State<FarmerSettingAccountScreen> {
   final FSettingController fSettingController = Get.put(FSettingController());
 
   @override

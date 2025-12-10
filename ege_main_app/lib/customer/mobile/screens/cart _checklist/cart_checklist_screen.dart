@@ -1,7 +1,7 @@
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -233,7 +233,6 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                         child: Divider(color: AppColors.lightXGray),
                       ),
                       itemBuilder: (context, index) {
-                        print("object====${cartController.getCartList.length}");
                         final item = cartController.getCartList[index];
 
                         final itemId = item.id;

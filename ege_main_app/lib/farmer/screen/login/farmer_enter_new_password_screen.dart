@@ -10,14 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controller/login/farmer_login_controller .dart';
 
-class FEnterNewPasswordScreen extends StatefulWidget {
-  const FEnterNewPasswordScreen({super.key});
+class FarmerEnterNewPasswordScreen extends StatefulWidget {
+  const FarmerEnterNewPasswordScreen({super.key});
 
   @override
-  State<FEnterNewPasswordScreen> createState() => _FEnterNewPasswordScreenState();
+  State<FarmerEnterNewPasswordScreen> createState() => _FarmerEnterNewPasswordScreenState();
 }
 
-class _FEnterNewPasswordScreenState extends State<FEnterNewPasswordScreen> {
+class _FarmerEnterNewPasswordScreenState extends State<FarmerEnterNewPasswordScreen> {
   final FLoginController loginController = Get.put(FLoginController());
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 

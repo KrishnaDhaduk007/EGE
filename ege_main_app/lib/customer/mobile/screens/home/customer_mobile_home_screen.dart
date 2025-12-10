@@ -528,6 +528,8 @@ class BestSellersScreen extends StatelessWidget {
     CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
   ];
 
+   BestSellersScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

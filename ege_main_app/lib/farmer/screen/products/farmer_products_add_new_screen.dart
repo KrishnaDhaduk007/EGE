@@ -7,7 +7,7 @@
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
-// import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
+// import 'package:ege_main_app/farmer/screen/notifications/farmer_notifications_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -759,14 +759,14 @@ import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../background_container_screen.dart';
 
-class ProductsAddNewScreen extends StatefulWidget {
-  const ProductsAddNewScreen({super.key});
+class FarmerProductsAddNewScreen extends StatefulWidget {
+  const FarmerProductsAddNewScreen({super.key});
 
   @override
-  State<ProductsAddNewScreen> createState() => _ProductsAddNewScreenState();
+  State<FarmerProductsAddNewScreen> createState() => _FarmerProductsAddNewScreenState();
 }
 
-class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
+class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen> {
   final FProductsController productsController = Get.put(FProductsController());
   final HomeController homeController = Get.put(HomeController());
   final _formKey = GlobalKey<FormState>();
@@ -1372,7 +1372,6 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
                                 }
 
                                 if (_selectedImage != null) {
-                                  print("category===${homeController.selectedCategoryId.value}");
                                   productsController.addProductData(
                                     imagePath: _selectedImage!.path,
                                     fields: {
@@ -1567,7 +1566,6 @@ class _ProductsAddNewScreenState extends State<ProductsAddNewScreen> {
         if (await file.exists()) {
           setState(() {
             _selectedImage = file;
-            print("Image set: ${file.path}");
           });
 
           _updateFormValidation();

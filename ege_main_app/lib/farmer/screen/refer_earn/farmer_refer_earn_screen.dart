@@ -3,7 +3,7 @@
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/controller/refer_earn/farmer_referral_controller.dart';
-// import 'package:ege_main_app/farmer/screen/product_details/product_details_screen.dart';
+// import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/utils/colors.dart';
@@ -348,16 +348,16 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../background_container_screen.dart';
-import '../product_details/product_details_screen.dart';
+import '../product_details/farmer_product_details_screen.dart';
 
-class ReferEarnScreen extends StatefulWidget {
-  const ReferEarnScreen({super.key});
+class FarmerReferEarnScreen extends StatefulWidget {
+  const FarmerReferEarnScreen({super.key});
 
   @override
-  State<ReferEarnScreen> createState() => _ReferEarnScreenState();
+  State<FarmerReferEarnScreen> createState() => _FarmerReferEarnScreenState();
 }
 
-class _ReferEarnScreenState extends State<ReferEarnScreen> {
+class _FarmerReferEarnScreenState extends State<FarmerReferEarnScreen> {
   final FReferralController fReferralController = Get.put(FReferralController());
 
   final List<ReferrerModel> referrers = [
@@ -435,9 +435,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
             isLoading:fReferralController.isGetPaidLoading.value,
             backgroundColor: AppColors.pinkMagenta,
             onPressed: () {
-              print("object=====${fReferralController.referralInfo.value?.data.user.totalEarnings}");
-              fReferralController.requestReferralPayout(
-                  amount: fReferralController.referralInfo.value?.data.user.totalEarnings ?? 0
+              fReferralController.requestReferralPayout(amount: fReferralController.referralInfo.value?.data.user.totalEarnings ?? 0
               );
             },
           );

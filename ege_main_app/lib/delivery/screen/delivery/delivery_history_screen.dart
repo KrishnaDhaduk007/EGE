@@ -55,8 +55,7 @@ class DeliveryHistoryScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               final order = controller.deliveryHistory[index];
               final isReceived = order.status.toLowerCase() == "received";
-              final isPending = order.status.toLowerCase() == "pending";
-              
+
               Color statusColor;
               if (order.statusColor.toLowerCase() == "green") {
                 statusColor = AppColors.primaryGreen;

@@ -64,10 +64,10 @@ class DeliveryMainScreen extends StatefulWidget {
   const DeliveryMainScreen({super.key});
 
   @override
-  _DeliveryMainScreenState createState() => _DeliveryMainScreenState();
+  DeliveryMainScreenState createState() => DeliveryMainScreenState();
 }
 
-class _DeliveryMainScreenState extends State<DeliveryMainScreen> {
+class DeliveryMainScreenState extends State<DeliveryMainScreen> {
   int _selectedIndex = 0;
 
   final List<Widget> _pages = [

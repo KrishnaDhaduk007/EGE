@@ -196,9 +196,7 @@ class _LoginWebState extends State<LoginWeb> {
                       const Spacer(),
                       GestureDetector(
                         onTap: () {
-                          // Handle forgot password
                           _showResetPasswordDialog(context);
-                          print('Forgot Password tapped');
                         },
                         child: CommonText(
                           text: AppTexts.forgotPassword,
@@ -286,7 +284,6 @@ class _LoginWebState extends State<LoginWeb> {
                       icon: getSvgImage("google_icons.svg", height: 30.h, width: 30.w),
                       onPressed: () {
                         Get.to(EgeOnboardingFlow());
-                        print('Continue with Google');
                       },
                     ),
                   ),
@@ -302,9 +299,7 @@ class _LoginWebState extends State<LoginWeb> {
                         color: Colors.black,
                         size: 26.h,
                       ),
-                      onPressed: () {
-                        print('Continue with Apple');
-                      },
+                      onPressed: () {},
                     ),
                   ),
                 ],
@@ -319,7 +314,6 @@ class _LoginWebState extends State<LoginWeb> {
                   ),
                   GestureDetector(
                     onTap: () {
-                      print('Sign up');
                       Get.to(SignUpResponsive());
                     },
                     child: CommonText(
@@ -336,7 +330,6 @@ class _LoginWebState extends State<LoginWeb> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      print('Sign up');
                       Get.to(WebCustomerHomeScreen());
                     },
                     child: CommonText(

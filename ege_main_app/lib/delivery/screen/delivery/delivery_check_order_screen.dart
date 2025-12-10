@@ -1,5 +1,4 @@
 import 'package:ege_main_app/apiservice/api_params.dart';
-import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -111,11 +110,10 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
       int finalMinutes = totalTime.round();
 
       // Update reactive variable
-      estimatedMinutes.value = finalMinutes.clamp(5, 60); // Min 5 mins, Max 60 mins
+      estimatedMinutes.value = finalMinutes.clamp(5, 60);
 
     } catch (e) {
-      print("Error calculating estimated time: $e");
-      estimatedMinutes.value = 10; // Fallback to 10 minutes
+      estimatedMinutes.value = 10;
     }
   }
 
@@ -165,10 +163,8 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
       try {
          dHomeController.getOrderDetails(orderId: widget.orderId ?? "");
 
-        // Update estimated time when location changes
         calculateEstimatedTime();
 
-        print("API Location Updated: ${truckLocation.latitude}, ${truckLocation.longitude}");
       } catch (e) {
         print("API location update error: $e");
       }
@@ -215,8 +211,6 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
 
   @override
   Widget build(BuildContext context) {
-    print("object====${{"deliveryLatitude====${widget.deliveryLatitude}" "deliveryLongitude====${widget.deliveryLongitude}"
-    }}");
     return Scaffold(
       body: Stack(
         children: [
@@ -232,7 +226,6 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   }
 
   Widget _mapPreview(BuildContext context) {
-    final orderDetail = dHomeController.orderDetail.value?.order;
 
     return FlutterMap(
       options: MapOptions(

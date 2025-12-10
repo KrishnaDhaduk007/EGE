@@ -41,9 +41,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
               Icons.more_vert,
               color: AppColors.buttonColor,
             ),
-            onPressed: () {
-              print('Filter/Settings pressed');
-            },
+            onPressed: () {},
           ),
         ],
         title: AppTexts.detailOrder,

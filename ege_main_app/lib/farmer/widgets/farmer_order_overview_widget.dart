@@ -6,7 +6,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../screen/product_details/product_details_screen.dart';
+import '../screen/product_details/farmer_product_details_screen.dart';
 
 class OrdersOverview extends StatelessWidget {
   final List<Map<String, dynamic>> orders;

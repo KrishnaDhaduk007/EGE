@@ -8,7 +8,7 @@
 // // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // // import 'package:get/get.dart';
 // //
-// // import '../screen/notifications/f_notifications_screen.dart';
+// // import '../screen/notifications/farmer_notifications_screen.dart';
 // //
 // // class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
 // //   final Color? textColor;
@@ -208,7 +208,7 @@
 // import 'package:flutter_screenutil/flutter_screenutil.dart';
 // import 'package:get/get.dart';
 //
-// import '../screen/notifications/f_notifications_screen.dart';
+// import '../screen/notifications/farmer_notifications_screen.dart';
 // import '../screen/settings_menu/setting_edit_profile_screen.dart';
 //
 // // class FCommonAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -639,14 +639,14 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
-import 'package:ege_main_app/farmer/screen/setting_general/setting_general_screen.dart';
+import 'package:ege_main_app/farmer/screen/setting_general/farmer_setting_general_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import '../screen/notifications/f_notifications_screen.dart';
+import '../screen/notifications/farmer_notifications_screen.dart';
 import '../screen/settings_menu/setting_edit_profile_screen.dart';
 
 class FCommonAppBar extends StatefulWidget implements PreferredSizeWidget {
@@ -743,7 +743,7 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
             //         : AppColors.backGroundColor),
             // Spacing.width(12),
             InkWell(
-              onTap: () => Get.to(FNotificationsScreen()),
+              onTap: () => Get.to(FarmerNotificationsScreen()),
               child: getSvgImage(
                 'notification.svg',
                 color: widget.showGradient
@@ -935,7 +935,7 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
                         title: 'Manage Store',
                         onTap: () {
                           Get.back();
-                          Get.to(() => SettingGeneralScreen());
+                          Get.to(() => FarmerSettingGeneralScreen());
                           // Navigator.pop(context);
                         },
                       ),

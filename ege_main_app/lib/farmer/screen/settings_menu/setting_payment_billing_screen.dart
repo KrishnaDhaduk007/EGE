@@ -3,7 +3,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/payment/farmer_payment_controller.dart';
-import 'package:ege_main_app/farmer/screen/transaction/transaction_screen.dart';
+import 'package:ege_main_app/farmer/screen/transaction/farmer_transaction_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -374,10 +374,10 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
             final balance = fSettingController.availableBalance.value;
             final growth = fSettingController.growthRate.value;
 
-            print('Preferred Bank: ${preferred?.bankName}');
-            print('Account Ending: ${preferred?.accountEnding}');
-            print('Available Balance: ₹$balance');
-            print('Growth Rate: $growth');
+            // print('Preferred Bank: ${preferred?.bankName}');
+            // print('Account Ending: ${preferred?.accountEnding}');
+            // print('Available Balance: ₹$balance');
+            // print('Growth Rate: $growth');
 
             return RefreshIndicator(
               onRefresh: () async {
@@ -414,7 +414,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                             Spacing.height(8),
                             GestureDetector(
                               onTap: () {
-                                Get.to(() => TransactionScreen());
+                                Get.to(() => FarmerTransactionScreen());
                               },
                               child: CommonText(
                                 text: AppTexts.viewTransactionHistory,

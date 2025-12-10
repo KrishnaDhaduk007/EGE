@@ -432,9 +432,7 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                               textColor: AppColors.backGroundColor,
                               borderColor: AppColors.lightGray,
                               icon: getSvgImage("google_icons.svg", height: 23.h, width: 23.w),
-                              onPressed: () {
-                                print('Continue with Google');
-                              },
+                              onPressed: () {},
                             ),
                           ),
                           Spacing.width(12),
@@ -465,7 +463,6 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                           ),
                           GestureDetector(
                             onTap: () {
-                              print('Sign up');
                               Get.to(MobileLoginScreen1());
                             },
                             child: CommonText(

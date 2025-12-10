@@ -12,14 +12,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class FSuccessStateScreen extends StatefulWidget {
-  const FSuccessStateScreen({super.key});
+class FarmerSuccessStateScreen extends StatefulWidget {
+  const FarmerSuccessStateScreen({super.key});
 
   @override
-  State<FSuccessStateScreen> createState() => _FSuccessStateScreenState();
+  State<FarmerSuccessStateScreen> createState() => _FarmerSuccessStateScreenState();
 }
 
-class _FSuccessStateScreenState extends State<FSuccessStateScreen> {
+class _FarmerSuccessStateScreenState extends State<FarmerSuccessStateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

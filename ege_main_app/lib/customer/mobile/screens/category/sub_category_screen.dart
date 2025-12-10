@@ -16,13 +16,11 @@ class CSubCategoryDetailsScreen extends StatefulWidget {
   const CSubCategoryDetailsScreen({super.key});
 
   @override
-  _CSubCategoryDetailsScreenState createState() =>
-      _CSubCategoryDetailsScreenState();
+  CSubCategoryDetailsScreenState createState() => CSubCategoryDetailsScreenState();
 }
 
-class _CSubCategoryDetailsScreenState extends State<CSubCategoryDetailsScreen> with SingleTickerProviderStateMixin {
-  final CCategoryController cCategoryController =
-      Get.put(CCategoryController());
+class CSubCategoryDetailsScreenState extends State<CSubCategoryDetailsScreen> with SingleTickerProviderStateMixin {
+  final CCategoryController cCategoryController = Get.put(CCategoryController());
 
   @override
   Widget build(BuildContext context) {

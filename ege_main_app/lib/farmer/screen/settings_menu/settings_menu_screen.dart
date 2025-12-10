@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-import 'package:ege_main_app/farmer/screen/setting_general/setting_general_screen.dart';
+import 'package:ege_main_app/farmer/screen/setting_general/farmer_setting_general_screen.dart';
 import 'package:ege_main_app/farmer/screen/settings_menu/setting_edit_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/settings_menu/setting_password_screen.dart';
 import 'package:ege_main_app/farmer/screen/settings_menu/setting_payment_billing_screen.dart';
@@ -112,7 +112,7 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
                 title: AppTexts.general,
                 subtitle: AppTexts.manageGeneralAppPreferences,
                 onTap: () {
-                  Get.to(SettingGeneralScreen());
+                  Get.to(FarmerSettingGeneralScreen());
                 },
               ),
               // SettingsItem(

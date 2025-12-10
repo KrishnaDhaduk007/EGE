@@ -259,8 +259,6 @@ class _VehicleRegistrationScreenState extends State<VehicleRegistrationScreen> {
               },
               errorBuilder: (context, error, stackTrace) {
                 dVehicleController.isVehicleDetailLoading.value = false;
-                print('Error loading RC Book image: $error');
-                print('Image URL: $imageUrl');
                 return commonErrorIcon();
               },
             ),

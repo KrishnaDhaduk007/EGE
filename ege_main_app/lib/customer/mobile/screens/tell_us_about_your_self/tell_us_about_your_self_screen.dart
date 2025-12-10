@@ -236,16 +236,14 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                 backgroundColor: AppColors.transparent,
                 textColor: AppColors.buttonColor,
                 borderColor: AppColors.lightGray,
-                onPressed: () {
-                  print('Skip pressed');
-                },
+                onPressed: () {},
               ),
               Spacing.width(16),
               CommonButton(
                 // width: 160.w,
                 padding: AppDimensions.paddingHorizontalLarge,
                 text: 'Continue',
-                backgroundColor: AppColors.pinkMagenta, // Blue until valid
+                backgroundColor: AppColors.pinkMagenta,
                 onPressed: goToNextStep,
               )
             ],
@@ -516,9 +514,7 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                 backgroundColor: AppColors.pinkMagenta,
                 // onPressed: controller.handleFinalSubmit,
                 onPressed: () {
-                  controller.submitOnboardingStep2(context, () {
-                    print("Step 2 completed successfully");
-                  });
+                  controller.submitOnboardingStep2(context, () {});
                 },
               )
             ],
@@ -644,7 +640,7 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
   }
 
   Widget _buildCheckboxGrid(List<String> options, List<String> selected) {
-    return Container(
+    return SizedBox(
       width: 500.w,
       child: GridView.builder(
         shrinkWrap:

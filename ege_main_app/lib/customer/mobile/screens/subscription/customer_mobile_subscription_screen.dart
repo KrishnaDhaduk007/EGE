@@ -10,14 +10,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CSubscriptionScreen extends StatefulWidget {
-  const CSubscriptionScreen({super.key});
+class CustomerMobileSubscriptionScreen extends StatefulWidget {
+  const CustomerMobileSubscriptionScreen({super.key});
 
   @override
-  State<CSubscriptionScreen> createState() => _CSubscriptionScreenState();
+  State<CustomerMobileSubscriptionScreen> createState() => _CustomerMobileSubscriptionScreenState();
 }
 
-class _CSubscriptionScreenState extends State<CSubscriptionScreen> {
+class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscriptionScreen> {
   final SubscriptionController controller = Get.put(SubscriptionController());
   @override
   Widget build(BuildContext context) {

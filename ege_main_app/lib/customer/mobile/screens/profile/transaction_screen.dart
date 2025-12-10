@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 
 /// add new N
 class TransactionScreen extends StatefulWidget {
-  TransactionScreen({super.key});
+  const TransactionScreen({super.key});
 
   @override
   State<TransactionScreen> createState() => _TransactionScreenState();

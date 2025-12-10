@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
-import '../../../farmer/screen/transaction/transaction_screen.dart';
+import '../../../farmer/screen/transaction/farmer_transaction_screen.dart';
 
 class ProfileController extends GetxController {
 
@@ -133,7 +133,7 @@ class ProfileController extends GetxController {
     {
       'icon': 'wallet_gray.svg',
       'title': 'Transaction',
-      'onTap': () => Get.to(TransactionScreen()),
+      'onTap': () => Get.to(FarmerTransactionScreen()),
     },
     {
       'icon': 'low_carbon.svg',

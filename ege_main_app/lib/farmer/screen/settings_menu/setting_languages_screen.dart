@@ -4,7 +4,7 @@
 // import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
-// import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
+// import 'package:ege_main_app/farmer/screen/notifications/farmer_notifications_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';

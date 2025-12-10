@@ -3,7 +3,7 @@
 // // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // // import 'package:ege_main_app/farmer/background_container_screen.dart';
 // // import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
-// // import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
+// // import 'package:ege_main_app/farmer/screen/notifications/farmer_notifications_screen.dart';
 // // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // // import 'package:ege_main_app/utils/colors.dart';
@@ -1570,7 +1570,7 @@
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/farmer/background_container_screen.dart';
 // import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
-// import 'package:ege_main_app/farmer/screen/notifications/f_notifications_screen.dart';
+// import 'package:ege_main_app/farmer/screen/notifications/farmer_notifications_screen.dart';
 // import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 // import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 // import 'package:ege_main_app/utils/colors.dart';
@@ -2253,7 +2253,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
-import 'package:ege_main_app/farmer/screen/orders/orders_screen.dart';
+import 'package:ege_main_app/farmer/screen/orders/farmer_orders_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -2392,7 +2392,7 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
                             Expanded(
                               child: GestureDetector(
                                 onTap: () {
-                                  Get.to(() => OrdersScreen());
+                                  Get.to(() => FarmerOrdersScreen());
                                }, child:_buildStatCard(
                                 title: "Total Order",
                                 value: fHomeController.dashboardData.value?.totalOrders == 0 ? "00" //"256"
@@ -2837,7 +2837,7 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
 }
 
 class DashboardShimmer extends StatefulWidget {
-  const DashboardShimmer({Key? key}) : super(key: key);
+  const DashboardShimmer({super.key});
 
   @override
   State<DashboardShimmer> createState() => _DashboardShimmerState();

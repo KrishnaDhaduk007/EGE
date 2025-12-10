@@ -8,7 +8,7 @@ import 'package:ege_main_app/apiservice/api_listener.dart';
 import 'package:ege_main_app/apiservice/api_params.dart';
 import '../../../utils/storage.dart';
 import '../../tell_us_about_your_self/tell_us_about_your_self_screen.dart';
-import 'f_ege_verification_dialog.dart';
+import 'farmer_ege_verification_dialog.dart';
 
 // farmer credential //
 // username: 9106037364 //
@@ -116,7 +116,6 @@ class FSignUpController extends GetxController {
           } else if (data is Map<String, dynamic>) {
             parsedData = data;
           } else {
-            print("Unexpected data format: $data");
             return;
           }
           //
@@ -142,7 +141,7 @@ class FSignUpController extends GetxController {
       context: context,
       barrierDismissible: true,
       builder: (BuildContext context) {
-        return FEgeVerificationDialog(
+        return FarmerEgeVerificationDialog(
           phoneNumber: mobileNumberController.text,
           onVerify: (code) {
             /// N. 02/07 hide

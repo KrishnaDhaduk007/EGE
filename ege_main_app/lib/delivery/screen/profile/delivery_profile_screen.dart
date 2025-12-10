@@ -5,7 +5,7 @@ import 'package:ege_main_app/delivery/controller/profile/delivery_edit_profile_s
 import 'package:ege_main_app/delivery/screen/bank/delivery_add_bank_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_history_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery_zone/delivery_zone_screen.dart';
-import 'package:ege_main_app/farmer/screen/get_help/get_help_screen.dart';
+import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -18,13 +18,13 @@ import 'package:get/get.dart';
 
 /// Added 03/09
 class DeliveryProfileScreen extends StatefulWidget {
-  DeliveryProfileScreen({super.key});
+  const DeliveryProfileScreen({super.key});
 
   @override
-  _DeliveryProfileScreenState createState() => _DeliveryProfileScreenState();
+  DeliveryProfileScreenState createState() => DeliveryProfileScreenState();
 }
 
-class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
+class DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
   final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
 
   @override
@@ -179,7 +179,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 image: "profile.svg",
                 title: "Edit Profile",
                 onTap: () {
-                  final controller = Get.put(deliveryProfileController, permanent: true);
+                  // final controller = Get.put(deliveryProfileController, permanent: true);
                   Get.to(() => DeliveryEditProfileScreen());
                 },
               ),
@@ -216,7 +216,7 @@ class _DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 title: "Get Help",
                 isLast: false,
                 onTap: () {
-                  Get.to(() => GetHelpScreen());
+                  Get.to(() => FarmerGetHelpScreen());
                 },
               ),
               Obx(() => CommonMenuItemBar(

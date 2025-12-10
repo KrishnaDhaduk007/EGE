@@ -7,7 +7,6 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'dart:math' as math;
 
 import 'package:get/get.dart';
@@ -16,10 +15,10 @@ class FingerprintEnableScreen extends StatefulWidget {
   const FingerprintEnableScreen({super.key});
 
   @override
-  _FingerprintEnableScreenState createState() => _FingerprintEnableScreenState();
+  FingerprintEnableScreenState createState() => FingerprintEnableScreenState();
 }
 
-class _FingerprintEnableScreenState extends State<FingerprintEnableScreen> with TickerProviderStateMixin {
+class FingerprintEnableScreenState extends State<FingerprintEnableScreen> with TickerProviderStateMixin {
   late AnimationController _pulseController;
   late AnimationController _dotController;
   late Animation<double> pulseAnimation;

@@ -41,9 +41,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Icons.more_vert,
               color: AppColors.buttonColor,
             ),
-            onPressed: () {
-              print('Filter/Settings pressed');
-            },
+            onPressed: () {},
           ),
         ],
         title: AppTexts.checkout,

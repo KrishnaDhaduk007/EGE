@@ -266,7 +266,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
-import 'package:ege_main_app/farmer/screen/product_details/product_order_details_dialog.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -280,14 +280,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class TransactionScreen extends StatefulWidget {
-  const TransactionScreen({super.key});
+class FarmerTransactionScreen extends StatefulWidget {
+  const FarmerTransactionScreen({super.key});
 
   @override
-  State<TransactionScreen> createState() => _TransactionScreenState();
+  State<FarmerTransactionScreen> createState() => _FarmerTransactionScreenState();
 }
 
-class _TransactionScreenState extends State<TransactionScreen> with SingleTickerProviderStateMixin {
+class _FarmerTransactionScreenState extends State<FarmerTransactionScreen> with SingleTickerProviderStateMixin {
   final FProductsController fProductsController = Get.put(FProductsController());
 
   int selectedIndex = 0;
