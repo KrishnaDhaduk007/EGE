@@ -314,9 +314,9 @@ class BannerWithCategoriesSection extends StatelessWidget {
                                 flex: 2,
                                 child: Row(
                                   children: [
-                                    Expanded(child: _imageBox(category.images[0])),
+                                    Expanded(child: _imageBox(category.images.length > 0 ? category.images[0] : '')),
                                     SizedBox(width: 4.w),
-                                    Expanded(child: _imageBox(category.images[1])),
+                                    Expanded(child: _imageBox(category.images.length > 1 ? category.images[1] : '')),
                                   ],
                                 ),
                               ),
@@ -325,9 +325,9 @@ class BannerWithCategoriesSection extends StatelessWidget {
                                 flex: 2,
                                 child: Row(
                                   children: [
-                                    Expanded(child: _imageBox(category.images[2])),
+                                    Expanded(child: _imageBox(category.images.length > 2 ? category.images[2] : '')),
                                     SizedBox(width: 4.w),
-                                    Expanded(child: _imageBox(category.images[3])),
+                                    Expanded(child: _imageBox(category.images.length > 3 ? category.images[3] : '')),
                                   ],
                                 ),
                               ),
@@ -376,7 +376,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       );
                     },
                   ),
-                  if (isMobile && categories.length > 8)
+                  if (!isMobile && categories.length > 8)
                     Padding(
                       padding: EdgeInsets.only(top: 12.h),
                       child: ElevatedButton(
@@ -416,11 +416,26 @@ class BannerWithCategoriesSection extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.r),
-          image: DecorationImage(
-            image: NetworkImage(url),
-            fit: BoxFit.cover,
-          ),
+          color: Colors.grey[200],
         ),
+        child: url.isNotEmpty
+            ? ClipRRect(
+                borderRadius: BorderRadius.circular(10.r),
+                child: Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      color: Colors.grey[200],
+                      child: Icon(Icons.image, color: Colors.grey[400]),
+                    );
+                  },
+                ),
+              )
+            : Container(
+                color: Colors.grey[200],
+                child: Icon(Icons.image, color: Colors.grey[400]),
+              ),
       ),
     );
   }

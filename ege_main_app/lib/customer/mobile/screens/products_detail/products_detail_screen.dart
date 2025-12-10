@@ -351,10 +351,10 @@ class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key});
 
   @override
-  _ProductDetailScreenState createState() => _ProductDetailScreenState();
+  ProductDetailScreenState createState() => ProductDetailScreenState();
 }
 
-class _ProductDetailScreenState extends State<ProductDetailScreen> {
+class ProductDetailScreenState extends State<ProductDetailScreen> {
 
   final ProductsDetailController controller = Get.put(ProductsDetailController());
   @override
@@ -598,8 +598,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           ],
                         ),
                       ),
-                      Spacing.height(30),
-
+                      Spacing.height(10),
                       Row(
                         children: [
                           CommonText(
@@ -629,7 +628,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             ),
                           ),
                           Spacer(),
-                          CommonButton(text: 'Add to Bag', onPressed: () {})
+                          SizedBox(
+                            height: 36,
+                            child: ElevatedButton(
+                              onPressed: () {},
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.pinkMagenta,
+                                padding: EdgeInsets.symmetric(horizontal: 16),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))
+                              ),
+                              child:  CommonText(
+                                text: "Add to Bag",
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.backGroundColor,
+                                fontSize:AppDimensions.fontMedium,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                       Divider(

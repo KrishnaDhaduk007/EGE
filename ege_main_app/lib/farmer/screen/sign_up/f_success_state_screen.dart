@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -58,7 +59,7 @@ class _FSuccessStateScreenState extends State<FSuccessStateScreen> {
                   getSvgImage(ImagePath.webPasswordSuccessPink, width: 123.w, height: 108.h),
                   Spacing.height(25),
                   CommonText(
-                    text: 'Your successfully changed\nyour password',
+                    text: AppTexts.yourSuccessfullyChangedYourPassword,
                     fontSize: 20,
                     textAlign: TextAlign.center,
                     fontWeight: AppFontWeights.bold,
@@ -66,7 +67,7 @@ class _FSuccessStateScreenState extends State<FSuccessStateScreen> {
                   ),
                   Spacing.height(10),
                   CommonText(
-                    text: 'Commodo gravida eget ultricies sed in lacus. Commodo, tellus duis eros pellentesque.',
+                    text: AppTexts.commodoGravidaEgeTUltriciesSedIn,
                     fontSize: AppDimensions.fontMedium,
                     textAlign: TextAlign.center,
                     fontWeight: AppFontWeights.medium,
@@ -75,7 +76,7 @@ class _FSuccessStateScreenState extends State<FSuccessStateScreen> {
                   Spacing.height(20),
                   CommonButton(
                     width: double.infinity,
-                    text: "Back to Login",
+                    text: AppTexts.backToLogin,
                     backgroundColor: AppColors.pinkMagenta,
                     onPressed: () {
                       Get.offAll(LoginScreen());

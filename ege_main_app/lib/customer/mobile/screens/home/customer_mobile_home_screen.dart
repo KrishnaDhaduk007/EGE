@@ -265,12 +265,12 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: bannerCard(context),
               ),
-              Spacing.height(18),
+              // Spacing.height(18),
               Padding(
                 padding: EdgeInsets.only(left: AppDimensions.paddingMedium.h),
                 child: CategoryCircles(),
               ),
-              Spacing.height(18),
+              Spacing.height(10),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Row(

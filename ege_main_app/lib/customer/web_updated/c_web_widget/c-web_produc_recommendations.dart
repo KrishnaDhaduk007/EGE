@@ -111,7 +111,7 @@ class ProductRecommendationsView extends StatelessWidget {
           child: Obx(() => CommonTabsFilterBar(
               tabs: cWebHomeController!.deliveryHeaderList,
               selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
-              isMobile:isMobile ,
+              isMobile:isMobile,
               onTap: (index) => cWebHomeController!.selectItem(index))),
         ),
         if (!isMobile) ...[
@@ -131,7 +131,7 @@ class ProductRecommendationsView extends StatelessWidget {
     return Obx(() {
       final products   = productsOverride ?? cWebHomeController?.products ?? [];
       final listHeight = Get.height * 0.30;
-      final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12; // <- same everywhere
+      final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12;
 
       return SizedBox(
         height: listHeight,
@@ -151,7 +151,7 @@ class ProductRecommendationsView extends StatelessWidget {
                         product: product,
                         isShowCarbonProduct: true,
                         isMobile: false,
-                        isFavorite: showFavoriteAsFilled == true ? true : null,
+                        isFavorite: showFavoriteAsFilled == true ? true : null,isRatingShow: false,
                       ),
                     ),
                   );
@@ -196,6 +196,7 @@ class ProductRecommendationsView extends StatelessWidget {
             isShowCarbonProduct: false,
             isMobile: true,
             isFavorite: showFavoriteAsFilled == true ? true : null,
+            isRatingShow: true,
           );
         },
       );

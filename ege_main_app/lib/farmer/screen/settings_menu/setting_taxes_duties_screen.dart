@@ -5,6 +5,7 @@ import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
@@ -74,13 +75,13 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         CommonText(
-                          text: 'Taxes & Duties',
+                          text: AppTexts.taxesAndDuties,
                           fontSize: AppDimensions.fontLarge,
                           fontWeight: FontWeight.bold,
                         ),
                         Spacing.height(5),
                         CommonText(
-                          text: "Manage where you collect taxes and duties. Check with a tax expert if you're unsure where you have a tax obligation.",
+                          text: AppTexts.manageWhereYouCollectTaxesAndDuties,
                           fontSize: AppDimensions.fontMedium,
                           color: AppColors.slateGray,
                           fontWeight: AppFontWeights.medium,
@@ -98,15 +99,15 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                           }
 
                           if (regions.isEmpty) {
-                            return NoDataFound(message:"No Tax Regions Found");
+                            return NoDataFound(message:AppTexts.noTaxRegionsFound);
                           }
                           return Column(
                             children: regions.map((region) {
                               return _buildCountrySection(
                                 countryName: region.country ?? "",
-                                collectingValue: region.collecting == true ? "Taxes" : "-",
+                                collectingValue: region.collecting == true ? AppTexts.taxes : "-",
                                 percentageValue: "${region.percentage ?? 0}%",
-                                isUS: region.country == "United States",
+                                isUS: region.country == AppTexts.unitedStates,
                               );
                             }).toList(),
                           );
@@ -129,7 +130,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                                   Icon(Icons.add, color: AppColors.backGroundColor),
                                   Spacing.width(10),
                                   CommonText(
-                                    text: 'Tax Regions',
+                                    text: AppTexts.taxRegions,
                                     fontSize: AppDimensions.fontMedium,
                                     fontWeight: FontWeight.bold,color: AppColors.backGroundColor,
                                   ),
@@ -140,20 +141,19 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         ),
                         Spacing.height(25),
                         CommonText(
-                          text: 'Tax Form Review',
+                          text: AppTexts.taxFormReview,
                           fontSize: AppDimensions.fontLarge,
                           fontWeight: FontWeight.bold,
                         ),
                         Spacing.height(8),
                         CommonText(
-                          text:
-                              'Manage where you collect taxes and duties.\nCheck with a tax expert if you\'re unsure where\nyou have a tax obligation.',
+                          text: AppTexts.manageWhereYouCollectTaxesAndDutiesWithSpace,
                           fontSize: AppDimensions.fontSmall,
                           color: AppColors.slateGray,
                         ),
                         Spacing.height(20),
                         CommonText(
-                          text: 'Name',
+                          text: AppTexts.name,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -161,7 +161,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         Spacing.height(8),
                         FCustomTextField(
                           controller: fSettingController.nameCtrl,
-                          hintText: 'Name',
+                          hintText: AppTexts.name,
                           fillColor: AppColors.gray,
                           fillColorCheck: true,
                           focusedPrefixIconColor: AppColors.buttonColor,
@@ -169,14 +169,14 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                           keyboardType: TextInputType.name,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter name';
+                              return AppTexts.pleaseEnterName;
                             }
                             return null;
                           },
                         ),
                         Spacing.height(20),
                         CommonText(
-                          text: 'Permanent residence',
+                          text: AppTexts.permanentResidence,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -184,7 +184,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         Spacing.height(8),
                         FCustomTextField(
                           controller: fSettingController.permanentResidenceCtrl,
-                          hintText: 'permanent residence',
+                          hintText: AppTexts.permanentResidence,
                           fillColor: AppColors.gray,
                           fillColorCheck: true,
                           focusedPrefixIconColor: AppColors.buttonColor,
@@ -192,14 +192,14 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                           keyboardType: TextInputType.name,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter value';
+                              return AppTexts.pleaseEnterValue;
                             }
                             return null;
                           },
                         ),
                         Spacing.height(20),
                         CommonText(
-                          text: 'Mailing address',
+                          text: AppTexts.mailingAddress,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -207,7 +207,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         Spacing.height(8),
                         FCustomTextField(
                           controller: fSettingController.mailingAddressCtrl,
-                          hintText: 'Mailing address',
+                          hintText: AppTexts.mailingAddress,
                           fillColor: AppColors.gray,
                           fillColorCheck: true,
                           focusedPrefixIconColor: AppColors.buttonColor,
@@ -215,14 +215,14 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                           keyboardType: TextInputType.name,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter value';
+                              return AppTexts.pleaseEnterValue;
                             }
                             return null;
                           },
                         ),
                         Spacing.height(20),
                         CommonText(
-                          text: 'Treaty country',
+                          text: AppTexts.treatycountry,
                           fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.slateGray,
@@ -230,7 +230,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         Spacing.height(8),
                         FCustomTextField(
                           controller: fSettingController.treatyCountryCtrl,
-                          hintText: 'Treaty country',
+                          hintText: AppTexts.treatycountry,
                           fillColor: AppColors.gray,
                           fillColorCheck: true,
                           focusedPrefixIconColor: AppColors.buttonColor,
@@ -238,7 +238,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                           keyboardType: TextInputType.name,
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter value';
+                              return AppTexts.pleaseEnterValue;
                             }
                             return null;
                           },
@@ -247,7 +247,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                         Obx(() {
                           return CommonButton(
                             width: double.infinity,
-                            text: "Save Changes",
+                            text: AppTexts.saveChanges,
                             isLoading: fSettingController.isTaxDutiesLoading.value,
                             backgroundColor: fSettingController.isFormValidTaxDuties.value
                                 ? AppColors.pinkMagenta
@@ -328,7 +328,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text: 'Collecting',
+              text: AppTexts.collecting,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.slateGray,
               fontWeight: AppFontWeights.medium,
@@ -349,7 +349,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text: 'Percentage',
+              text: AppTexts.percentage,
               fontSize: AppDimensions.fontMedium,
               color: AppColors.slateGray,
               fontWeight: AppFontWeights.medium,
@@ -397,7 +397,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonText(
-                      text: "Add Tax Region",
+                      text: AppTexts.addTaxRegion,
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: FontWeight.bold,
                     ),
@@ -423,7 +423,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                       controller: countryCtrl,
                       focusNode: focusNode,
                       decoration: InputDecoration(
-                        hintText: 'Country Name',
+                        hintText: AppTexts.countryName,
                         hintStyle: TextStyle(
                           color: AppColors.blueGrey,
                           fontSize: AppDimensions.fontMedium,
@@ -445,7 +445,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                 Spacing.height(10),
                 FCustomTextField(
                   controller: percentageCtrl,
-                  hintText: 'Percentage',
+                  hintText: AppTexts.percentage,
                   keyboardType: TextInputType.number,
                   fillColorCheck: true,
                   fillColor: AppColors.gray,
@@ -456,7 +456,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                 Row(
                   children: [
                     CommonText(
-                      text: "Collecting",
+                      text: AppTexts.collecting,
                       fontSize: AppDimensions.fontMedium,
                       fontWeight: FontWeight.w800,
                     ),
@@ -484,7 +484,7 @@ class _SettingTaxesDutiesScreenState extends State<SettingTaxesDutiesScreen> {
                 Spacing.height(40),
                 CommonButton(
                   width: double.infinity,
-                  text: "Save",
+                  text: AppTexts.save,
                   backgroundColor: AppColors.pinkMagenta,
                   onPressed: () {
                     fSettingController.addTaxRegion(

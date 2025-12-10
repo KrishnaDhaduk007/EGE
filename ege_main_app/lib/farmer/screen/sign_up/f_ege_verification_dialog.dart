@@ -1,3 +1,4 @@
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -244,11 +245,11 @@ class FEgeVerificationDialog extends StatefulWidget {
   final VoidCallback? onResendCode;
 
   const FEgeVerificationDialog({
-    Key? key,
+    super.key,
     required this.phoneNumber,
     this.onVerify,
     this.onResendCode,
-  }) : super(key: key);
+  });
 
   @override
   State<FEgeVerificationDialog> createState() => _FEgeVerificationDialogState();
@@ -338,7 +339,7 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
                 getSvgImage(ImagePath.appLogoPink, height: 44, width: 44),
                 Spacing.width(12),
                 CommonText(
-                  text: 'EGE',
+                  text: AppTexts.ege,
                   fontSize: AppDimensions.fontLarge,
                   fontWeight: AppFontWeights.black,
                   color: AppColors.blueColor,
@@ -347,14 +348,14 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
             ),
             Spacing.height(32),
             CommonText(
-              text: 'Enter verification code',
+              text: AppTexts.enterVerificationCode,
               fontSize: AppDimensions.fontLarge,
               fontWeight: AppFontWeights.bold,
               color: AppColors.blueColor,
             ),
             Spacing.height(16),
             CommonText(
-              text: 'We have just sent a verification code to',
+              text: AppTexts.weHaveJustSentVerificationCodeTo,
               fontSize: AppDimensions.fontMedium,
               fontWeight: AppFontWeights.medium,
               color: AppColors.slateGray,
@@ -366,8 +367,6 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
               color: AppColors.slateGray,
             ),
             Spacing.height(32),
-
-            /// 4 digit OTP input
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(4, (index) {
@@ -427,7 +426,7 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
             InkWell(
               onTap: widget.onResendCode,
               child: CommonText(
-                text: 'Send the code again',
+                text: AppTexts.sendTheCodeAgain,
                 fontSize: AppDimensions.fontMedium,
                 fontWeight: AppFontWeights.bold,
                 color: AppColors.pinkMagenta,
@@ -438,7 +437,7 @@ class _FEgeVerificationDialogState extends State<FEgeVerificationDialog> {
 
             CommonButton(
               width: double.infinity,
-              text: 'Verify',
+              text: AppTexts.verify,
               backgroundColor: _isCodeComplete
                   ? AppColors.pinkMagenta
                   : AppColors.lightPinkMagenta,

@@ -94,8 +94,7 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                           Container(
                             decoration: BoxDecoration(
                               color: AppColors.backGroundColor,
-                              borderRadius:
-                                  BorderRadiusDirectional.circular(12),
+                              borderRadius: BorderRadiusDirectional.circular(12),
                             ),
                             child: Padding(
                               padding: EdgeInsets.all(16.r),
@@ -123,13 +122,11 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                   ),
                                   Spacing.height(8),
                                   FCustomTextField(
-                                    controller:
-                                        fSettingController.aFirstNameCtrl,
+                                    controller: fSettingController.aFirstNameCtrl,
                                     hintText: AppTexts.firstName,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
-                                    focusedPrefixIconColor:
-                                        AppColors.buttonColor,
+                                    focusedPrefixIconColor: AppColors.buttonColor,
                                     focusedBorderColor: Colors.transparent,
                                     keyboardType: TextInputType.name,
                                     validator: (value) {
@@ -138,25 +135,17 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                       }
                                       return null;
                                     },
-                                    onChanged: (_) =>
-                                        fSettingController.checkIfChanged(),
+                                    onChanged: (_) => fSettingController.checkIfChanged(),
                                   ),
                                   Spacing.height(20),
-                                  CommonText(
-                                    text: AppTexts.lastName,
-                                    fontSize: AppDimensions.fontMedium,
-                                    fontWeight: AppFontWeights.medium,
-                                    color: AppColors.slateGray,
-                                  ),
+                                  CommonText(text: AppTexts.lastName, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.slateGray),
                                   Spacing.height(8),
                                   FCustomTextField(
-                                    controller:
-                                        fSettingController.aLastNameController,
+                                    controller: fSettingController.aLastNameController,
                                     hintText: AppTexts.lastName,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
-                                    focusedPrefixIconColor:
-                                        AppColors.buttonColor,
+                                    focusedPrefixIconColor: AppColors.buttonColor,
                                     focusedBorderColor: Colors.transparent,
                                     keyboardType: TextInputType.name,
                                     validator: (value) {
@@ -165,48 +154,34 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                       }
                                       return null;
                                     },
-                                    onChanged: (_) =>
-                                        fSettingController.checkIfChanged(),
+                                    onChanged: (_) => fSettingController.checkIfChanged(),
                                   ),
                                   Spacing.height(20),
                                   Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      CommonText(
-                                        text: AppTexts.email,
-                                        fontSize: AppDimensions.fontMedium,
-                                        fontWeight: AppFontWeights.medium,
-                                        color: AppColors.slateGray,
-                                      ),
+                                      CommonText(text: AppTexts.email, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.slateGray),
                                       GestureDetector(
-                                        onTap: () {
-                                          fSettingController.isEmailEditable.value = !fSettingController.isEmailEditable.value;
-                                        },
-                                        child: Obx(() => CommonText(
-                                          text: fSettingController.isEmailEditable.value ? AppTexts.cancel : AppTexts.change,
-                                          // text: 'Change',
-                                          fontSize: AppDimensions.fontMedium,
-                                          fontWeight: AppFontWeights.bold,
-                                          color: AppColors.pinkMagenta, //slateGray,
-                                        ),)
-                                      ),
+                                          onTap: () {
+                                            fSettingController.isEmailEditable.value = !fSettingController.isEmailEditable.value;
+                                          },
+                                          child: Obx(
+                                            () => CommonText(text: fSettingController.isEmailEditable.value ? AppTexts.cancel : AppTexts.change, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold, color: AppColors.pinkMagenta //slateGray,
+                                                ),
+                                          )),
                                     ],
                                   ),
                                   Spacing.height(8),
                                   FCustomTextField(
-                                    controller:
-                                        fSettingController.aEmailController,
+                                    controller: fSettingController.aEmailController,
                                     hintText: AppTexts.email,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
-                                    focusedPrefixIconColor:
-                                        AppColors.buttonColor,
+                                    focusedPrefixIconColor: AppColors.buttonColor,
                                     focusedBorderColor: Colors.transparent,
                                     keyboardType: TextInputType.name,
                                     enabled: fSettingController.isEmailEditable.value,
-                                    onChanged: (_) =>
-                                        fSettingController.checkIfChanged(),
+                                    onChanged: (_) => fSettingController.checkIfChanged(),
                                   ),
                                   Spacing.height(20),
                                   CommonText(
@@ -221,28 +196,21 @@ class _SettingAccountScreenState extends State<SettingAccountScreen> {
                                     hintText: AppTexts.number,
                                     fillColor: AppColors.gray,
                                     fillColorCheck: true,
-                                    focusedPrefixIconColor:
-                                        AppColors.buttonColor,
+                                    focusedPrefixIconColor: AppColors.buttonColor,
                                     focusedBorderColor: Colors.transparent,
                                     keyboardType: TextInputType.number,
-                                    onChanged: (_) =>
-                                        fSettingController.checkIfChanged(),
+                                    onChanged: (_) => fSettingController.checkIfChanged(),
                                   ),
                                   Spacing.height(20),
                                   Obx(() => CommonButton(
                                         width: double.infinity,
                                         text: fSettingController.fAccountSettingList.value == null ? AppTexts.createAccount : AppTexts.saveChanges,
                                         backgroundColor: fSettingController.isChangedMode.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
-                                      onPressed: () {
-                                        if(fSettingController.isChangedMode.value){
-                                          fSettingController.saveAccountData();
-                                        }
-                                      },
-                                        // onPressed: fSettingController
-                                        //         .isChangedMode.value
-                                        //     ? () => fSettingController
-                                        //         .saveAccountData()
-                                        //     : (){},
+                                        onPressed: () {
+                                          if (fSettingController.isChangedMode.value) {
+                                            fSettingController.saveAccountData();
+                                          }
+                                        },
                                       ))
                                   // Obx(() => CommonButton(
                                   //   width: double.infinity,

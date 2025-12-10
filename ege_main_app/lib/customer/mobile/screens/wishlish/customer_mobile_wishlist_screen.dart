@@ -1,6 +1,10 @@
 import 'package:ege_main_app/customer/controller/favorite/favorite_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/customer_manage_subscription_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -97,6 +101,18 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                 ),
               ),
             ),
+            Spacing.height(10),
+            InkWell(
+                onTap: () {
+                  Get.to(()=> CartChecklistScreen());
+                },
+                child: Text("Checklist Screen")),
+            Spacing.height(10),
+            InkWell(
+                onTap: () {
+                  Get.to(()=> CustomerMobileCarbonImpactScreen());
+                },
+                child: Text("CManage Subscription Screen")),
             Spacing.height(10),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,

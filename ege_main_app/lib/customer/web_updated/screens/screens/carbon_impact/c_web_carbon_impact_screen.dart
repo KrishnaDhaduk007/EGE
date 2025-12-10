@@ -21,10 +21,10 @@ class CWebCarbonImpactScreen extends StatefulWidget {
 }
 
 class _CWebCarbonImpactScreenState extends State<CWebCarbonImpactScreen> {
-  final ProductSearchController searchController =
-  Get.put(ProductSearchController());
+  final ProductSearchController searchController = Get.put(ProductSearchController());
   final ProfileController controller = Get.put(ProfileController());
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,

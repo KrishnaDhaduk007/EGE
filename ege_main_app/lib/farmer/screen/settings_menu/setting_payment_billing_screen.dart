@@ -7,6 +7,7 @@ import 'package:ege_main_app/farmer/screen/transaction/transaction_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -397,15 +398,15 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: "Get Paid",
+                              text: AppTexts.getPaid,
                               fontSize: AppDimensions.fontLarge,
                               fontWeight: FontWeight.bold,
                             ),
                             Spacing.height(5),
                             CommonText(
                               text: preferred != null
-                                  ? "${preferred.bankName} - Account ending in ${preferred.accountEnding}"
-                                  : "Loading...",
+                                  ? "${preferred.bankName} - ${AppTexts.accountEndingIn} ${preferred.accountEnding}"
+                                  : AppTexts.loading,
                               fontSize: AppDimensions.fontMedium,
                               color: AppColors.slateGray,
                               fontWeight: AppFontWeights.medium,
@@ -416,7 +417,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                                 Get.to(() => TransactionScreen());
                               },
                               child: CommonText(
-                                text: 'View transaction history',
+                                text: AppTexts.viewTransactionHistory,
                                 fontSize: AppDimensions.fontMedium,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.pinkMagenta,
@@ -428,14 +429,14 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                             _buildBalanceBox(balance, growth),
                             Spacing.height(32),
                             CommonText(
-                              text: 'Withdrawal Methods',
+                              text: AppTexts.withdrawalMethods,
                               fontSize: 18,
                               fontWeight: AppFontWeights.bold,
                             ),
                             Spacing.height(8),
                             if (preferred != null)
                               CommonText(
-                                  text: '${preferred.bankName} - Account ending in ${preferred.accountEnding}',
+                                  text: '${preferred.bankName} - ${AppTexts.accountEndingIn} ${preferred.accountEnding}',
                                   fontSize: AppDimensions.fontMedium,
                                   color: AppColors.slateGray,
                                   fontWeight: AppFontWeights.medium),
@@ -443,15 +444,15 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                             ...fSettingController.withdrawalMethods.map(
                               (method) => _buildBankOption(
                                 method.bankName,
-                                'Account ending in ${method.accountEnding}',
-                                method.isPreferred ? 'Preferred' : 'Non-Preferred',
+                                '${AppTexts.accountEndingIn} ${method.accountEnding}',
+                                method.isPreferred ? AppTexts.preferred : AppTexts.nonPreferred,
                                 method.isPreferred,
                               ),
                             ),
                             Spacing.height(20),
                             CommonButton(
                               width: double.infinity,
-                              text: "Get Paid",
+                              text: AppTexts.getPaid,
                               fontSize: 13,
                               backgroundColor: AppColors.lightPinkMagenta,
                               onPressed: () {
@@ -470,7 +471,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                             Spacing.height(15),
                             CommonButton(
                               width: double.infinity,
-                              text: 'Add Method',
+                              text: AppTexts.addMethod,
                               backgroundColor: Colors.transparent,
                               textColor: AppColors.pinkMagenta,
                               borderColor: AppColors.pinkMagenta,
@@ -507,7 +508,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
             Row(
               children: [
                 CommonText(
-                  text: 'Available balance',
+                  text: AppTexts.availableBalance,
                   fontSize: AppDimensions.fontSmall,
                   color: AppColors.slateGray,
                   fontWeight: AppFontWeights.medium,
@@ -532,7 +533,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                   fontWeight: AppFontWeights.semiBold,
                 ),
                 CommonText(
-                  text: 'from last month',
+                  text: AppTexts.fromLastMonth,
                   fontSize: AppDimensions.fontSmall-2.sp,
                   color: AppColors.slateGray,
                 ),
@@ -604,13 +605,13 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
     final TextEditingController accountEndingCtrl = TextEditingController();
     final TextEditingController upiCtrl = TextEditingController();
 
-    RxString selectedMethod = "Bank".obs;
+    RxString selectedMethod = AppTexts.bank.obs;
     final GlobalKey<FormState> formKey = GlobalKey<FormState>();
     RxBool isFormValid = false.obs;
 
     // Helper to update button state
     void updateFormValidity() {
-      if (selectedMethod.value == "Bank") {
+      if (selectedMethod.value == AppTexts.bank) {
         isFormValid.value = bankNameCtrl.text.trim().isNotEmpty && accountEndingCtrl.text.trim().length == 4;
       } else {
         isFormValid.value = upiCtrl.text.trim().isNotEmpty && RegExp(r'^[\w.-]+@[\w]+$').hasMatch(upiCtrl.text.trim());
@@ -658,7 +659,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                     ),
                     Spacing.height(12),
                     CommonText(
-                      text: "Add Withdrawal Method",
+                      text: AppTexts.addWithdrawalMethod,
                       fontSize: AppDimensions.fontXMedium,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.bold,
@@ -669,33 +670,33 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                         ChoiceChip(
                           checkmarkColor: AppColors.buttonColor,
                           label: CommonText(
-                            text: "Bank Transfer",
+                            text: AppTexts.bankTransfer,
                             fontSize: AppDimensions.fontMedium,
                             color: AppColors.buttonColor,
                             fontWeight: AppFontWeights.semiBold,
                           ),
-                          selected: selectedMethod.value == "Bank",
-                          onSelected: (_) => selectedMethod.value = "Bank",
+                          selected: selectedMethod.value == AppTexts.bank,
+                          onSelected: (_) => selectedMethod.value = AppTexts.bank,
                         ),
                         Spacing.width(10),
                         ChoiceChip(
                           checkmarkColor: AppColors.buttonColor,
                           label: CommonText(
-                            text: "UPI",
+                            text: AppTexts.upi,
                             fontSize: AppDimensions.fontMedium,
                             color: AppColors.buttonColor,
                             fontWeight: AppFontWeights.semiBold,
                           ),
-                          selected: selectedMethod.value == "UPI",
-                          onSelected: (_) => selectedMethod.value = "UPI",
+                          selected: selectedMethod.value == AppTexts.upi,
+                          onSelected: (_) => selectedMethod.value = AppTexts.upi,
                         ),
                       ],
                     ),
                     Spacing.height(20),
-                    if (selectedMethod.value == "Bank") ...[
+                    if (selectedMethod.value == AppTexts.bank) ...[
                       FCustomTextField(
                         controller: bankNameCtrl,
-                        hintText: 'Bank Name',
+                        hintText: AppTexts.bankName,
                         keyboardType: TextInputType.text,
                         borderColor: AppColors.lightGray,
                         focusedBorderColor: AppColors.pinkMagenta,
@@ -703,7 +704,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                         fillColorCheck: true,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Bank Name is required';
+                            return AppTexts.bankNameIsRequired;
                           }
                           return null;
                         },
@@ -711,7 +712,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                       Spacing.height(12),
                       FCustomTextField(
                         controller: accountEndingCtrl,
-                        hintText: 'Account Number (Last 4 digits)',
+                        hintText: AppTexts.accountNumberLast4Digits,
                         keyboardType: TextInputType.number,
                         borderColor: AppColors.lightGray,
                         focusedBorderColor: AppColors.pinkMagenta,
@@ -719,19 +720,19 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                         fillColorCheck: true,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Account ending is required';
+                            return AppTexts.accountEndingIsRequired;
                           }
                           if (value.trim().length != 4) {
-                            return 'Enter last 4 digits only';
+                            return AppTexts.enterLast4DigitsOnly;
                           }
                           return null;
                         },
                       ),
                     ],
-                    if (selectedMethod.value == "UPI") ...[
+                    if (selectedMethod.value == AppTexts.upi) ...[
                       FCustomTextField(
                         controller: upiCtrl,
-                        hintText: 'Enter your UPI ID (e.g., demo@upi)',
+                        hintText: AppTexts.enterYourUPIID,
                         keyboardType: TextInputType.text,
                         borderColor: AppColors.lightGray,
                         focusedBorderColor: AppColors.pinkMagenta,
@@ -739,10 +740,10 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                         fillColorCheck: true,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'UPI ID is required';
+                            return AppTexts.uPIIDIsRequired;
                           }
                           if (!RegExp(r'^[\w.-]+@[\w]+$').hasMatch(value.trim())) {
-                            return 'Enter valid UPI ID';
+                            return AppTexts.enterValidUPIID;
                           }
                           return null;
                         },
@@ -751,7 +752,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                     Spacing.height(20),
                     Obx(() => CommonButton(
                       width: double.infinity,
-                      text: "Get Paid",
+                      text: AppTexts.getPaid,
                       fontSize: AppDimensions.fontMedium,
                       backgroundColor: isFormValid.value
                           ? AppColors.pinkMagenta
@@ -759,7 +760,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                       onPressed:
                           () {
                         if(isFormValid.value){
-                        if (selectedMethod.value == "Bank") {
+                        if (selectedMethod.value == AppTexts.bank) {
                           final body = {
                             "bankName": bankNameCtrl.text.trim(),
                             "accountEnding": accountEndingCtrl.text.trim(),
@@ -769,7 +770,7 @@ class _SettingPaymentBillingScreenState extends State<SettingPaymentBillingScree
                           fSettingController.postWithdrawalData(body);
                         } else {
                           final body = {
-                            "bankName": "UPI",
+                            "bankName": AppTexts.upi,
                             "accountEnding": upiCtrl.text.trim(),
                             "isPreferred": false,
                             "balance": double.tryParse(fSettingController.availableBalance.value) ?? 0.0,

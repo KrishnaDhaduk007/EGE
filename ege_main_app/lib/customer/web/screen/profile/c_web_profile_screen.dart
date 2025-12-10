@@ -403,7 +403,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                                             : SizedBox(),
                                         Spacing.height(30),
                                         _selectedMenuTitle == "Notifications"
-                                            ? PushNotificationScreen()
+                                            ? CustomerMobilePushNotificationScreen()
                                             : SizedBox(),
                                         _selectedMenuTitle == "Transaction"
                                             ? _buildRightSection()

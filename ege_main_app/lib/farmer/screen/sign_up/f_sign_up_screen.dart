@@ -6,6 +6,7 @@ import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/f_sign_up_controller.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/gestures.dart';
@@ -64,7 +65,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CommonText(
-                            text: 'Create your account',
+                            text: AppTexts.createYourAccount,
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
                             color: AppColors.backGroundColor,
@@ -74,9 +75,8 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                             children: [
                               Expanded(
                                 child: FCustomTextField(
-                                  controller:
-                                      signUpController.firstNameController,
-                                  hintText: 'First name',
+                                  controller: signUpController.firstNameController,
+                                  hintText: AppTexts.firstName,
                                   fillColor: AppColors.gray,
                                   fillColorCheck: true,
                                   focusedPrefixIconColor: AppColors.buttonColor,
@@ -86,7 +86,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                     signUpController.updateSignUpEnabled();
                                     // _formKey.currentState!.validate();
                                   },
-                                  validator: (value) => validateName(value, fieldName: "First name"),
+                                  validator: (value) => validateName(value, fieldName: AppTexts.firstName),
                                   // validator: (value) {
                                   //   if (value == null || value.isEmpty) {
                                   //     return 'Please enter first name';
@@ -99,7 +99,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                               Expanded(
                                 child: FCustomTextField(
                                   controller: signUpController.lastNameController,
-                                  hintText: 'Last name',
+                                  hintText: AppTexts.lastName,
                                   fillColor: AppColors.gray,
                                   focusedBorderColor: AppColors.pinkMagenta,
                                   fillColorCheck: true,
@@ -109,7 +109,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                     signUpController.updateSignUpEnabled();
                                     // _formKey.currentState!.validate();
                                   },
-                                  validator: (value) => validateName(value, fieldName: "Last name"),
+                                  validator: (value) => validateName(value, fieldName: AppTexts.lastName),
 
                                   // validator: (value) {
                                   //   if (value == null || value.isEmpty) {
@@ -127,7 +127,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                             fillColor: AppColors.gray,
                             fillColorCheck: true,
                             controller: signUpController.mobileNumberController,
-                            hintText: 'Mobile number',
+                            hintText: AppTexts.mobileNumber,
                             focusedPrefixIconColor: AppColors.buttonColor,
                             focusedBorderColor: AppColors.pinkMagenta,
                             keyboardType: TextInputType.number,
@@ -156,7 +156,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                             focusedBorderColor: AppColors.pinkMagenta,
                             fillColorCheck: true,
                             controller: signUpController.passwordController,
-                            hintText: 'Password',
+                            hintText: AppTexts.password,
                             isPassword: true,
                             onChanged: (value) {
                               signUpController.updateSignUpEnabled();
@@ -217,18 +217,18 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                   Expanded(
                                     child: RichText(
                                       text: TextSpan(
-                                        text: "By proceeding, you agree to the ",
+                                        text: AppTexts.byProceedingYouAgreeToThe,
                                         style: TextStyle(
-                                          fontFamily: "GeneralSans",
+                                          fontFamily: AppTexts.generalSans,
                                           color: AppColors.slateGray,
                                           fontWeight: AppFontWeights.semiBold,
                                           fontSize: AppDimensions.fontMedium,
                                         ),
                                         children: [
                                           TextSpan(
-                                            text: "Terms and Conditions",
+                                            text: AppTexts.termsAndConditions,
                                             style: TextStyle(
-                                              fontFamily: "GeneralSans",
+                                              fontFamily: AppTexts.generalSans,
                                               fontSize: AppDimensions.fontMedium,
                                               color:  AppColors.buttonColor,
                                               fontWeight: AppFontWeights.semiBold,
@@ -311,7 +311,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                           Obx(() {
                             return CommonButton(
                               width: double.infinity,
-                              text: 'Sign up',//with email',
+                              text: AppTexts.signUp,//with email',
                               isLoading: signUpController.isLogin.value,
                               backgroundColor:
                                   signUpController.isLoginEnabled.value
@@ -323,7 +323,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                   if (signUpController.termsAndConditionsCheck.value) {
                                     signUpController.signUp(context);
                                   } else {
-                                    Constant().showCommonSnackBar(message: "Please accept Terms & Conditions", isError: true,);
+                                    Constant().showCommonSnackBar(message: AppTexts.pleaseAcceptTermsAndConditions, isError: true,);
                                   }
                                 }
                               },
@@ -427,7 +427,7 @@ class _FSignUpScreenState extends State<FSignUpScreen> {
                                   Get.to(LoginScreen());
                                 },
                                 child: CommonText(
-                                  text: 'Sign In',
+                                  text: AppTexts.signIn,
                                   fontSize: AppDimensions.fontMedium,
                                   color: AppColors.buttonColor,
                                   fontWeight: AppFontWeights.semiBold,

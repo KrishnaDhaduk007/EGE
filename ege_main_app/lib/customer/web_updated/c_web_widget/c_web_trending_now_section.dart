@@ -89,6 +89,7 @@ class TrendingNowSection extends StatelessWidget {
                         product: products[index],
                         isShowCarbonProduct: isCarbonView,
                         isMobile: isMobile,
+                        isRatingShow: false,
                       );
                     },
                   ),
@@ -104,7 +105,7 @@ class TrendingNowSection extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return SizedBox(
                         width: isMobile ? Get.width * 0.35 : Get.width * 0.1, // width of each card
-                        child: ProductCard(product: products[index], isShowCarbonProduct: isCarbonView, isMobile: isMobile,),
+                        child: ProductCard(product: products[index], isShowCarbonProduct: isCarbonView, isMobile: isMobile, isRatingShow: false),
                       );
                     },
                   ),
@@ -168,8 +169,9 @@ class ProductCard extends StatelessWidget {
   final bool? isShowCarbonProduct;
   final bool? isMobile;
   final bool? isFavorite;
+  final bool isRatingShow;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true});
 
   @override
   Widget build(BuildContext context) {
@@ -272,6 +274,7 @@ class ProductCard extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                  if (isRatingShow)
                   Row(
                     children: [
                       Padding(

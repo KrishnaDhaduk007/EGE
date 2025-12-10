@@ -412,7 +412,6 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
     );
   }
 
-  /// ---------- Earnings Card ----------
   Widget _buildEarningCard() {
     return _buildCardContainer(
       child: Column(
@@ -431,7 +430,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
         Obx(() {
           return CommonButton(
             width: double.infinity,
-            text: "Get Paid",
+            text: AppTexts.getPaid,
             fontSize: 13,
             isLoading:fReferralController.isGetPaidLoading.value,
             backgroundColor: AppColors.pinkMagenta,
@@ -523,10 +522,6 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                   GestureDetector(
                     onTap: () {
                       openAppWithMessage(type: ShareType.copy, message: inviteCode);
-
-                      // ScaffoldMessenger.of(context).showSnackBar(
-                      //   const SnackBar(content: Text('Invite code copied to clipboard')),
-                      // );
                     },
                     child: Icon(Icons.copy, color: Colors.grey[700], size: 20),
                   ),
@@ -623,23 +618,23 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildTitleText('Referrer'),
+          _buildTitleText(AppTexts.referrer),
           Spacing.height(18),
-          _buildFormField('Full Name', 'Full Name', controller:fReferralController.fullNameController ,
-              validator: (v) => validateName(v, fieldName: "Full Name")),
+          _buildFormField(AppTexts.fullName,AppTexts.fullName, controller:fReferralController.fullNameController ,
+              validator: (v) => validateName(v, fieldName: AppTexts.fullName)),
           Spacing.height(20),
-          _buildFormField('Phone Number', 'Mobile number',controller:fReferralController.phoneController,
+          _buildFormField(AppTexts.phoneNumber,AppTexts.mobileNumber,controller:fReferralController.phoneController,
               inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
               validator: validateMobile),
           Spacing.height(20),
-          _buildFormField('Email (Optional)', 'Email',controller:fReferralController.emailController , validator: (email) {
-            if (email == null || !isValidEmail(email, isRequired: false)) return 'Please enter valid email';
+          _buildFormField(AppTexts.emailOptional, AppTexts.email,controller:fReferralController.emailController , validator: (email) {
+            if (email == null || !isValidEmail(email, isRequired: false)) return AppTexts.pleaseEnterValidEmail;
             return null;
           }),
           Spacing.height(25),
          Obx(() {
            return  CommonButton(
-             text: 'Add User',
+             text: AppTexts.addUser,
              width: double.infinity,
              backgroundColor: AppColors.pinkMagenta,
              textColor: AppColors.backGroundColor,
@@ -651,7 +646,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
                // final password = fReferralController.passwordController.text.trim();
 
                if (fullName.isEmpty || mobile.isEmpty ) {
-                 Constant().showCommonSnackBar(message: "Please fill all required fields", isError: true);
+                 Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
                  return;
                }
 
@@ -674,13 +669,13 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
           Spacing.height(18),
           Divider(color: AppColors.borderColor),
           Spacing.height(10),
-          _buildTitleText('Referrer List'),
+          _buildTitleText(AppTexts.referrerList),
           Spacing.height(24),
           Obx(() {
             final referrals = fReferralController.referralInfo.value?.data.recentReferrals ?? [];
 
             if (referrals.isEmpty) {
-              return NoDataFound(message: "No referrals yet");
+              return NoDataFound(message: AppTexts.noReferralsYet);
             }
 
             return ListView.separated(
@@ -703,11 +698,11 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
   Widget _referrerList(RecentReferral referrer) {
     return Column(
       children: [
-        OrderSummaryRow(label: 'Name', value: referrer.referredUser.name, labelColor: AppColors.slateGray),
+        OrderSummaryRow(label: AppTexts.name, value: referrer.referredUser.name, labelColor: AppColors.slateGray),
         Spacing.height(12),
-        OrderSummaryRow(label: 'Email', value: referrer.referredUser.email, labelColor: AppColors.slateGray),
+        OrderSummaryRow(label: AppTexts.email, value: referrer.referredUser.email, labelColor: AppColors.slateGray),
         Spacing.height(12),
-        OrderSummaryRow(label: 'Mobile Number', value: referrer.referredUser.mobile, labelColor: AppColors.slateGray),
+        OrderSummaryRow(label: AppTexts.phoneNumber, value: referrer.referredUser.mobile, labelColor: AppColors.slateGray),
       ],
     );
   }

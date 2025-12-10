@@ -8,6 +8,7 @@ import 'package:ege_main_app/farmer/screen/settings_menu/setting_push_notificati
 import 'package:ege_main_app/farmer/screen/settings_menu/setting_taxes_duties_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -91,7 +92,7 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CommonText(
-                text: 'Settings',
+                text: AppTexts.settings,
                 fontSize: AppDimensions.fontLarge,
                 fontWeight: FontWeight.bold,
                 color: AppColors.buttonColor,
@@ -100,16 +101,16 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
               Spacing.height(20),
               SettingsItem(
                 icon: Icons.person_outline,
-                title: 'Personal Information',
-                subtitle: 'Edit your personal information',
+                title: AppTexts.personalInfo,
+                subtitle: AppTexts.editYourPersonalInformation,
                 onTap: () {
                   Get.to(SettingEditProfileScreen());
                 },
               ),
               SettingsItem(
                 icon: Icons.settings_outlined,
-                title: 'General',
-                subtitle: 'Manage general app preferences',
+                title: AppTexts.general,
+                subtitle: AppTexts.manageGeneralAppPreferences,
                 onTap: () {
                   Get.to(SettingGeneralScreen());
                 },
@@ -124,16 +125,16 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
               // ),
               SettingsItem(
                 icon: Icons.payment_outlined,
-                title: 'Payment & Billing',
-                subtitle: 'Manage your payment methods & billing info',
+                title: AppTexts.paymentAndBilling,
+                subtitle: AppTexts.manageYourPaymentMethodsBillingInfo,
                 onTap: () {
                   Get.to(SettingPaymentBillingScreen());
                 },
               ),
               SettingsItem(
                 icon: Icons.copy,
-                title: 'Taxes & Duties',
-                subtitle: 'View and manage taxes & duties',
+                title: AppTexts.taxesAndDuties,
+                subtitle: AppTexts. viewAndManageTaxesDuties,
                 onTap: () {
                   Get.to(SettingTaxesDutiesScreen());
                 },
@@ -149,16 +150,16 @@ class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
               // ),
               SettingsItem(
                 icon: Icons.lock_outline,
-                title: 'Password',
-                subtitle: 'Change or update your password',
+                title: AppTexts.password,
+                subtitle: AppTexts.changeOrUpdateYourPassword,
                 onTap: () {
                   Get.to(SettingPasswordScreen());
                 },
               ),
               SettingsItem(
                 icon: Icons.notifications_outlined,
-                title: 'Push Notifications',
-                subtitle: 'Customize your notification settings',
+                title: AppTexts.pushNotifications,
+                subtitle: AppTexts.customizeYourNotificationSettings,
                 onTap: () {
                   Get.to(SettingPushNotificationsScreen());
                 },

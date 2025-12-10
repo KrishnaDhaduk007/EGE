@@ -138,7 +138,7 @@ class ProfileController extends GetxController {
     {
       'icon': 'low_carbon.svg',
       'title': 'Carbon Impact',
-      'onTap': () => Get.to(CarbonImpactScreen()),
+      'onTap': () => Get.to(CustomerMobileCarbonImpactScreen()),
     },
     {
       'icon': 'setting.svg',

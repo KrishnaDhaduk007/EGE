@@ -61,7 +61,7 @@ class _CManageSubscriptionScreenState extends State<CManageSubscriptionScreen> {
           padding: AppDimensions.paddingBottomLarge,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 width: 82.w,

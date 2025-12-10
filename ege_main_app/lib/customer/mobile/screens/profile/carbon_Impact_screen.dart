@@ -12,8 +12,8 @@ import 'package:get/get.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
 
 /// add new N.
-class CarbonImpactScreen extends StatelessWidget {
-  CarbonImpactScreen({super.key});
+class CustomerMobileCarbonImpactScreen extends StatelessWidget {
+  CustomerMobileCarbonImpactScreen({super.key});
   final ProfileController controller = Get.put(ProfileController());
 
   @override

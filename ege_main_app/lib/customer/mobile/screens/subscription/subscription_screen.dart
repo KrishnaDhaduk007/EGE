@@ -109,78 +109,80 @@ class _CSubscriptionScreenState extends State<CSubscriptionScreen> {
                   Spacing.height(10),
                   Row(
                     children: [
-                      Row(
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              if (weekCount > 1) {
-                                setState(() {
-                                  weekCounts[index]--;
-                                });
-                              }
-                            },
-                            child: Container(
-                              width: 24.w,
-                              height: 24.h,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.lightGray),
-                                borderRadius: BorderRadius.circular(6.r),
-                              ),
-                              child: Icon(Icons.remove,
-                                  size: 16.sp, color: AppColors.blueLightGray),
-                            ),
+                      GestureDetector(
+                        onTap: () {
+                          if (weekCount > 1) {
+                            setState(() {
+                              weekCounts[index]--;
+                            });
+                          }
+                        },
+                        child: Container(
+                          width: 24.w,
+                          height: 24.h,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.lightGray),
+                            borderRadius: BorderRadius.circular(6.r),
                           ),
-                          Spacing.width(5),
-                          CommonText(
-                            text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
-                            fontSize: AppDimensions.fontSmall,
-                            fontWeight: AppFontWeights.bold,
-                          ),
-                          Spacing.width(5),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                weekCounts[index]++;
-                              });
-                            },
-                            child: Container(
-                              width: 24.w,
-                              height: 24.h,
-                              decoration: BoxDecoration(
-                                border: Border.all(color: AppColors.lightGray),
-                                borderRadius: BorderRadius.circular(6.r),
-                              ),
-                              child: Icon(Icons.add,
-                                  size: 16.sp, color: AppColors.blueLightGray),
-                            ),
-                          ),
-                          Spacing.width(5),
-                          getSvgImage('calendar-edit.svg', color: AppColors.buttonColor,height: 18.h),
-                        ],
+                          child: Icon(Icons.remove,
+                              size: 16.sp, color: AppColors.blueLightGray),
+                        ),
                       ),
+                      Spacing.width(5),
                       CommonText(
-                        text: plan['price'],
-                        fontSize: AppDimensions.fontMedium,
-                        color: AppColors.buttonColor,
+                        text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
+                        fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.bold,
                       ),
+                      Spacing.width(5),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            weekCounts[index]++;
+                          });
+                        },
+                        child: Container(
+                          width: 24.w,
+                          height: 24.h,
+                          decoration: BoxDecoration(
+                            border: Border.all(color: AppColors.lightGray),
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Icon(Icons.add,
+                              size: 16.sp, color: AppColors.blueLightGray),
+                        ),
+                      ),
+                      Spacing.width(5),
+                      getSvgImage('calendar-edit.svg', color: AppColors.buttonColor,height: 18.h),
                     ],
                   ),
                 ],
               ),
               Spacer(),
-              GestureDetector(
-                onTap: () {
-                  setState(() {
-                    controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
-                  });
-                },
-                child: isSelected
-                    ? Icon(Icons.favorite)
-                    : Icon(
-                  Icons.favorite_border,
-                  color: AppColors.blueGrey,
-                ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
+                      });
+                    },
+                    child: isSelected
+                        ? Icon(Icons.favorite)
+                        : Icon(
+                      Icons.favorite_border,
+                      color: AppColors.blueGrey,
+                    ),
+                  ),
+                  Spacing.height(10),
+                  CommonText(
+                    text: plan['price'],
+                    fontSize: AppDimensions.fontMedium,
+                    color: AppColors.buttonColor,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                ],
               ),
             ],
           ),

@@ -152,7 +152,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               image: "low_carbon.svg",
                               title: 'Carbon Impact',
                               onTap: () {
-                                Get.to(CarbonImpactScreen());
+                                Get.to(CustomerMobileCarbonImpactScreen());
                               },
                             ),
                             _buildMenuItem(
