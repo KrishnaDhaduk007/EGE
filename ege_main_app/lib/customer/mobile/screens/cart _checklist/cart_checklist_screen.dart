@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -9,12 +10,12 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
-
 
 // ListView.separated(
 //   shrinkWrap: true,
@@ -168,11 +169,11 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
         ),
         actions: [
           IconButton(
-            icon: getSvgImage('notification.svg', color: AppColors.buttonColor),
+            icon: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor),
             onPressed: () {},
           ),
         ],
-        title: "Bag",
+        title: AppTexts.bag,
       ),
       body: Stack(
         children: [
@@ -190,27 +191,23 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                   ),
                   child: Row(
                     children: [
-                      getSvgImage("ticket-discount.svg",
-                          color: AppColors.darkOrange),
+                      getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
                       Spacing.width(8),
                       CommonText(
-                        text: '1 Voucher Used',
+                        text: '1 ${AppTexts.voucherUsed}',
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
                       Spacer(),
                       Container(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 8.w, vertical: 4.h),
+                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15.r),
-                          border: Border.all(
-                            color: AppColors.successGreen,
-                          ),
+                          border: Border.all(color: AppColors.successGreen),
                         ),
                         child: CommonText(
-                          text: 'Discount \$10',
-                          fontSize: 10,
+                          text: '${AppTexts.discount} \$10',
+                          fontSize: AppDimensions.fontSmall-2.sp,
                           fontWeight: AppFontWeights.medium,
                           color: AppColors.successGreen,
                         ),
@@ -221,12 +218,10 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                   ),
                 ),
                 Spacing.height(30),
-                Obx(
-                  () {
+                Obx(() {
                     return ListView.separated(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      // itemCount: cartCheckListController.items.length,
                       itemCount: cartController.getCartList.length,
                       separatorBuilder: (context, index) => Padding(
                         padding: EdgeInsets.only(bottom: 10.0.h, top: 5.h),
@@ -244,11 +239,8 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                               Spacing.width(25),
                               CustomSlidableAction(
                                 onPressed: (context) {
-                                  cartCheckListController
-                                      .addToFavorites(itemId);
-                                  ScaffoldMessenger.of(context).showSnackBar(
-                                    SnackBar(content: Text('Added to favorites!')),
-                                  );
+                                  cartCheckListController.addToFavorites(itemId);
+                                  Constant().showCommonSnackBar(message: AppTexts.addedToFavorites);
                                 },
                                 backgroundColor: AppColors.lightXXGray,
                                 borderRadius: BorderRadius.circular(8.r),
@@ -263,20 +255,12 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                               Spacing.width(12),
                               CustomSlidableAction(
                                 onPressed: (context) {
-                                  cartController.deleteCartItem(
-                                    item.id,
-                                    item.product.id,
-                                    item.quantity,
-                                  );
+                                  cartController.deleteCartItem(item.id, item.product.id, item.quantity);
                                 },
                                 backgroundColor: AppColors.lightPick,
                                 borderRadius: BorderRadius.circular(8.r),
                                 child: Center(
-                                  child: Icon(
-                                    Icons.delete,
-                                    size: 20.sp,
-                                    color: Colors.red,
-                                  ),
+                                  child: Icon(Icons.delete, size: 20.sp, color: Colors.red),
                                 ),
                               ),
                               Spacing.width(25),
@@ -296,19 +280,16 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                       height: 88.h,
                                       width: 88.w,
                                       decoration: BoxDecoration(
-                                        borderRadius:
-                                            BorderRadius.circular(8.r),
+                                        borderRadius: BorderRadius.circular(8.r),
                                         color: Colors.grey[200],
                                       ),
                                       child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(8.r),
+                                        borderRadius: BorderRadius.circular(8.r),
                                         // Image.network("https://your-image-base-url.com/${product.images.first}");
                                         child: Image.network(
                                           "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
                                           fit: BoxFit.cover,
-                                          errorBuilder:
-                                              (context, error, stackTrace) {
+                                          errorBuilder: (context, error, stackTrace) {
                                             return Container(
                                               color: Colors.grey[300],
                                               child: const Icon(Icons.error),
@@ -320,10 +301,8 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                     Spacing.width(16),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          // Static content (no Obx needed)
                                           CommonText(
                                             text: item.product.name,
                                             // text: item['name'],
@@ -332,7 +311,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                           ),
                                           Spacing.height(6),
                                           CommonText(
-                                            text: "Quantity: ${item.quantity}",
+                                            text: "${AppTexts.quantity}: ${item.quantity}",
                                             // text: "Quantity: ${item['quantity_text']}",
                                             fontSize: AppDimensions.fontSmall,
                                             fontWeight: AppFontWeights.medium,
@@ -342,8 +321,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                             children: [
                                               CommonText(
                                                 text: "\$${item.product.pricePerKg.toStringAsFixed(2)}", // text: "\$${item['price'].toStringAsFixed(2)}",
-                                                fontSize:
-                                                    AppDimensions.fontMedium,
+                                                fontSize: AppDimensions.fontMedium,
                                                 fontWeight: AppFontWeights.bold,
                                               ),
                                               Spacer(),
@@ -353,69 +331,34 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                                     // onTap: () => cartCheckListController.updateQuantity(itemId, currentQuantity - 1),
                                                     onTap: () {
                                                       if (item.quantity > 1) {
-                                                        cartController
-                                                            .putCartData(
-                                                                item.id,
-                                                                item.product.id,
-                                                                item.quantity -
-                                                                    1);
+                                                        cartController.putCartData(item.id, item.product.id, item.quantity - 1);
                                                       } else {
-                                                        cartController
-                                                            .deleteCartItem(
-                                                                item.id,
-                                                                item.product.id,
-                                                                item.quantity);
+                                                        cartController.deleteCartItem(item.id, item.product.id, item.quantity);
                                                       }
                                                     },
                                                     child: Container(
                                                       width: 24.w,
                                                       height: 24.h,
-                                                      decoration: BoxDecoration(
-                                                          border: Border.all(
-                                                              color: AppColors
-                                                                  .lightGray),
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(6)),
-                                                      child: Icon(Icons.remove,
-                                                          size: 16,
-                                                          color: AppColors
-                                                              .blueLightGray),
+                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6)),
+                                                      child: Icon(Icons.remove, size: 16, color: AppColors.blueLightGray),
                                                     ),
                                                   ),
                                                   Spacing.width(12),
-                                                  CommonText(
-                                                      text: '${item.quantity}',
-                                                      fontSize: AppDimensions
-                                                          .fontSmall,
-                                                      fontWeight:
-                                                          FontWeight.bold),
+                                                  CommonText(text: '${item.quantity}', fontSize: AppDimensions.fontSmall, fontWeight: FontWeight.bold),
                                                   Spacing.width(12),
                                                   GestureDetector(
                                                     // onTap: () => cartCheckListController.updateQuantity(itemId, currentQuantity + 1),
                                                     onTap: () {
-                                                      cartController
-                                                          .putCartData(
-                                                              item.id,
-                                                              item.product.id,
-                                                              item.quantity +
-                                                                  1);
+                                                      cartController.putCartData(item.id, item.product.id, item.quantity + 1);
                                                     },
                                                     child: Container(
                                                       width: 24.w,
                                                       height: 24.h,
                                                       decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                            color: AppColors
-                                                                .lightGray),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(6.r),
+                                                        border: Border.all(color: AppColors.lightGray),
+                                                        borderRadius: BorderRadius.circular(6.r),
                                                       ),
-                                                      child: Icon(Icons.add,
-                                                          size: 16.sp,
-                                                          color: AppColors
-                                                              .buttonColor),
+                                                      child: Icon(Icons.add, size: 16.sp, color: AppColors.buttonColor),
                                                     ),
                                                   ),
                                                 ],
@@ -456,11 +399,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                     text: "You're saving 2.5kg CO₂ on this order",
                     fontSize: 13,
                     backgroundColor: AppColors.pinkMagenta,
-                    icon: getSvgImage(
-                      "carbon.svg",
-                      width: 19,
-                      height: 19,
-                    ),
+                    icon: getSvgImage(ImagePath.carbon, width: 19.w, height: 19.h),
                     onPressed: () {},
                   ),
                   Spacing.height(20),
@@ -471,7 +410,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           CommonText(
-                            text: 'Total Price',
+                            text: AppTexts.totalPrice,
                             fontSize: AppDimensions.fontSmall,
                             color: AppColors.blueLightGray,
                           ),
@@ -485,12 +424,11 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       CommonButton(
                         width: 150,
                         height: 50,
-                        text: "Checkout (3)",
+                        text: "${AppTexts.checkout} (3)",
                         fontSize: 13,
                         onPressed: () {
                           // Get.to(CheckoutScreen());
                           _showAvailabilityBottomSheet(context);
-
                         },
                       ),
                     ],
@@ -521,7 +459,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
             children: [
               CommonButton(
                 width: double.infinity,
-                text: 'Business Price',
+                text: AppTexts.businessPrice,
                 // text: 'Switch to Business',
                 rightIcon: Padding(
                   padding: EdgeInsets.only(left: 90.w),
@@ -547,36 +485,36 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
               ),
               Spacing.height(20),
               CommonText(
-                text: 'Order Summary',
+                text: AppTexts.orderSummary,
                 fontSize: AppDimensions.fontXMedium,
                 fontWeight: AppFontWeights.bold,
               ),
               Spacing.height(15),
               OrderSummaryRow(
-                label: 'Subtotal',
+                label: AppTexts.subTotal,
                 value: '\$960.97',
               ),
               Spacing.height(10),
               OrderSummaryRow(
-                label: 'Discount',
+                label: AppTexts.discount,
                 value: '-\$100.00',
               ),
               Spacing.height(10),
               OrderSummaryRow(
-                label: 'Subscription Benefit',
+                label: AppTexts.subscriptionBenefit,
                 value: '\$30.00',
               ),
               Spacing.height(10),
               OrderSummaryRow(
-                label: 'Delivery Fee',
+                label: AppTexts.deliveryFee,
                 value: 'Free',
                 valueColor: AppColors.alertRed,
               ),
               Spacing.height(10),
               OrderSummaryRow(
-                label: 'Carbon Impact',
+                label: AppTexts.carbonImpact,
                 value: '-\$50.00',
-                image: "carbon.svg",
+                image: ImagePath.carbon,
                 valueColor: AppColors.pinkMagenta,
                 labelColor: AppColors.pinkMagenta,
               ),

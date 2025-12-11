@@ -1,4 +1,4 @@
-import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/customer/controller/onboarding/onboarding_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/lets_get_started/lets_get_started_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';

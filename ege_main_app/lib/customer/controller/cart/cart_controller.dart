@@ -1,10 +1,10 @@
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:get/get.dart';
 import '../../../model/rating/rating_model.dart';
 import '../../../utils/constant.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import '../../models/cart/get_cart_model.dart';
 
 class CartController extends GetxController {
@@ -19,8 +19,7 @@ class CartController extends GetxController {
       url: ApiConstant.cartUrl,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
-          final cartResponse =
-              GetCartModel.fromJson(data as Map<String, dynamic>);
+          final cartResponse = GetCartModel.fromJson(data as Map<String, dynamic>);
           getCartList.value = cartResponse.cart;
           totalAmount.value = cartResponse.totalAmount.toDouble();
           isCartLoading(false);
@@ -53,8 +52,7 @@ class CartController extends GetxController {
           getCartData();
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(
-              message: "Error: $error (Status: ${statusCode ?? 'unknown'})",isError: true);
+          Constant().showCommonSnackBar(message: error,isError: true);
         },
       ),
     );
@@ -84,9 +82,7 @@ class CartController extends GetxController {
           getCartData();
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(
-            message: "Error: $error (Status: ${statusCode ?? 'unknown'})",
-          );
+          Constant().showCommonSnackBar(message:error,isError: true);
         },
       ),
     );
@@ -107,8 +103,7 @@ class CartController extends GetxController {
           print("object=====getcartdata ");
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(
-              message: "Error: $error (Status: ${statusCode ?? 'unknown'})");
+          Constant().showCommonSnackBar(message: error,isError: true);
         },
       ),
     );
@@ -128,8 +123,7 @@ class CartController extends GetxController {
           getCartData();
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(
-              message: "Error: $error (Status: ${statusCode ?? 'unknown'})");
+          Constant().showCommonSnackBar(message:error,isError: true);
         },
       ),
     );
@@ -137,7 +131,8 @@ class CartController extends GetxController {
 
   clearCart(String productId, int quantity) {
     ApiClient().deleteRequestWithBody(
-      url: "${ApiConstant.cartUrl}/clear",
+      url: "${ApiConstant.cartUrl}/${ApiParams.clear}",
+      // url: "${ApiConstant.cartUrl}/clear",
       body: {
         ApiParams.productId: productId,
         ApiParams.quantity: quantity,
@@ -149,8 +144,7 @@ class CartController extends GetxController {
           getCartData();
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(
-              message: "Error: $error (Status: ${statusCode ?? 'unknown'})");
+          Constant().showCommonSnackBar(message: error,isError: true);
         },
       ),
     );
@@ -164,7 +158,8 @@ class CartController extends GetxController {
   void getRatings(String productId) {
     isRatingLoading(true);
     ApiClient().getRequest(
-      url: "${ApiConstant.ratingUrl}/product/$productId",
+      url: "${ApiConstant.ratingUrl}/${ApiParams.product}/$productId",
+      // url: "${ApiConstant.ratingUrl}/product/$productId",
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = GetRatingResponse.fromJson(data as Map<String, dynamic>);
@@ -173,7 +168,7 @@ class CartController extends GetxController {
         },
         onErrorCallback: (error, statusCode) {
           isRatingLoading(false);
-          Constant().showCommonSnackBar(message: "Error: $error", isError: true);
+          Constant().showCommonSnackBar(message: error, isError: true);
         },
       ),
     );
@@ -200,7 +195,7 @@ class CartController extends GetxController {
           getRatings(productId);
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(message: "Error: $error", isError: true);
+          Constant().showCommonSnackBar(message:error, isError: true);
         },
       ),
     );
@@ -228,7 +223,7 @@ class CartController extends GetxController {
           getRatings(productId);
         },
         onErrorCallback: (error, statusCode) {
-          Constant().showCommonSnackBar(message: "Error: $error", isError: true);
+          Constant().showCommonSnackBar(message: error, isError: true);
         },
       ),
     );

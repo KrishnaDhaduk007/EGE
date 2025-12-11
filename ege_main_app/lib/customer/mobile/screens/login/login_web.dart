@@ -88,7 +88,7 @@ class _LoginWebState extends State<LoginWeb> {
               Spacing.height(60),
               Row(
                 children: [
-                  getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
+                  getSvgImage(ImagePath.appLogoPinkMagentaSvg, height: 44, width: 44),
                   Spacing.width(12),
                   CommonText(
                     text: AppTexts.ege,
@@ -470,7 +470,7 @@ class _LoginWebState extends State<LoginWeb> {
                       Spacing.height(10),
                       Row(
                         children: [
-                          getSvgImage(ImagePath.appLogoPinkMagenta, height: 40, width: 40),
+                          getSvgImage(ImagePath.appLogoPinkMagentaSvg, height: 40, width: 40),
                           Spacing.width(12),
                           CommonText(
                             text: AppTexts.ege,

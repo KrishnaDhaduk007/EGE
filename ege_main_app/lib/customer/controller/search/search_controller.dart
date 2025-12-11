@@ -99,7 +99,6 @@ class ProductSearchController extends GetxController {
     update();
   }
 
-
   final List<SearchResult> _allItems = [
     SearchResult(
       title: 'Asian Greens',
@@ -138,6 +137,7 @@ class ProductSearchController extends GetxController {
       price: '₹40/kg',
     ),
   ];
+
   void onTextChanged(String value) {
     searchText.value = value;
     showDropdown.value = value.isNotEmpty;
@@ -194,6 +194,7 @@ class ProductSearchController extends GetxController {
     hasSearched.value = false;
     searchResults.clear();
   }
+
 }
 
 class SearchResult {

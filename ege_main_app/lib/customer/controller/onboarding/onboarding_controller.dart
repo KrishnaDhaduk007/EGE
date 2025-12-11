@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/models/onboarding_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:get/get.dart';
 
@@ -8,21 +9,20 @@ class OnboardingController extends GetxController {
   final onboardingPages = <OnboardingModel>[
     OnboardingModel(
       image: ImagePath.onboarding1,
-      title: 'One best app for all your needs',
-      description: 'Easy shopping for all your needs just in hand, trusted by millions of people in the world.',
+      title: AppTexts.oneBestAppForAllYourNeeds,
+      description: AppTexts.easyShoppingForAllYourNeeds,
     ),
     OnboardingModel(
       image: ImagePath.onboarding2,
-      title: 'Get real-time updates for all deliveries',
-      description: 'Easy shopping for all your needs just in hand, trusted by millions of people in the world.',
+      title: AppTexts.getRealTimeUpdatesForAllDeliveries,
+      description: AppTexts.easyShoppingForAllYourNeeds,
     ),
     OnboardingModel(
       image: ImagePath.onboarding3,
-      title: 'We care about plant and for environment',
-      description: 'Easy shopping for all your needs just in hand, trusted by millions of people in the world.',
+      title: AppTexts.weCareAboutPlantAndForEnvironment,
+      description: AppTexts.easyShoppingForAllYourNeeds,
     ),
   ].obs;
 
-  // Called on page change
   void changePage(int index) => currentPage.value = index;
 }

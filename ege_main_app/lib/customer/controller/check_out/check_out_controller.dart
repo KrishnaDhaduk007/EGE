@@ -5,8 +5,6 @@ class CheckOutController extends GetxController {
   final selectedPaymentMethod = ''.obs;
   final selectedBillingAddress = ''.obs;
 
-
-  // Payment Methods List
   final List<Map<String, dynamic>> paymentMethods = [
     {
       'title': 'UPI',
@@ -24,11 +22,8 @@ class CheckOutController extends GetxController {
       'iconColor': Colors.blue,
       'bgColor': Colors.blueAccent.shade100,
     },
-    // Add more methods here if needed
   ];
 
-
-  // Payment Methods List
   final List<Map<String, dynamic>> billingAddress = [
     {
       'title': 'Jackson C.',
@@ -96,7 +91,6 @@ class CheckOutController extends GetxController {
 
   int selectedPromoIndex = 0;
 
-  // Promo data list
   final List<Map<String, dynamic>> promoList = [
     {
       'icon': "money.svg",

@@ -4,9 +4,9 @@
 // import 'package:flutter/cupertino.dart';
 // import 'package:get/get.dart';
 //
-// import '../../../customer/apiservice/api_client.dart';
-// import '../../../customer/apiservice/api_const.dart';
-// import '../../../customer/apiservice/api_listener.dart';
+// import '../../../customer/api_service/api_client.dart';
+// import '../../../customer/api_service/api_const.dart';
+// import '../../../customer/api_service/api_listener.dart';
 // import '../../../customer/models/home/get_all_product_model.dart';
 // // final List<ProductModelTemp> products = [
 // //   ProductModelTemp(
@@ -325,9 +325,9 @@ import 'package:ege_main_app/model/pagination/pagination_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:intl/intl.dart';
 import '../../../customer/models/home/get_all_product_model.dart';
 // final List<ProductModelTemp> products = [

@@ -34,9 +34,9 @@ class CSubCategoryDetailsScreenState extends State<CSubCategoryDetailsScreen> wi
           },
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
-        title: "Category",
+        title: AppTexts.category,
         actions: [
-          getSvgImage("filter_image.svg", color: AppColors.buttonColor),
+          getSvgImage(ImagePath.filterImageSvg, color: AppColors.buttonColor),
           Spacing.width(10)
         ],
       ),
@@ -327,7 +327,7 @@ class SubCategoryCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          getSvgImage("carbon.svg",
+          getSvgImage(ImagePath.carbon,
               color: AppColors.backGroundColor,
               height: isMobile ? 14.h : 18.h,
               width: isMobile ? 14.w : 18.w),

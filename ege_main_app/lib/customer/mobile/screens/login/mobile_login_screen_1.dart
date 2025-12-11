@@ -43,7 +43,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Spacing.height(50),
-                    getSvgImage(ImagePath.egeLogoNew,
+                    getSvgImage(ImagePath.egeLogoNewSvg,
                         height: 65.h, width: 65.w),
                     // getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
                     Spacing.height(25),

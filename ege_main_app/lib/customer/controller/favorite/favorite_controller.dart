@@ -1,3 +1,4 @@
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -31,13 +32,8 @@ class FavoriteController extends GetxController {
     },
   ];
 
-  String selectedSortOption = 'Eco-Friendly';
+  String selectedSortOption = AppTexts.ecoFriendly;
 
-  final List<String> sortOptions = [
-    'Eco-Friendly',
-    'Organic',
-    'Highest Price',
-    'Lowest price',
-    'Most Purchases',
-  ];
+  // final List<String> sortOptions = ['Eco-Friendly', 'Organic', 'Highest Price', 'Lowest price', 'Most Purchases',];
+  final List<String> sortOptions = [AppTexts.ecoFriendly, AppTexts.organic, AppTexts.highestPrice, AppTexts.lowestPrice, AppTexts.mostPurchases];
 }

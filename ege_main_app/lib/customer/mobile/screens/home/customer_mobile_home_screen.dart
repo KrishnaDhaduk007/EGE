@@ -102,7 +102,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           radius: 20.r,
                           backgroundColor: AppColors.textFiledColor,
                           backgroundImage: profileImage.isNotEmpty ? NetworkImage(profileImage) : null,
-                          child: profileImage.isEmpty ? getSvgImage(ImagePath.userLogo, color: AppColors.backGroundColor) : null,
+                          child: profileImage.isEmpty ? getSvgImage(ImagePath.userLogoSvg, color: AppColors.backGroundColor) : null,
                         );
                       }),
                     ),
@@ -160,7 +160,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                               CircleAvatar(
                                 radius: 16.r,
                                 backgroundColor: AppColors.backGroundColor,
-                                child: getSvgImage(ImagePath.bagImage, color: AppColors.buttonColor, height: 20),
+                                child: getSvgImage(ImagePath.bagImageSvg, color: AppColors.buttonColor, height: 20),
                               ),
                               Positioned(
                                 top: -4.h,
@@ -191,7 +191,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           ),
                         ),
                         Spacing.width(8),
-                        CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notification, color: AppColors.buttonColor, height: 20)),
+                        CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20)),
                       ],
                     )
                   ],

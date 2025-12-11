@@ -24,7 +24,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
   @override
   void initState() {
     // TODO: implement initState
-    checkOutController.upiNameController.text = "random123@upi";
+    checkOutController.upiNameController.text = AppTexts.random123upi;
     checkOutController.verifyUPICheck.value = false;
     super.initState();
   }
@@ -35,7 +35,6 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
         showGradient: true,
-        // leading: getSvgImage("app_bar_logo.svg"),
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
@@ -60,7 +59,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                     prefixIconColor: AppColors.blueLightGray,
                     suffixIconWidget: Padding(
                       padding: const EdgeInsets.all(15.0),
-                      child: getSvgImage("upi.svg"),
+                      child: getSvgImage(ImagePath.upi),
                     ),
                     focusedPrefixIconColor: AppColors.buttonColor,
                     keyboardType: TextInputType.emailAddress,
@@ -88,7 +87,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                         : checkOutController.verifyUPICheck.value == true
                             ? AppTexts.uPIVerified
                             : AppTexts.verifyUPI,
-                    fontSize: 13,
+                    fontSize: AppDimensions.fontMedium-1.sp,
                     backgroundColor: checkOutController.upiCheck.value == true
                         ? AppColors.errorOrangeRed
                         : checkOutController.verifyUPICheck.value == true
@@ -97,11 +96,7 @@ class _AddUpiScreenState extends State<AddUpiScreen> {
                     icon: checkOutController.upiCheck.value == true
                         ? getSvgImage(ImagePath.checkbox)
                         : checkOutController.verifyUPICheck.value == true
-                            ? Icon(
-                                Icons.check_circle,
-                                color: AppColors.backGroundColor,
-                                size: 22.sp,
-                              )
+                            ? Icon(Icons.check_circle, color: AppColors.backGroundColor, size: 22.sp)
                             : SizedBox(),
                     onPressed: () {
                       if (checkOutController.verifyUPICheck.value == true) {

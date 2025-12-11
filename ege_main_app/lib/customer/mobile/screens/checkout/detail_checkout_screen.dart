@@ -10,6 +10,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -70,7 +71,6 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                           padding: EdgeInsets.only(bottom: 15.h),
                           child: Row(
                             children: [
-                              // Image container (static - no Obx needed)
                               Container(
                                 height: 88.h,
                                 width: 88.w,
@@ -84,10 +84,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                                     "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
-                                      return Container(
-                                        color: Colors.grey[300],
-                                        child: const Icon(Icons.error),
-                                      );
+                                      return Container(color: Colors.grey[300], child: const Icon(Icons.error),);
                                     },
                                   ),
                                 ),
@@ -97,7 +94,6 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Static content (no Obx needed)
                                     CommonText(
                                       text: item['name'],
                                       fontSize: AppDimensions.fontMedium,
@@ -134,7 +130,6 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 Spacing.height(20),
                 Row(
                   children: [
-                    // Image container (static - no Obx needed)
                     Container(
                       height: 88.h,
                       width: 88.w,
@@ -144,7 +139,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8.r),
-                        child: getAssetImage("map.png"),
+                        child: getAssetImage(ImagePath.mapPng),
                       ),
                     ),
                     Spacing.width(16),
@@ -152,7 +147,6 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Static content (no Obx needed)
                           CommonText(
                             text: AppTexts.home,
                             fontSize: AppDimensions.fontMedium,
@@ -197,11 +191,9 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                           color: AppColors.lightXXGray,
                           shape: BoxShape.circle,
                         ),
-                        child: getSvgImage("upi.svg"),
+                        child: getSvgImage(ImagePath.upi),
                       ),
                       Spacing.width(12),
-
-                      // Title & Subtitle
                       CommonText(
                         text: AppTexts.upi,
                         fontSize: AppDimensions.fontMedium,
@@ -242,7 +234,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 OrderSummaryRow(
                   label: AppTexts.carbonImpact,
                   value: '-\$5.00',
-                  image: "carbon.svg",
+                  image: ImagePath.carbon,
                   valueColor: AppColors.pinkMagenta,
                   labelColor: AppColors.pinkMagenta,
                 ),

@@ -9,6 +9,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -37,10 +38,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
         actions: [
           IconButton(
-            icon: Icon(
-              Icons.more_vert,
-              color: AppColors.buttonColor,
-            ),
+            icon: Icon(Icons.more_vert, color: AppColors.buttonColor),
             onPressed: () {},
           ),
         ],
@@ -84,9 +82,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       () {
                         return GestureDetector(
                           onTap: () {
-                            // setState(() {
                               checkOutController.selectedPaymentMethod.value = method['title'];
-                            // });
                           },
                           child: Container(
                             margin: EdgeInsets.only(bottom: 15.h),
@@ -94,9 +90,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             decoration: BoxDecoration(
                               color: AppColors.backGroundColor,
                               borderRadius: BorderRadius.circular(12.r),
-                              border: Border.all(
-                                color: AppColors.lightGray,
-                              ),
+                              border: Border.all(color: AppColors.lightGray),
                             ),
                             child: Row(
                               children: [
@@ -104,10 +98,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 Container(
                                   // width: 48.h,
                                   // height: 48.w,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.lightXXGray,
-                                    shape: BoxShape.circle,
-                                  ),
+                                  decoration: BoxDecoration(color: AppColors.lightXXGray,shape: BoxShape.circle,),
                                   child: Padding(
                                     padding:EdgeInsets.all(10.0.r),
                                     child: getSvgImage(
@@ -120,8 +111,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 Spacing.width(12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       CommonText(
                                         text: method['title'],
@@ -141,10 +131,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   value: method['title'],
                                   groupValue: checkOutController.selectedPaymentMethod.value,
                                   onChanged: (value) {
-                                    // setState(() {
-                                      checkOutController
-                                          .selectedPaymentMethod.value = value!;
-                                    // });
+                                      checkOutController.selectedPaymentMethod.value = value!;
                                   },
                                   activeColor: AppColors.buttonColor,
                                 ),
@@ -183,8 +170,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       () {
                         return GestureDetector(
                           onTap: () {
-                            checkOutController.selectedBillingAddress.value =
-                                method['title'];
+                            checkOutController.selectedBillingAddress.value = method['title'];
                           },
                           child: Container(
                             margin: EdgeInsets.only(bottom: 15.h),
@@ -192,9 +178,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             decoration: BoxDecoration(
                               color: AppColors.backGroundColor,
                               borderRadius: BorderRadius.circular(12.r),
-                              border: Border.all(
-                                color: AppColors.lightGray,
-                              ),
+                              border: Border.all(color: AppColors.lightGray)
                             ),
                             child: Row(
                               children: [
@@ -215,8 +199,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 Spacing.width(12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       CommonText(
                                         text: method['title'],
@@ -234,12 +217,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                                 Radio<String>(
                                   value: method['title'],
-                                  groupValue: checkOutController
-                                      .selectedBillingAddress.value,
+                                  groupValue: checkOutController.selectedBillingAddress.value,
                                   onChanged: (value) {
                                     setState(() {
-                                      checkOutController.selectedBillingAddress
-                                          .value = value!;
+                                      checkOutController.selectedBillingAddress.value = value!;
                                     });
                                   },
                                   activeColor: AppColors.buttonColor,
@@ -283,7 +264,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 OrderSummaryRow(
                   label: AppTexts.carbonImpact,
                   value: '-\$5.00',
-                  image: "carbon.svg",
+                  image: ImagePath.carbon,
                   valueColor: AppColors.pinkMagenta,
                   labelColor: AppColors.pinkMagenta,
                 ),
@@ -309,11 +290,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     // text: "You're saving 2.5kg CO₂ on this order",
                     fontSize: 13,
                     backgroundColor: AppColors.pinkMagenta,
-                    icon: getSvgImage(
-                      "carbon.svg",
-                      width: 19,
-                      height: 19,
-                    ),
+                    icon: getSvgImage(ImagePath.carbon, width: 19.w, height: 19.w),
                     onPressed: () {},
                   ),
                   Spacing.height(20),

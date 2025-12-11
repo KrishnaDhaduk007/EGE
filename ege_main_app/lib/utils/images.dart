@@ -1,28 +1,29 @@
 class ImagePath {
-  static const String logo = "logo.png";
-  static const String appLogoPinkMagenta = "app_logo_pink.svg";
-  static const String appLogoGreenMagenta = "app_logo.svg";
-  static const String appLogoWhite = "ege_white.svg";
+  static const String logoPng = "logo.png";
+  static const String appLogoPinkMagentaSvg = "app_logo_pink.svg";
+  static const String appLogoGreenMagentaSvg = "app_logo.svg";
+  static const String appLogoWhiteSvg = "ege_white.svg";
   static const String onboarding1 = "onboarding_1.png";
   static const String onboarding2 = "onboarding_2.png";
   static const String onboarding3 = "onboarding_3.png";
-  static const String egeLogoNew = "ege_logo_new.svg";
-  static const String googleIcons = "google_icons.svg";
-  static const String bagImage = "bag_image.svg";
-  static const String userLogo = "user_logo.svg";
-  static const String notification = "notification.svg";
-  static const String homeImage = "home_image.svg";
-  static const String searchNormal = "search-normal.svg";
-  static const String categoryNormal = "category-normal.svg";
-  static const String cardNormal = "card-normal.svg";
-  static const String heartNormal = "heart-normal.svg";
-  static const String alertCircle = "alert-circle.svg";
-  static const String shoppingImage = "shopping_image.svg";
-  static const String delivered = "delivered.svg";
-  static const String appLogoPink = "app_logo_pink.svg";
-  static const String boxTime = "box_time.svg";
-  static const String webPasswordSuccessPink = "web_password_success_pink.svg";
-  static const String filterImage = "filter_image.svg";
+  static const String egeLogoNewSvg = "ege_logo_new.svg";
+  static const String googleIconsSvg = "google_icons.svg";
+  static const String ticketDiscountSvg = "ticket-discount.svg";
+  static const String bagImageSvg = "bag_image.svg";
+  static const String userLogoSvg = "user_logo.svg";
+  static const String notificationSvg = "notification.svg";
+  static const String homeImageSvg = "home_image.svg";
+  static const String searchNormalSvg = "search-normal.svg";
+  static const String categoryNormalSvg = "category-normal.svg";
+  static const String cardNormalSvg = "card-normal.svg";
+  static const String heartNormalSvg = "heart-normal.svg";
+  static const String alertCircleSvg = "alert-circle.svg";
+  static const String shoppingImageSvg = "shopping_image.svg";
+  static const String deliveredSvg = "delivered.svg";
+  static const String appLogoPinkSvg = "app_logo_pink.svg";
+  static const String boxTimeSvg = "box_time.svg";
+  static const String webPasswordSuccessPinkSvg = "web_password_success_pink.svg";
+  static const String filterImageSvg = "filter_image.svg";
   static const String chartIcon = "chart_icon.svg";
   static const String refreshIcon = "refresh_icon.svg";
   static const String whatsApp = "whatsApp.svg";
@@ -31,7 +32,10 @@ class ImagePath {
   static const String vectorImage = "vector_image.svg";
   static const String checkbox = "checkbox.svg";
   static const String carbon = "carbon.svg";
-  
+  static const String checkoutSuccess = "checkout_success.png";
+  static const String more = "more.svg";
+  static const String mapPng = "map.png";
+
   // Navigation & Bottom Bar Icons
   static const String home = "home.svg";
   static const String bag = "bag.svg";
@@ -60,6 +64,7 @@ class ImagePath {
   
   // Payment & Transaction Icons
   static const String creditCard = "credit-card.svg";
+  static const String card = "card.svg";
   static const String upi = "upi.svg";
   static const String wallet = "wallet.svg";
   static const String money = "money.svg";
@@ -86,7 +91,7 @@ class ImagePath {
   
   // Location & Map Icons
   static const String location = "location.svg";
-  static const String map = "map.svg";
+  static const String mapSvg = "map.svg";
   static const String gps = "gps.svg";
   static const String direction = "direction.svg";
   
@@ -116,28 +121,28 @@ class ImagePath {
   static const String sortDesc = "sort-desc.svg";
   
   // Menu & Navigation Icons
-  static const String menu = "menu.svg";
-  static const String menuDots = "menu-dots.svg";
-  static const String hamburger = "hamburger.svg";
-  static const String drawer = "drawer.svg";
+  static const String menuSvg = "menu.svg";
+  static const String menuDotsSvg = "menu-dots.svg";
+  static const String hamburgerSvg = "hamburger.svg";
+  static const String drawerSvg = "drawer.svg";
   
   // File & Document Icons
-  static const String file = "file.svg";
-  static const String document = "document.svg";
-  static const String pdf = "pdf.svg";
-  static const String image = "image.svg";
+  static const String fileSvg = "file.svg";
+  static const String documentSvg = "document.svg";
+  static const String pdfSvg = "pdf.svg";
+  static const String imageSvg = "image.svg";
   
   // Security Icons
-  static const String lock = "lock.svg";
-  static const String unlock = "unlock.svg";
-  static const String key = "key.svg";
-  static const String fingerprint = "fingerprint.svg";
+  static const String lockSvg = "lock.svg";
+  static const String unlockSvg = "unlock.svg";
+  static const String keySvg = "key.svg";
+  static const String fingerprintSvg = "fingerprint.svg";
   
   // Social Media Icons
-  static const String facebook = "facebook.svg";
-  static const String twitter = "twitter.svg";
-  static const String instagram = "instagram.svg";
-  static const String linkedin = "linkedin.svg";
-  static const String deliveryBoyMarker = "delivery-boy-marker.svg";
+  static const String facebookSvg = "facebook.svg";
+  static const String twitterSvg = "twitter.svg";
+  static const String instagramSvg = "instagram.svg";
+  static const String linkedinSvg = "linkedin.svg";
+  static const String deliveryBoyMarkerSvg = "delivery-boy-marker.svg";
 
 }

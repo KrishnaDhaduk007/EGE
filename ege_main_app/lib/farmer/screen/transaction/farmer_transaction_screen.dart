@@ -412,7 +412,7 @@ class _FarmerTransactionScreenState extends State<FarmerTransactionScreen> with 
                               children: [
                                 Row(
                                   children: [
-                                    getSvgImage(ImagePath.shoppingImage, color: AppColors.closeColor),
+                                    getSvgImage(ImagePath.shoppingImageSvg, color: AppColors.closeColor),
                                     Spacing.width(8),
                                     CommonText(
                                       text: 'Orders Overview',
@@ -447,7 +447,7 @@ class _FarmerTransactionScreenState extends State<FarmerTransactionScreen> with 
                                       ),
                                       child: Padding(
                                         padding: const EdgeInsets.all(17.0),
-                                        child: getSvgImage(ImagePath.filterImage, color: AppColors.closeColor),
+                                        child: getSvgImage(ImagePath.filterImageSvg, color: AppColors.closeColor),
                                       ),
                                     )
                                   ],

@@ -1,6 +1,6 @@
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/farmer/models/notification/f_notification_model.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/constant.dart';

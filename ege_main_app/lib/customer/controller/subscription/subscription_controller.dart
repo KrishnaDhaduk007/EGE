@@ -1,10 +1,11 @@
 import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../widgets/common_product_card_static.dart';
-import '../../../apiservice/api_client.dart';
-import '../../../apiservice/api_const.dart';
-import '../../../apiservice/api_listener.dart';
+import '../../../api_service/api_client.dart';
+import '../../../api_service/api_const.dart';
+import '../../../api_service/api_listener.dart';
 import '../../../utils/constant.dart';
 import '../../models/subscription/subscription_plans_model.dart';
 import '../../models/subscription/my_subscriptions_model.dart';
@@ -38,7 +39,7 @@ class SubscriptionController extends GetxController {
           if (data is Map<String, dynamic> && data['message'] != null) {
             message = data['message'].toString();
           } else {
-            message = "Subscription cancelled successfully";
+            message = AppTexts.subscriptionCancelledSuccessfully;
           }
 
           Get.back();
@@ -197,7 +198,7 @@ class SubscriptionController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           isSubscribeLoading(false);
-          final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? "Successfully subscribed to plan!";
+          final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? AppTexts.successfullySubscribedToPlan;
           Constant().showCommonSnackBar(message: responseMessage);
           Get.back();
         },

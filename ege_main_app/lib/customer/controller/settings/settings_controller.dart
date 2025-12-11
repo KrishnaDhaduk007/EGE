@@ -1,8 +1,9 @@
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -65,7 +66,7 @@ class SettingsController extends GetxController {
   void addAddress() {
     if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
         cityController.text.isEmpty || stateNAController.text.isEmpty || phoneController.text.isEmpty) {
-      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true);
+      Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
       return;
     }
 
@@ -87,7 +88,7 @@ class SettingsController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isAddingAddress.value = false;
-          Constant().showCommonSnackBar(message: 'Address added successfully', isError: false,);
+          Constant().showCommonSnackBar(message: AppTexts.addressAdded, isError: false,);
           clearAddressForm();
           getAddresses();
           Get.back();
@@ -103,13 +104,13 @@ class SettingsController extends GetxController {
 
   void updateAddress() {
     if (selectedAddressForEdit.value == null) {
-      Constant().showCommonSnackBar(message: 'No address selected for editing', isError: true);
+      Constant().showCommonSnackBar(message: AppTexts.noAddressSelectedForEditing, isError: true);
       return;
     }
 
     if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
         cityController.text.isEmpty || stateNAController.text.isEmpty) {
-      Constant().showCommonSnackBar(message: 'Please fill all required fields', isError: true);
+      Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
       return;
     }
 
@@ -117,18 +118,18 @@ class SettingsController extends GetxController {
     ApiClient().putRequest(
       url: ApiConstant.updateAddress(selectedAddressForEdit.value!.id),
       body: {
-        "label": fullNameController.text.trim(),
-        "address": addressController.text.trim(),
-        "city": cityController.text.trim(),
-        "province": stateNAController.text.trim(),
-        "postalCode": selectedAddressForEdit.value!.postalCode,
+        ApiParams.label: fullNameController.text.trim(),
+        ApiParams.address: addressController.text.trim(),
+        ApiParams.city: cityController.text.trim(),
+        ApiParams.province: stateNAController.text.trim(),
+        ApiParams.postalCode: selectedAddressForEdit.value!.postalCode,
         ApiParams.latitude: selectedLatitude.value,
         ApiParams.longitude: selectedLongitude.value,
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isAddingAddress.value = false;
-          Constant().showCommonSnackBar(message: 'Address updated successfully', isError: false);
+          Constant().showCommonSnackBar(message: AppTexts.addressUpdatedSuccessfully, isError: false);
           clearAddressForm();
           selectedAddressForEdit.value = null;
           getAddresses();
@@ -151,7 +152,7 @@ class SettingsController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isDeletingAddress.value = false;
-          final responseMessage = data["message"] ?? "Address deleted successfully";
+          final responseMessage = data["message"] ?? AppTexts.addressDeletedSuccessfully;
           Constant().showCommonSnackBar(message: responseMessage);
           getAddresses();
         },
@@ -193,7 +194,7 @@ class SettingsController extends GetxController {
   final TextEditingController cityController = TextEditingController();
   final TextEditingController stateNAController = TextEditingController();
 
-  RxString selectedCountry = 'India'.obs;
+  RxString selectedCountry = AppTexts.india.obs;
   RxBool isAddingAddress = false.obs;
   RxBool isDeletingAddress = false.obs;
   Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);

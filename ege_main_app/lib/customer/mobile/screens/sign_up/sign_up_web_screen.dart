@@ -55,19 +55,10 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
           phoneNumber: '(671) 565-0110',
           onVerify: () {
             Get.to(EgeOnboardingFlow());
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Verification successful!'),
-                backgroundColor: Color(0xFF4CAF50),
-              ),
-            );
+            Constant().showCommonSnackBar(message: AppTexts.verificationSuccessful);
           },
           onResendCode: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Verification code sent again!'),
-              ),
-            );
+            Constant().showCommonSnackBar(message: AppTexts.verificationCodeSentAgain);
           },
         );
       },
@@ -86,7 +77,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
               Spacing.height(60),
               Row(
                 children: [
-                  getSvgImage(ImagePath.egeLogoNew, height: 65.h, width: 65.w),
+                  getSvgImage(ImagePath.egeLogoNewSvg, height: 65.h, width: 65.w),
                   // getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
                   Spacing.width(12),
                   CommonText(
@@ -193,21 +184,11 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                                 ),
                               ),
                               child: signUpController.termsAndConditionsCheck.value
-                                  ? Center(
-                                      child: Icon(
-                                        Icons.check,
-                                        size: 10,
-                                        color: AppColors.backGroundColor,
-                                      ),
-                                    )
+                                  ? Center(child: Icon(Icons.check, size: 10, color: AppColors.backGroundColor),)
                                   : null,
                             ),
                             Spacing.width(8),
-                            CommonText(
-                              text: AppTexts.rememberMe,
-                              color: AppColors.blueColor,
-                              fontSize: 14,
-                            ),
+                            CommonText(text: AppTexts.rememberMe, color: AppColors.blueColor, fontSize: AppDimensions.fontMedium),
                           ],
                         ),
                       ),
@@ -296,7 +277,7 @@ class _SignUpWebScreenState extends State<SignUpWebScreen> {
                       backgroundColor: Colors.transparent,
                       textColor: AppColors.buttonColor,
                       borderColor: AppColors.lightGray,
-                      icon: getSvgImage(ImagePath.googleIcons, height: 30.h, width: 30.w),
+                      icon: getSvgImage(ImagePath.googleIconsSvg, height: 30.h, width: 30.w),
                       onPressed: () {},
                     ),
                   ),

@@ -1042,7 +1042,7 @@ class _FarmerProductDetailsScreenState extends State<FarmerProductDetailsScreen>
                   color: AppColors.softPinkBackground,
                   shape: BoxShape.circle,
                 ),
-                child: getSvgImage(ImagePath.boxTime, color: AppColors.pinkMagenta),
+                child: getSvgImage(ImagePath.boxTimeSvg, color: AppColors.pinkMagenta),
               ),
               Spacing.width(12),
               CommonText(

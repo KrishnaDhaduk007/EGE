@@ -1,10 +1,12 @@
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../utils/constant.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 
 class TellUsAboutYourSelfController extends GetxController {
   late TabController tabController;
@@ -178,10 +180,10 @@ class TellUsAboutYourSelfController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.fOnboardingStep1,
       body: {
-        "sellingStatus": selectedSelling,
-        "heardFrom": selectedSources,
-        "incomeRange": selectedRevenue,
-        "industry": selectedIndustry,
+        ApiParams.sellingStatus: selectedSelling,
+        ApiParams.heardFrom: selectedSources,
+        ApiParams.incomeRange: selectedRevenue,
+        ApiParams.industry: selectedIndustry,
       },
       listener: CommonApiResponseListener(
         onErrorCallback: (error, code) {
@@ -197,7 +199,7 @@ class TellUsAboutYourSelfController extends GetxController {
           if (data is Map && data['message'] != null) {
             message = data['message'];
           } else {
-            message = "Step 1 submitted successfully";
+            message = " 1 ${AppTexts.submittedSuccessfully}";
           }
           Constant().showCommonSnackBar(message: message);
 
@@ -211,25 +213,25 @@ class TellUsAboutYourSelfController extends GetxController {
     isOnboardingStep2(true);
 
     ApiClient().postRequest(
-      url: "${ApiConstant.baseUrl}profile/onboarding-step-2",
+      url: "${ApiConstant.baseUrl}${ApiParams.profile}/${ApiParams.onboardingStep2}",
       body: {
-        "country": selectedCountry,
-        "firstName": firstNameController.text.trim(),
-        "lastName": lastNameController.text.trim(),
-        "addresses": [
+        ApiParams.country: selectedCountry,
+        ApiParams.firstName: firstNameController.text.trim(),
+        ApiParams.lastName: lastNameController.text.trim(),
+        ApiParams.addresses: [
           {
-            "country": selectedCountry,
-            "address": addressController.text.trim(),
-            "city": selectedCity.value,
-            "province": selectedProvince.value,
+            ApiParams.country: selectedCountry,
+            ApiParams.address: addressController.text.trim(),
+            ApiParams.city: selectedCity.value,
+            ApiParams.province: selectedProvince.value,
             // "postalCode": selectedPostalCode.value,
-            "postalCode": postalCodeController.text.trim(), // New text field
+            ApiParams.postalCode: postalCodeController.text.trim(), // New text field
           }
         ],
-        "city": selectedCity.value,
-        "province": selectedProvince.value,
+        ApiParams.city: selectedCity.value,
+        ApiParams.province: selectedProvince.value,
         // "postalCode": selectedPostalCode.value, // Old dropdown code
-        "postalCode": postalCodeController.text.trim(), // New text field
+        ApiParams.postalCode: postalCodeController.text.trim(), // New text field
       },
       listener: CommonApiResponseListener(
         onErrorCallback: (error, code) {
@@ -247,7 +249,7 @@ class TellUsAboutYourSelfController extends GetxController {
           if (data is Map && data['message'] != null) {
             message = data['message'];
           } else {
-            message = "Step 2 submitted successfully";
+            message = AppTexts.step2SubmittedSuccessfully;
           }
 
           Constant().showCommonSnackBar(message: message);

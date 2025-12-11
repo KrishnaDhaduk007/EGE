@@ -7,7 +7,9 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class CheckoutSuccessScreen extends StatefulWidget {
@@ -41,7 +43,7 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  getAssetImage("checkout_success.png", height: 120, width: 120),
+                  getAssetImage(ImagePath.checkoutSuccess, height: 120.h, width: 120.w),
                   CommonText(
                     text: AppTexts.paymentSuccess,
                     fontSize: AppDimensions.fontXLarge,

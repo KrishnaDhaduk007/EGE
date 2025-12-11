@@ -47,7 +47,7 @@ class CommonWebFooter extends StatelessWidget {
                       Row(
                         children: [
                           getSvgImage(
-                            ImagePath.appLogoGreenMagenta,
+                            ImagePath.appLogoGreenMagentaSvg,
                             height: 44.h,
                             width: 4.w,
                           ),

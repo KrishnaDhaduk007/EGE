@@ -336,7 +336,7 @@ class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialo
             ),
             Row(
               children: [
-                getSvgImage(ImagePath.appLogoPink, height: 44, width: 44),
+                getSvgImage(ImagePath.appLogoPinkSvg, height: 44, width: 44),
                 Spacing.width(12),
                 CommonText(
                   text: AppTexts.ege,

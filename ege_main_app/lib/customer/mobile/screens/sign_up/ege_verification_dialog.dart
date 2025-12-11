@@ -90,7 +90,7 @@ class _EgeVerificationDialogState extends State<EgeVerificationDialog> {
             // Header with logo and close button
             Row(
               children: [
-                getSvgImage(ImagePath.egeLogoNew, height: 40, width: 40),
+                getSvgImage(ImagePath.egeLogoNewSvg, height: 40, width: 40),
                 Spacing.width(12),
                 CommonText(
                   text: 'EGE',

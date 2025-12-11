@@ -65,7 +65,7 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
             padding: AppDimensions.paddingAllLarge,
             child: Row(
               children: [
-                getSvgImage(ImagePath.egeLogoNew, height: 65.h, width: 65.w),
+                getSvgImage(ImagePath.egeLogoNewSvg, height: 65.h, width: 65.w),
                 // getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
                 Spacing.width(12),
                 CommonText(

@@ -1,4 +1,4 @@
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';

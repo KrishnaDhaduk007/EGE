@@ -1,8 +1,10 @@
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/filter_option_model.dart';
 import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -18,11 +20,11 @@ class WishListController extends GetxController {
   RxInt selectedSortIndex = 0.obs;
 
   final List<String> sortOptions = [
-    "Eco-Friendly",
-    "Organic",
-    "Highest Price",
-    "Lowest price",
-    "Most Purchases"
+    AppTexts.ecoFriendly,
+    AppTexts.organic,
+    AppTexts.highestPrice,
+    AppTexts.lowestPrice,
+    AppTexts.mostPurchases
   ];
 
   void updateSelectedSortIndex(int index) {
@@ -36,7 +38,7 @@ class WishListController extends GetxController {
 
   RxInt selectedIndex = 0.obs;
   RxBool isSortMenuVisible = false.obs;
-  RxString selectedSortOption = 'Latest Saved'.obs;
+  RxString selectedSortOption = ApiParams.latestSaved.obs;
   RxInt selectedWishListOption = 0.obs;
 
   RxList<Map<String, String>> products = <Map<String, String>>[
@@ -158,7 +160,7 @@ class WishListController extends GetxController {
     ApiClient().postRequest(
       url: ApiConstant.wishlistUrl,
       body: {
-        "productId": productId,
+        ApiParams.productId: productId,
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
@@ -210,9 +212,7 @@ class WishListController extends GetxController {
       final category = product.category.toLowerCase();
       final description = product.description.toLowerCase();
       
-      return name.contains(query) || 
-             category.contains(query) || 
-             description.contains(query);
+      return name.contains(query) || category.contains(query) || description.contains(query);
     }).toList();
   }
 

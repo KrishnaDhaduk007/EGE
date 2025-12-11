@@ -633,7 +633,7 @@
 //   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 // }
 
-import 'package:ege_main_app/apiservice/api_const.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -718,11 +718,9 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
             child: Padding(
               padding: EdgeInsets.only(left: 0.w),
               child: getSvgImage(
-                widget.isWhiteLogo
-                    ? ImagePath.egeLogoNew
-                    : ImagePath.egeLogoNew,
-                height: widget.isWhiteLogo ? 60 : 55,
-                width: widget.isWhiteLogo ? 60 : 55,
+                widget.isWhiteLogo ? ImagePath.egeLogoNewSvg : ImagePath.egeLogoNewSvg,
+                height: widget.isWhiteLogo ? 60.h : 55.h,
+                width: widget.isWhiteLogo ? 60.w : 55.w,
               ),
             ),
           ),
@@ -746,11 +744,7 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
               onTap: () => Get.to(FarmerNotificationsScreen()),
               child: getSvgImage(
                 'notification.svg',
-                color: widget.showGradient
-                    ? AppColors.buttonColor
-                    : AppColors.backGroundColor,
-                height: 20,
-                width: 20,
+                color: widget.showGradient ? AppColors.buttonColor : AppColors.backGroundColor, height: 20.h, width: 20.w,
               ),
             ),
             Spacing.width(12),

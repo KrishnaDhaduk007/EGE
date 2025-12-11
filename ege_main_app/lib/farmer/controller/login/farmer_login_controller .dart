@@ -2,10 +2,10 @@
 // import 'package:get/get.dart';
 //
 // import '../../../app_config.dart';
-// import '../../../customer/apiservice/api_client.dart';
-// import '../../../customer/apiservice/api_const.dart';
-// import '../../../customer/apiservice/api_listener.dart';
-// import '../../../customer/apiservice/api_params.dart';
+// import '../../../customer/api_service/api_client.dart';
+// import '../../../customer/api_service/api_const.dart';
+// import '../../../customer/api_service/api_listener.dart';
+// import '../../../customer/api_service/api_params.dart';
 // import '../../../customer/mobile/screens/home/customer_mobile_home_screen.dart';
 // import '../../../delivery/screen/home/delivery_home_screen.dart';
 // import '../../../utils/constant.dart';
@@ -152,10 +152,10 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 

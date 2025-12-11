@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/widgets/common_product_card_static.dart';
 import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -203,13 +203,13 @@ class HomeController extends GetxController {
 
   List<Map<String, dynamic>> socialIcons = [
     {
-      "asset": ImagePath.facebook,
+      "asset": ImagePath.facebookSvg,
       "padding": 19.r,
       "url": "https://www.facebook.com"
     },
-    {"asset": ImagePath.twitter, "padding": 17.r, "url": "https://www.twitter.com"},
+    {"asset": ImagePath.twitterSvg, "padding": 17.r, "url": "https://www.twitter.com"},
     {
-      "asset": ImagePath.instagram,
+      "asset": ImagePath.instagramSvg,
       "padding": 15.r,
       "height": 22.0,
       "url": "https://www.instagram.com"

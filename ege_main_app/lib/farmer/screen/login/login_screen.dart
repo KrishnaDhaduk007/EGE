@@ -778,7 +778,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Spacing.height(8),
                   Row(
                     children: [
-                      getSvgImage(ImagePath.egeLogoNew, height: 70, width: 70),
+                      getSvgImage(ImagePath.egeLogoNewSvg, height: 70, width: 70),
                       // getSvgImage("app_logo_pink.svg", height: 44, width: 44),
                       // Spacing.width(12),
                       // CommonText(

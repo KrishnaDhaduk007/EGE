@@ -9,10 +9,10 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import '../../../config/app_config.dart';
 import '../../../delivery/widgets/delivery_bottom_nav.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import '../../widgets/c_common_bottom_nav.dart';
 // customer credential //
 // username: 0987154324 //
@@ -143,7 +143,7 @@ class LoginController extends GetxController {
           Constant().showCommonSnackBar(message: "Login Successfully");
 
           if (AppConfig.appFlavor == AppFlavor.customer) {
-            // Navigate based on platform (web or mobile)
+            /// Navigate based on platform (web or mobile)
             if (kIsWeb) {
               Get.offAll(() => const WebCustomerHomeScreen());
             } else {
@@ -179,10 +179,8 @@ class LoginController extends GetxController {
           },
           onErrorCallback: (message, statusCode) {
             isLoading(false);
-
             Constant().showCommonSnackBar(message: message, isError: true);
           },
-
         ));
   }
 

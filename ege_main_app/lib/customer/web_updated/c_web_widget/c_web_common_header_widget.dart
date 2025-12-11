@@ -770,7 +770,7 @@ class CommonHeaderWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        getSvgImage(ImagePath.egeLogoNew, height: Get.height * 0.12, width: Get.width * 0.06),
+        getSvgImage(ImagePath.egeLogoNewSvg, height: Get.height * 0.12, width: Get.width * 0.06),
         SizedBox(width: Get.width * 0.2),
         Expanded(child: _buildSearchField()),
         SizedBox(width: Get.width * 0.02),

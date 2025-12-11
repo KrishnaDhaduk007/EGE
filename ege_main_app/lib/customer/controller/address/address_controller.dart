@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/models/tep/web_address_model.dart';
 
 class AddressController extends GetxController {
-  // var addressList = <AddressData>[].obs;
   RxList<AddressData> addressList = <AddressData>[].obs;
   var selectedIndex = 0.obs;
 
@@ -11,7 +10,6 @@ class AddressController extends GetxController {
     selectedIndex.value = index;
     print("Selected Index: $index");
   }
-
 
   @override
   void onInit() {

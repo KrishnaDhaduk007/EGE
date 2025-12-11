@@ -1,7 +1,9 @@
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/review/co2_review_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 
@@ -25,7 +27,7 @@ class CustomerReviewController extends GetxController {
           co2ReviewsData.value = CO2ReviewResponseModel.fromJson(data);
           co2ReviewsList.value = co2ReviewsData.value?.data ?? [];
           
-          print("CO2 Reviews API Success: ${co2ReviewsList.length} reviews found");
+          // print("CO2 Reviews API Success: ${co2ReviewsList.length} reviews found");
           isGetCO2ReviewsLoading(false);
         },
         onErrorCallback: (error, code) {
@@ -45,10 +47,10 @@ class CustomerReviewController extends GetxController {
     isSubmitCO2ReviewLoading(true);
 
     Map<String, dynamic> body = {
-      "rating": rating,
-      "review": review,
-      "productId": productId,
-      "userId": userId,
+      ApiParams.rating: rating,
+      ApiParams.review: review,
+      ApiParams.productId: productId,
+      ApiParams.userId: userId,
     };
 
     ApiClient().postRequest<Map<String, dynamic>>(
@@ -56,12 +58,11 @@ class CustomerReviewController extends GetxController {
       body: body,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
-          final responseMessage = data["message"] ?? "CO2 Review submitted successfully";
+          final responseMessage = data["message"] ?? AppTexts.cO2ReviewSubmittedSuccessfully;
           Constant().showCommonSnackBar(message: responseMessage);
-          print("CO2 Review API Success: $data");
+          // print("CO2 Review API Success: $data");
 
           isSubmitCO2ReviewLoading(false);
-          
           getCO2ReviewsByProduct(productId: productId);
         },
         onErrorCallback: (error, code) {
@@ -82,9 +83,9 @@ class CustomerReviewController extends GetxController {
       url: ApiConstant.deleteCO2ReviewUrl(reviewId),
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
-          final responseMessage = data["message"] ?? "CO2 Review deleted successfully";
+          final responseMessage = data["message"] ?? AppTexts.cO2ReviewDeletedSuccessfully;
           Constant().showCommonSnackBar(message: responseMessage);
-          print("CO2 Review Delete API Success: $data");
+          // print("CO2 Review Delete API Success: $data");
 
           isDeleteCO2ReviewLoading(false);
           
@@ -110,10 +111,10 @@ class CustomerReviewController extends GetxController {
     isUpdateCO2ReviewLoading(true);
 
     Map<String, dynamic> body = {
-      "rating": rating,
-      "review": review,
-      "productId": productId,
-      "userId": userId,
+      ApiParams.rating: rating,
+      ApiParams.review: review,
+      ApiParams.productId: productId,
+      ApiParams.userId: userId,
     };
 
     ApiClient().putRequest<Map<String, dynamic>>(
@@ -121,12 +122,11 @@ class CustomerReviewController extends GetxController {
       body: body,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
-          final responseMessage = data["message"] ?? "CO2 Review updated successfully";
+          final responseMessage = data["message"] ?? AppTexts.cO2ReviewUpdatedSuccessfully;
           Constant().showCommonSnackBar(message: responseMessage);
-          print("CO2 Review Update API Success: $data");
+          // print("CO2 Review Update API Success: $data");
 
           isUpdateCO2ReviewLoading(false);
-          
           getCO2ReviewsByProduct(productId: productId);
         },
         onErrorCallback: (error, code) {

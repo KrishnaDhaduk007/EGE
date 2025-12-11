@@ -32,9 +32,9 @@
 // }
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/delivery/model/vehicle/delivery_get_vehicles_detail_model.dart';
 import 'package:ege_main_app/delivery/model/vehicle/delivery_vehicle_model.dart';
 import 'package:ege_main_app/utils/constant.dart';

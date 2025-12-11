@@ -56,7 +56,7 @@ class _FarmerSuccessStateScreenState extends State<FarmerSuccessStateScreen> {
                     ),
                   ),
                   Spacing.height(20),
-                  getSvgImage(ImagePath.webPasswordSuccessPink, width: 123.w, height: 108.h),
+                  getSvgImage(ImagePath.webPasswordSuccessPinkSvg, width: 123.w, height: 108.h),
                   Spacing.height(25),
                   CommonText(
                     text: AppTexts.yourSuccessfullyChangedYourPassword,

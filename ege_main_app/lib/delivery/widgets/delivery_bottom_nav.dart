@@ -32,7 +32,7 @@ class DeliveryBottomNavBar extends StatelessWidget {
       items: [
         BottomNavigationBarItem(
           icon: getSvgImage(ImagePath.home),
-          activeIcon: getSvgImage(ImagePath.homeImage,color: AppColors.pinkMagenta),
+          activeIcon: getSvgImage(ImagePath.homeImageSvg,color: AppColors.pinkMagenta),
           label: 'Home',
         ),
         BottomNavigationBarItem(

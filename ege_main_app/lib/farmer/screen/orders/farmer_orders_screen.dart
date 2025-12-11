@@ -1918,7 +1918,7 @@ class _FarmerOrdersScreenState extends State<FarmerOrdersScreen> {
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(17.0),
-                                    child: getSvgImage(ImagePath.filterImage,
+                                    child: getSvgImage(ImagePath.filterImageSvg,
                                         color: AppColors.closeColor),
                                   ),
                                 )
@@ -2380,7 +2380,7 @@ class _FarmerOrdersScreenState extends State<FarmerOrdersScreen> {
                     fontWeight: FontWeight.bold,
                   )),
               Spacer(),
-              getSvgImage(ImagePath.alertCircle,
+              getSvgImage(ImagePath.alertCircleSvg,
                   color: AppColors.closeColor, height: 20, width: 20),
             ],
           ),

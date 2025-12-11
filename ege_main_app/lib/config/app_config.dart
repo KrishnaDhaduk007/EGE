@@ -1,3 +1,32 @@
+// enum AppFlavor { customer, farmer, delivery }
+//
+// class AppConfig {
+//   static late AppFlavor appFlavor;
+//
+//   static String get flavorName {
+//     switch (appFlavor) {
+//       case AppFlavor.customer:
+//         return "Customer";
+//       case AppFlavor.farmer:
+//         return "Farmer";
+//       case AppFlavor.delivery:
+//         return "Delivery";
+//     }
+//   }
+//
+//   static String get appName {
+//     switch (appFlavor) {
+//       case AppFlavor.customer:
+//         return "EGE Customer";
+//       case AppFlavor.farmer:
+//         return "EGE Farmer";
+//       case AppFlavor.delivery:
+//         return "EGE Delivery Partner";
+//     }
+//   }
+// }
+import 'package:ege_main_app/api_service/api_params.dart';
+
 enum AppFlavor { customer, farmer, delivery }
 
 class AppConfig {
@@ -6,22 +35,22 @@ class AppConfig {
   static String get flavorName {
     switch (appFlavor) {
       case AppFlavor.customer:
-        return "Customer";
+        return ApiParams.customer;
       case AppFlavor.farmer:
-        return "Farmer";
+        return ApiParams.farmer;
       case AppFlavor.delivery:
-        return "Delivery";
+        return ApiParams.delivery;
     }
   }
 
   static String get appName {
     switch (appFlavor) {
       case AppFlavor.customer:
-        return "EGE Customer";
+        return ApiParams.eGECustomer;
       case AppFlavor.farmer:
-        return "EGE Farmer";
+        return ApiParams.eGEFarmer;
       case AppFlavor.delivery:
-        return "EGE Delivery Partner";
+        return ApiParams.eGEDeliveryPartner;
     }
   }
 }

@@ -10,9 +10,9 @@ import '../../models/logout/f_logout_response_model.dart';
 import '../../models/withdrawal/f_withdrawal_method_model.dart';
 import '../../screen/login/login_screen.dart';
 import '../login/farmer_login_controller .dart' show FLoginController;
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 
 class FSettingController extends GetxController {
   ///Language setting data :

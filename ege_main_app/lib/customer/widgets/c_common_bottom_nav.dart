@@ -31,28 +31,28 @@ class CommonBottomNav extends StatelessWidget {
       backgroundColor: AppColors.backGroundColor,
       items: [
         BottomNavigationBarItem(
-          icon: getSvgImage(ImagePath.homeImage,color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage(ImagePath.homeImage,color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.homeImageSvg,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.homeImageSvg,color: AppColors.pinkMagenta),
           label: 'Home',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage(ImagePath.searchNormal,color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage(ImagePath.searchNormal, color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.searchNormalSvg,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.searchNormalSvg, color: AppColors.pinkMagenta),
           label: 'Search',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage(ImagePath.categoryNormal,color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage(ImagePath.categoryNormal,color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.categoryNormalSvg,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.categoryNormalSvg,color: AppColors.pinkMagenta),
           label: 'Category',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage(ImagePath.cardNormal,color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage(ImagePath.cardNormal,color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.cardNormalSvg,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.cardNormalSvg,color: AppColors.pinkMagenta),
           label: 'Subscription',
         ),
         BottomNavigationBarItem(
-          icon: getSvgImage(ImagePath.heartNormal,color: AppColors.pinkMagentaUnSelectedText),
-          activeIcon: getSvgImage(ImagePath.heartNormal,color: AppColors.pinkMagenta),
+          icon: getSvgImage(ImagePath.heartNormalSvg,color: AppColors.pinkMagentaUnSelectedText),
+          activeIcon: getSvgImage(ImagePath.heartNormalSvg,color: AppColors.pinkMagenta),
           label: 'Wishlist',
         ),
       ],

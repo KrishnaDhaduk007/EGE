@@ -8,6 +8,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,8 +19,7 @@ class CCategoryScreen extends StatefulWidget {
   CCategoryScreenState createState() => CCategoryScreenState();
 }
 
-class CCategoryScreenState extends State<CCategoryScreen>
-    with SingleTickerProviderStateMixin {
+class CCategoryScreenState extends State<CCategoryScreen> with SingleTickerProviderStateMixin {
   final CCategoryController controller = Get.put(CCategoryController());
 
   @override
@@ -40,7 +40,7 @@ class CCategoryScreenState extends State<CCategoryScreen>
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
         title: AppTexts.category,
-        actions: [getSvgImage("more.svg"), Spacing.width(10)],
+        actions: [getSvgImage(ImagePath.more), Spacing.width(10)],
       ),
       body: Padding(
         padding: AppDimensions.paddingAllMedium,

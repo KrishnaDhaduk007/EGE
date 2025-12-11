@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/add_upi.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -47,7 +48,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
-        title: "Add Payment Card",
+        title: AppTexts.addPaymentCard,
       ),
       body: Stack(
         children: [
@@ -59,11 +60,11 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                   Spacing.height(15),
                   CustomTextField(
                     controller: checkOutController.cardNumber,
-                    hintText: '1111 9087 6785 9009',
+                    hintText: AppTexts.hintCardNumber,
                     prefixIconColor: AppColors.blueLightGray,
                     prefixIconWidget: Padding(
                       padding: const EdgeInsets.all(10.0),
-                      child: getSvgImage("card.svg", color: AppColors.blueLightGray),
+                      child: getSvgImage(ImagePath.card, color: AppColors.blueLightGray),
                     ),
                     suffixIconWidget: Padding(
                       padding: const EdgeInsets.all(15.0),
@@ -89,7 +90,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                       Expanded(
                         child: CustomTextField(
                           controller: checkOutController.dateController,
-                          hintText: '12/2026',
+                          hintText: AppTexts.hintExpiryDate,
                           prefixIconColor: AppColors.blueLightGray,
                           focusedPrefixIconColor: AppColors.buttonColor,
                           keyboardType: TextInputType.emailAddress,
@@ -99,7 +100,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                       Expanded(
                         child: CustomTextField(
                           controller: checkOutController.numberController,
-                          hintText: '334',
+                          hintText: AppTexts.hint334,
                           isPassword: true,
                           focusedPrefixIconColor: AppColors.buttonColor,
                           keyboardType: TextInputType.emailAddress,
@@ -110,7 +111,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                   Spacing.height(15),
                   CustomTextField(
                     controller: checkOutController.cardNameController,
-                    hintText: 'Jackson Carter',
+                    hintText: AppTexts.jacksonCarter,
                     focusedPrefixIconColor: AppColors.buttonColor,
                     keyboardType: TextInputType.emailAddress,
                   ),
@@ -135,17 +136,11 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                                 ),
                                 // color: isSelected ? Color(0xFF1A2B47) : Colors.transparent,
                               ),
-                              child: checkOutController.isSelected.value
-                                  ? Icon(
-                                      Icons.check,
-                                      size: 12,
-                                      color: AppColors.backGroundColor,
-                                    )
-                                  : null,
+                              child: checkOutController.isSelected.value ? Icon(Icons.check, size: 12, color: AppColors.backGroundColor) : null,
                             ),
                             Spacing.width(7),
                             CommonText(
-                              text: 'Save payment card to account.',
+                              text: AppTexts.savePaymentCardToAccount,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: AppFontWeights.medium,
                             ),
@@ -163,12 +158,12 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: 'Billing Address',
+                        text: AppTexts.billingAddress,
                         fontSize: AppDimensions.fontXMedium,
                         fontWeight: AppFontWeights.bold,
                       ),
                       CommonText(
-                        text: 'Add New',
+                        text: AppTexts.addNew,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                         color: AppColors.darkOrange,
@@ -208,15 +203,9 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                                       shape: BoxShape.circle,
                                     ),
                                     // child: getSvgImage( method['icon']),
-                                    child:Icon(
-                                      method['icon'],
-                                      color: method['iconColor'],
-                                      size: 20.sp,
-                                    ),
+                                    child:Icon(method['icon'], color: method['iconColor'], size: 20.sp),
                                   ),
                                   Spacing.width(12),
-
-                                  // Title & Subtitle
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -237,8 +226,6 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
                                       ],
                                     ),
                                   ),
-
-                                  // Radio Button
                                   Radio<String>(
                                     value: method['title'],
                                     groupValue: checkOutController.selectedBillingAddress.value,
@@ -273,7 +260,7 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,
-                text: "Add Credit Card",
+                text: AppTexts.addCreditCard,
                 fontSize: 13,
                 onPressed: () {
                   Get.to(AddUpiScreen());

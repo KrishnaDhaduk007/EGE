@@ -118,7 +118,7 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
                   color: AppColors.darkOrange,
                   shape: BoxShape.circle,
                 ),
-                child: getSvgImage(ImagePath.delivered, height: 34.h, width: 34.w),
+                child: getSvgImage(ImagePath.deliveredSvg, height: 34.h, width: 34.w),
               ),
               Spacing.width(12),
               Expanded(

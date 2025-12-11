@@ -1,12 +1,13 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/settings_screen.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
@@ -374,14 +375,10 @@ class ProfileController extends GetxController {
       final status = await Permission.camera.request();
       if (!status.isGranted) {
         if (status.isPermanentlyDenied) {
-          Constant().showCommonSnackBar(
-              message: "Camera permission permanently denied. Enable it in Settings.",
-              isError: true);
+          Constant().showCommonSnackBar(message: AppTexts.cameraPermissionPermanentlyDeniedEnable, isError: true);
           await openAppSettings();
         } else {
-          Constant().showCommonSnackBar(
-              message: "Camera permission is required to take a photo.",
-              isError: true);
+          Constant().showCommonSnackBar(message: AppTexts.cameraPermissionIsRequired, isError: true);
         }
         return;
       }
@@ -397,16 +394,16 @@ class ProfileController extends GetxController {
       if (picked == null) return;
       governmentIdImage.value = File(picked.path);
       await uploadGovernmentId();
-    } catch (e, st) {
+    } catch (e) {
       isGovIdUploading(false);
-      Constant().showCommonSnackBar(message: "Camera error: $e", isError: true);
+      Constant().showCommonSnackBar(message: e.toString(), isError: true);
     }
   }
 
   Future<void> uploadGovernmentId() async {
     final file = governmentIdImage.value;
     if (file == null) {
-      Constant().showCommonSnackBar(message: "Please select Government ID image", isError: true);
+      Constant().showCommonSnackBar(message: AppTexts.pleaseSelectGovernmentIDImage, isError: true);
       return;
     }
     isGovIdUploading(true);
@@ -414,11 +411,11 @@ class ProfileController extends GetxController {
       final multipart = await ApiClient().createMultipartFile(file.path);
       await ApiClient().postMultipartSingleFile(
         url: ApiConstant.uploadGovernmentIdUrl,
-        fieldName: 'governmentIdImage',
+        fieldName: ApiParams.governmentIdImage,
         file: multipart,
         listener: CommonApiResponseListener(
           onSuccessCallback: (data) async {
-            Constant().showCommonSnackBar(message: "Government ID uploaded successfully");
+            Constant().showCommonSnackBar(message: AppTexts.governmentIDUploadedSuccessfully);
             governmentIdImage.value = null;
             await Future.delayed(const Duration(milliseconds: 200));
             // getProfileData();
@@ -439,18 +436,18 @@ class ProfileController extends GetxController {
     final userId = profileData.value!.id.isNotEmpty ? profileData.value?.id : Constant.activeUserId(profileData);
 
     if (userId == null) {
-      Constant().showCommonSnackBar(message: "User ID not found", isError: true);
+      Constant().showCommonSnackBar(message: AppTexts.userIDNotFound, isError: true);
       return;
     }
 
-    Map<String, dynamic> body = {"userId": userId, "rating": rating};
+    Map<String, dynamic> body = {ApiParams.userId: userId, ApiParams.rating: rating};
 
     ApiClient().postRequest<Map<String, dynamic>>(
       url: ApiConstant.setProfileRatingUrl,
       body: body,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
-          Constant().showCommonSnackBar(message: "Rating submitted successfully");
+          Constant().showCommonSnackBar(message: AppTexts.ratingSubmittedSuccessfully);
 
           getProfileData();
         },
@@ -554,18 +551,15 @@ class ProfileController extends GetxController {
       isProfileUrl: true,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) async {
-          print("✅ Profile update success: $data");
-          Constant().showCommonSnackBar(message: "Profile updated successfully");
+          Constant().showCommonSnackBar(message: AppTexts.profileUpdatedSuccessfully);
           getProfileData();
 
           profileImageFile.value = null;
 
           isProfileLoading(false);
           
-          // Delay navigation to ensure UI updates are complete
           await Future.delayed(const Duration(milliseconds: 300));
           
-          // Navigate back to previous screen after successful update
           if (Get.isOverlaysOpen) {
             Get.back(closeOverlays: true);
           } else {
@@ -573,7 +567,6 @@ class ProfileController extends GetxController {
           }
         },
         onErrorCallback: (error, code) {
-          print("❌ Profile update failed: $error");
           Constant().showCommonSnackBar(message: error, isError: true);
           isProfileLoading(false);
         },

@@ -854,7 +854,7 @@ class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen>
                                   Spacing.width(5),
                                   Padding(
                                       padding: EdgeInsets.only(top: 7.0.h),
-                                      child: getSvgImage(ImagePath.alertCircle,
+                                      child: getSvgImage(ImagePath.alertCircleSvg,
                                           color: AppColors.closeColor,
                                           height: 18,
                                           width: 18))
@@ -1024,7 +1024,7 @@ class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen>
                                   Spacing.width(5),
                                   Padding(
                                     padding: EdgeInsets.only(top: 7.0.h),
-                                    child: getSvgImage(ImagePath.alertCircle,
+                                    child: getSvgImage(ImagePath.alertCircleSvg,
                                         color: AppColors.closeColor,
                                         height: 18,
                                         width: 18),
@@ -1197,10 +1197,7 @@ class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen>
                                   Spacing.width(5),
                                   Padding(
                                     padding: EdgeInsets.only(top: 7.0.h),
-                                    child: getSvgImage(ImagePath.alertCircle,
-                                        color: AppColors.closeColor,
-                                        height: 18,
-                                        width: 18),
+                                    child: getSvgImage(ImagePath.alertCircleSvg, color: AppColors.closeColor, height: 18.h, width: 18.w),
                                   )
                                 ],
                               ),
@@ -1577,12 +1574,8 @@ class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen>
       }
     } catch (e) {
       print("Error picking image: $e");
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Error picking image: $e'),
-          backgroundColor: Colors.red,
-        ),
-      );
+      Constant().showCommonSnackBar(message: "$e");
+
     }
   }
 }

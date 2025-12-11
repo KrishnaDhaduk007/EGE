@@ -12,7 +12,6 @@ class CartCheckListController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // Initialize quantities in onInit
     for (var item in items) {
       itemQuantities[item['id']] = 0;
     }
@@ -21,7 +20,6 @@ class CartCheckListController extends GetxController {
   void updateQuantity(String itemId, int newQuantity) {
     if (newQuantity >= 0) {
       itemQuantities[itemId] = newQuantity;
-      // The RxMap will automatically notify listeners
     }
   }
 
@@ -40,15 +38,12 @@ class CartCheckListController extends GetxController {
   }
 
   void addToFavorites(String itemId) {
-    // Favorite logic
     print('Added to favorites: $itemId');
   }
 
   void removeItem(String itemId) {
-    // Remove item logic
     items.removeWhere((item) => item['id'] == itemId);
     itemQuantities.remove(itemId);
   }
-
 
 }

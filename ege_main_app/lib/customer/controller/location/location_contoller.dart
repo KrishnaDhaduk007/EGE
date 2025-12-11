@@ -1,7 +1,7 @@
-import 'package:ege_main_app/apiservice/api_client.dart';
-import 'package:ege_main_app/apiservice/api_const.dart';
-import 'package:ege_main_app/apiservice/api_listener.dart';
-import 'package:ege_main_app/apiservice/api_params.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/model/user_location_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
@@ -30,7 +30,6 @@ class LocationController extends GetxController {
           sendUserLocationLoading(false);
         },
         onErrorCallback: (message, statusCode) {
-          print("Send Location Error: $statusCode, $message");
           Constant().showCommonSnackBar(message: message,isError: true);
           sendUserLocationLoading(false);
         },
@@ -54,9 +53,7 @@ class LocationController extends GetxController {
           getUserLocationsLoading(false);
         },
         onErrorCallback: (message, statusCode) {
-          print("Get User Locations Error: $statusCode, $message");
           Constant().showCommonSnackBar(message: message, isError: true);
-
           getUserLocationsLoading(false);
         },
       ),
