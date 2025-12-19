@@ -11,6 +11,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import '../../models/home/category_model.dart';
 import '../../models/home/get_all_product_model.dart';
+import '../../models/home/banner_model.dart';
 // getCategoryById(String categoryId) {
 //   isLoading(true);
 //
@@ -44,6 +45,16 @@ class HomeController extends GetxController {
   var selectedCategoryId = ''.obs;
   var selectedCategoryName = ''.obs;
 
+  RxBool isBannersLoading = false.obs;
+  RxList<ProductBannerModel> productBannersList = <ProductBannerModel>[].obs;
+  BannerResponseModel? bannersResponse;
+
+  late PageController topBannerController;
+  late PageController middleBannerController;
+  Timer? bannerTimer;
+  RxInt currentBannerIndex = 0.obs;
+  RxBool rxValue = false.obs;
+
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
 
@@ -55,12 +66,56 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    topBannerController = PageController();
+    middleBannerController = PageController();
+    startBannerAnimation();
     initData();
+  }
+
+  @override
+  void onClose() {
+    timer.cancel();
+    bannerTimer?.cancel();
+    topBannerController.dispose();
+    middleBannerController.dispose();
+    super.onClose();
+  }
+
+  void startBannerAnimation() {
+    bannerTimer = Timer.periodic(
+      const Duration(seconds: 3),
+      (timer) {
+        if (productBannersList.isEmpty) return;
+
+        if (currentBannerIndex.value < productBannersList.length - 1) {
+          currentBannerIndex.value++;
+        } else {
+          currentBannerIndex.value = 0;
+        }
+
+        if (topBannerController.hasClients) {
+          topBannerController.animateToPage(
+            currentBannerIndex.value,
+            duration: const Duration(milliseconds: 1500),
+            curve: Curves.easeInOut,
+          );
+        }
+
+        if (middleBannerController.hasClients) {
+          middleBannerController.animateToPage(
+            currentBannerIndex.value,
+            duration: const Duration(milliseconds: 1500),
+            curve: Curves.easeInOut,
+          );
+        }
+      },
+    );
   }
 
   initData() {
     getAllCategory();
     getAllProductList();
+    getProductBanners();
   }
 
   getAllCategory() {
@@ -326,4 +381,27 @@ class HomeController extends GetxController {
       'lowCarbon': false,
     },
   ];
+
+  void getProductBanners() {
+    isBannersLoading(true);
+    productBannersList.clear();
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.banners,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          bannersResponse = BannerResponseModel.fromJson(data);
+          if (bannersResponse?.banners != null) {
+            productBannersList.value = bannersResponse!.banners!;
+          }
+          isBannersLoading(false);
+          print("Banners Success: Found ${productBannersList.length} banners");
+        },
+        onErrorCallback: (message, statusCode) {
+          print("Banners Error: $message ($statusCode)");
+          isBannersLoading(false);
+        },
+      ),
+    );
+  }
 }

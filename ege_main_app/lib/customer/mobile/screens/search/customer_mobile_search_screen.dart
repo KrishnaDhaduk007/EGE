@@ -8,18 +8,19 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+class CustomerMobileSearchScreen extends StatefulWidget {
+  const CustomerMobileSearchScreen({super.key});
 
   @override
-  State<SearchScreen> createState() => _SearchScreenState();
+  State<CustomerMobileSearchScreen> createState() => _CustomerMobileSearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen> {
   final ProductSearchController searchController = Get.put(ProductSearchController());
 
   // @override
@@ -182,55 +183,58 @@ class _SearchScreenState extends State<SearchScreen> {
                     ],
                   ),
                 ),
-
-                // Search Results List
-                if (searchController.searchResults.isNotEmpty)
+                if (searchController.isSearchLoading.value)
+                  Expanded(child: CommonLoader(),)
+                else if (searchController.searchList.isNotEmpty)
                   Expanded(
                     child: ListView.builder(
                       padding: EdgeInsets.symmetric(vertical: 8.h),
-                      itemCount: searchController.searchResults.length,
+                      itemCount: searchController.searchList.length,
                       itemBuilder: (context, index) {
-                        final result = searchController.searchResults[index];
-                        return ListTile(
-                          contentPadding: EdgeInsets.all(12.r),
-                          leading: ClipRRect(
-                            borderRadius: BorderRadius.circular(8.r),
-                            child: Image.network(
-                              result.imageUrl,
-                              width: 60.w,
-                              height: 60.h,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  width: 60.w,
-                                  height: 60.h,
-                                  color: Colors.grey[300],
-                                  child: Icon(
-                                    Icons.image_not_supported,
-                                    color: Colors.grey[600],
-                                  ),
-                                );
-                              },
-                            ),
+                        final product = searchController.searchList[index];
+                        return Padding(
+                          padding: EdgeInsets.all(12.r),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(8.r),
+                                child: Image.network(
+                                  product.images?.isNotEmpty == true ? product.images!.first : 'https://via.placeholder.com/60', width: 70.w, height: 70.h, fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Container(width: 70.w, height: 70.h, color: AppColors.blueGrey, child: Icon(Icons.image_not_supported, color: Colors.grey[600]),);
+                                  },
+                                ),
+                              ),
+                              Spacing.width(12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CommonText(
+                                      text: product.name ?? '-',
+                                      fontSize: AppDimensions.fontMedium,
+                                      fontWeight: AppFontWeights.medium,color: AppColors.buttonColor,
+                                    ),
+                                    Spacing.height(8),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        CommonText(
+                                          text: '₹${product.displayPrice ?? 0} per kg',
+                                          fontSize: AppDimensions.fontMedium,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                        Icon(Icons.favorite_border, size: 20.sp, color: AppColors.blueGrey),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
-                          subtitle: CommonText(
-                            text: result.price,
-                            fontSize: AppDimensions.fontXMedium,
-                            fontWeight: AppFontWeights.bold,
-                          ),
-                          title: CommonText(
-                            text: result.title,
-                            fontSize: AppDimensions.fontXMedium,
-                            fontWeight: AppFontWeights.bold,
-                          ),
-                          trailing: Icon(
-                            Icons.favorite_border,
-                            color: Colors.grey[400],
-                            size: 20,
-                          ),
-                          onTap: () {},
                         );
-                      },
+                        },
                     ),
                   )
                 else
@@ -240,23 +244,11 @@ class _SearchScreenState extends State<SearchScreen> {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(
-                            Icons.search_off,
-                            size: 64,
-                            color: Colors.grey[300],
-                          ),
-                          const SizedBox(height: 16),
-                          CommonText(
-                            text: AppTexts.noResults,
-                            fontSize: AppDimensions.fontXMedium,
-                            color: AppColors.blueLightGray,
-                          ),
-                          const SizedBox(height: 8),
-                          CommonText(
-                            text: AppTexts.trySearchingWithDifferentKeywords,
-                            fontSize: AppDimensions.fontSmall,
-                            color: AppColors.blueLightGray,
-                          ),
+                          Icon(Icons.search_off, size: 64.sp, color: AppColors.blueGrey),
+                          Spacing.height(16),
+                          CommonText(text: AppTexts.noResults, fontSize: AppDimensions.fontXMedium, color: AppColors.blueLightGray),
+                          Spacing.height(8),
+                          CommonText(text: AppTexts.trySearchingWithDifferentKeywords, fontSize: AppDimensions.fontSmall, color: AppColors.blueLightGray),
                         ],
                       ),
                     ),
@@ -266,20 +258,11 @@ class _SearchScreenState extends State<SearchScreen> {
                   padding: EdgeInsets.symmetric(horizontal: 16.0.w),
                   child: Row(
                     children: [
-                      CommonText(
-                        text: AppTexts.recent,
-                        fontSize: AppDimensions.fontXMedium,
-                        fontWeight: AppFontWeights.bold,
-                      ),
+                      CommonText(text: AppTexts.recent, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
                       Spacer(),
                       InkWell(
                         onTap: searchController.clearAllRecentSearches,
-                        child: CommonText(
-                          text: AppTexts.delete,
-                          fontSize: AppDimensions.fontXMedium,
-                          fontWeight: AppFontWeights.medium,
-                          color: AppColors.blueLightGray,
-                        ),
+                        child: CommonText(text: AppTexts.delete, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium, color: AppColors.blueLightGray),
                       ),
                     ],
                   ),
@@ -325,7 +308,6 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                 ),
               ] else ...[
-                // Empty state when no recent searches
                 Expanded(
                   child: Center(
                     child: Column(

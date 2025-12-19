@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CategoryCircles extends StatelessWidget {
   const CategoryCircles({super.key});
@@ -23,7 +24,11 @@ class CategoryCircles extends StatelessWidget {
 
     return Obx(() {
       if (homeController.isLoading.value) {
-        return CommonLoader();
+        if (isMobile) {
+          return _buildMobileCategoryShimmer();
+        } else {
+          return CommonLoader();
+        }
       }
 
       final categories = homeController.categoryList;
@@ -46,7 +51,7 @@ class CategoryCircles extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image ?? "") : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
+                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first) : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
                         fit: BoxFit.cover,
                         onError: (exception, stackTrace) {
                           // Fallback to static image on error
@@ -67,8 +72,10 @@ class CategoryCircles extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
-                    image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image ?? "") : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"), // <-- from API
-                    fit: BoxFit.cover,
+                    image: category.image != null && category.image!.isNotEmpty
+                        ? NetworkImage(category.image!.first)
+                        : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
+                    fit: BoxFit.cover
                   ),
                 ),
                 child: Stack(
@@ -113,5 +120,41 @@ class CategoryCircles extends StatelessWidget {
 
       return SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
     });
+  }
+
+  Widget _buildMobileCategoryShimmer() {
+    return SizedBox(
+      height: Get.height * 0.15,
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey[200]!,
+        highlightColor: Colors.grey[300]!,
+        child: Row(
+          children: List.generate(6, (index) => Padding(
+            padding: EdgeInsets.all(8.0.r),
+            child: Column(
+              children: [
+                Container(
+                  height: Get.height * 0.10,
+                  width: Get.width * 0.16,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color:AppColors.backGroundColor,
+                  ),
+                ),
+                SizedBox(height: 4.h),
+                Container(
+                  width: 50.w,
+                  height: 12.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(4.r),
+                    color: AppColors.backGroundColor,
+                  ),
+                ),
+              ],
+            ),
+          )),
+        ),
+      ),
+    );
   }
 }

@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
@@ -12,6 +13,7 @@ import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_cteg
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/common_banner_card_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
@@ -22,6 +24,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
@@ -40,7 +43,6 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
   late final ProfileController profileController;
-  RxBool rxValue = false.obs;
 
   @override
   void initState() {
@@ -116,7 +118,10 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
 
                           final displayName = firstName.isNotEmpty && lastName.isNotEmpty
-                              ? '$firstName $lastName' : firstName.isNotEmpty ? firstName : AppTexts.user;
+                              ? '$firstName $lastName'
+                              : firstName.isNotEmpty
+                                  ? firstName
+                                  : AppTexts.user;
 
                           return CommonText(
                             text: "Hi, $displayName",
@@ -206,8 +211,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     rightIcon: Padding(
                       padding: EdgeInsets.only(left: 90.w),
                       child: Obx(() => FlutterSwitch(
-                            value: rxValue.value,
-                            onToggle: (val) => rxValue.value = val,
+                            value: homeController.rxValue.value,
+                            onToggle: (val) => homeController.rxValue.value = val,
                             activeColor: AppColors.successActionGreen,
                             inactiveColor: AppColors.lightGray,
                             toggleColor: AppColors.backGroundColor,
@@ -263,11 +268,11 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(24),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context),
+                child: bannerCard(context, homeController.topBannerController),
               ),
               // Spacing.height(18),
               Padding(
-                padding: EdgeInsets.only(left: AppDimensions.paddingMedium.h),
+                padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w),
                 child: CategoryCircles(),
               ),
               Spacing.height(10),
@@ -302,7 +307,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context),
+                child: bannerCard(context, homeController.middleBannerController),
               ),
               Spacing.height(18),
               Padding(
@@ -347,319 +352,188 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     );
   }
 
-  Widget bannerCard(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final screenHeight = MediaQuery.of(context).size.height;
-    final isMobile = screenWidth < 600;
+  Widget bannerCard(BuildContext context, PageController controller) {
+    return Obx(() {
+      if (homeController.isBannersLoading.value) {
+        return CommonBannerCard(
+          backgroundImage: "",
+          title: "",
+          subtitle: "",
+          buttonText: "",
+          onPressed: () {},
+          isLoading: true,
+        );
+      }
 
-    final cardHeight = isMobile ? screenHeight * 0.22 : screenHeight * 0.28;
-    final borderRadius = isMobile ? 16.r : 20.r;
-    final padding = isMobile ? 12.0 : 16.0;
+      return SizedBox(
+        height: 180.h,
+        child: PageView.builder(
+          controller: controller,
+          itemCount: homeController.productBannersList.length,
+          onPageChanged: (index) {
+            homeController.currentBannerIndex.value = index;
+          },
+          itemBuilder: (context, index) {
+            final banner = homeController.productBannersList[index];
 
-    return SizedBox(
-      height: cardHeight,
-      width: screenWidth,
-      child: Stack(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(borderRadius),
-            child: Image.asset(
-              "assets/images/carbon.jpg",
-              fit: BoxFit.cover,
-              height: cardHeight,
-              width: screenWidth,
-            ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(borderRadius),
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFFDB1273).withOpacity(0.9),
-                  Color(0xFFD60F73).withOpacity(0.6),
-                  Color(0xFFD82F63).withOpacity(0.6),
-                  Color(0xFFF8BBD0).withOpacity(0.5),
-                  Color(0xFF871B40).withOpacity(0.0),
-                ],
-                begin: Alignment.centerLeft,
-                end: Alignment.centerRight,
+            return Padding(
+              padding: EdgeInsets.only(right: 8.w),
+              child: CommonBannerCard(
+                backgroundImage: banner.image ?? "",
+                title: banner.title ?? "",
+                subtitle: banner.description ?? "",
+                buttonText: AppTexts.saveCO2,
+                onPressed: () {},
+                isLoading: false,
               ),
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.all(padding.r),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CommonText(
-                  text: AppTexts.savePlanet.tr,
-                  color: AppColors.backGroundColor,
-                  fontSize: isMobile ? AppDimensions.fontSmall : AppDimensions.fontMedium,
-                  fontWeight: AppFontWeights.medium,
-                ),
-                Spacing.height(isMobile ? 4.h : 6.h),
-                CommonText(
-                  text: AppTexts.orderCarbonImpactedProducts.tr,
-                  color: AppColors.backGroundColor,
-                  fontSize: isMobile ? AppDimensions.fontXMedium : AppDimensions.fontXLarge,
-                  fontWeight: AppFontWeights.bold,
-                ),
-                Spacing.height(isMobile ? 10.h : 14.h),
-                CommonButton(
-                  height: isMobile ? 36.h : 44.h,
-                  textColor: AppColors.backGroundColor,
-                  borderRadiusGeometry: BorderRadius.circular(30.r),
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingXMedium),
-                  backgroundColor: AppColors.buttonColor,
-                  fontSize: isMobile ? 10.sp : 12.sp,
-                  text: AppTexts.saveCO2,
-                  onPressed: () {
-                    Get.to(BestSellersScreen());
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class RewardVoucherCard extends StatelessWidget {
-  const RewardVoucherCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
-
-    return Container(
-      padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 8.h : 12.h,
-        horizontal: isMobile ? 10.w : 16.w,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.backGroundColor,
-        borderRadius: BorderRadius.circular(isMobile ? 70.r : 40.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withOpacity(0.2),
-            blurRadius: isMobile ? 6.r : 10.r,
-            offset: Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: _buildItem(
-              icon: Icons.wallet,
-              title: AppTexts.carbonReward,
-              value:AppTexts.carbonReward,
-              isMobile: isMobile,
-            ),
-          ),
-          Container(height: isMobile ? 20.h : 30.h, width: 1.w, color: AppColors.buttonColor),
-          Expanded(
-            child: _buildItem(
-              icon: Icons.confirmation_num,
-              title: AppTexts.vouchers,
-              value: "234",
-              isMobile: isMobile,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildItem({
-    required IconData icon,
-    required String title,
-    required String value,
-    required bool isMobile,
-  }) {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 10.w),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: isMobile ? 16.r : 20.r,
-            backgroundColor: AppColors.grayDarkColor,
-            child: Icon(
-              icon,
-              size: isMobile ? 18.sp : 22.sp,
-              color: AppColors.backGroundColor,
-            ),
-          ),
-          Spacing.width(isMobile ? 6 : 10),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CommonText(
-                text: title,
-                color: AppColors.buttonColor,
-                fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontSmall - 2,
-                fontWeight: AppFontWeights.medium,
-              ),
-              Spacing.height(2),
-              CommonText(
-                text: value,
-                color: AppColors.buttonColor,
-                fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontSmall,
-                fontWeight: AppFontWeights.bold,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class BestSellersScreen extends StatelessWidget {
-  final List<CategoryModel> categories = [
-    CategoryModel("Fresh Vegetables", ["veg1.png", "veg2.png", "veg3.png", "veg4.png"]),
-    CategoryModel("Mangoes & Melons", ["mango1.png", "mango2.png", "mango3.png", "mango4.png"]),
-    CategoryModel("Fresh Fruits", ["fruit1.png", "fruit2.png", "fruit3.png", "fruit4.png"]),
-    CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
-  ];
-
-   BestSellersScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backGroundColor,
-      bottomNavigationBar: _buildBottomNavBar(),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    AppTexts.bestSellers,
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  Text(
-                    AppTexts.seeAll,
-                    style: TextStyle(color: Colors.blue, fontSize: 14),
-                  ),
-                ],
-              ),
-              SizedBox(height: 20),
-              // Grid View
-              Expanded(
-                child: GridView.builder(
-                  itemCount: categories.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    childAspectRatio: 0.85,
-                    crossAxisSpacing: 15,
-                    mainAxisSpacing: 15,
-                  ),
-                  itemBuilder: (context, index) {
-                    final cat = categories[index];
-                    return _buildCategoryCard(cat);
-                  },
-                ),
-              )
-            ],
-          ),
+            );
+          },
         ),
-      ),
-    );
-  }
-
-  Widget _buildCategoryCard(CategoryModel category) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: AppColors.backGroundColor,
-        boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)],
-      ),
-      padding: EdgeInsets.all(10),
-      child: Column(
-        children: [
-          Expanded(
-            child: GridView.builder(
-              physics: NeverScrollableScrollPhysics(),
-              padding: EdgeInsets.zero,
-              itemCount: category.images.length > 4 ? 4 : category.images.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 6,
-                crossAxisSpacing: 6,
-              ),
-              itemBuilder: (context, i) => ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.network(
-                  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW357WkqIvNWu2t-VUu6gnDufxz7wIk37afA&s",
-                  // "assets/images/${category.images[i]}",
-                  fit: BoxFit.cover,
-                ),
-              ),
-            ),
-          ),
-          SizedBox(height: 8),
-          Text(
-            category.title,
-            style: TextStyle(fontWeight: FontWeight.bold),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomNavBar() {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      decoration: BoxDecoration(
-        color: Color(0xFFFEEFF6),
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          _buildNavItem(Icons.home, AppTexts.home, true),
-          _buildNavItem(Icons.search, AppTexts.search, false),
-          _buildNavItem(Icons.dashboard_customize, AppTexts.category, false),
-          _buildNavItem(Icons.subscriptions, AppTexts.subscription, false),
-          _buildNavItem(Icons.favorite_border, AppTexts.wishlist, false),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildNavItem(IconData icon, String label, bool selected) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, color: selected ? Colors.pink : Colors.grey),
-        SizedBox(height: 4),
-        Text(
-          label,
-          style: TextStyle(
-            color: selected ? Colors.pink : Colors.grey,
-            fontSize: 12,
-          ),
-        ),
-      ],
-    );
+      );
+    },);
   }
 }
 
-class CategoryModel {
-  final String title;
-  final List<String> images;
-
-  CategoryModel(this.title, this.images);
-}
+// class BestSellersScreen extends StatelessWidget {
+//   final List<CategoryModel> categories = [
+//     CategoryModel("Fresh Vegetables", ["veg1.png", "veg2.png", "veg3.png", "veg4.png"]),
+//     CategoryModel("Mangoes & Melons", ["mango1.png", "mango2.png", "mango3.png", "mango4.png"]),
+//     CategoryModel("Fresh Fruits", ["fruit1.png", "fruit2.png", "fruit3.png", "fruit4.png"]),
+//     CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
+//   ];
+//
+//    BestSellersScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       backgroundColor: AppColors.backGroundColor,
+//       bottomNavigationBar: _buildBottomNavBar(),
+//       body: SafeArea(
+//         child: Padding(
+//           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               Row(
+//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//                 children: [
+//                   Text(
+//                     AppTexts.bestSellers,
+//                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+//                   ),
+//                   Text(
+//                     AppTexts.seeAll,
+//                     style: TextStyle(color: Colors.blue, fontSize: 14),
+//                   ),
+//                 ],
+//               ),
+//               SizedBox(height: 20),
+//               // Grid View
+//               Expanded(
+//                 child: GridView.builder(
+//                   itemCount: categories.length,
+//                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//                     crossAxisCount: 2,
+//                     childAspectRatio: 0.85,
+//                     crossAxisSpacing: 15,
+//                     mainAxisSpacing: 15,
+//                   ),
+//                   itemBuilder: (context, index) {
+//                     final cat = categories[index];
+//                     return _buildCategoryCard(cat);
+//                   },
+//                 ),
+//               )
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+//
+//   Widget _buildCategoryCard(CategoryModel category) {
+//     return Container(
+//       decoration: BoxDecoration(
+//         borderRadius: BorderRadius.circular(16),
+//         color: AppColors.backGroundColor,
+//         boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)],
+//       ),
+//       padding: EdgeInsets.all(10),
+//       child: Column(
+//         children: [
+//           Expanded(
+//             child: GridView.builder(
+//               physics: NeverScrollableScrollPhysics(),
+//               padding: EdgeInsets.zero,
+//               itemCount: category.images.length > 4 ? 4 : category.images.length,
+//               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//                 crossAxisCount: 2,
+//                 mainAxisSpacing: 6,
+//                 crossAxisSpacing: 6,
+//               ),
+//               itemBuilder: (context, i) => ClipRRect(
+//                 borderRadius: BorderRadius.circular(8),
+//                 child: Image.network(
+//                   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW357WkqIvNWu2t-VUu6gnDufxz7wIk37afA&s",
+//                   // "assets/images/${category.images[i]}",
+//                   fit: BoxFit.cover,
+//                 ),
+//               ),
+//             ),
+//           ),
+//           SizedBox(height: 8),
+//           Text(
+//             category.title,
+//             style: TextStyle(fontWeight: FontWeight.bold),
+//             textAlign: TextAlign.center,
+//           ),
+//         ],
+//       ),
+//     );
+//   }
+//
+//   Widget _buildBottomNavBar() {
+//     return Container(
+//       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+//       decoration: BoxDecoration(
+//         color: Color(0xFFFEEFF6),
+//         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+//       ),
+//       child: Row(
+//         mainAxisAlignment: MainAxisAlignment.spaceAround,
+//         children: [
+//           _buildNavItem(Icons.home, AppTexts.home, true),
+//           _buildNavItem(Icons.search, AppTexts.search, false),
+//           _buildNavItem(Icons.dashboard_customize, AppTexts.category, false),
+//           _buildNavItem(Icons.subscriptions, AppTexts.subscription, false),
+//           _buildNavItem(Icons.favorite_border, AppTexts.wishlist, false),
+//         ],
+//       ),
+//     );
+//   }
+//
+//   Widget _buildNavItem(IconData icon, String label, bool selected) {
+//     return Column(
+//       mainAxisSize: MainAxisSize.min,
+//       children: [
+//         Icon(icon, color: selected ? Colors.pink : Colors.grey),
+//         SizedBox(height: 4),
+//         Text(
+//           label,
+//           style: TextStyle(
+//             color: selected ? Colors.pink : Colors.grey,
+//             fontSize: 12,
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }
+//
+// class CategoryModel {
+//   final String title;
+//   final List<String> images;
+//
+//   CategoryModel(this.title, this.images);
+// }

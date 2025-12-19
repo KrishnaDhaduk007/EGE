@@ -115,4 +115,10 @@ class ApiConstant {
   static String subscribePlanUrl(String planId) => "${baseUrl}subscriptions/subscribe/$planId";
   static const String mySubscriptionsUrl = "${baseUrl}subscriptions/my-subscriptions";
   static String subscriptionByIdUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId";
+
+  /// Recent Searches
+  static const String recentSearches = "${baseUrl}products/recent-searches";
+
+  /// Banners
+  static const String banners = "${baseUrl}banners";
 }

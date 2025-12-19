@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/mobile/screens/category/c_category_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/home_responsive.dart';
-import 'package:ege_main_app/customer/mobile/screens/search/search_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/search/customer_mobile_search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/customer_mobile_wishlist_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -64,10 +64,10 @@ class CustomerMainScreen extends StatefulWidget {
   const CustomerMainScreen({super.key});
 
   @override
-  _CustomerMainScreenState createState() => _CustomerMainScreenState();
+  CustomerMainScreenState createState() => CustomerMainScreenState();
 }
 
-class _CustomerMainScreenState extends State<CustomerMainScreen> {
+class CustomerMainScreenState extends State<CustomerMainScreen> {
   int _selectedIndex = 0;
 
    List<Widget> _pages = [];
@@ -84,7 +84,7 @@ class _CustomerMainScreenState extends State<CustomerMainScreen> {
     if(_pages.isEmpty){
       _pages = [
         HomeResponsive(),
-        SearchScreen(),
+        CustomerMobileSearchScreen(),
         CCategoryScreen(),
         CustomerMobileSubscriptionScreen(),
         CustomerMobileWishlistScreen(),

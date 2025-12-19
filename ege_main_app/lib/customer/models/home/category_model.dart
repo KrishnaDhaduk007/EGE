@@ -1,7 +1,7 @@
 class CategoryModel {
   final String? id;
   final String? name;
-  final String? image;
+  final List<String>? image;
   final String? description;
   final String? createdAt;
   final String? updatedAt;
@@ -22,7 +22,7 @@ class CategoryModel {
     return CategoryModel(
       id: json['_id'] as String?,
       name: json['name'] as String?,
-      image: json['image'] as String?,
+      image: json['image'] != null ? List<String>.from(json['image']) : null,
       description: json['description'] as String?,
       createdAt: json['createdAt'] as String?,
       updatedAt: json['updatedAt'] as String?,

@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/customer/models/search/product_search_model.dart';
+import 'dart:async';
 
 class ProductSearchController extends GetxController {
-  // final TextEditingController searchController = TextEditingController();
-  // final FocusNode searchFocusNode = FocusNode();
-  // RxBool showClearButton = false.obs;
-  // RxBool isSearchFocused = false.obs;
-  //
-  // List<String> recentSearches = [
-  //   'Asian greens',
-  //   'Broccoli',
-  //   'Cabbages',
-  // ];
-  //
+
+  @override
+  void onClose() {
+    timer?.cancel();
+    searchValueController.dispose();
+    searchFocusNode.dispose();
+    super.onClose();
+  }
+
   // void updateClearButtonVisibility() {
   //   showClearButton.value = isSearchFocused.value && searchController.text.isNotEmpty;
   // }
@@ -63,25 +66,15 @@ class ProductSearchController extends GetxController {
   final searchText = ''.obs;
   final showDropdown = false.obs;
 
+  Timer? timer;
+  final int debounceDelay = 800;
+
   RxBool hasSearched = false.obs;
+  RxBool isSearchLoading = false.obs;
+  RxList<SearchProductData> searchList = <SearchProductData>[].obs;
+  ProductSearchModel? searchResponse;
+  Pagination? pagination;
   List<SearchResult> searchResults = [];
-  List<Map<String, String>> suggestions = [
-    {
-      "title": "Chinese cabbages",
-      "price": "\$6.20 per kg",
-      "image": "https://example.com/cabbage1.png"
-    },
-    {
-      "title": "Green cabbage",
-      "price": "\$4.30 per kg",
-      "image": "https://example.com/cabbage2.png"
-    },
-    {
-      "title": "Red cabbage",
-      "price": "\$10.80 per kg",
-      "image": "https://example.com/cabbage3.png"
-    },
-  ];
   List<String> recentSearches = [
     'Asian greens',
     'Broccoli',
@@ -97,6 +90,48 @@ class ProductSearchController extends GetxController {
       favorites.removeWhere((e) => e.title == item.title);
     }
     update();
+  }
+
+  void searchProductsData({
+    required String query, String? category, num? minPrice, num? maxPrice, int page = 1, int limit = 20,
+  }) {
+    isSearchLoading(true);
+    searchList.clear();
+    
+    Map<String, dynamic> queryParams = {};
+    
+    queryParams['q'] = query;
+    if (category != null && category.isNotEmpty) {
+      queryParams['category'] = category;
+    }
+    if (minPrice != null) {
+      queryParams['minPrice'] = minPrice.toString();
+    }
+    if (maxPrice != null) {
+      queryParams['maxPrice'] = maxPrice.toString();
+    }
+    queryParams['page'] = page.toString();
+    queryParams['limit'] = limit.toString();
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: "${ApiConstant.productsUrl}/search",
+      queryParams: queryParams,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          searchResponse = ProductSearchModel.fromJson(data);
+          searchList.value = searchResponse?.data ?? [];
+          pagination = searchResponse?.pagination;
+          hasSearched(true);
+          isSearchLoading(false);
+          print("Search Success: Found ${searchList.length} products");
+        },
+        onErrorCallback: (message, statusCode) {
+          print("Search Error: $message ($statusCode)");
+          hasSearched(true);
+          isSearchLoading(false);
+        },
+      ),
+    );
   }
 
   final List<SearchResult> _allItems = [
@@ -140,7 +175,33 @@ class ProductSearchController extends GetxController {
 
   void onTextChanged(String value) {
     searchText.value = value;
-    showDropdown.value = value.isNotEmpty;
+    
+    // Cancel previous timer
+    timer?.cancel();
+    
+    if (value.isEmpty) {
+      // Clear search when text is empty
+      showDropdown.value = false;
+      hasSearched.value = false;
+      searchList.clear();
+      return;
+    }
+    
+    // Show dropdown while typing
+    showDropdown.value = true;
+    
+    // Start new timer for debounced search
+    if (value.length >= 3) {
+      timer = Timer(Duration(milliseconds: debounceDelay), () {
+        performDebouncedSearch(value.trim());
+      });
+    }
+  }
+
+  void performDebouncedSearch(String query) {
+    if (query.isNotEmpty) {
+      searchProductsData(query: query);
+    }
   }
 
   void updateClearButtonVisibility() {
@@ -148,9 +209,12 @@ class ProductSearchController extends GetxController {
   }
 
   void clearSearch() {
+    timer?.cancel();
     searchValueController.clear();
     searchText.value = '';
     showDropdown.value = false;
+    hasSearched.value = false;
+    searchList.clear();
     searchFocusNode.requestFocus();
     updateClearButtonVisibility();
   }
@@ -172,9 +236,7 @@ class ProductSearchController extends GetxController {
         recentSearches = recentSearches.sublist(0, 10);
       }
 
-      hasSearched.value = true;
-      searchResults = performSearch(query.trim());
-
+      searchProductsData(query: query.trim());
       searchFocusNode.unfocus();
     }
   }
@@ -193,6 +255,29 @@ class ProductSearchController extends GetxController {
   void clearSearchResults() {
     hasSearched.value = false;
     searchResults.clear();
+  }
+
+  RxBool isRecentSearchesLoading = false.obs;
+  RxList<SearchProductData> recentSearchesList = <SearchProductData>[].obs;
+  ProductSearchModel? recentSearchesResponse;
+
+  void getRecentSearches() {
+    isRecentSearchesLoading(true);
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.recentSearches,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (response) {
+          recentSearchesResponse = ProductSearchModel.fromJson(response);
+          if (recentSearchesResponse?.data != null) {
+            recentSearchesList.value = recentSearchesResponse!.data!;
+          }
+          isRecentSearchesLoading(false);
+        },
+        onErrorCallback: (error, statusCode) {
+          isRecentSearchesLoading(false);
+        },
+      ),
+    );
   }
 
 }
