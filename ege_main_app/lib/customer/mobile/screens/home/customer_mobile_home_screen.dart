@@ -314,11 +314,11 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
 
-                  if (homeController.isProductLoading.value) {
+                  if (cWebHomeController.isProductTypeLoading.value) {
                     return CommonLoader();
                   }
 
-                  final products = homeController.productList
+                  final products = cWebHomeController.productTypeList
                       .map((p) => {
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',

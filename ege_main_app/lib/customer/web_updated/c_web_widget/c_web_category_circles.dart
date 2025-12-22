@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
@@ -16,6 +17,7 @@ class CategoryCircles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeController homeController = Get.put(HomeController());
+    final CWebHomeController cWebHomeController = Get.find<CWebHomeController>();
 
     Future.microtask(() => homeController.getAllCategory());
 
@@ -128,31 +130,34 @@ class CategoryCircles extends StatelessWidget {
       child: Shimmer.fromColors(
         baseColor: Colors.grey[200]!,
         highlightColor: Colors.grey[300]!,
-        child: Row(
-          children: List.generate(6, (index) => Padding(
-            padding: EdgeInsets.all(8.0.r),
-            child: Column(
-              children: [
-                Container(
-                  height: Get.height * 0.10,
-                  width: Get.width * 0.16,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color:AppColors.backGroundColor,
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: List.generate(6, (index) => Padding(
+              padding: EdgeInsets.all(8.0.r),
+              child: Column(
+                children: [
+                  Container(
+                    height: Get.height * 0.10,
+                    width: Get.width * 0.16,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color:AppColors.backGroundColor,
+                    ),
                   ),
-                ),
-                SizedBox(height: 4.h),
-                Container(
-                  width: 50.w,
-                  height: 12.h,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4.r),
-                    color: AppColors.backGroundColor,
+                  SizedBox(height: 4.h),
+                  Container(
+                    width: 50.w,
+                    height: 12.h,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4.r),
+                      color: AppColors.backGroundColor,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          )),
+                ],
+              ),
+            )),
+          ),
         ),
       ),
     );

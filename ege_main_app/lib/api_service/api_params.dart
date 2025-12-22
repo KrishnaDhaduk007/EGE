@@ -46,6 +46,7 @@ class ApiParams {
   static const String farmer = "Farmer";
   static const String delivery = "Delivery";
   static const String profile = "profile";
+  static const String search = "search";
   static const String userData = "userData";
   static const String eGECustomer = "EGE Customer";
   static const String eGEFarmer = "EGE Farmer";

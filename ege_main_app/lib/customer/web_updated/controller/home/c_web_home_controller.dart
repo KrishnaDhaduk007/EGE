@@ -1,4 +1,10 @@
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/customer/models/search/product_search_model.dart';
 import 'package:get/get.dart';
+import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 
 class CWebHomeController extends GetxController {
   var isDropdownOpen = false.obs;
@@ -10,11 +16,23 @@ class CWebHomeController extends GetxController {
   bool isFavorite(String name) => favorites.contains(name);
 
   var selectRecommendationsIndex = 0.obs;
+  var selectedProductType = ''.obs;
+  RxList<SearchProductData> productTypeList = <SearchProductData>[].obs;
+  RxBool isProductTypeLoading = false.obs;
 
   final List<String> deliveryHeaderList = ["Product Recommendations", "Special Today", "Best Sellers in June"];
+  
+  final Map<int, String> tabToTypeMap = {
+    0: 'recommended',
+    1: 'special_today', 
+    2: 'best_seller'
+  };
 
   void selectItem(int index) {
     selectRecommendationsIndex.value = index;
+    final apiType = tabToTypeMap[index] ?? 'recommended';
+    selectProductType(apiType);
+    print("index=====$index");
   }
 
   final selectedIndex = 0.obs;
@@ -42,6 +60,7 @@ class CWebHomeController extends GetxController {
   void onInit() {
     super.onInit();
     loadProducts();
+    selectProductType('recommended');
   }
 
   void toggleDropdown() {
@@ -58,6 +77,38 @@ class CWebHomeController extends GetxController {
 
   void increaseNotification() {
     notificationCount.value++;
+  }
+
+  void selectProductType(String type) {
+    selectedProductType.value = type;
+    getProductsByType(type);
+  }
+
+  void getProductsByType(String type) {
+    isProductTypeLoading(true);
+    productTypeList.clear();
+
+    Map<String, dynamic> queryParams = {
+      'type': type,
+    };
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: "${ApiConstant.productsUrl}/${ApiParams.search}",
+      queryParams: queryParams,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          productTypeList.value = (data['data'] as List).map((element) {
+            return SearchProductData.fromJson(element);
+          }).toList();
+          isProductTypeLoading(false);
+          print("Products Success ($type): Found ${productTypeList.length} products");
+        },
+        onErrorCallback: (message, statusCode) {
+          print("Products Error ($type): $message ($statusCode)");
+          isProductTypeLoading(false);
+        },
+      ),
+    );
   }
 
   void loadProducts() {

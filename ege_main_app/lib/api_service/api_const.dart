@@ -118,6 +118,8 @@ class ApiConstant {
 
   /// Recent Searches
   static const String recentSearches = "${baseUrl}products/recent-searches";
+  static String deleteRecentSearch(String searchId) => "${baseUrl}products/recent-searches/$searchId";
+  static const String deleteAllRecentSearches = "${baseUrl}products/recent-searches";
 
   /// Banners
   static const String banners = "${baseUrl}banners";

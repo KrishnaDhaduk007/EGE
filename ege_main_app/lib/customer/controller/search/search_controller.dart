@@ -1,9 +1,12 @@
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/models/search/product_search_model.dart';
+import 'package:ege_main_app/customer/models/search/recent_searches_model.dart';
 import 'dart:async';
 
 class ProductSearchController extends GetxController {
@@ -75,11 +78,6 @@ class ProductSearchController extends GetxController {
   ProductSearchModel? searchResponse;
   Pagination? pagination;
   List<SearchResult> searchResults = [];
-  List<String> recentSearches = [
-    'Asian greens',
-    'Broccoli',
-    'Cabbages',
-  ];
   RxList<SearchResult> favorites = <SearchResult>[].obs;
 
   void toggleFavorite(SearchResult item) {
@@ -114,7 +112,7 @@ class ProductSearchController extends GetxController {
     queryParams['limit'] = limit.toString();
 
     ApiClient().getRequest<Map<String, dynamic>>(
-      url: "${ApiConstant.productsUrl}/search",
+      url: "${ApiConstant.productsUrl}/${ApiParams.search}",
       queryParams: queryParams,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
@@ -212,30 +210,22 @@ class ProductSearchController extends GetxController {
     timer?.cancel();
     searchValueController.clear();
     searchText.value = '';
-    showDropdown.value = false;
+    showClearButton.value = false;
     hasSearched.value = false;
-    searchList.clear();
+    searchResults.clear();
+    getRecentSearches();
     searchFocusNode.requestFocus();
     updateClearButtonVisibility();
   }
 
   void removeRecentSearch(int index) {
-    recentSearches.removeAt(index);
-  }
-
-  void clearAllRecentSearches() {
-    recentSearches.clear();
+    if (index < recentSearchesList.length) {
+      deleteRecentSearch(recentSearchesList[index].id!);
+    }
   }
 
   void onSearchSubmitted(String query) {
     if (query.trim().isNotEmpty) {
-      if (!recentSearches.contains(query.trim())) {
-        recentSearches.insert(0, query.trim());
-      }
-      if (recentSearches.length > 10) {
-        recentSearches = recentSearches.sublist(0, 10);
-      }
-
       searchProductsData(query: query.trim());
       searchFocusNode.unfocus();
     }
@@ -249,17 +239,27 @@ class ProductSearchController extends GetxController {
 
   void onRecentSearchTap(String searchTerm) {
     searchValueController.text = searchTerm;
-    onSearchSubmitted(searchTerm);
+    searchProductsData(query: searchTerm);
+    searchFocusNode.unfocus();
   }
 
   void clearSearchResults() {
     hasSearched.value = false;
     searchResults.clear();
+    getRecentSearches();
   }
 
   RxBool isRecentSearchesLoading = false.obs;
-  RxList<SearchProductData> recentSearchesList = <SearchProductData>[].obs;
-  ProductSearchModel? recentSearchesResponse;
+  RxList<RecentTerm> recentSearchesList = <RecentTerm>[].obs;
+  RecentSearchesModel? recentSearchesResponse;
+
+  RxBool isDeleteRecentSearchLoading = false.obs;
+  RxString deletingRecentSearchId = ''.obs;
+  RxBool isDeleteAllRecentSearchesLoading = false.obs;
+  
+  // Wishlist variables
+  RxBool isWishlistLoading = false.obs;
+  RxSet<String> wishlistProductIds = <String>{}.obs;
 
   void getRecentSearches() {
     isRecentSearchesLoading(true);
@@ -267,14 +267,53 @@ class ProductSearchController extends GetxController {
       url: ApiConstant.recentSearches,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (response) {
-          recentSearchesResponse = ProductSearchModel.fromJson(response);
-          if (recentSearchesResponse?.data != null) {
-            recentSearchesList.value = recentSearchesResponse!.data!;
+          recentSearchesResponse = RecentSearchesModel.fromJson(response);
+          if (recentSearchesResponse?.recentTerms != null) {
+            recentSearchesList.value = recentSearchesResponse!.recentTerms!;
           }
           isRecentSearchesLoading(false);
         },
         onErrorCallback: (error, statusCode) {
           isRecentSearchesLoading(false);
+        },
+      ),
+    );
+  }
+
+  void deleteRecentSearch(String recentSearchId) {
+    deletingRecentSearchId.value = recentSearchId;
+    isDeleteRecentSearchLoading(true);
+    ApiClient().deleteRequest<Map<String, dynamic>>(
+      url: ApiConstant.deleteRecentSearch(recentSearchId),
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          getRecentSearches();
+          Constant().showCommonSnackBar(message: data['message'] ?? "Recent search deleted successfully");
+          isDeleteRecentSearchLoading(false);
+          deletingRecentSearchId.value = '';
+        },
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true);
+          isDeleteRecentSearchLoading(false);
+          deletingRecentSearchId.value = '';
+        },
+      ),
+    );
+  }
+
+  void deleteAllRecentSearches() {
+    isDeleteAllRecentSearchesLoading(true);
+    ApiClient().deleteRequest<Map<String, dynamic>>(
+      url: ApiConstant.deleteAllRecentSearches,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          getRecentSearches();
+          Constant().showCommonSnackBar(message: data['message'] ?? "All recent searches cleared successfully");
+          isDeleteAllRecentSearchesLoading(false);
+        },
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true);
+          isDeleteAllRecentSearchesLoading(false);
         },
       ),
     );

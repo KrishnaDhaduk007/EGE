@@ -72,6 +72,11 @@ class SearchProductData {
   num? basePrice;
   num? b2bPrice;
   num? b2cPrice;
+  String? offer;
+  String? weight;
+  String? mrp;
+  bool? isLiked;
+  String? expiryDate;
   num? reservedKg;
   num? b2bPricePerKg;
   String? coldStorageId;
@@ -108,6 +113,11 @@ class SearchProductData {
     this.basePrice,
     this.b2bPrice,
     this.b2cPrice,
+    this.offer,
+    this.weight,
+    this.mrp,
+    this.isLiked,
+    this.expiryDate,
     this.reservedKg,
     this.b2bPricePerKg,
     this.coldStorageId,
@@ -124,26 +134,26 @@ class SearchProductData {
     pricePerKg = json['price_per_kg'];
     b2bDiscountPercent = json['b2bDiscountPercent'];
     images = json['images']?.cast<String>();
-    barcodeMetadata = json['barcode_metadata'] != null
-        ? BarcodeMetadata.fromJson(json['barcode_metadata'])
-        : null;
+    barcodeMetadata = json['barcode_metadata'] != null ? BarcodeMetadata.fromJson(json['barcode_metadata']) : null;
     description = json['description'];
     status = json['status'];
-    category =
-        json['category'] != null ? Category.fromJson(json['category']) : null;
+    category = json['category'] != null ? Category.fromJson(json['category']) : null;
     userId = json['userId'] != null ? UserId.fromJson(json['userId']) : null;
     sourceLocation = json['source_location'];
     averageRating = json['average_rating'];
     ratingCount = json['rating_count'];
     if (json['ratings'] != null) {
-      ratings = <dynamic>[];
-      json['ratings'].forEach((v) {
-        ratings!.add(v);
-      });
+      if (json['ratings'] is List) {
+        ratings = <dynamic>[];
+        json['ratings'].forEach((v) {
+          ratings!.add(v);
+        });
+      } else {
+        // Handle case where ratings is a number instead of array
+        ratings = [json['ratings']];
+      }
     }
-    nutritionInfo = json['nutrition_info'] != null
-        ? NutritionInfo.fromJson(json['nutrition_info'])
-        : null;
+    nutritionInfo = json['nutrition_info'] != null ? NutritionInfo.fromJson(json['nutrition_info']) : null;
     notify = json['notify'];
     isMostSelling = json['isMostSelling'];
     barcodeImage = json['barcode_image'];
@@ -155,6 +165,11 @@ class SearchProductData {
     basePrice = json['basePrice'];
     b2bPrice = json['b2bPrice'];
     b2cPrice = json['b2cPrice'];
+    offer = json['offer'];
+    weight = json['weight'];
+    mrp = json['mrp'];
+    isLiked = json['isLiked'];
+    expiryDate = json['expiryDate'];
     reservedKg = json['reserved_kg'];
     b2bPricePerKg = json['b2b_price_per_kg'];
     coldStorageId = json['coldStorageId'];
@@ -205,6 +220,11 @@ class SearchProductData {
     data['basePrice'] = basePrice;
     data['b2bPrice'] = b2bPrice;
     data['b2cPrice'] = b2cPrice;
+    data['offer'] = offer;
+    data['weight'] = weight;
+    data['mrp'] = mrp;
+    data['isLiked'] = isLiked;
+    data['expiryDate'] = expiryDate;
     data['reserved_kg'] = reservedKg;
     data['b2b_price_per_kg'] = b2bPricePerKg;
     data['coldStorageId'] = coldStorageId;
@@ -404,12 +424,19 @@ class Pagination {
 }
 
 class Filters {
-  Filters();
+  String? keyword;
 
-  Filters.fromJson(Map<String, dynamic> json) {}
+  Filters({
+    this.keyword,
+  });
+
+  Filters.fromJson(Map<String, dynamic> json) {
+    keyword = json['keyword'];
+  }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['keyword'] = keyword;
     return data;
   }
 }
