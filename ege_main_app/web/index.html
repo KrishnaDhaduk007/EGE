@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ege_main_app">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>ege_main_app</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- 🔥 Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-analytics.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC0M7f5gqr-PiWaXFM2HfJKJhlk99e-XMY",
+      authDomain: "egeweb-23ff5.firebaseapp.com",
+      projectId: "egeweb-23ff5",
+      storageBucket: "egeweb-23ff5.firebasestorage.app",
+      messagingSenderId: "543963070045",
+      appId: "1:543963070045:web:eb155e1877292e0f5517b4",
+      measurementId: "G-V5LSFE8MWN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+</head>
+
+<body>
+<script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
