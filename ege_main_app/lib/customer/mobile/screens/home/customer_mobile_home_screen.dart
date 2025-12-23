@@ -331,6 +331,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
 
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
+                    cartController: cartController,
                     showHeader: true,
                     productsOverride: products,
                     isLoading: cWebHomeController.isProductTypeLoading.value,

@@ -14,6 +14,7 @@ class CartController extends GetxController {
   var totalAmount = 0.0.obs;
   var isCartLoading = false.obs;
   var isAddToCartLoading = false.obs;
+  var loadingProductId = ''.obs;
 
   void getCartData() {
     isCartLoading(true);
@@ -66,6 +67,7 @@ class CartController extends GetxController {
       return;
     }
 
+    loadingProductId.value = productId;
     isAddToCartLoading(true);
     ApiClient().postRequest(
       url: ApiConstant.cartUrl,
@@ -84,10 +86,12 @@ class CartController extends GetxController {
           // print("New Quantity: ${addCartList.value?.quantity}");
           getCartData();
           isAddToCartLoading(false);
+          loadingProductId.value = '';
         },
         onErrorCallback: (error, statusCode) {
           Constant().showCommonSnackBar(message:error,isError: true);
           isAddToCartLoading(false);
+          loadingProductId.value = '';
         },
       ),
     );

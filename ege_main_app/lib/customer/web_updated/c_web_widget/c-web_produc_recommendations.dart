@@ -70,6 +70,7 @@
 // }
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
@@ -80,7 +81,8 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag});
+  final CartController? cartController;
+  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag});
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
@@ -158,6 +160,7 @@ class ProductRecommendationsView extends StatelessWidget {
                         isFavorite: showFavoriteAsFilled == true ? true : null,
                         isRatingShow: false,
                         isAddToBagLoading: isAddToBagLoading,
+                        cartController: cartController,
                         onAddToBag: () {
                           if(onAddToBag != null ) {
                             onAddToBag!(product);
@@ -209,6 +212,7 @@ class ProductRecommendationsView extends StatelessWidget {
             isFavorite: showFavoriteAsFilled == true ? true : null,
             isRatingShow: true,
             isAddToBagLoading: isAddToBagLoading,
+            cartController: cartController,
             onAddToBag: () {
               if(onAddToBag != null ){
                 onAddToBag!(product);
