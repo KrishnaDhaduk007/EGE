@@ -335,17 +335,20 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                          },)
                         ],
                       ),
-                      CommonButton(
+                      Obx(() => CommonButton(
                         width: 150,
                         height: 50,
-                        text: "${AppTexts.checkout} (${cartController.getCartList.value.length})",
+                        text: cartCheckListController.isCheckoutLoading.value 
+                            ? "Processing..." 
+                            : "${AppTexts.checkout} (${cartController.getCartList.value.length})",
+                        isLoading: cartCheckListController.isCheckoutLoading.value,
                         fontSize: 13,
                         onPressed: () {
-                          // Get.to(CheckoutScreen());
-                          Get.to(SelectPaymentMethodScreen());
-                          // _showAvailabilityBottomSheet(context);
-                        },
-                      ),
+                          cartCheckListController.checkoutOrder(
+                            paymentStatus: "", paymentType: "" , pinCode: "" , status: ""
+                          );
+                         },
+                      )),
                     ],
                   ),
                 ],

@@ -11,6 +11,7 @@ class ApiParams {
   static const String password = "password";
   static const String role = "role";
   static const String product = "product";
+  static const String products = "products";
   static const String quantity = "quantity";
   static const String productId = "productId";
   static const String onboardingStep2 = "onboarding-step-2";
@@ -22,6 +23,10 @@ class ApiParams {
   static const String postalCode = "postalCode";
   static const String latestSaved = "Latest Saved";
   static const String sellingStatus = "sellingStatus";
+  static const String status = "status";
+  static const String paymentStatus = "paymentStatus";
+  static const String paymentType = "paymentType";
+  static const String pincode = "pincode";
   static const String heardFrom = "heardFrom";
   static const String incomeRange = "incomeRange";
   static const String province = "province";

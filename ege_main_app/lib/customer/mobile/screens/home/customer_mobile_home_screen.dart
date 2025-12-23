@@ -49,6 +49,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   @override
   void initState() {
     super.initState();
+
+    cartController.getCartData();
     try {
       profileController = Get.find<ProfileController>();
     } catch (e) {
@@ -170,7 +172,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                 child: getSvgImage(ImagePath.bagImageSvg, color: AppColors.buttonColor, height: 20),
                               ),
                               Positioned(
-                                top: -4.h,
+                                top: -8.h,
                                 right: -4.h,
                                 child: Obx(() {
                                   final count = cartController.getCartList.length;
@@ -178,16 +180,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                   return Container(
                                     padding: EdgeInsets.all(4.r),
                                     constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                                    decoration: BoxDecoration(
-                                      color: AppColors.alertRed,
-                                      shape: BoxShape.circle,
-                                    ),
+                                    decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.3.w)),
                                     alignment: Alignment.center,
                                     child: Text(
                                       '$count',
                                       style: TextStyle(
                                         color: AppColors.backGroundColor,
-                                        fontSize: AppDimensions.fontSmall,
+                                        fontSize: AppDimensions.fontSmall - 2.sp,
                                         fontWeight: AppFontWeights.bold,
                                       ),
                                     ),
