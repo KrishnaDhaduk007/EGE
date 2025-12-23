@@ -67,7 +67,12 @@ class _WebCustomerHomeScreenState extends State<WebCustomerHomeScreen> {
                   Spacing.height(35),
                   ProductRecommendationsView(
                     showHeader: true,
-                      cWebHomeController: cWebHomeController,showLastWidget: true,),
+                      cWebHomeController: cWebHomeController,showLastWidget: true,
+                      onAddToBag: (product) {
+                        print("=== Callback received in home screen! ===");
+                        print("Product added to bag: ${product['name']}");
+                      },
+                    ),
                   Spacing.height(15),
                   SubscriptionPackSection(subscriptionController: subscriptionController,showLastWidget: true,buttonName: "Select Products",cardTitle: "Subscribe your \nown list",),
                   Spacing.height(40),

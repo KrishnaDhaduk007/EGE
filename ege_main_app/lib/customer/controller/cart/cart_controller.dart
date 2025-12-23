@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
@@ -12,6 +13,7 @@ class CartController extends GetxController {
   var addCartList = Rxn<CartItemModel>();
   var totalAmount = 0.0.obs;
   var isCartLoading = false.obs;
+  var isAddToCartLoading = false.obs;
 
   void getCartData() {
     isCartLoading(true);
@@ -64,6 +66,7 @@ class CartController extends GetxController {
       return;
     }
 
+    isAddToCartLoading(true);
     ApiClient().postRequest(
       url: ApiConstant.cartUrl,
       body: {
@@ -74,15 +77,17 @@ class CartController extends GetxController {
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
           Constant().showCommonSnackBar(message: "${response['message']}");
-          var updatedCartJson = response['data'];
-          addCartList.value = CartItemModel.fromJson(updatedCartJson);
+          // var updatedCartJson = response['data'];
+          // addCartList.value = CartItemModel.fromJson(updatedCartJson);
 
-          print("Updated Cart ID: ${addCartList.value?.id}");
-          print("New Quantity: ${addCartList.value?.quantity}");
+          // print("Updated Cart ID: ${addCartList.value?.id}");
+          // print("New Quantity: ${addCartList.value?.quantity}");
           getCartData();
+          isAddToCartLoading(false);
         },
         onErrorCallback: (error, statusCode) {
           Constant().showCommonSnackBar(message:error,isError: true);
+          isAddToCartLoading(false);
         },
       ),
     );

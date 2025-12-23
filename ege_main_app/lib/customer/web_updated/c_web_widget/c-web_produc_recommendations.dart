@@ -70,6 +70,7 @@
 // }
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -79,11 +80,14 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController,  this.showLastWidget, this.showHeader, this.productsOverride, this.showFavoriteAsFilled});
+  const ProductRecommendationsView({super.key, this.cWebHomeController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag});
   final bool? showLastWidget;
   final bool? showHeader;
+  final bool? isLoading;
+  final bool? isAddToBagLoading;
   final List<Map<String, String>>? productsOverride;
   final bool? showFavoriteAsFilled;
+  final  void Function(Map<String, String>)? onAddToBag;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +155,14 @@ class ProductRecommendationsView extends StatelessWidget {
                         product: product,
                         isShowCarbonProduct: true,
                         isMobile: false,
-                        isFavorite: showFavoriteAsFilled == true ? true : null,isRatingShow: false,
+                        isFavorite: showFavoriteAsFilled == true ? true : null,
+                        isRatingShow: false,
+                        isAddToBagLoading: isAddToBagLoading,
+                        onAddToBag: () {
+                          if(onAddToBag != null ) {
+                            onAddToBag!(product);
+                          }
+                        },
                       ),
                     ),
                   );
@@ -179,7 +190,7 @@ class ProductRecommendationsView extends StatelessWidget {
   Widget _mobileGridView() {
     // return Obx(() {
       final products = productsOverride ?? cWebHomeController?.products ?? [];
-      return GridView.builder(
+      return isLoading == true ? CommonLoader() : GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: products.length,
@@ -197,6 +208,12 @@ class ProductRecommendationsView extends StatelessWidget {
             isMobile: true,
             isFavorite: showFavoriteAsFilled == true ? true : null,
             isRatingShow: true,
+            isAddToBagLoading: isAddToBagLoading,
+            onAddToBag: () {
+              if(onAddToBag != null ){
+                onAddToBag!(product);
+              }
+            },
           );
         },
       );

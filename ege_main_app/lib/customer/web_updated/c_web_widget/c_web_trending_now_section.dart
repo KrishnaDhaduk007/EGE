@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -170,8 +171,10 @@ class ProductCard extends StatelessWidget {
   final bool? isMobile;
   final bool? isFavorite;
   final bool isRatingShow;
+  final void Function()? onAddToBag;
+  final bool? isAddToBagLoading;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading});
 
   @override
   Widget build(BuildContext context) {
@@ -240,7 +243,17 @@ class ProductCard extends StatelessWidget {
                   bottom: 12.h,
                   left: 12.w,
                   right: 12.w,
-                  child: _addToBagButton(),
+                  child: InkWell(
+                    onTap: isAddToBagLoading == true
+                        ? null
+                        : () {
+                            print("Product: ${product['name']}");
+                            if (onAddToBag != null) {
+                              onAddToBag!();
+                            }
+                          },
+                    child: _addToBagButton(),
+                  ),
                 ),
               ],
             ),
@@ -355,7 +368,9 @@ class ProductCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
-        child: CommonText(
+        child:isAddToBagLoading == true
+            ? CommonLoader(color: AppColors.backGroundColor,size: 14.sp,strokeWidth: 2.w)
+            : CommonText(
           text: "Add to Bag",
           fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall-3,
           fontWeight: AppFontWeights.bold,

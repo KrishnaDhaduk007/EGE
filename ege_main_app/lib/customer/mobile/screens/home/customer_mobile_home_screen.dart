@@ -313,13 +313,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
-
-                  if (cWebHomeController.isProductTypeLoading.value) {
-                    return CommonLoader();
-                  }
-
                   final products = cWebHomeController.productTypeList
                       .map((p) => {
+                            'id': p.id ?? '',
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
                             'weight': p.weight ?? '0 kg',
@@ -337,6 +333,15 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     cWebHomeController: cWebHomeController,
                     showHeader: true,
                     productsOverride: products,
+                    isLoading: cWebHomeController.isProductTypeLoading.value,
+                    isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    onAddToBag: (product) {
+                      print("Adding to bag: ${product['name']}");
+                      print("Adding to id: ${product['id']}");
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        cartController.postCartData(productId: (product['id'] ?? ""));
+                      }
+                    },
                   );
                 }),
               ),

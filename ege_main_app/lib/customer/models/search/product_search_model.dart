@@ -81,6 +81,7 @@ class SearchProductData {
   num? b2bPricePerKg;
   String? coldStorageId;
   CarbonFootprint? carbonFootprint;
+  String? wishlistItemId;
 
   SearchProductData({
     this.id,
@@ -122,6 +123,7 @@ class SearchProductData {
     this.b2bPricePerKg,
     this.coldStorageId,
     this.carbonFootprint,
+    this.wishlistItemId,
   });
 
   SearchProductData.fromJson(Map<String, dynamic> json) {
@@ -176,6 +178,7 @@ class SearchProductData {
     carbonFootprint = json['carbon_footprint'] != null
         ? CarbonFootprint.fromJson(json['carbon_footprint'])
         : null;
+    wishlistItemId = json['wishlistItemId'];
   }
 
   Map<String, dynamic> toJson() {
@@ -231,6 +234,7 @@ class SearchProductData {
     if (carbonFootprint != null) {
       data['carbon_footprint'] = carbonFootprint!.toJson();
     }
+    data['wishlistItemId'] = wishlistItemId;
     return data;
   }
 }

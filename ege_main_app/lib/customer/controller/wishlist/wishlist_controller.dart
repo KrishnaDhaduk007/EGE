@@ -5,6 +5,7 @@ import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/filter_option_model.dart';
 import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
@@ -156,7 +157,7 @@ class WishListController extends GetxController {
   }
 
   /// Add to Wishlist
-  void addToWishlist(String productId) {
+  void addToWishlist(String productId, {Function(String)? onSuccess}) {
     ApiClient().postRequest(
       url: ApiConstant.wishlistUrl,
       body: {
@@ -165,8 +166,15 @@ class WishListController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           getWishlist();
+          if (data['item'] != null && data['item']['_id'] != null) {
+            String wishlistItemId = data['item']['_id'];
+            Constant().showCommonSnackBar(message: data['message'] ?? "Product added to wishlist");
+            onSuccess?.call(wishlistItemId);
+          }
         },
-        onErrorCallback: (message, statusCode) {},
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
       ),
     );
   }
@@ -178,8 +186,11 @@ class WishListController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           getWishlist();
+          Constant().showCommonSnackBar(message: data['message'] ?? "Product removed from wishlist");
         },
-        onErrorCallback: (message, statusCode) {},
+        onErrorCallback: (message, statusCode) {
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
       ),
     );
   }

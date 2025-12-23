@@ -228,28 +228,29 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                                           fontSize: AppDimensions.fontMedium,
                                           fontWeight: AppFontWeights.bold,
                                         ),
-                                        /// temp
-                                        // InkWell(
-                                        //   child: Icon(
-                                        //     product.isLiked == true ? Icons.favorite : Icons.favorite_border,
-                                        //     size: 23.sp,
-                                        //     color: product.isLiked == true ? AppColors.pinkMagenta : AppColors.blueGrey,
-                                        //   ),
-                                        //   onTap: () {
-                                        //     print("Product ID: ${product.id}");
-                                        //     print("Product isLiked: ${product.isLiked}");
-                                        //
-                                        //     if (product.isLiked == true) {
-                                        //       final wishlistItem = wishlistController.wishlistItems.firstWhereOrNull((item) => item.product?.id == product.id);
-                                        //         print("Removing from wishlist with ID: $${wishlistItem?.id}");
-                                        //         wishlistController.removeFromWishlist(wishlistItem?.id ?? "");
-                                        //
-                                        //     } else {
-                                        //       print("Adding to wishlist product ID: ${product.id}");
-                                        //       wishlistController.addToWishlist(product.id ?? '');
-                                        //     }
-                                        //   },
-                                        // )
+                                        InkWell(
+                                          child: Icon(
+                                            product.isLiked == true ? Icons.favorite : Icons.favorite_border,
+                                            size: 23.sp,
+                                            color: product.isLiked == true ? AppColors.pinkMagenta : AppColors.blueGrey,
+                                          ),
+                                          onTap: () {
+                                            if (product.isLiked == true) {
+                                              wishlistController.removeFromWishlist(product.wishlistItemId ?? '');
+                                              print("Remove from wishlist - Product ID: ${product.id}");
+                                              product.wishlistItemId = null;
+                                              searchController.searchList.refresh();
+
+                                            } else {
+                                              print("Adding to wishlist product ID: ${product.id}");
+                                              wishlistController.addToWishlist(product.id ?? '', onSuccess: (wishlistItemId) {
+                                                print("Wishlist item ID: $wishlistItemId");
+                                                product.wishlistItemId = wishlistItemId;
+                                                searchController.searchList.refresh();
+                                              });
+                                            }
+                                          },
+                                        )
                                       ],
                                     ),
                                   ],
