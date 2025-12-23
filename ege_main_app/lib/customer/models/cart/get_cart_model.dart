@@ -55,6 +55,22 @@ class ProductModel {
   final int pricePerKg;
   final int reservedKg;
   final String sourceLocation;
+  final double averageRating;
+  final int ratingCount;
+  final List<dynamic> ratings;
+  final bool isMostSelling;
+  final bool isLiked;
+  final String? expiryDate;
+  final String? barcodeValue;
+  final String? barcodeImage;
+  final String? barcodeMetadata;
+  final bool notify;
+  final int retailMarkupPercent;
+  final int averageCo2Rating;
+  final int co2RatingCount;
+  final String? coldStorageId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
 
@@ -73,6 +89,22 @@ class ProductModel {
     required this.pricePerKg,
     required this.reservedKg,
     required this.sourceLocation,
+    required this.averageRating,
+    required this.ratingCount,
+    required this.ratings,
+    required this.isMostSelling,
+    required this.isLiked,
+    this.expiryDate,
+    this.barcodeValue,
+    this.barcodeImage,
+    this.barcodeMetadata,
+    required this.notify,
+    required this.retailMarkupPercent,
+    required this.averageCo2Rating,
+    required this.co2RatingCount,
+    this.coldStorageId,
+    required this.createdAt,
+    required this.updatedAt,
     this.carbonFootprint,
     this.nutritionInfo,
   });
@@ -93,6 +125,22 @@ class ProductModel {
       pricePerKg: json['price_per_kg'] ?? 0,
       reservedKg: json['reserved_kg'] ?? 0,
       sourceLocation: json['source_location'] ?? '',
+      averageRating: (json['average_rating'] ?? 0.0).toDouble(),
+      ratingCount: json['rating_count'] ?? 0,
+      ratings: json['ratings'] ?? [],
+      isMostSelling: json['isMostSelling'] ?? false,
+      isLiked: json['isLiked'] ?? false,
+      expiryDate: json['expiryDate'],
+      barcodeValue: json['barcode_value'],
+      barcodeImage: json['barcode_image'],
+      barcodeMetadata: json['barcode_metadata'],
+      notify: json['notify'] ?? false,
+      retailMarkupPercent: json['retailMarkupPercent'] ?? 0,
+      averageCo2Rating: json['average_co2_rating'] ?? 0,
+      co2RatingCount: json['co2_rating_count'] ?? 0,
+      coldStorageId: json['coldStorageId'],
+      createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : DateTime.now(),
+      updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : DateTime.now(),
       carbonFootprint: json['carbon_footprint'] != null
           ? CarbonFootprint.fromJson(json['carbon_footprint'])
           : null,

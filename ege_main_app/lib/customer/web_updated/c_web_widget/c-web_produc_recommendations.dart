@@ -71,6 +71,7 @@
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
@@ -82,14 +83,16 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag});
+  final WishListController? wishlistController;
+  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite});
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
   final bool? isAddToBagLoading;
   final List<Map<String, String>>? productsOverride;
   final bool? showFavoriteAsFilled;
-  final  void Function(Map<String, String>)? onAddToBag;
+  final void Function(Map<String, String>)? onAddToBag;
+  final void Function(Map<String, String>)? onFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -161,9 +164,15 @@ class ProductRecommendationsView extends StatelessWidget {
                         isRatingShow: false,
                         isAddToBagLoading: isAddToBagLoading,
                         cartController: cartController,
+                        wishlistController: wishlistController,
                         onAddToBag: () {
                           if(onAddToBag != null ) {
                             onAddToBag!(product);
+                          }
+                        },
+                        onFavorite: () {
+                          if(onFavorite != null) {
+                            onFavorite!(product);
                           }
                         },
                       ),
@@ -213,9 +222,15 @@ class ProductRecommendationsView extends StatelessWidget {
             isRatingShow: true,
             isAddToBagLoading: isAddToBagLoading,
             cartController: cartController,
+            wishlistController: wishlistController,
             onAddToBag: () {
               if(onAddToBag != null ){
                 onAddToBag!(product);
+              }
+            },
+            onFavorite: () {
+              if(onFavorite != null) {
+                onFavorite!(product);
               }
             },
           );

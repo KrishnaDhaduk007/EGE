@@ -14,6 +14,7 @@ class CartController extends GetxController {
   var totalAmount = 0.0.obs;
   var isCartLoading = false.obs;
   var isAddToCartLoading = false.obs;
+  var isPutCartLoading = false.obs;
   var loadingProductId = ''.obs;
 
   void getCartData() {
@@ -98,6 +99,8 @@ class CartController extends GetxController {
   }
 
   putCartData(String cartId, String productId, int quantity) {
+    loadingProductId.value = cartId;
+    isPutCartLoading(true);
     ApiClient().putRequest(
       url: "${ApiConstant.cartUrl}/$cartId",
       body: {
@@ -110,12 +113,75 @@ class CartController extends GetxController {
           Constant().showCommonSnackBar(message: "${response['message']}");
           getCartData();
           print("object=====getcartdata ");
+          isPutCartLoading(false);
+          loadingProductId.value = '';
         },
         onErrorCallback: (error, statusCode) {
           Constant().showCommonSnackBar(message: error,isError: true);
+          isPutCartLoading(false);
+          loadingProductId.value = '';
         },
       ),
     );
+  }
+
+  // Method for increment operation
+  incrementQuantity(String cartId, String productId, int currentQuantity) {
+    loadingProductId.value = cartId;
+    isPutCartLoading(true);
+    ApiClient().putRequest(
+      url: "${ApiConstant.cartUrl}/$cartId",
+      body: {
+        ApiParams.productId: productId,
+        ApiParams.quantity: currentQuantity + 1,
+      },
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          final response = data as Map<String, dynamic>;
+          Constant().showCommonSnackBar(message: "${response['message']}");
+          getCartData();
+          isPutCartLoading(false);
+          loadingProductId.value = '';
+        },
+        onErrorCallback: (error, statusCode) {
+          Constant().showCommonSnackBar(message: error,isError: true);
+          isPutCartLoading(false);
+          loadingProductId.value = '';
+        },
+      ),
+    );
+  }
+
+  // Method for decrement operation
+  decrementQuantity(String cartId, String productId, int currentQuantity) {
+    if (currentQuantity > 1) {
+      loadingProductId.value = cartId;
+      isPutCartLoading(true);
+      ApiClient().putRequest(
+        url: "${ApiConstant.cartUrl}/$cartId",
+        body: {
+          ApiParams.productId: productId,
+          ApiParams.quantity: currentQuantity - 1,
+        },
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            final response = data as Map<String, dynamic>;
+            Constant().showCommonSnackBar(message: "${response['message']}");
+            getCartData();
+            isPutCartLoading(false);
+            loadingProductId.value = '';
+          },
+          onErrorCallback: (error, statusCode) {
+            Constant().showCommonSnackBar(message: error,isError: true);
+            isPutCartLoading(false);
+            loadingProductId.value = '';
+          },
+        ),
+      );
+    } else {
+      // If quantity is 1, delete the item
+      deleteCartItem(cartId, productId, currentQuantity);
+    }
   }
 
   deleteCartItem(String cartId, String productId, int quantity) {

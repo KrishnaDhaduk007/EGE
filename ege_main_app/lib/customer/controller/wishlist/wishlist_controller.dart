@@ -17,6 +17,7 @@ class WishListController extends GetxController {
   RxBool isLoadingWishlist = false.obs;
   RxList<WishlistItemModel> wishlistItems = <WishlistItemModel>[].obs;
   RxString searchQuery = ''.obs;
+  RxString loadingProductId = ''.obs;
 
   RxInt selectedSortIndex = 0.obs;
 
@@ -138,7 +139,6 @@ class WishListController extends GetxController {
     ),
   ];
 
-  /// Get Wishlist
   void getWishlist() {
     isLoadingWishlist.value = true;
     ApiClient().getRequest(
@@ -156,8 +156,8 @@ class WishListController extends GetxController {
     );
   }
 
-  /// Add to Wishlist
   void addToWishlist(String productId, {Function(String)? onSuccess}) {
+    loadingProductId.value = productId;
     ApiClient().postRequest(
       url: ApiConstant.wishlistUrl,
       body: {
@@ -165,6 +165,7 @@ class WishListController extends GetxController {
       },
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
+          loadingProductId.value = '';
           getWishlist();
           if (data['item'] != null && data['item']['_id'] != null) {
             String wishlistItemId = data['item']['_id'];
@@ -173,29 +174,33 @@ class WishListController extends GetxController {
           }
         },
         onErrorCallback: (message, statusCode) {
+          loadingProductId.value = '';
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),
     );
   }
 
-  /// Remove from Wishlist
-  void removeFromWishlist(String wishlistId) {
+  void removeFromWishlist(String wishlistId, {String? productId}) {
+    if (productId != null) {
+      loadingProductId.value = productId;
+    }
     ApiClient().deleteRequest(
       url: ApiConstant.removeFromWishlist(wishlistId),
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
+          loadingProductId.value = '';
           getWishlist();
           Constant().showCommonSnackBar(message: data['message'] ?? "Product removed from wishlist");
         },
         onErrorCallback: (message, statusCode) {
+          loadingProductId.value = '';
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),
     );
   }
 
-  /// Clear Wishlist
   void clearWishlistAll() {
     ApiClient().deleteRequest(
       url: ApiConstant.clearWishlist,
@@ -208,7 +213,6 @@ class WishListController extends GetxController {
     );
   }
 
-  /// Get filtered wishlist items based on search query
   List<WishlistItemModel> get filteredWishlistItems {
     if (searchQuery.value.isEmpty) {
       return wishlistItems;
@@ -227,12 +231,14 @@ class WishListController extends GetxController {
     }).toList();
   }
 
-  /// Update search query
   void updateSearchQuery(String query) {
     searchQuery.value = query;
   }
 
-  /// Clear search
+  bool isProductInWishlist(String productId) {
+    return wishlistItems.any((item) => item.product?.id == productId);
+  }
+
   void clearSearch() {
     searchController.clear();
     searchQuery.value = '';

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:get/get.dart';
@@ -10,11 +11,6 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:ege_main_app/utils/colors.dart';
-import 'package:ege_main_app/utils/constant.dart';
-import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
@@ -180,8 +176,10 @@ class ProductCard extends StatelessWidget {
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
   final CartController? cartController;
+  final WishListController? wishlistController;
+  final void Function()? onFavorite;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite});
 
   @override
   Widget build(BuildContext context) {
@@ -226,15 +224,26 @@ class ProductCard extends StatelessWidget {
                   top: 8.h,
                   right: 8.w,
                   child: InkWell(
-                    onTap: () => controller.toggleFavorite(product['name'] ?? ""),
-                    child: Icon(
-                      (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
-                          ? Icons.favorite 
-                          : Icons.favorite_border,
-                      color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) 
-                          ? AppColors.pinkMagenta 
-                          : AppColors.darkGray,
-                      size: isMobile! ? 16.sp : 20.sp,
+                    onTap: wishlistController?.loadingProductId.value == product['id'] 
+                        ? null 
+                        : () {
+                            if (onFavorite != null) {
+                              onFavorite!();
+                            }
+                          },
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        Icon(
+                          (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
+                              ? Icons.favorite 
+                              : Icons.favorite_border,
+                          color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) 
+                              ? AppColors.pinkMagenta 
+                              : AppColors.darkGray,
+                          size: isMobile! ? 16.sp : 20.sp,
+                        ),
+                      ],
                     ),
                   ),
                 ),

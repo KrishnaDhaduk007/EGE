@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
+import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
@@ -42,6 +43,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final SubscriptionController cSubscriptionController = Get.put(SubscriptionController());
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
+  final WishListController wishlistController = Get.put(WishListController());
   late final ProfileController profileController;
 
   @override
@@ -332,6 +334,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
                     cartController: cartController,
+                    wishlistController: wishlistController,
                     showHeader: true,
                     productsOverride: products,
                     isLoading: cWebHomeController.isProductTypeLoading.value,
@@ -341,6 +344,24 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       print("Adding to id: ${product['id']}");
                       if (product['id'] != null && product['id'].toString().isNotEmpty) {
                         cartController.postCartData(productId: (product['id'] ?? ""));
+                      }
+                    },
+                    onFavorite: (product) {
+                      print("product name: ${product['name']}");
+                      print("product id: ${product['id']}");
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        final productId = product['id']!;
+
+                        if(product['isLiked'] == 'false') {
+                          wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                            print("Wishlist item ID: $wishlistItemId");
+                            cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                          });
+                        } else {
+                          wishlistController.removeFromWishlist(product["wishlistItemId"] ?? '');
+                          print("Remove from wishlist - Product ID: ${product['wishlistItemId']}");
+                          cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                        }
                       }
                     },
                   );

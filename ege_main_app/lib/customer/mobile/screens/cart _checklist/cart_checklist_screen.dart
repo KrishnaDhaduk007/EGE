@@ -1,6 +1,8 @@
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
+import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -11,131 +13,12 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
-
-// ListView.separated(
-//   shrinkWrap: true,
-//   physics: NeverScrollableScrollPhysics(),
-//   itemCount: controller.items.length,
-//   separatorBuilder: (context, index) => Padding(
-//     padding: EdgeInsets.only(bottom: 10.0.h, top: 5.h),
-//     child: Divider(color: AppColors.lightXGray),
-//   ),
-//   itemBuilder: (context, index) {
-//     final item = controller.items[index];
-//     final itemId = item['id'];
-//
-//     return Padding(
-//       padding: AppDimensions.paddingHorizontalXMedium,
-//       child: Row(
-//         children: [
-//           // Image container (static - no Obx needed)
-//           Container(
-//             height: 88.h,
-//             width: 88.w,
-//             decoration: BoxDecoration(
-//               borderRadius: BorderRadius.circular(8.r),
-//               color: Colors.grey[200],
-//             ),
-//             child: ClipRRect(
-//               borderRadius: BorderRadius.circular(8.r),
-//               child: Image.network(
-//                 "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
-//                 fit: BoxFit.cover,
-//                 errorBuilder: (context, error, stackTrace) {
-//                   return Container(
-//                     color: Colors.grey[300],
-//                     child: const Icon(Icons.error),
-//                   );
-//                 },
-//               ),
-//             ),
-//           ),
-//           Spacing.width(16),
-//           Expanded(
-//             child: Column(
-//               crossAxisAlignment: CrossAxisAlignment.start,
-//               children: [
-//                 // Static content (no Obx needed)
-//                 CommonText(
-//                   text: item['name'],
-//                   fontSize: AppDimensions.fontMedium,
-//                   fontWeight: AppFontWeights.bold,
-//                 ),
-//                 Spacing.height(6),
-//                 CommonText(
-//                   text: "Quantity: ${item['quantity_text']}",
-//                   fontSize: AppDimensions.fontSmall,
-//                   fontWeight: AppFontWeights.medium,
-//                 ),
-//                 Spacing.height(6),
-//                 Row(
-//                   children: [
-//                     // Static price (no Obx needed)
-//                     CommonText(
-//                       text: "\$${item['price'].toStringAsFixed(2)}",
-//                       fontSize: AppDimensions.fontMedium,
-//                       fontWeight: AppFontWeights.bold,
-//                     ),
-//                     Spacer(),
-//
-//                     // ONLY wrap the quantity controls with Obx
-//                     Obx(() {
-//                       final currentQuantity = controller.itemQuantities[itemId] ?? 0;
-//
-//                       return Row(
-//                         children: [
-//                           // Remove button
-//                           GestureDetector(
-//                             onTap: () => controller.updateQuantity(itemId, currentQuantity - 1),
-//                             child: Container(
-//                               width: 24.w,
-//                               height: 24.h,
-//                               decoration: BoxDecoration(
-//                                 border: Border.all(color: AppColors.lightGray),
-//                                 borderRadius: BorderRadius.circular(6),
-//                               ),
-//                               child: Icon(Icons.remove, size: 16, color: AppColors.blueLightGray),
-//                             ),
-//                           ),
-//                           Spacing.width(12),
-//                           // Quantity display
-//                           CommonText(
-//                             text: '$currentQuantity',
-//                             fontSize: AppDimensions.fontSmall,
-//                             fontWeight: FontWeight.bold,
-//                           ),
-//                           Spacing.width(12),
-//                           // Add button
-//                           GestureDetector(
-//                             onTap: () => controller.updateQuantity(itemId, currentQuantity + 1),
-//                             child: Container(
-//                               width: 24.w,
-//                               height: 24.h,
-//                               decoration: BoxDecoration(
-//                                 border: Border.all(color: AppColors.lightGray),
-//                                 borderRadius: BorderRadius.circular(6),
-//                               ),
-//                               child: Icon(Icons.add, size: 16, color: AppColors.buttonColor),
-//                             ),
-//                           ),
-//                         ],
-//                       );
-//                     }),
-//                   ],
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   },
-// ),
 
 class CartChecklistScreen extends StatefulWidget {
   const CartChecklistScreen({super.key});
@@ -147,6 +30,7 @@ class CartChecklistScreen extends StatefulWidget {
 class _CartChecklistScreenState extends State<CartChecklistScreen> {
   CartCheckListController cartCheckListController = Get.put(CartCheckListController());
   final CartController cartController = Get.put(CartController());
+  final WishListController wishListController = Get.put(WishListController());
   RxBool rxValue = false.obs;
 
   @override
@@ -178,9 +62,32 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
       body: Stack(
         children: [
           SingleChildScrollView(
-            child: Column(
+            child:Column(
               children: [
-                Spacing.height(20),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: CommonButton(
+                      width: double.infinity,
+                      text: AppTexts.switchToBusiness,
+                      rightIcon: Padding(
+                        padding: EdgeInsets.only(left: 90.w),
+                        child: Obx(() => FlutterSwitch(
+                          value: cartCheckListController.rxValue.value,
+                          onToggle: (val) => cartCheckListController.rxValue.value = val,
+                          activeColor: AppColors.successActionGreen,
+                          inactiveColor: AppColors.lightGray,
+                          toggleColor: AppColors.backGroundColor,
+                          width: 46.0.w,
+                          height: 26.0.h,
+                          toggleSize: 24.0,
+                          borderRadius: 30.0,
+                          padding: 2.0,
+                          showOnOff: false,
+                        )),
+                      ),
+                      onPressed: () {}),
+                ),
+                Spacing.height(10),
                 Container(
                   margin: AppDimensions.paddingHorizontalXMedium,
                   padding: EdgeInsets.all(12.r),
@@ -219,166 +126,171 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                 ),
                 Spacing.height(30),
                 Obx(() {
-                    return ListView.separated(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: cartController.getCartList.length,
-                      separatorBuilder: (context, index) => Padding(
-                        padding: EdgeInsets.only(bottom: 10.0.h, top: 5.h),
-                        child: Divider(color: AppColors.lightXGray),
-                      ),
-                      itemBuilder: (context, index) {
-                        final item = cartController.getCartList[index];
+                  return ListView.separated(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: cartController.getCartList.length,
+                    separatorBuilder: (context, index) => Padding(
+                      padding: EdgeInsets.only(bottom: 10.0.h, top: 5.h),
+                      child: Divider(color: AppColors.lightXGray),
+                    ),
+                    itemBuilder: (context, index) {
+                      final item = cartController.getCartList[index];
 
-                        final itemId = item.id;
-
-                        return Slidable(
-                          endActionPane: ActionPane(
-                            motion: const ScrollMotion(),
-                            children: [
-                              Spacing.width(25),
-                              CustomSlidableAction(
-                                onPressed: (context) {
-                                  cartCheckListController.addToFavorites(itemId);
-                                  Constant().showCommonSnackBar(message: AppTexts.addedToFavorites);
-                                },
-                                backgroundColor: AppColors.lightXXGray,
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Center(
-                                  child: Icon(
-                                    Icons.favorite_border,
-                                    size: 20.sp, // Bigger icon
-                                    color: AppColors.buttonColor,
-                                  ),
-                                ),
-                              ),
-                              Spacing.width(12),
-                              CustomSlidableAction(
-                                onPressed: (context) {
-                                  cartController.deleteCartItem(item.id, item.product.id, item.quantity);
-                                },
-                                backgroundColor: AppColors.lightPick,
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Center(
-                                  child: Icon(Icons.delete, size: 20.sp, color: Colors.red),
-                                ),
-                              ),
-                              Spacing.width(25),
-                            ],
-                          ),
-                          child: InkWell(
-                            onTap: () {
-                              Get.to(DetailCheckoutScreen());
-                            },
-                            child: Container(
-                              color: AppColors.backGroundColor,
-                              child: Padding(
-                                padding: AppDimensions.paddingHorizontalXMedium,
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      height: 88.h,
-                                      width: 88.w,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8.r),
-                                        color: Colors.grey[200],
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(8.r),
-                                        // Image.network("https://your-image-base-url.com/${product.images.first}");
-                                        child: Image.network(
-                                          "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
-                                          fit: BoxFit.cover,
-                                          errorBuilder: (context, error, stackTrace) {
-                                            return Container(
-                                              color: Colors.grey[300],
-                                              child: const Icon(Icons.error),
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                    Spacing.width(16),
-                                    Expanded(
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          CommonText(
-                                            text: item.product.name,
-                                            // text: item['name'],
-                                            fontSize: AppDimensions.fontMedium,
-                                            fontWeight: AppFontWeights.bold,
-                                          ),
-                                          Spacing.height(6),
-                                          CommonText(
-                                            text: "${AppTexts.quantity}: ${item.quantity}",
-                                            // text: "Quantity: ${item['quantity_text']}",
-                                            fontSize: AppDimensions.fontSmall,
-                                            fontWeight: AppFontWeights.medium,
-                                          ),
-                                          Spacing.height(6),
-                                          Row(
-                                            children: [
-                                              CommonText(
-                                                text: "\$${item.product.pricePerKg.toStringAsFixed(2)}", // text: "\$${item['price'].toStringAsFixed(2)}",
-                                                fontSize: AppDimensions.fontMedium,
-                                                fontWeight: AppFontWeights.bold,
-                                              ),
-                                              Spacer(),
-                                              Row(
-                                                children: [
-                                                  GestureDetector(
-                                                    // onTap: () => cartCheckListController.updateQuantity(itemId, currentQuantity - 1),
-                                                    onTap: () {
-                                                      if (item.quantity > 1) {
-                                                        cartController.putCartData(item.id, item.product.id, item.quantity - 1);
-                                                      } else {
-                                                        cartController.deleteCartItem(item.id, item.product.id, item.quantity);
-                                                      }
-                                                    },
-                                                    child: Container(
-                                                      width: 24.w,
-                                                      height: 24.h,
-                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6)),
-                                                      child: Icon(Icons.remove, size: 16, color: AppColors.blueLightGray),
-                                                    ),
-                                                  ),
-                                                  Spacing.width(12),
-                                                  CommonText(text: '${item.quantity}', fontSize: AppDimensions.fontSmall, fontWeight: FontWeight.bold),
-                                                  Spacing.width(12),
-                                                  GestureDetector(
-                                                    // onTap: () => cartCheckListController.updateQuantity(itemId, currentQuantity + 1),
-                                                    onTap: () {
-                                                      cartController.putCartData(item.id, item.product.id, item.quantity + 1);
-                                                    },
-                                                    child: Container(
-                                                      width: 24.w,
-                                                      height: 24.h,
-                                                      decoration: BoxDecoration(
-                                                        border: Border.all(color: AppColors.lightGray),
-                                                        borderRadius: BorderRadius.circular(6.r),
-                                                      ),
-                                                      child: Icon(Icons.add, size: 16.sp, color: AppColors.buttonColor),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
+                      return Slidable(
+                        endActionPane: ActionPane(
+                          motion: const ScrollMotion(),
+                          children: [
+                            Spacing.width(25),
+                            CustomSlidableAction(
+                              onPressed: (context) {
+                                if (item.product.isLiked) {
+                                  final wishlistItem = wishListController.wishlistItems
+                                      .where((wishlistItem) => wishlistItem.product?.id == item.product.id)
+                                      .firstOrNull;
+                                  
+                                  if (wishlistItem != null) {
+                                    wishListController.removeFromWishlist(wishlistItem.id, productId: item.product.id);
+                                  }
+                                } else {
+                                  wishListController.addToWishlist(item.product.id, onSuccess: (wishlistItemId) {
+                                    cartController.getCartData();
+                                  });
+                                }
+                                cartController.getCartData();
+                              },
+                              backgroundColor: AppColors.lightXXGray,
+                              borderRadius: BorderRadius.circular(8.r),
+                              child: Center(
+                                child:Icon(
+                                    item.product.isLiked ? Icons.favorite : Icons.favorite_border,
+                                    size: 25.sp, color: AppColors.buttonColor
                                 ),
                               ),
                             ),
+                            Spacing.width(12),
+                            CustomSlidableAction(
+                              onPressed: (context) {
+                                cartController.deleteCartItem(item.id, item.product.id, item.quantity);
+                              },
+                              backgroundColor: AppColors.alertRed.withOpacity(0.1),
+                              borderRadius: BorderRadius.circular(8.r),
+                              child: Center(
+                                child: Icon(Icons.delete, size: 25.sp, color: AppColors.alertRed),
+                              ),
+                            ),
+                            Spacing.width(25),
+                          ],
+                        ),
+                        child: InkWell(
+                          onTap: () {
+                            // Get.to(DetailCheckoutScreen());
+                          },
+                          child: Container(
+                            color: AppColors.backGroundColor,
+                            child: Padding(
+                              padding: AppDimensions.paddingHorizontalXMedium,
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 88.h,
+                                    width: 88.w,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      color: AppColors.blueGrey,
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      child: Image.network(
+                                        item.product.images.isEmpty ? "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop" : item.product.images.first,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (context, error, stackTrace) {
+                                          return Container(
+                                            color: AppColors.blueGrey,
+                                            child: const Icon(Icons.error),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                  Spacing.width(16),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        CommonText(
+                                          text: item.product.name,
+                                          fontSize: AppDimensions.fontMedium,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                        Spacing.height(6),
+                                        CommonText(
+                                          text: "${AppTexts.quantity}: ${item.quantity}",
+                                          fontSize: AppDimensions.fontSmall,
+                                          fontWeight: AppFontWeights.medium,
+                                        ),
+                                        Spacing.height(6),
+                                        Row(
+                                          children: [
+                                            CommonText(
+                                              text: "₹${item.product.pricePerKg.toStringAsFixed(2)}",
+                                              fontSize: AppDimensions.fontMedium,
+                                              fontWeight: AppFontWeights.bold,
+                                            ),
+                                            Spacer(),
+                                            Row(
+                                              children: [
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    if (item.quantity > 1) {
+                                                      cartController.putCartData(item.id, item.product.id, item.quantity - 1);
+                                                    } else {
+                                                      cartController.deleteCartItem(item.id, item.product.id, item.quantity);
+                                                    }
+                                                  },
+                                                  child: Container(
+                                                    width: 24.w,
+                                                    height: 24.h,
+                                                    decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6)),
+                                                    child: Icon(Icons.remove, size: 16, color: AppColors.blueLightGray),
+                                                  ),
+                                                ),
+                                                Spacing.width(12),
+                                                CommonText(text: '${item.quantity}', fontSize: AppDimensions.fontSmall, fontWeight: FontWeight.bold),
+                                                Spacing.width(12),
+                                                GestureDetector(
+                                                  onTap: () {
+                                                    cartController.putCartData(item.id, item.product.id, item.quantity + 1);
+                                                  },
+                                                  child: Container(
+                                                    width: 24.w,
+                                                    height: 24.h,
+                                                    decoration: BoxDecoration(
+                                                        border: Border.all(color: AppColors.lightGray),
+                                                        borderRadius: BorderRadius.circular(6.r)
+                                                    ),
+                                                    child: Icon(Icons.add, size: 16.sp, color: AppColors.buttonColor),
+
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
-                        );
-                      },
-                    );
-                  },
+                        ),
+                      );
+                    },
+                  );
+                },
                 ),
-                Spacing.height(100),
+                Spacing.height(200),
               ],
             ),
           ),
@@ -396,7 +308,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                 children: [
                   CommonButton(
                     width: double.infinity,
-                    text: "You're saving 2.5kg CO₂ on this order",
+                    text: AppTexts.youAreSavingCO2OnThisOrder(2.5),
                     fontSize: 13,
                     backgroundColor: AppColors.pinkMagenta,
                     icon: getSvgImage(ImagePath.carbon, width: 19.w, height: 19.h),
@@ -414,21 +326,24 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                             fontSize: AppDimensions.fontSmall,
                             color: AppColors.blueLightGray,
                           ),
-                          CommonText(
-                            text: '\$96.97',
-                            fontSize: AppDimensions.fontLarge,
-                            fontWeight: AppFontWeights.bold,
-                          ),
+                         Obx(() {
+                           return  CommonText(
+                             text: '${cartController.totalAmount.value}',
+                             fontSize: AppDimensions.fontLarge,
+                             fontWeight: AppFontWeights.bold,
+                           );
+                         },)
                         ],
                       ),
                       CommonButton(
                         width: 150,
                         height: 50,
-                        text: "${AppTexts.checkout} (3)",
+                        text: "${AppTexts.checkout} (${cartController.getCartList.value.length})",
                         fontSize: 13,
                         onPressed: () {
                           // Get.to(CheckoutScreen());
-                          _showAvailabilityBottomSheet(context);
+                          Get.to(SelectPaymentMethodScreen());
+                          // _showAvailabilityBottomSheet(context);
                         },
                       ),
                     ],
