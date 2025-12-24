@@ -1,4 +1,4 @@
-// import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+// import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 // import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 // import 'package:ege_main_app/utils/constant.dart';
 // import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -128,7 +128,7 @@
 //   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 // }
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';

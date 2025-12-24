@@ -4,7 +4,7 @@ import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
@@ -64,7 +64,6 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     });
 
     homeController.initData();
-    // homeController.getAllProductList();
     homeController.updateTime();
     homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
   }

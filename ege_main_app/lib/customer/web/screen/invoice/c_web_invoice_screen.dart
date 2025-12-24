@@ -133,13 +133,13 @@ class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
           products: wishListController.products,
           quantities: wishListController.quantities,
           favorites: wishListController.favorites,
-          onIncrement: wishListController.increment,
-          onDecrement: wishListController.decrement,
+          onQuantityIncrement: wishListController.increment,
+          onQuantityDecrement: wishListController.decrement,
           // onToggleFavorite: wishListController.toggleFavorite,
-          onToggleFavorite: (index) {
+          onFavoriteToWishlist: (index) {
             wishListController.favorites[index] = !wishListController.favorites[index];
           },
-          onDelete: (index) {
+          onDeleteToWishlist: (index) {
             wishListController.products.removeAt(index);
             wishListController.quantities.removeAt(index);
             wishListController.favorites.removeAt(index);

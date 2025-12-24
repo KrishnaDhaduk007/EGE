@@ -202,10 +202,10 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
       products: wishListController.products,
       quantities: wishListController.quantities,
       favorites: wishListController.favorites,
-      onIncrement: wishListController.increment,
-      onDecrement: wishListController.decrement,
-      onToggleFavorite: wishListController.toggleFavorite,
-      onDelete: (index) {
+      onQuantityIncrement: wishListController.increment,
+      onQuantityDecrement: wishListController.decrement,
+      onFavoriteToWishlist: wishListController.toggleFavorite,
+      onDeleteToWishlist: (index) {
         wishListController.products.removeAt(index);
         wishListController.quantities.removeAt(index);
         wishListController.favorites.removeAt(index);
