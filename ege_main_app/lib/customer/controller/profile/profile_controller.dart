@@ -5,7 +5,7 @@ import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/settings_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -144,7 +144,7 @@ class ProfileController extends GetxController {
     {
       'icon': 'setting.svg',
       'title': 'Settings',
-      'onTap': () => Get.to(CustomerSettingsScreen()),
+      'onTap': () => Get.to(CustomerMobileSettingsScreen()),
     },
     {
       'icon': 'question-circle-outlined.svg',

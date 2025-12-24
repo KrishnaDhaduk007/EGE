@@ -42,6 +42,7 @@ class AppTexts {
   static const String user = "User";
   static const String switchToBusiness = "Switch to Business";
   static const String search = "Search";
+  static const String rateUs = "Rate Us";
   static const String searchDot = "Search...";
   static const String searchProducts = "Search Products";
   static const String searchForArticle = "Search for article...";
@@ -796,6 +797,10 @@ class AppTexts {
   static const String uPIVerified = "UPI Verified";
   static const String verifyUPI = "Verify UPI";
   static const String verify = "Verify";
+  static const String tryAnotherKeyword = "Try Another keyword";
+  static const String noResultFound = "No result found";
+  static const String couldNotFindResultsFor = "Could not find results for '";
+  static const String pleaseTryDifferentOrMoreGeneralKeyword = "'. Please try a different or more general keyword.";
 
   static String youAreSavingCO2OnThisOrder(double value) {
     return "You're saving ${value}kg CO₂ on this order";

@@ -288,7 +288,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: categories.length > 8 ? 8 : categories.length,
+                    itemCount: categories.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: isDesktop
                           ? 5 : isTablet
@@ -305,7 +305,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16.r),
                             border: Border.all(color: AppColors.lightGray),
-                            color:Color(0xFFF8FAFC),
+                            color:AppColors.blueGrey.withOpacity(0.3),
                           ),
                           padding: EdgeInsets.all(isMobile ? 6.w : 8.w),
                           child: Column(
@@ -416,7 +416,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.r),
-          color: Colors.grey[200],
+          color: AppColors.blueGrey,
         ),
         child: url.isNotEmpty
             ? ClipRRect(
@@ -427,14 +427,14 @@ class BannerWithCategoriesSection extends StatelessWidget {
                   errorBuilder: (context, error, stackTrace) {
                     return Container(
                       color: Colors.grey[200],
-                      child: Icon(Icons.image, color: Colors.grey[400]),
+                      child: Icon(Icons.image, color: AppColors.blueGrey),
                     );
                   },
                 ),
               )
             : Container(
                 color: Colors.grey[200],
-                child: Icon(Icons.image, color: Colors.grey[400]),
+                child: Icon(Icons.image, color:AppColors.blueGrey)
               ),
       ),
     );
@@ -449,6 +449,5 @@ class Category {
 
   Category({required this.title, required this.images, this.items = const [],this.products,
   });
-  // Category({required this.title, required this.images});
 }
 

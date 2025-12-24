@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/transaction_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/settings_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -159,7 +159,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               image: "setting.svg",
                               title: 'Settings',
                               onTap: () {
-                                Get.to(CustomerSettingsScreen());
+                                Get.to(CustomerMobileSettingsScreen());
                               },
                             ),
                             _buildMenuItem(

@@ -201,16 +201,16 @@ class ProductCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
                   child: Image.network(
-                    // product['image'] ?? "",
                     (product['image']?.isNotEmpty == true)
                         ? product['image']!
-                        : 'https://images.pexels.com/photos/68525/soap-colorful-color-fruit-68525.jpeg?cs=srgb&dl=artificial-colorful-colors-68525.jpg&fm=jpg',
+                        : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                     height: imageHeight,
+                    // height: imageHeight,
                     width: double.infinity,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) {
                       return Image.network(
-                        'https://images.pexels.com/photos/68525/soap-colorful-color-fruit-68525.jpeg?cs=srgb&dl=artificial-colorful-colors-68525.jpg&fm=jpg',
+                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                         height: imageHeight,
                         width: double.infinity,
                         fit: BoxFit.cover,

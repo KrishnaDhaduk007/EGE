@@ -13,12 +13,13 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CustomerSettingsScreen extends StatelessWidget {
-  const CustomerSettingsScreen({super.key});
+class CustomerMobileSettingsScreen extends StatelessWidget {
+  const CustomerMobileSettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -30,10 +31,7 @@ class CustomerSettingsScreen extends StatelessWidget {
           onTap: () {
             Get.back();
           },
-          child: const Icon(
-            Icons.arrow_back,
-            color: AppColors.buttonColor,
-          ),
+          child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [],
       ),
@@ -44,43 +42,34 @@ class CustomerSettingsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Spacing.height(8),
-              CommonText(
-                text: AppTexts.general,
-                color: AppColors.blueLightGray,
-                fontSize: AppDimensions.fontXMedium,
-                fontWeight: FontWeight.w700,
-              ),
+              CommonText(text: AppTexts.general, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
               Spacing.height(20),
               ..._buildSettingItem(
-                "person.svg",
+                ImagePath.personSvg,
                 AppTexts.accountSetting,
                 onTap: () {
-                  Get.to(()=> DeliveryEditProfileScreen());
+                  Get.to(() => DeliveryEditProfileScreen());
                 },
               ),
               ..._buildSettingItem(
-                "location.svg",
+                ImagePath.location,
                 AppTexts.addressList,
                 onTap: () {
                   Get.to(CustomerAddressScreen());
                 },
               ),
-              ..._buildSettingItem("payment_card.svg", AppTexts.managePayment, onTap: () {}, isLast: true),
+              ..._buildSettingItem(ImagePath.paymentCardSvg, AppTexts.managePayment, onTap: () {}, isLastItem: true),
               Spacing.height(20),
-              CommonText(
-                text: AppTexts.setting,
-                color: AppColors.blueLightGray,
-                fontSize: AppDimensions.fontXMedium,
-                fontWeight: FontWeight.w700,
-              ),
+              CommonText(text: AppTexts.setting, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
               Spacing.height(20),
               ..._buildSettingItem(
-                "location.svg",
+                ImagePath.location,
                 AppTexts.notifications,
                 onTap: () {
                   Get.to(NotificationScreen());
                 },
               ),
+
               /// Language Section hide
               // ..._buildSettingItem(
               //   "language.svg",
@@ -90,39 +79,26 @@ class CustomerSettingsScreen extends StatelessWidget {
               //   },
               // ),
               Spacing.height(20),
-              CommonText(
-                text: AppTexts.others,
-                color: AppColors.blueLightGray,
-                fontSize: AppDimensions.fontXMedium,
-                fontWeight: FontWeight.w700,
-              ),
+              CommonText(text: AppTexts.others, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
               Spacing.height(20),
-              ..._buildSettingItem(
-                "question-circle-outlined.svg",
-                AppTexts.getHelp,
-                onTap: () {},
-              ),
-              ..._buildSettingItem(
-                "lock.svg",
-                AppTexts.privacyAndPolicy,
-                onTap: () {},
-              ),
-              ..._buildSettingItem("star.svg", 'Rate Us', onTap: () {}, isLast: true),
+              ..._buildSettingItem(ImagePath.questionCircleOutlined, AppTexts.getHelp, onTap: () {}),
+              ..._buildSettingItem(ImagePath.lockSvg, AppTexts.privacyAndPolicy, onTap: () {}),
+              ..._buildSettingItem(ImagePath.star, AppTexts.rateUs, onTap: () {}, isLastItem: true),
               ..._buildSettingItem("star.svg", 'No Connection Widget', onTap: () {
                 Get.to(NoConnectionWidget());
-              }, isLast: true),
+              }, isLastItem: true),
               ..._buildSettingItem("star.svg", 'Error 404 Widget', onTap: () {
                 Get.to(Error404Screen());
-              }, isLast: true),
+              }, isLastItem: true),
               ..._buildSettingItem("star.svg", 'No Results Widget', onTap: () {
-                Get.to(NoResultsWidget());
-              }, isLast: true),
+                Get.to(NoResultsWidget(searchText: "FSFSD", onTryAnotherKeyword: () {}));
+              }, isLastItem: true),
               ..._buildSettingItem("star.svg", 'Server Down Widget', onTap: () {
                 Get.to(ServerDownWidget());
-              }, isLast: true),
+              }, isLastItem: true),
               ..._buildSettingItem("star.svg", 'Cancel Order Screen', onTap: () {
                 Get.to(CancelOrderScreen());
-              }, isLast: true),
+              }, isLastItem: true),
             ],
           ),
         ),
@@ -134,7 +110,7 @@ class CustomerSettingsScreen extends StatelessWidget {
     String icon,
     String title, {
     required VoidCallback onTap,
-    bool isLast = false,
+    bool isLastItem = false,
   }) {
     return [
       GestureDetector(
@@ -158,7 +134,7 @@ class CustomerSettingsScreen extends StatelessWidget {
         ),
       ),
       Spacing.height(3),
-      if (!isLast) Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+      if (!isLastItem) Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
       Spacing.height(3),
     ];
   }

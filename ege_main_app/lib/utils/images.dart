@@ -35,6 +35,7 @@ class ImagePath {
   static const String checkoutSuccess = "checkout_success.png";
   static const String more = "more.svg";
   static const String mapPng = "map.png";
+  static const String personSvg = "person.svg";
 
   // Navigation & Bottom Bar Icons
   static const String home = "home.svg";
@@ -94,7 +95,9 @@ class ImagePath {
   static const String mapSvg = "map.svg";
   static const String gps = "gps.svg";
   static const String direction = "direction.svg";
-  
+  static const String layoutListSvg = "layout_list.svg";
+  static const String paymentCardSvg = "payment_card.svg";
+
   // Communication Icons
   static const String call = "call.svg";
   static const String message = "message.svg";
@@ -144,5 +147,6 @@ class ImagePath {
   static const String instagramSvg = "instagram.svg";
   static const String linkedinSvg = "linkedin.svg";
   static const String deliveryBoyMarkerSvg = "delivery-boy-marker.svg";
+  static const String noResultsSvg = "no_results.svg";
 
 }

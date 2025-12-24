@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/controller/category/c_category_contoller.dart';
+import 'package:ege_main_app/customer/controller/category/customer_category_contoller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -12,15 +12,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CSubCategoryDetailsScreen extends StatefulWidget {
-  const CSubCategoryDetailsScreen({super.key});
+class CustomerMobileSubCategoryDetailsScreen extends StatefulWidget {
+  const CustomerMobileSubCategoryDetailsScreen({super.key});
 
   @override
-  CSubCategoryDetailsScreenState createState() => CSubCategoryDetailsScreenState();
+  CustomerMobileSubCategoryDetailsScreenState createState() => CustomerMobileSubCategoryDetailsScreenState();
 }
 
-class CSubCategoryDetailsScreenState extends State<CSubCategoryDetailsScreen> with SingleTickerProviderStateMixin {
-  final CCategoryController cCategoryController = Get.put(CCategoryController());
+class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSubCategoryDetailsScreen> with SingleTickerProviderStateMixin {
+  final CustomerCategoryController cCategoryController = Get.put(CustomerCategoryController());
 
   @override
   Widget build(BuildContext context) {

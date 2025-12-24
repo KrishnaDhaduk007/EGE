@@ -199,8 +199,8 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                 color: iconColor ?? AppColors.buttonColor,
               ),
               Positioned(
-                top: -4,
-                right: -4,
+                top: -6,
+                right: -6,
                 child: Obx(() {
                   final count = cartController.getCartList.length;
                   if (count == 0) return SizedBox.shrink();
@@ -209,14 +209,14 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                     constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
                     decoration: BoxDecoration(
                       color: AppColors.alertRed,
-                      shape: BoxShape.circle,
+                      shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.2.w)
                     ),
                     alignment: Alignment.center,
                     child: Text(
                       '$count',
                       style: TextStyle(
                         color: AppColors.backGroundColor,
-                        fontSize: AppDimensions.fontSmall,
+                        fontSize: AppDimensions.fontSmall - 2.sp,
                         fontWeight: AppFontWeights.bold,
                       ),
                     ),
