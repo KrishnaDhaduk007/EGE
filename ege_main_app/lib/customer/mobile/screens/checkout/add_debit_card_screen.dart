@@ -25,7 +25,6 @@ class _AddDebitCardScreenState extends State<AddDebitCardScreen> {
   final CheckOutController checkOutController = Get.put(CheckOutController());
   @override
   void initState() {
-    // TODO: implement initState
     checkOutController.cardNumber.text = "1111 9087 6785 9009";
     checkOutController.dateController.text = "12/2026";
     checkOutController.numberController.text = "334";

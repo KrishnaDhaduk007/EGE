@@ -35,10 +35,7 @@ class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSu
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
         title: AppTexts.category,
-        actions: [
-          getSvgImage(ImagePath.filterImageSvg, color: AppColors.buttonColor),
-          Spacing.width(10)
-        ],
+        actions: [getSvgImage(ImagePath.filterImageSvg, color: AppColors.buttonColor), Spacing.width(10)],
       ),
       body: Padding(
         padding: AppDimensions.paddingAllMedium,
@@ -66,7 +63,7 @@ class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSu
                               child: Row(children: [
                                 Expanded(
                                   child: Padding(
-                                    padding: EdgeInsets.symmetric(vertical:AppDimensions.paddingSmall.h),
+                                    padding: EdgeInsets.symmetric(vertical: AppDimensions.paddingSmall.h),
                                     child: Center(
                                       child: Column(
                                         mainAxisSize: MainAxisSize.min,
@@ -76,7 +73,12 @@ class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSu
                                             width: Get.width * 0.12,
                                             decoration: BoxDecoration(
                                               shape: BoxShape.circle,
-                                              image: DecorationImage(image: NetworkImage(cCategoryController.categories[index].images[0],), fit: BoxFit.cover,),
+                                              image: DecorationImage(
+                                                image: NetworkImage(
+                                                  cCategoryController.categories[index].images[0],
+                                                ),
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
                                           Spacing.height(6),
@@ -96,7 +98,10 @@ class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSu
                                   height: double.infinity,
                                   width: isSelected ? 4.w : 1.5.w,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(10), bottomLeft: Radius.circular(10),),
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(10),
+                                      bottomLeft: Radius.circular(10),
+                                    ),
                                     color: isSelected ? AppColors.darkGreen : AppColors.lightXGray.withOpacity(0.7),
                                   ),
                                 ),
@@ -118,8 +123,7 @@ class CustomerMobileSubCategoryDetailsScreenState extends State<CustomerMobileSu
 
                 return GridView.builder(
                   itemCount: products.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2, crossAxisSpacing: 10.w, mainAxisSpacing: 0.h, childAspectRatio: 0.68),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, crossAxisSpacing: 10.w, mainAxisSpacing: 0.h, childAspectRatio: 0.68),
                   itemBuilder: (context, index) {
                     final product = products[index];
                     return SubCategoryCard(product: product);
@@ -164,12 +168,7 @@ class SubCategoryCard extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(12.r),
-                  child: Image.network(
-                    product['image'] ?? "",
-                    height: imageHeight,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  ),
+                  child: Image.network(product['image'] ?? "", height: imageHeight, width: double.infinity, fit: BoxFit.cover),
                 ),
                 Positioned(top: 0, left: 0, child: _offerTag()),
                 Positioned(
@@ -177,22 +176,11 @@ class SubCategoryCard extends StatelessWidget {
                   right: 8.w,
                   child: InkWell(
                     onTap: () {},
-                    child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: isMobile ? 20.sp : 20.sp,
-                    ),
+                    child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: isMobile ? 20.sp : 20.sp),
                   ),
                 ),
-                if (isShowCarbonProduct && !isMobile)
-                  Positioned(
-                    bottom: isMobile ? 50.h : 60.h,
-                    left: 20.w, right: 20.w,
-                    child: _lowCarbonBadge(),
-                  ),
-                Positioned(
-                  bottom: 12.h,
-                  left: 12.w,
-                  right: 12.w,
-                  child: _addToBagButton(),
-                ),
+                if (isShowCarbonProduct && !isMobile) Positioned(bottom: isMobile ? 50.h : 60.h, left: 20.w, right: 20.w, child: _lowCarbonBadge()),
+                Positioned(bottom: 12.h, left: 12.w, right: 12.w, child: _addToBagButton()),
               ],
             ),
             Padding(
@@ -203,23 +191,12 @@ class SubCategoryCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: CommonText(
-                          text: product['name'] ?? "",
-                          fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontMedium,
-                          fontWeight: AppFontWeights.extraBold,
-                          color: AppColors.buttonColor,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                        child: CommonText(text: product['name'] ?? "", fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontMedium, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor, overflow: TextOverflow.ellipsis),
                       ),
                       Spacing.width(4),
                       getSvgImage(ImagePath.carbon, color: AppColors.darkGreen),
                       Spacer(),
-                      CommonText(
-                        text: product['weight'] ?? "",
-                        fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.extraBold,
-                        color: AppColors.buttonColor,
-                      ),
+                      CommonText(text: product['weight'] ?? "", fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontMedium, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor),
                     ],
                   ),
                   Spacing.height(isMobile ? 2 : 4),
@@ -227,23 +204,10 @@ class SubCategoryCard extends StatelessWidget {
                     children: [
                       Padding(
                         padding: EdgeInsets.only(top: 3.h),
-                        child: CustomRatingBar(
-                          currentRating: 4,
-                          onRatingChanged: (rating) {},
-                          allowHalfRating: true,
-                          size: 14.sp,
-                          activeColor: AppColors.darkOrange,
-                          isReadOnly: true,
-                        ),
+                        child: CustomRatingBar(currentRating: 4, onRatingChanged: (rating) {}, allowHalfRating: true, size: 14.sp, activeColor: AppColors.darkOrange, isReadOnly: true),
                       ),
                       Spacing.width(2),
-                      CommonText(
-                        text: "4.8",
-                        fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.semiBold,
-                        color: AppColors.buttonColor,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                      CommonText(text: "4.8", fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontMedium, fontWeight: AppFontWeights.semiBold, color: AppColors.buttonColor, overflow: TextOverflow.ellipsis),
                     ],
                   ),
                   Spacing.height(isMobile ? 2 : 4),
@@ -252,37 +216,24 @@ class SubCategoryCard extends StatelessWidget {
                       Expanded(
                         child: Row(
                           children: [
-                            CommonText(
-                              text: product['price'] ?? "",
-                              fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontSmall,
-                              fontWeight: AppFontWeights.bold,
-                              color: AppColors.buttonColor,
-                            ),
+                            CommonText(text: product['price'] ?? "", fontSize: isMobile ? AppDimensions.fontSmall - 2 : AppDimensions.fontSmall, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
                             Spacing.width(isMobile ? 0 : 4),
                             Flexible(
-                              child: CommonText(
-                                text: "${AppTexts.mRP} ${product['mrp'] ?? ""}",
-                                fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontSmall,
-                                fontWeight: AppFontWeights.medium,
-                                color: AppColors.blueLightGray,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                              child: CommonText(text: "${AppTexts.mRP} ${product['mrp'] ?? ""}", fontSize: isMobile ? AppDimensions.fontSmall - 4 : AppDimensions.fontSmall, fontWeight: AppFontWeights.medium, color: AppColors.blueLightGray, overflow: TextOverflow.ellipsis),
                             ),
                           ],
                         ),
                       ),
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: isMobile ? 4.w : 6.w, vertical: isMobile ? 2.h : 4.h,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isMobile ? 4.w : 6.w,
+                          vertical: isMobile ? 2.h : 4.h,
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.blue,
                           borderRadius: BorderRadius.circular(4.r),
                         ),
-                        child: CommonText(
-                            text: (product['offer'] ?? "").replaceAll('\n', ' '),
-                            fontSize: isMobile ? AppDimensions.fontSmall - 6 : AppDimensions.fontSmall - 2,
-                            fontWeight: AppFontWeights.extraBold,
-                            color: AppColors.backGroundColor),
+                        child: CommonText(text: (product['offer'] ?? "").replaceAll('\n', ' '), fontSize: isMobile ? AppDimensions.fontSmall - 6 : AppDimensions.fontSmall - 2, fontWeight: AppFontWeights.extraBold, color: AppColors.backGroundColor),
                       ),
                     ],
                   ),
@@ -303,12 +254,7 @@ class SubCategoryCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
-        child: CommonText(
-          text: AppTexts.addToBag,
-          fontSize: isMobile ? 10.sp : AppDimensions.fontNenoSmall,
-          fontWeight: AppFontWeights.bold,
-          color: AppColors.backGroundColor,
-        ),
+        child: CommonText(text: AppTexts.addToBag, fontSize: isMobile ? 10.sp : AppDimensions.fontNenoSmall, fontWeight: AppFontWeights.bold, color: AppColors.backGroundColor),
       ),
     );
   }
@@ -327,17 +273,9 @@ class SubCategoryCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          getSvgImage(ImagePath.carbon,
-              color: AppColors.backGroundColor,
-              height: isMobile ? 14.h : 18.h,
-              width: isMobile ? 14.w : 18.w),
+          getSvgImage(ImagePath.carbon, color: AppColors.backGroundColor, height: isMobile ? 14.h : 18.h, width: isMobile ? 14.w : 18.w),
           Spacing.width(2),
-          CommonText(
-            text: AppTexts.lowCarbonProduct,
-            fontSize: isMobile ? 5.sp : AppDimensions.fontSmall - 4,
-            fontWeight: AppFontWeights.semiBold,
-            color: AppColors.backGroundColor,
-          ),
+          CommonText(text: AppTexts.lowCarbonProduct, fontSize: isMobile ? 5.sp : AppDimensions.fontSmall - 4, fontWeight: AppFontWeights.semiBold, color: AppColors.backGroundColor),
         ],
       ),
     );
@@ -351,16 +289,9 @@ class SubCategoryCard extends StatelessWidget {
           bottomRight: Radius.circular(12.r),
           topLeft: Radius.circular(12.r),
         ),
-        gradient: LinearGradient(
-          colors: [Color(0xFF009F51), Color(0xFF006031)],
-        ),
+        gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
       ),
-      child: CommonText(
-        text: product['offer'] ?? "",
-        fontSize: isMobile ? 8.sp : AppDimensions.fontSmall,
-        fontWeight: AppFontWeights.extraBold,
-        color: AppColors.backGroundColor,
-      ),
+      child: CommonText(text: product['offer'] ?? "", fontSize: isMobile ? 8.sp : AppDimensions.fontSmall, fontWeight: AppFontWeights.extraBold, color: AppColors.backGroundColor),
     );
   }
 }

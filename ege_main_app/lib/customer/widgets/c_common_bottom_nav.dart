@@ -1,4 +1,4 @@
-import 'package:ege_main_app/customer/mobile/screens/category/customer_mobile__category_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/category/customer_mobile_category_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/home_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/search/customer_mobile_search_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';

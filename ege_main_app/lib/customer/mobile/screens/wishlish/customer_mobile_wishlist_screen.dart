@@ -78,10 +78,10 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                   decoration: InputDecoration(
                     hintText: AppTexts.search,
                     hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
-                    prefixIcon: Icon(Icons.search, color: AppColors.blueGrey),
+                    prefixIcon: Icon(Icons.search, color: AppColors.darkGray),
                     suffixIcon: Obx(() => wishListController.searchQuery.value.isNotEmpty
                         ? IconButton(
-                            icon: Icon(Icons.close, color: AppColors.blueGrey, size: 20.sp),
+                            icon: Icon(Icons.close, color: AppColors.darkGray, size: 20.sp),
                             onPressed: () {
                               wishListController.clearSearch();
                             },
@@ -229,7 +229,6 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                         errorBuilder: (context, error, stackTrace) {
                                           return Image.network(
                                             'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-                                            // height: imageHeight,
                                             width: double.infinity,
                                             fit: BoxFit.cover,
                                           );
@@ -261,7 +260,8 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                     onTap: () {
                                       wishListController.removeFromWishlist(item.id);
                                     },
-                                    child: Icon(Icons.favorite_border, color: AppColors.blueGrey, size: 24.sp),
+                                    child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: 24.sp),
+                                    // child: Icon(Icons.favorite_border, color: AppColors.blueGrey, size: 24.sp),
                                   ),
                                 ],
                               ),
