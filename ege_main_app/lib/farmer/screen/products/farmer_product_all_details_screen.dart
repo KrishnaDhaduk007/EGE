@@ -337,7 +337,7 @@ class _FarmerProductAllDetailsScreenState extends State<FarmerProductAllDetailsS
                           _buildLabelValue(AppTexts.description, product.description ?? "-"),
                           _editableCapacity(context, product),
                           Spacing.height(12),
-                          _buildLabelValue(AppTexts.pricePerKg, "\$${product.pricePerKg ?? "-"}"),
+                          _buildLabelValue(AppTexts.pricePerKg, "₹${product.pricePerKg ?? "-"}"),
                           _buildLabelValue(AppTexts.totalStock, "${product.totalStockKg ?? "-"} Kg"),
                           _buildLabelValue(AppTexts.sold, "${product.soldKg ?? "-"} Kg"),
                           // _buildLabelValue("Seasonal Capacity", "${product.seasonalCapacity ?? "-"}"),
