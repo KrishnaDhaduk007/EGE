@@ -82,8 +82,8 @@ class CommonTabsFilterBar extends StatelessWidget {
               child: Container(
                 margin: EdgeInsets.only(left: isMobile ? 6.w : AppDimensions.paddingSmall),
                 padding: EdgeInsets.symmetric(
-                  horizontal: isMobile ? 8.w : AppDimensions.paddingMedium,
-                  vertical: isMobile ? 4.h : AppDimensions.paddingSmall + 2,
+                  horizontal: isMobile ? 8.w : AppDimensions.paddingMedium - 2.w,
+                  vertical: isMobile ? 4.h : AppDimensions.paddingSmall - 2,
                 ),
                 decoration: BoxDecoration(
                   border: Border.all(
@@ -95,7 +95,7 @@ class CommonTabsFilterBar extends StatelessWidget {
                 alignment: Alignment.center,
                 child: CommonText(
                   text: tabs[index],
-                  fontSize: isMobile ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontMedium,
+                  fontSize: isMobile ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall,
                   fontWeight: isSelected ? AppFontWeights.bold : AppFontWeights.medium,
                   color: isSelected ? AppColors.darkOrange : AppColors.buttonColor,
                 ),

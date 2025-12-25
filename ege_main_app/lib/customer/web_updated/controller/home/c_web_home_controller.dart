@@ -20,7 +20,7 @@ class CWebHomeController extends GetxController {
   RxList<SearchProductData> productTypeList = <SearchProductData>[].obs;
   RxBool isProductTypeLoading = false.obs;
 
-  final List<String> deliveryHeaderList = ["Product Recommendations", "Special Today", "Best Sellers in June"];
+  final List<String> deliveryHeaderList = ["Product Recommendations", "Special Today", "Best Sellers"];
   
   final Map<int, String> tabToTypeMap = {
     0: 'recommended',

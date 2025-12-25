@@ -5,6 +5,10 @@ class AppTexts {
   static const String signUp = "Sign Up";
   static const String logout = "Logout";
   static const String signIn = "Sign in";
+  static const String signInCap = "Sign In";
+  static const String getInTouch = "Get In Touch";
+  static const String shoppingCategories = "Shopping Categories";
+  static const String searchForAnything = "Search for anything";
   static const String signInWithEmail = "Sign in with email";
   static const String orSignUpWith = "Or sign up with";
   static const String orLoginWith = "Or login with";
@@ -83,6 +87,10 @@ class AppTexts {
   static const String productDescription = "Product Description";
   static const String productPrice = "Product Price";
   static const String categories = "Categories";
+  static const String recentView = "Recent View";
+  static const String selectProducts = "Select Products";
+  static const String subscribeYourOwnList = "Subscribe your \nown list";
+  static const String wishlistProducts = "Wishlist Products";
   static const String noCategoriesFound = "No Categories Found";
   static const String reviews = "Reviews";
   static const String rating = "Rating";
@@ -742,7 +750,6 @@ class AppTexts {
   static const String taxFormReview = "Tax Form Review";
   static const String manageWhereYouCollectTaxesAndDutiesWithSpace = "Manage where you collect taxes and duties.\nCheck with a tax expert if you\'re unsure where\nyou have a tax obligation.";
   static const String manageWhereYouCollectTaxesAndDuties = "Manage where you collect taxes and duties. Check with a tax expert if you're unsure where you have a tax obligation.";
-  static const String freeShippingOnAllOrderOver = "Free Shipping On All Order Over ₹150";
   static const String contactUs247 = "Contact Us 24/7 : +1800 4548 98745";
   static const String english = "English";
   static const String canceled = "Canceled";
@@ -825,4 +832,11 @@ class AppTexts {
     return "$value more item";
   }
 
+  static String freeShippingOnAllOrderOver(int amount) {
+    return "Free Shipping On All Order Over ₹$amount";
+  }
+
+  static String contactUs24x7(String phoneNumber) {
+    return "Contact Us 24/7 : $phoneNumber";
+  }
 }
