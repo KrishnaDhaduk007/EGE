@@ -14,14 +14,14 @@ import '../../../widgets/common_text.dart';
 import '../../../widgets/common_web_footer.dart';
 import '../../../widgets/spacing_widget.dart';
 
-class CWebSettingScreen extends StatefulWidget {
-  const CWebSettingScreen({super.key});
+class CustomerWebSettingScreen extends StatefulWidget {
+  const CustomerWebSettingScreen({super.key});
 
   @override
-  State<CWebSettingScreen> createState() => _CWebSettingScreenState();
+  State<CustomerWebSettingScreen> createState() => _CustomerWebSettingScreenState();
 }
 
-class _CWebSettingScreenState extends State<CWebSettingScreen> {
+class _CustomerWebSettingScreenState extends State<CustomerWebSettingScreen> {
   final SubscriptionController subscriptionController =
   Get.put(SubscriptionController());
   @override

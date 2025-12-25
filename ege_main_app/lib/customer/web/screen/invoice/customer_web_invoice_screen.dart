@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/web/widgets/c_web_shipping_info_card.dart'
 import 'package:ege_main_app/customer/web/widgets/c_web_wishList_product_bag_card.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -15,17 +16,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CWebInvoiceScreen extends StatefulWidget {
-  const CWebInvoiceScreen({super.key});
+class CustomerWebInvoiceScreen extends StatefulWidget {
+  const CustomerWebInvoiceScreen({super.key});
 
   @override
-  State<CWebInvoiceScreen> createState() => _CWebInvoiceScreenState();
+  State<CustomerWebInvoiceScreen> createState() => _CustomerWebInvoiceScreenState();
 }
 
-class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
+class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
   final MyOrderController myOrderController = Get.put(MyOrderController());
-  final ProductSearchController searchController =
-      Get.put(ProductSearchController());
+  final ProductSearchController searchController = Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
 
   @override
@@ -52,11 +52,10 @@ class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
                     bagTap: () {},
                     notificationTap: () {},
                     padding: EdgeInsets.zero,
-
                   ),
                   Spacing.height(34),
                   CommonText(
-                    text: "Invoice",
+                    text: AppTexts.invoice,
                     fontSize: AppDimensions.fontXLarge32,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.buttonColor,
@@ -64,24 +63,23 @@ class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
                   Spacing.height(50),
                   isTabletOrMobile
                       ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildLeftSection(),
-                      Spacing.height(24),
-                      _buildRightSection(),
-                    ],
-                  )
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _buildLeftSection(),
+                            Spacing.height(24),
+                            _buildRightSection(),
+                          ],
+                        )
                       : Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: _buildLeftSection()),
-                      Spacing.width(50),
-                      Expanded(child: _buildRightSection()),
-                    ],
-                  ),
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: _buildLeftSection()),
+                            Spacing.width(50),
+                            Expanded(child: _buildRightSection()),
+                          ],
+                        ),
                   Spacing.height(90),
-                  if (!isTabletOrMobile)
-                    CommonWebFooter(padding: EdgeInsets.zero),
+                  if (!isTabletOrMobile) CommonWebFooter(padding: EdgeInsets.zero),
                 ],
               ),
             ),
@@ -166,7 +164,6 @@ class _CWebInvoiceScreenState extends State<CWebInvoiceScreen> {
           carbonImpact: '-\$5.00',
           total: '\$79.97',
         ),
-
       ],
     );
   }

@@ -1,7 +1,7 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
-import 'package:ege_main_app/customer/web/screen/profile/c_web_profile_screen.dart';
+import 'package:ege_main_app/customer/web/screen/profile/customer_web_profile_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -16,14 +16,14 @@ import '../../../widgets/common_web_footer.dart';
 
 final MyOrderController myOrderController = Get.put(MyOrderController());
 
-class CWebMyOrderScreen extends StatefulWidget {
-  const CWebMyOrderScreen({super.key});
+class CustomerWebMyOrderScreen extends StatefulWidget {
+  const CustomerWebMyOrderScreen({super.key});
 
   @override
-  State<CWebMyOrderScreen> createState() => _CWebMyOrderScreenState();
+  State<CustomerWebMyOrderScreen> createState() => _CustomerWebMyOrderScreenState();
 }
 
-class _CWebMyOrderScreenState extends State<CWebMyOrderScreen> {
+class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,7 +32,7 @@ class _CWebMyOrderScreenState extends State<CWebMyOrderScreen> {
         child: Column(
           children: [
             CommonHeaderWidget(isTopBanner: true,onPressed: (){
-              Get.to(CWebProfileScreen());
+              Get.to(CustomerWebProfileScreen());
 
             },),
 

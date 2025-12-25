@@ -244,15 +244,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CWebSubscriptionVitaminsScreen extends StatefulWidget {
-  const CWebSubscriptionVitaminsScreen({super.key});
+class CustomerWebSubscriptionVitaminsScreen extends StatefulWidget {
+  const CustomerWebSubscriptionVitaminsScreen({super.key});
 
   @override
-  State<CWebSubscriptionVitaminsScreen> createState() =>
-      _CWebSubscriptionVitaminsScreenState();
+  State<CustomerWebSubscriptionVitaminsScreen> createState() =>
+      _CustomerWebSubscriptionVitaminsScreenState();
 }
 
-class _CWebSubscriptionVitaminsScreenState extends State<CWebSubscriptionVitaminsScreen> {
+class _CustomerWebSubscriptionVitaminsScreenState extends State<CustomerWebSubscriptionVitaminsScreen> {
   final ProductSearchController searchController = Get.put(ProductSearchController());
   final SubscriptionController subscriptionController = Get.put(SubscriptionController());
 

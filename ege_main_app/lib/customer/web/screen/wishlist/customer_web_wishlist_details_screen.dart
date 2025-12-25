@@ -13,15 +13,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class CWebWishlistDetailsScreen extends StatefulWidget {
-  const CWebWishlistDetailsScreen({super.key});
+class CustomerWebWishlistDetailsScreen extends StatefulWidget {
+  const CustomerWebWishlistDetailsScreen({super.key});
 
   @override
-  _CWebWishlistDetailsScreenState createState() =>
-      _CWebWishlistDetailsScreenState();
+  CustomerWebWishlistDetailsScreenState createState() => CustomerWebWishlistDetailsScreenState();
 }
 
-class _CWebWishlistDetailsScreenState extends State<CWebWishlistDetailsScreen> {
+class CustomerWebWishlistDetailsScreenState extends State<CustomerWebWishlistDetailsScreen> {
   final ProductSearchController searchController = Get.put(ProductSearchController());
   final ProfileController profileController = Get.put(ProfileController());
 

@@ -64,6 +64,7 @@ class AppTexts {
   static const String orderCancelled = "Order Cancelled";
   static const String trackOrder = "Track Order";
   static const String orderDetails = "Order Details";
+  static const String orderDetail = "Order Detail";
   static const String orderSummary = "Order Summary";
   static const String cart = "Cart";
   static const String wishlist = "Wishlist";
@@ -163,6 +164,7 @@ class AppTexts {
   static const String getHelp = "Get Help";
   static const String privacyAndPolicy = "Privacy & Policy";
   static const String earnings = "Earnings";
+  static const String selectLanguage = "Select Language";
   static const String vehicle = "Vehicle";
   static const String inventory = "Inventory";
   static const String analytics = "Analytics";
@@ -228,7 +230,12 @@ class AppTexts {
   static const String moreItem = "more item";
   static const String earningOnOrder = "Earning on Order";
   static const String reasonForCancellation = "Reason for Cancellation";
+  static const String wantToChangeOrder = "Want to change order";
+  static const String donWantToContinuePayment = "Don't want to continue payment";
   static const String whyDoYouWantToCancelTheOrder = "Why do you want to cancel the order?";
+  static const String wantToEnterOrChangeVoucherCode = "Want to enter/change the voucher code";
+  static const String findCheaperPricesInOtherStores = "Find cheaper prices in other stores";
+  static const String donTWantToBuy = "Don’t want to buy";
   static const String pleaseSelectTheReasonForCancelling = "Please select the reason for cancelling the order. This action will cancel all products in this order. This action cannot be undone.";
   static const String mRP = "MRP";
   static const String forEveryFriendThatYouRefer = "For every friend that you refer, You get ₹100 for free.";

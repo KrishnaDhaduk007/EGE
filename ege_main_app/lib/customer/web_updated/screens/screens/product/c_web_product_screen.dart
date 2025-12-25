@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/web/screen/subscription/c_web_subscription_screen.dart';
+import 'package:ege_main_app/customer/web/screen/subscription/customer_web_subscription_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
@@ -47,7 +47,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                     CommonHeaderWidget(
                       isTopBanner: false,
                       onPressed: (){
-                        Get.to(CWebSubscriptionScreen());
+                        Get.to(CustomerWebSubscriptionScreen());
                       },
                     ),
                   _buildDesktopLayout(),
@@ -61,7 +61,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                     child: CommonWebFooter(
                       padding: EdgeInsets.zero,
                       onSubmit: () {
-                        Get.to(CWebSubscriptionScreen());
+                        Get.to(CustomerWebSubscriptionScreen());
                       },
                     ),
                   ),

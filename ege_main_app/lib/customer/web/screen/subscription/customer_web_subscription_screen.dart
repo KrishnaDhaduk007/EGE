@@ -199,14 +199,14 @@ import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import '../../../widgets/common_button_widget.dart';
 
-class CWebSubscriptionScreen extends StatefulWidget {
-  const CWebSubscriptionScreen({super.key});
+class CustomerWebSubscriptionScreen extends StatefulWidget {
+  const CustomerWebSubscriptionScreen({super.key});
 
   @override
-  State<CWebSubscriptionScreen> createState() => _CWebSubscriptionScreenState();
+  State<CustomerWebSubscriptionScreen> createState() => _CustomerWebSubscriptionScreenState();
 }
 
-class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
+class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionScreen> {
   final ProductSearchController searchController =
       Get.put(ProductSearchController());
   final SubscriptionController subscriptionController =

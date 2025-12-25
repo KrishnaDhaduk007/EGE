@@ -11,7 +11,7 @@ class LoginResponsive extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenTypeLayout.builder(
       mobile: (context) => const MobileLoginScreen1(),
-      desktop: (context) =>  CWishlistBagScreen(),
+      desktop: (context) =>  CustomerWishlistBagScreen(),
       // desktop: (context) =>  LoginWeb(),
       tablet: (context) => const LoginWeb(),
     );

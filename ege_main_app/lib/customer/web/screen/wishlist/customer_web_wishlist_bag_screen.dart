@@ -19,16 +19,16 @@ import 'package:get/get.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../widgets/constant_widget.dart';
-import '../order/c_web_order_details_screen.dart';
+import '../order/customer_web_order_details_screen.dart';
 
-class CWishlistBagScreen extends StatefulWidget {
-  const CWishlistBagScreen({super.key});
+class CustomerWishlistBagScreen extends StatefulWidget {
+  const CustomerWishlistBagScreen({super.key});
 
   @override
-  State<CWishlistBagScreen> createState() => _CWishlistBagScreenState();
+  State<CustomerWishlistBagScreen> createState() => _CustomerWishlistBagScreenState();
 }
 
-class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
+class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   final ProfileController profileController = Get.put(ProfileController());
   final ProductSearchController searchController = Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
@@ -55,7 +55,7 @@ class _CWishlistBagScreenState extends State<CWishlistBagScreen> {
                 CommonHeaderWidget(
                   isTopBanner: true,
                   onPressed: () {
-                    Get.to(CWebMyOrderDetailsScreen());
+                    Get.to(CustomerWebMyOrderDetailsScreen());
                   },
                 ),
                 Padding(

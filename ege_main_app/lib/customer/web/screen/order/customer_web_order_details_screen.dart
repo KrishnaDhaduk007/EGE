@@ -1,9 +1,9 @@
-import 'package:ege_main_app/customer/web/screen/wishlist/c_web_wishlist_screen.dart';
+import 'package:ege_main_app/customer/web/screen/wishlist/customer_web_wishlist_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
@@ -15,18 +15,17 @@ import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_wishList_product_bag_card.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
-
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 
-class CWebMyOrderDetailsScreen extends StatefulWidget {
-  const CWebMyOrderDetailsScreen({super.key});
+class CustomerWebMyOrderDetailsScreen extends StatefulWidget {
+  const CustomerWebMyOrderDetailsScreen({super.key});
 
   @override
-  State<CWebMyOrderDetailsScreen> createState() => _CWebMyOrderDetailsScreenState();
+  State<CustomerWebMyOrderDetailsScreen> createState() => _CustomerWebMyOrderDetailsScreenState();
 }
 
-class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
+class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDetailsScreen> {
   final MyOrderController myOrderController = Get.put(MyOrderController());
   final ProductSearchController searchController = Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
@@ -40,55 +39,47 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
         return Scaffold(
           backgroundColor: AppColors.backGroundColor,
           body: SingleChildScrollView(
-            // padding: AppDimensions.paddingAllMedium,
             child: Center(
               child: Column(
                 children: [
-                  CommonHeaderWidget(isTopBanner: true,
-                  onPressed: (){
-                    Get.to(CWebWishlistScreen());
-                  },
+                  CommonHeaderWidget(
+                    isTopBanner: true,
+                    onPressed: () {
+                      Get.to(CustomerWebWishlistScreen());
+                    },
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CommonText(
-                          text: "Order Detail",
-                          fontSize: AppDimensions.fontXLarge26,
-                          fontWeight: AppFontWeights.bold,
-                          color: AppColors.buttonColor,
-                        ),
+                        CommonText(text: AppTexts.orderDetail, fontSize: AppDimensions.fontXLarge26, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
                         Spacing.height(50),
                         isTabletOrMobile
                             ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _buildLeftSection(),
-                            Spacing.height(24),
-                            _buildRightSection(),
-                          ],
-                        )
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildLeftSection(),
+                                  Spacing.height(24),
+                                  _buildRightSection(),
+                                ],
+                              )
                             : Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: _buildLeftSection()),
-                            Spacing.width(50),
-                            Expanded(child: _buildRightSection()),
-                          ],
-                        ),
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Expanded(child: _buildLeftSection()),
+                                  Spacing.width(50),
+                                  Expanded(child: _buildRightSection()),
+                                ],
+                              ),
                         Spacing.height(90),
-                        TrendingNowSection(
-                          titleText: "Recommended Products",
-                          isGridView: true,
-                          isCarbonView: false,
-                        ),
+                        TrendingNowSection(titleText: AppTexts.recommendedProducts, isGridView: true, isCarbonView: false),
                         Spacing.height(90),
-                        if (!isTabletOrMobile) Padding(
-                          padding: EdgeInsets.only( left:  Get.width * 0.05,right: Get.width * 0.05,bottom: Get.width * 0.01),
-                          child: CommonWebFooter(padding: EdgeInsets.zero),
-                        ),
+                        if (!isTabletOrMobile)
+                          Padding(
+                            padding: EdgeInsets.only(left: Get.width * 0.05, right: Get.width * 0.05, bottom: Get.width * 0.01),
+                            child: CommonWebFooter(padding: EdgeInsets.zero),
+                          ),
                       ],
                     ),
                   ),
@@ -125,18 +116,9 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CommonText(
-                      text: 'In Progress',
-                      fontSize: AppDimensions.fontXMedium,
-                      fontWeight: AppFontWeights.bold,
-                      color: AppColors.darkOrange,
-                    ),
+                    CommonText(text: AppTexts.inProgress, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold, color: AppColors.darkOrange),
                     Spacing.height(4),
-                    CommonText(
-                      text: 'Orders will be received 24 July 2025',
-                      fontSize: AppDimensions.fontMedium,
-                      fontWeight: AppFontWeights.medium,
-                    ),
+                    CommonText(text: AppTexts.ordersWillBeReceived, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium),
                   ],
                 ),
               ),
@@ -154,16 +136,16 @@ class _CWebMyOrderDetailsScreenState extends State<CWebMyOrderDetailsScreen> {
           ),
           child: Column(
             children: [
-              _buildOrderInfoRow('Purchase number', '2509226632'),
+              _buildOrderInfoRow(AppTexts.purchaseNumber, '2509226632'),
               Divider(color: AppColors.lightXGray),
-              _buildOrderInfoRow('Order date', '24 July 2025, 05:00 PM'),
+              _buildOrderInfoRow(AppTexts.orderDate, '24 July 2025, 05:00 PM'),
               Divider(color: AppColors.lightXGray),
             ],
           ),
         ),
         Spacing.height(32),
         CommonButton(
-          text: 'Track Order',
+          text: AppTexts.trackOrder,
           width: double.infinity,
           backgroundColor: AppColors.buttonColor,
           textColor: AppColors.backGroundColor,

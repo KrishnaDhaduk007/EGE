@@ -36,7 +36,7 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
             CommonHeaderWidget(
               isTopBanner: true,
               onPressed: (){
-                Get.to(CWishlistBagScreen());
+                Get.to(CustomerWishlistBagScreen());
               },
             ),
             Padding(

@@ -295,7 +295,7 @@
 // }
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-import 'package:ege_main_app/customer/web/screen/address/c_web_address_screen.dart';
+import 'package:ege_main_app/customer/web/screen/address/customer_web_address_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_profile_menu_Item_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_profile_edit_widget.dart';
@@ -312,18 +312,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../mobile/screens/settings/notification/push_notification_screen.dart';
-import '../setting/c_web_setting_screen.dart';
+import '../setting/customer_web_setting_screen.dart';
 
-class CWebProfileScreen extends StatefulWidget {
-  const CWebProfileScreen({super.key, this.onTap});
+class CustomerWebProfileScreen extends StatefulWidget {
+  const CustomerWebProfileScreen({super.key, this.onTap});
 
   final void Function()? onTap;
 
   @override
-  State<CWebProfileScreen> createState() => _CWebProfileScreenState();
+  State<CustomerWebProfileScreen> createState() => _CustomerWebProfileScreenState();
 }
 
-class _CWebProfileScreenState extends State<CWebProfileScreen> {
+class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
   final ProfileController profileController = Get.put(ProfileController());
   final ProductSearchController searchController =
       Get.put(ProductSearchController());
@@ -346,7 +346,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
             child: Column(
               children: [
                 CommonHeaderWidget(onPressed: (){
-                  Get.to(CWebSettingScreen());
+                  Get.to(CustomerWebSettingScreen());
 
                 },),
                 Padding(
@@ -399,7 +399,7 @@ class _CWebProfileScreenState extends State<CWebProfileScreen> {
                                             : SizedBox(),
                                         Spacing.height(30),
                                         _selectedMenuTitle == "Address List"
-                                            ? CWebAddressScreen()
+                                            ? CustomerWebAddressScreen()
                                             : SizedBox(),
                                         Spacing.height(30),
                                         _selectedMenuTitle == "Notifications"

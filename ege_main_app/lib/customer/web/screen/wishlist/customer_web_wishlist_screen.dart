@@ -152,7 +152,7 @@
 // }
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/web/screen/order/c_web_order_screen.dart';
+import 'package:ege_main_app/customer/web/screen/order/customer_web_order_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_filter_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
@@ -170,17 +170,16 @@ import '../../../widgets/common_product_card_static.dart';
 import '../../../widgets/spacing_widget.dart';
 import '../../widgets/c_wishlist_header_filter_bar.dart';
 
-class CWebWishlistScreen extends StatefulWidget {
-  const CWebWishlistScreen({super.key});
+class CustomerWebWishlistScreen extends StatefulWidget {
+  const CustomerWebWishlistScreen({super.key});
 
   @override
-  State<CWebWishlistScreen> createState() => _CWebWishlistScreenState();
+  State<CustomerWebWishlistScreen> createState() => _CustomerWebWishlistScreenState();
 }
 
-class _CWebWishlistScreenState extends State<CWebWishlistScreen> {
+class _CustomerWebWishlistScreenState extends State<CustomerWebWishlistScreen> {
   final HomeController homeController = Get.put(HomeController());
-  final ProductSearchController searchController =
-      Get.put(ProductSearchController());
+  final ProductSearchController searchController = Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -195,7 +194,7 @@ class _CWebWishlistScreenState extends State<CWebWishlistScreen> {
             CommonHeaderWidget(
               isTopBanner: false,
               onPressed: (){
-                Get.to(CWebMyOrderScreen());
+                Get.to(CustomerWebMyOrderScreen());
               },
             ),
            Padding(
