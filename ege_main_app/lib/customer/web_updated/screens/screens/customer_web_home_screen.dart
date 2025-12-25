@@ -35,6 +35,14 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   final SubscriptionController subscriptionController = Get.put(SubscriptionController());
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      wishlistController.getWishlist();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
@@ -128,7 +136,46 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   ProductRecommendationsView(cWebHomeController: cWebHomeController, showLastWidget: true),
                   Spacing.height(40),
                   CommonText(text: AppTexts.wishlistProducts, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor),
-                  ProductRecommendationsView(cWebHomeController: cWebHomeController, showLastWidget: true),
+                  Obx(() {
+                    final wishlistProducts = wishlistController.wishlistItems.where((item) => item.product != null).map((item) {
+                      final product = item.product!;
+
+                      return {
+                        'id': product.id,
+                        'name': product.name,
+                        'image': (product.images.isNotEmpty) ? product.images.first : '',
+                        'weight': product.weight,
+                        'price': (product.displayPrice != 0) ? '₹${product.displayPrice.toStringAsFixed(2)}' : (product.pricePerKg != 0) ? '₹${product.pricePerKg.toStringAsFixed(2)}' : '₹0.00',
+                        'mrp': product.mrp,
+                        'discount': product.offer,
+                        'offer': product.offer,
+                        'rating': product.averageRating.toString(),
+                        'isLiked': product.isLiked.toString(),
+                        'wishlistItemId': item.id,
+                      };
+                    }).toList();
+
+                    return ProductRecommendationsView(
+                      cWebHomeController: cWebHomeController,
+                      cartController: cartController,
+                      wishlistController: wishlistController,
+                      isAddToBagLoading: cartController.isAddToCartLoading.value,
+                      productsOverride: wishlistProducts,
+                      showLastWidget: true,
+                      showFavoriteAsFilled: true,
+                      onAddToBag: (product) {
+                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(productId: product['id'] ?? "");
+                        }
+                      },
+                      onFavorite: (product) {
+                        final wishlistItemId = product['wishlistItemId'] ?? '';
+                        if (wishlistItemId.isNotEmpty) {
+                          wishlistController.removeFromWishlist(wishlistItemId);
+                        }
+                      },
+                    );
+                  }),
                 ],
               ),
             ),
