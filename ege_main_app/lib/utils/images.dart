@@ -13,7 +13,10 @@ class ImagePath {
   static const String userLogoSvg = "user_logo.svg";
   static const String notificationSvg = "notification.svg";
   static const String homeImageSvg = "home_image.svg";
+  static const String filterBarSvg = "filter_bar.svg";
+  static const String callIconSvg = "call_icon.svg";
   static const String searchNormalSvg = "search-normal.svg";
+  static const String searchSvg = "Search.svg";
   static const String categoryNormalSvg = "category-normal.svg";
   static const String cardNormalSvg = "card-normal.svg";
   static const String heartNormalSvg = "heart-normal.svg";

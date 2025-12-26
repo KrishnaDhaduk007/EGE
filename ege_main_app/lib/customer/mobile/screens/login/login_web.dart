@@ -4,7 +4,7 @@ import 'package:ege_main_app/customer/controller/login/login_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/onboarding/web_onboarding/web_onboarding_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/sign_up_responsive.dart';
 import 'package:ege_main_app/customer/mobile/screens/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
-import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -330,7 +330,7 @@ class _LoginWebState extends State<LoginWeb> {
                 children: [
                   GestureDetector(
                     onTap: () {
-                      Get.to(WebCustomerHomeScreen());
+                      Get.to(CustomerWebHomeScreen());
                     },
                     child: CommonText(
                       text: AppTexts.guestUser,

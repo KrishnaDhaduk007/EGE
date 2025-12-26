@@ -53,11 +53,10 @@ class CategoryCircles extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       image: DecorationImage(
-                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first) : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
+                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first)
+                            : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
                         fit: BoxFit.cover,
-                        onError: (exception, stackTrace) {
-                          // Fallback to static image on error
-                        },
+                        onError: (exception, stackTrace) {},
                       ),
                     ),
                   ),
@@ -76,7 +75,7 @@ class CategoryCircles extends StatelessWidget {
                   image: DecorationImage(
                     image: category.image != null && category.image!.isNotEmpty
                         ? NetworkImage(category.image!.first)
-                        : NetworkImage("https://tse4.mm.bing.net/th/id/OIP.Atg1_LSKTnBVUMkI83XUGAHaGI?pid=Api&P=0&h=180"),
+                        : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
                     fit: BoxFit.cover
                   ),
                 ),

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
-import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_home_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -145,7 +145,7 @@ class LoginController extends GetxController {
           if (AppConfig.appFlavor == AppFlavor.customer) {
             /// Navigate based on platform (web or mobile)
             if (kIsWeb) {
-              Get.offAll(() => const WebCustomerHomeScreen());
+              Get.offAll(() => const CustomerWebHomeScreen());
             } else {
               Get.offAll(() => CustomerMainScreen());
             }

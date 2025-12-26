@@ -4,6 +4,8 @@ import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_con
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -250,7 +252,7 @@ class ProductCard extends StatelessWidget {
                 // if(isCarbonView??false)
                 if (isShowCarbonProduct??false && !isMobile!)
                   Positioned(
-                    bottom: isMobile! ? 50.h : 60.h,
+                    bottom: isMobile! ? 50.h : 45.h,
                     left: 20.w,
                     right: 20.w,
                     child: _lowCarbonBadge(),
@@ -388,8 +390,8 @@ class ProductCard extends StatelessWidget {
         child: isLoading
             ? CommonLoader(color: AppColors.backGroundColor,size: 14.sp,strokeWidth: 2.w)
             : CommonText(
-          text: "Add to Bag",
-          fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall-3,
+          text: AppTexts.addToBag,
+          fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall-1.sp,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,
         ),
@@ -399,7 +401,7 @@ class ProductCard extends StatelessWidget {
 
   Widget _lowCarbonBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 2.h),
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: isMobile! ? 2.h : 4.h ),
       decoration: BoxDecoration(
         color: AppColors.darkGreen,
         borderRadius: BorderRadius.circular(20.r),
@@ -408,11 +410,11 @@ class ProductCard extends StatelessWidget {
       child:  Row(mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          getSvgImage("carbon.svg", color: AppColors.backGroundColor, height: isMobile! ? 14.h : 18.h, width: isMobile! ? 14.w : 18.w),
+          getSvgImage(ImagePath.carbon, color: AppColors.backGroundColor, height: isMobile! ? 14.h : 16.h, width: isMobile! ? 14.w : 16.w),
           Spacing.width(2),
           CommonText(
-            text: "Low Carbon Product",
-            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 8,
+            text: AppTexts.lowCarbonProduct,
+            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 4.sp,
             fontWeight: AppFontWeights.semiBold,
             color: AppColors.backGroundColor,
           ),
@@ -430,7 +432,7 @@ class ProductCard extends StatelessWidget {
       ),
       child: CommonText(
         text: product['offer'] ?? "",
-        fontSize: isMobile! ? 8.sp : AppDimensions.fontSmall,
+        fontSize: isMobile! ? 8.sp : AppDimensions.fontSmall - 4.sp,
         fontWeight: AppFontWeights.extraBold,
         color: AppColors.backGroundColor,
       ),

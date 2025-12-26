@@ -116,18 +116,17 @@ class ProductRecommendationsView extends StatelessWidget {
   Widget _recommendationsHeaderBar(bool isMobile) {
     return Row(
       children: [
-        Expanded(
-          child: Obx(() => CommonTabsFilterBar(
-              tabs: cWebHomeController!.deliveryHeaderList,
-              selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
-              isMobile:isMobile,
-              onTap: (index) => cWebHomeController!.selectItem(index))),
-        ),
+        Obx(() => CommonTabsFilterBar(
+            tabs: cWebHomeController!.deliveryHeaderList,
+            selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
+            isMobile:isMobile,
+            onTap: (index) => cWebHomeController!.selectItem(index))),
+        Spacing.width(10),
         if (!isMobile) ...[
           Expanded(
             child: Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
           ),
-          SizedBox(width: 20.w),
+          Spacing.width(10),
           ArrowButton(icon: Icons.arrow_back_ios_new, color: AppColors.darkGray),
           Spacing.width(10),
           ArrowButton(icon: Icons.arrow_forward_ios, color: AppColors.buttonColor),
@@ -137,12 +136,11 @@ class ProductRecommendationsView extends StatelessWidget {
   }
 
   Widget _recommendationsListView(bool isTablet, bool isDesktop,bool showLastWidget) {
-    return Obx(() {
-      final products   = productsOverride ?? cWebHomeController?.products ?? [];
-      final listHeight = Get.height * 0.30;
-      final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12;
+    final products   = productsOverride ?? cWebHomeController?.products ?? [];
+    final listHeight = Get.height * 0.30;
+    final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12;
 
-      return SizedBox(
+    return isLoading == true ? CommonLoader() : SizedBox(
         height: listHeight,
         child: Row(
           children: [
@@ -196,7 +194,7 @@ class ProductRecommendationsView extends StatelessWidget {
           ],
         ),
       );
-    });
+
   }
 
   Widget _mobileGridView() {
