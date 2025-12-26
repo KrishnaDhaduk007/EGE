@@ -147,6 +147,7 @@ import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/farmer_enter_new_password_screen.dart';
+import 'package:ege_main_app/farmer/screen/sign_up/farmer_ege_verification_dialog.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/farmer_success_state_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
@@ -333,7 +334,7 @@ class FLoginController extends GetxController {
     );
   }
 
-  forgotPassword(String mobile) {
+  forgotPassword(String mobile,BuildContext context) {
     isForgotPassLoading(true);
 
     ApiClient().postRequest(
@@ -345,7 +346,7 @@ class FLoginController extends GetxController {
           onSuccessCallback: (data) {
             isForgotPassLoading(false);
             Constant().showCommonSnackBar(message: "$data");
-            Get.to(FarmerEnterNewPasswordScreen());
+            showVerificationDialog(context);
             mobileController.clear();
           },
           onErrorCallback: (message, statusCode) {
@@ -362,6 +363,13 @@ class FLoginController extends GetxController {
     final newPassword = newPasswordController.text;
     isResetLoading.value = true;
 
+    String? token = GetStorageData().getStorage(GetStorageData.authToken);
+    if (token == null) {
+      isResetLoading.value = false;
+      Constant().showCommonSnackBar(message: "Session expired. Please verify OTP again.", isError: true);
+      return;
+    }
+
     ApiClient().postRequest(
       url: ApiConstant.resetPasswordUrl,
       body: {
@@ -372,6 +380,10 @@ class FLoginController extends GetxController {
           final response = data as Map<String, dynamic>;
           isResetLoading.value = false;
           Constant().showCommonSnackBar(message: "${response['message']}");
+          
+          GetStorageData().removeStorage(GetStorageData.authToken);
+          GetStorageData().removeStorage("userId");
+          
           Get.to(FarmerSuccessStateScreen());
         },
         onErrorCallback: (message, statusCode) {
@@ -380,6 +392,84 @@ class FLoginController extends GetxController {
         },
       ),
     );
+  }
+
+  void showVerificationDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return FarmerEgeVerificationDialog(
+          isLoading: isVerifying.value,
+          phoneNumber:mobileController.text,
+          onVerify: (code) {
+            verifyOtp(code);
+          },
+          onResendCode: () {
+            resendOtp();
+          },
+        );
+      },
+    );
+  }
+
+  resendOtp() {
+    ApiClient().postRequest(
+        url: ApiConstant.fResendOtp,
+        body: {
+          ApiParams.mobile: mobileController.text,
+        },
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            Constant().showCommonSnackBar(message: "$data");
+          },
+        ));
+  }
+
+  var isVerifying = false.obs;
+
+  verifyOtp(String otp) {
+    isVerifying.value = true;
+
+    ApiClient().postRequest(
+        url: ApiConstant.fVerifyOtp,
+        body: {
+          ApiParams.mobile: mobileController.text,
+          ApiParams.otp: otp,
+        },
+        listener: CommonApiResponseListener(
+          onSuccessCallback: (data) {
+            isVerifying.value = false;
+            
+            try {
+              final response = data as Map<String, dynamic>;
+              final token = response['token'];
+              final user = response['user'];
+              
+              if (token != null) {
+                GetStorageData().saveStorage(GetStorageData.authToken, token);
+                print("Token saved: $token");
+              }
+              
+              if (user != null && user['id'] != null) {
+                GetStorageData().saveStorage("userId", user['id']);
+                print("User ID saved: ${user['id']}");
+              }
+              
+              Constant().showCommonSnackBar(message: "${response['message']}");
+            } catch (e) {
+              print("Error parsing OTP response: $e");
+              Constant().showCommonSnackBar(message: "OTP verified successfully");
+            }
+            
+            Get.to(FarmerEnterNewPasswordScreen());
+          },
+          onErrorCallback: (message, statusCode) {
+            isVerifying.value = false;
+            Constant().showCommonSnackBar(message: message, isError: true);
+
+          },
+        ));
   }
 
   @override

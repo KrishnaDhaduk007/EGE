@@ -243,12 +243,13 @@ class FarmerEgeVerificationDialog extends StatefulWidget {
   final String phoneNumber;
   final Function(String)? onVerify;
   final VoidCallback? onResendCode;
+  final bool isLoading;
 
   const FarmerEgeVerificationDialog({
     super.key,
     required this.phoneNumber,
     this.onVerify,
-    this.onResendCode,
+    this.onResendCode, required this.isLoading,
   });
 
   @override
@@ -257,9 +258,9 @@ class FarmerEgeVerificationDialog extends StatefulWidget {
 
 class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialog> {
   final List<TextEditingController> _controllers =
-  List.generate(4, (index) => TextEditingController()); // 4 digit
+  List.generate(4, (index) => TextEditingController());
   final List<FocusNode> _focusNodes =
-  List.generate(4, (index) => FocusNode()); // 4 digit
+  List.generate(4, (index) => FocusNode());
 
   @override
   void dispose() {
@@ -275,11 +276,11 @@ class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialo
   void _onDigitChanged(String value, int index) {
     if (value.isNotEmpty) {
       if (index < 3) {
-        // last index = 3
         _focusNodes[index + 1].requestFocus();
       } else {
         _focusNodes[index].unfocus();
-        if (widget.onVerify != null) widget.onVerify!(_verificationCode);
+        // Removed auto-verification - user must click verify button
+        // if (widget.onVerify != null) widget.onVerify!(_verificationCode);
       }
     }
     setState(() {});
@@ -300,8 +301,7 @@ class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialo
   }
 
   bool get _isCodeComplete {
-    return _verificationCode.length == 4 &&
-        _verificationCode.replaceAll(RegExp(r'\D'), '').length == 4;
+    return _verificationCode.length == 4 && _verificationCode.replaceAll(RegExp(r'\D'), '').length == 4;
   }
 
   @override
@@ -386,19 +386,19 @@ class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialo
                         maxLength: 1,
                         style: TextStyle(
                           fontSize: 20.sp,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.bold
                         ),
                         decoration: InputDecoration(
                           counterText: '',
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
-                            borderSide: BorderSide.none,
+                            borderSide: BorderSide.none
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(8),
                             borderSide: BorderSide(
                               color: AppColors.pinkMagenta,
-                              width: 2,
+                              width: 2.w
                             ),
                           ),
                           enabledBorder: OutlineInputBorder(
@@ -441,6 +441,7 @@ class _FarmerEgeVerificationDialogState extends State<FarmerEgeVerificationDialo
               backgroundColor: _isCodeComplete
                   ? AppColors.pinkMagenta
                   : AppColors.lightPinkMagenta,
+              isLoading: widget.isLoading,
               onPressed: _isCodeComplete && widget.onVerify != null
                   ? () => widget.onVerify!(_verificationCode)
                   : null,

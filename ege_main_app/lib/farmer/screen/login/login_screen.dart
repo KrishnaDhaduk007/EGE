@@ -859,7 +859,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     : AppColors.lightPinkMagenta,
                 onPressed: () {
                   if (_resetFormKey.currentState!.validate()) {
-                    loginController.forgotPassword(loginController.mobileController.text);
+                    loginController.forgotPassword(loginController.mobileController.text,context);
                   }
                 },
               )),

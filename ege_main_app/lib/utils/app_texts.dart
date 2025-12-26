@@ -46,6 +46,8 @@ class AppTexts {
   static const String user = "User";
   static const String switchToBusiness = "Switch to Business";
   static const String search = "Search";
+  static const String theStockOfSomeVegetablesHasRunLowCheck = "The stock of some vegetables has run low. Check the stock now.";
+  static const String exploreProducts = "Explore products";
   static const String rateUs = "Rate Us";
   static const String searchDot = "Search...";
   static const String searchProducts = "Search Products";

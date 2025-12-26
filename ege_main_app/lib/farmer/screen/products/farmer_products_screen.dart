@@ -16,6 +16,7 @@ import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -470,7 +471,7 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
                           Spacing.height(30),
                           Obx(() {
                             if (productsController.isFarmerProductLoading.value) {
-                              return Center(child: CircularProgressIndicator());
+                              return Center(child: CommonLoader());
                             }
 
                             if (productsController.farmerProductList.isEmpty) {
@@ -583,49 +584,10 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
                                                     width: double.infinity,
                                                     backgroundColor: AppColors.pinkMagenta,
                                                     textColor: AppColors.backGroundColor,
-                                                    isLoading: productsController.isNotify.value,
+                                                    isLoading: productsController.isProductNotify.value,
                                                     onPressed: () async {
                                                       Navigator.of(dialogContext).pop();
-                                                      /// Remove after working this api => productsController.sendNotify(product: product)
-                                                      final firebaseService = FirebaseService();
-                                                      final quantity = productsController.farmerItemQuantities[itemId] ?? 0;
-                                                      
-                                                      final additionalData = {
-                                                        'quantity': quantity,
-                                                        'totalStockKg': product.totalStockKg ?? 0,
-                                                        'reservedKg': product.reservedKg ?? 0,
-                                                        'soldKg': product.soldKg ?? 0,
-                                                        'seasonalCapacity': product.seasonalCapacity ?? 0,
-                                                        'productSKUs': product.productSKUs ?? [],
-                                                        'pricePerKg': product.pricePerKg ?? 0,
-                                                        'images': product.images ?? [],
-                                                        'description': product.description ?? '',
-                                                        'status': product.status ?? '',
-                                                        'category': product.category ?? '',
-                                                        'userId': product.userId ?? '',
-                                                        'averageRating': product.averageRating ?? 0,
-                                                        'ratingCount': product.ratingCount ?? 0,
-                                                        'ratings': product.ratings ?? [],
-                                                        'notify': product.notify ?? false,
-                                                        'isMostSelling': product.isMostSelling ?? false,
-                                                        'barcodeImage': product.barcodeImage ?? '',
-                                                        'barcodeValue': product.barcodeValue ?? '',
-                                                        if (product.nutritionInfo != null)
-                                                          'nutritionInfo': product.nutritionInfo!.toJson(),
-                                                        if (product.createdAt != null) 
-                                                          'createdAt': product.createdAt!.toIso8601String(),
-                                                        if (product.updatedAt != null)
-                                                          'updatedAt': product.updatedAt!.toIso8601String(),
-                                                        if (product.createdAt != null) 
-                                                          'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
-                                                      };
-                                                      productsController.sendNotify(product: product);
-
-                                                      await firebaseService.storeProductNotification(
-                                                        productId: product.id ?? '',
-                                                        productName: product.name ?? '',
-                                                        additionalData: additionalData,
-                                                      );
+                                                      productsController.sendProductNotify(product: product);
                                                     },
                                                   );
                                                 })

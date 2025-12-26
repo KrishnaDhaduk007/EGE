@@ -99,6 +99,10 @@ class ApiConstant {
     return "${baseUrl}farmer-responses/request/$orderId";
   }
 
+  static String productNotifyUrl(String productId) {
+    return "${baseUrl}products/$productId/notify";
+  }
+
   static const String fProductEditRequestsUrl = "${baseUrl}farmer-product-edit-requests";
 
   /// Delivery History

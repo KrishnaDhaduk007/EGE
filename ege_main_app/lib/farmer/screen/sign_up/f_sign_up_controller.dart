@@ -142,6 +142,7 @@ class FSignUpController extends GetxController {
       barrierDismissible: true,
       builder: (BuildContext context) {
         return FarmerEgeVerificationDialog(
+          isLoading: isVerifying.value,
           phoneNumber: mobileNumberController.text,
           onVerify: (code) {
             /// N. 02/07 hide

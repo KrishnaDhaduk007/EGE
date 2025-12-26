@@ -322,6 +322,7 @@ import 'package:ege_main_app/farmer/controller/order/farmer_admin_orders_model.d
 import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
 import 'package:ege_main_app/farmer/screen/products/farmer_products_screen.dart';
 import 'package:ege_main_app/model/pagination/pagination_model.dart';
+import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
@@ -753,6 +754,7 @@ class FProductsController extends GetxController {
   RxBool isProductDetailsLoading = false.obs;
   RxBool isProductUpdating = false.obs;
   RxBool isNotify = false.obs;
+  RxBool isProductNotify = false.obs;
   RxBool isStockLoading = false.obs;
   RxList<FarmerProductModel> farmerProductList = <FarmerProductModel>[].obs;
   RxList<FarmerProductModel> allFarmerProductList = <FarmerProductModel>[].obs;
@@ -1005,6 +1007,73 @@ class FProductsController extends GetxController {
     }
   }
 
+  void sendProductNotify({
+    required FarmerProductModel product,
+  }) {
+    isProductNotify(true);
+
+    ApiClient().postRequest(
+      url: ApiConstant.productNotifyUrl(product.id ?? ""),
+      body: {},
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) async {
+          isProductNotify(false);
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            Constant().showCommonSnackBar(message: data['message'], isError: false);
+          } else {
+            Constant().showCommonSnackBar(message: "Product notification sent successfully!", isError: false);
+          }
+          
+          final firebaseService = FirebaseService();
+          final String itemId = product.name ?? '';
+          final int quantity = farmerItemQuantities[itemId] ?? 0;
+          
+          final additionalData = {
+            'quantity': quantity,
+            'totalStockKg': product.totalStockKg ?? 0,
+            'reservedKg': product.reservedKg ?? 0,
+            'soldKg': product.soldKg ?? 0,
+            'seasonalCapacity': product.seasonalCapacity ?? 0,
+            'productSKUs': product.productSKUs ?? [],
+            'pricePerKg': product.pricePerKg ?? 0,
+            'images': product.images ?? [],
+            'description': product.description ?? '',
+            'status': product.status ?? '',
+            'category': product.category ?? '',
+            'userId': product.userId ?? '',
+            'averageRating': product.averageRating ?? 0,
+            'ratingCount': product.ratingCount ?? 0,
+            'ratings': product.ratings ?? [],
+            'notify': product.notify ?? false,
+            'isMostSelling': product.isMostSelling ?? false,
+            'barcodeImage': product.barcodeImage ?? '',
+            'barcodeValue': product.barcodeValue ?? '',
+            if (product.nutritionInfo != null)
+              'nutritionInfo': product.nutritionInfo!.toJson(),
+            if (product.createdAt != null) 
+              'createdAt': product.createdAt!.toIso8601String(),
+            if (product.updatedAt != null)
+              'updatedAt': product.updatedAt!.toIso8601String(),
+            if (product.createdAt != null) 
+              'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
+          };
+          
+          await firebaseService.storeProductNotification(
+            productId: product.id ?? '',
+            productName: product.name ?? '',
+            additionalData: additionalData,
+          );
+
+          getFarmerProducts();
+        },
+        onErrorCallback: (message, code) {
+          isProductNotify(false);
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
+
   void sendNotify({
     required FarmerProductModel product,
   }) {
@@ -1031,7 +1100,7 @@ class FProductsController extends GetxController {
      */
     /*
     final firebaseService = FirebaseService();
-    
+
     final additionalData = {
       'quantity': uiQuantity,
       'totalStockKg': product.totalStockKg ?? 0,
@@ -1054,11 +1123,11 @@ class FProductsController extends GetxController {
       'barcodeValue': product.barcodeValue ?? '',
       if (product.nutritionInfo != null)
         'nutritionInfo': product.nutritionInfo!.toJson(),
-      if (product.createdAt != null) 
+      if (product.createdAt != null)
         'createdAt': product.createdAt!.toIso8601String(),
       if (product.updatedAt != null)
         'updatedAt': product.updatedAt!.toIso8601String(),
-      if (product.createdAt != null) 
+      if (product.createdAt != null)
         'availableFromDate': DateFormat('yyyy-MM-dd').format(product.createdAt!),
     };
 
