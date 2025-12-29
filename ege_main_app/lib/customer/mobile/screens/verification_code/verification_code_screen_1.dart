@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/sign_up/sign_up_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
+import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -65,116 +66,118 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
         backgroundColor: AppColors.pinkMagenta,
         isAuth: true,
         isAuthSection: true,
-        showGradient: true,
+        showGradient: false,
       ),
       body: Stack(
         children: [
           // const AssetVideoPlayer(),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Spacing.height(20),
-                InkWell(
-                  child: Icon(Icons.close, color: AppColors.buttonColor, size: AppDimensions.fontXLarge),
-                  onTap: () => Navigator.pop(context),
-                ),
-                Spacing.height(20),
-                CommonText(
-                  text: 'Activate Account!',
-                  fontSize: AppDimensions.fontXLarge,
-                  videoScreenCheck: false,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.buttonColor,
-                ),
-                Spacing.height(10),
-                CommonText(
-                  text: 'Enter the verification code sent to',
-                  fontSize: AppDimensions.fontMedium,
-                  videoScreenCheck: false,
-                  color: AppColors.buttonColor,
-                ),
-
-                /// Added 01/09
-                CommonText(
-                  text: widget.email != null ? obscureEmail(widget.email!) : obscureMobile(widget.mobile ?? ""),
-                  // text: '*******dyne@mail.com',
-                  fontSize: AppDimensions.fontMedium,
-                  videoScreenCheck: false,
-                  color: AppColors.buttonColor,
-                ),
-                Spacing.height(40),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: List.generate(4, (index) {
-                    return Container(
-                      width: 60.w,
-                      height: 60.h,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.blueLightGray, width: 1.5.w),
-                      ),
-                      child: Center(
-                        child: TextField(
-                          // focusNode: focusNodes[index],
-                          textAlign: TextAlign.center,
-                          keyboardType: TextInputType.number,
-                          maxLength: 1,
-                          style: TextStyle(fontSize: AppDimensions.fontXLarge, fontWeight: FontWeight.w500, color: AppColors.buttonColor),
-                          decoration: InputDecoration(border: InputBorder.none, counterText: ''),
-                          onChanged: (value) => _onCodeChanged(value, index),
-                          onTap: () {
-                            if (verificationCode[index].isNotEmpty) {
-                              setState(() {
-                                verificationCode[index] = '';
-                              });
-                            }
-                          },
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-                Spacing.height(30),
-                GestureDetector(
-                  onTap: () {
-                    /// Added 05/09
-                    dSignUpController.resendOtp();
-                  },
-                  child: CommonText(
-                    text: 'Send a new code',
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.darkOrange,
+          BackgroundContainer(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Spacing.height(10),
+                  InkWell(
+                    child: Icon(Icons.close, color: AppColors.backGroundColor, size: AppDimensions.fontXLarge),
+                    onTap: () => Navigator.pop(context),
                   ),
-                ),
-                Spacer(),
-                Obx(
-                  () {
-                    return CommonButton(
-                      width: double.infinity,
-                      text: 'Confirm',
-                      textColor: AppColors.backGroundColor,
-                      isLoading: dSignUpController.isVerifying.value,
-                      videoScreenCheck: false,
-                      onPressed: () {
-                        /// Added 05/09
-                        String fullCode = verificationCode.join();
-                        if (fullCode.length == 4) {
-                          dSignUpController.verifyOtp(fullCode);
-                        } else {
-                          Constant().showCommonSnackBar(
-                            message: "Please enter the 4-digit code",
-                            isError: true,
-                          );
-                        }
-                        // Get.to(FingerprintEnableScreen());
-                      },
-                    );
-                  },
-                ),
-                Spacing.height(40),
-              ],
+                  Spacing.height(10),
+                  CommonText(
+                    text: 'Activate Account!',
+                    fontSize: AppDimensions.fontXLarge - 4.sp,
+                    videoScreenCheck: false,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.backGroundColor,
+                  ),
+                  Spacing.height(8),
+                  CommonText(
+                    text: 'Enter the verification code sent to',
+                    fontSize: AppDimensions.fontMedium - 2.sp,
+                    videoScreenCheck: false,
+                    color: AppColors.backGroundColor,
+                  ),
+                  /// Added 01/09
+                  CommonText(
+                    text: widget.email != null ? obscureEmail(widget.email!) : obscureMobile(widget.mobile ?? ""),
+                    // text: '*******dyne@mail.com',
+                    fontSize: AppDimensions.fontMedium,
+                    videoScreenCheck: false,
+                    color: AppColors.backGroundColor,
+                  ),
+                  Spacing.height(20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: List.generate(4, (index) {
+                      return Container(
+                        width: 55.w,
+                        height: 55.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.backGroundColor, width: 1.5.w),
+                        ),
+                        child: Center(
+                          child: TextField(
+                            // focusNode: focusNodes[index],
+                            textAlign: TextAlign.center,
+                            keyboardType: TextInputType.number,
+                            maxLength: 1,
+                            style: TextStyle(fontSize: AppDimensions.fontXLarge, fontWeight: FontWeight.w500, color: AppColors.buttonColor),
+                            decoration: InputDecoration(border: InputBorder.none, counterText: ''),
+                            onChanged: (value) => _onCodeChanged(value, index),
+                            onTap: () {
+                              if (verificationCode[index].isNotEmpty) {
+                                setState(() {
+                                  verificationCode[index] = '';
+                                });
+                              }
+                            },
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                  Spacing.height(25),
+                  GestureDetector(
+                    onTap: () {
+                      /// Added 05/09
+                      dSignUpController.resendOtp();
+                    },
+                    child: CommonText(
+                      text: 'Send a new code',
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.buttonColor,
+                      // color: AppColors.darkOrange,
+                    ),
+                  ),
+                  Spacer(),
+                  Obx(
+                    () {
+                      return CommonButton(
+                        width: double.infinity,
+                        text: 'Confirm',
+                        textColor: AppColors.backGroundColor,
+                        isLoading: dSignUpController.isVerifying.value,
+                        videoScreenCheck: false,
+                        onPressed: () {
+                          /// Added 05/09
+                          String fullCode = verificationCode.join();
+                          if (fullCode.length == 4) {
+                            dSignUpController.verifyOtp(fullCode);
+                          } else {
+                            Constant().showCommonSnackBar(
+                              message: "Please enter the 4-digit code",
+                              isError: true,
+                            );
+                          }
+                          // Get.to(FingerprintEnableScreen());
+                        },
+                      );
+                    },
+                  ),
+                  Spacing.height(40),
+                ],
+              ),
             ),
           ),
         ],
