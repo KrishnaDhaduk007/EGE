@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_product_card_static.dart';
 import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -12,28 +13,6 @@ import 'package:intl/intl.dart';
 import '../../models/home/category_model.dart';
 import '../../models/home/get_all_product_model.dart';
 import '../../models/home/banner_model.dart';
-// getCategoryById(String categoryId) {
-//   isLoading(true);
-//
-//   String url = "${ApiConstant.categoryUrl}/$categoryId";
-//
-//   ApiClient().getRequest(
-//     url: url,
-//     listener: CommonApiResponseListener(
-//       onSuccessCallback: (data) {
-//         print("GET by ID Success: $data");
-//
-//         CategoryModel category = CategoryModel.fromJson(data);
-//
-//         isLoading(false);
-//       },
-//       onErrorCallback: (statusCode, message) {
-//         print("GET by ID Error: $statusCode, $message");
-//         isLoading(false);
-//       },
-//     ),
-//   );
-// }
 
 class HomeController extends GetxController {
   late Timer timer;
@@ -116,6 +95,8 @@ class HomeController extends GetxController {
     getAllCategory();
     getAllProductList();
     getProductBanners();
+    getBestSellers();
+    getFlashSale();
   }
 
   getAllCategory() {
@@ -400,6 +381,62 @@ class HomeController extends GetxController {
         onErrorCallback: (message, statusCode) {
           print("Banners Error: $message ($statusCode)");
           isBannersLoading(false);
+        },
+      ),
+    );
+  }
+
+  RxBool isBestSellersLoading = false.obs;
+  RxBool showAllBestSellers = false.obs;
+  RxList<GetAllProductModel> bestSellersList = <GetAllProductModel>[].obs;
+
+  RxBool isFlashSaleLoading = false.obs;
+  RxBool showAllFlashSale = false.obs;
+  RxList<GetAllProductModel> flashSaleList = <GetAllProductModel>[].obs;
+
+  void getBestSellers() {
+    isBestSellersLoading(true);
+    bestSellersList.clear();
+
+    String bestSellersUrl = "${ApiConstant.productsUrl}?${ApiParams.type}=${ApiParams.bestSeller}";
+    
+    ApiClient().getRequest(
+      url: bestSellersUrl,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          bestSellersList.value = (data as List).map((element) {
+              return GetAllProductModel.fromJson(element);
+            }).toList();
+          isBestSellersLoading(false);
+          print("Best Sellers Success: Found ${bestSellersList.length} products");
+        },
+        onErrorCallback: (message, statusCode) {
+          print("Best Sellers Error: $message ($statusCode)");
+          isBestSellersLoading(false);
+        },
+      ),
+    );
+  }
+
+  void getFlashSale() {
+    isFlashSaleLoading(true);
+    flashSaleList.clear();
+
+    String flashSaleUrl = "${ApiConstant.productsUrl}?${ApiParams.type}=${ApiParams.flashSale}";
+    
+    ApiClient().getRequest(
+      url: flashSaleUrl,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          flashSaleList.value = (data as List).map((element) {
+              return GetAllProductModel.fromJson(element);
+            }).toList();
+          isFlashSaleLoading(false);
+          print("Flash Sale Success: Found ${flashSaleList.length} products");
+        },
+        onErrorCallback: (message, statusCode) {
+          print("Flash Sale Error: $message ($statusCode)");
+          isFlashSaleLoading(false);
         },
       ),
     );

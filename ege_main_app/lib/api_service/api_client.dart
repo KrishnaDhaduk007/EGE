@@ -5,9 +5,9 @@ import 'api_listener.dart';
 
 class ApiClient {
   final Dio _dio = Dio(BaseOptions(
-    connectTimeout: Duration(seconds: 10),
+    connectTimeout: Duration(seconds: 15),
     // receiveTimeout: Duration(seconds: 30),
-    receiveTimeout: Duration(seconds: 10),
+    receiveTimeout: Duration(seconds: 25),
     contentType: 'application/json',
   ));
 

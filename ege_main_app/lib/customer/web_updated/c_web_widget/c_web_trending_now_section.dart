@@ -24,8 +24,16 @@ class TrendingNowSection extends StatelessWidget {
   final bool? isDurationWidget;
   final bool isGradient;
   final bool? lastRow;
+  final List<Map<String, String>>? productsOverride;
+  final bool? isAddToBagLoading;
+  final Function(Map<String, String> product)? onFavorite;
+  final Function(Map<String, String> product)? onAddToBag;
+  final Function()? onSeeAll;
+  final bool showAll;
+  final CartController? cartController;
+  final WishListController? wishlistController;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, });
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, });
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -42,81 +50,97 @@ class TrendingNowSection extends StatelessWidget {
            if(isHeader!)
             _buildHeader(isMobile, titleText),
             SizedBox(height: isMobile ? 10.h : 15.h),
-            Obx(() {
-              final products = cWebHomeController.products;
+            Builder(
+              builder: (context) {
+                final products = productsOverride ?? cWebHomeController.products.value;
 
-              if (isGridView) {
-                final products = cWebHomeController.products;
-                final showPromoAtEnd = true;
-                final totalCount = isMobile ? (products.length >= 5 ? 5 : products.length) : (showPromoAtEnd ? products.length + 1 : products.length);
-                final itemHeight = isMobile ? 170.0.h : (isDesktop ? 260.0 : 300.0);
+                if (isGridView) {
+                  final showPromoAtEnd = true;
+                  final maxItems = 5;
+                  final totalCount = isMobile ? (showAll ? products.length : (products.length >= maxItems ? maxItems : products.length)) : (showPromoAtEnd ? products.length + 1 : products.length);
+                  final itemHeight = isMobile ? 170.0.h : (isDesktop ? 260.0 : 300.0);
 
-                return Container(
-                  padding:EdgeInsets.only(left: AppDimensions.paddingMedium.w,right:AppDimensions.paddingMedium.w,top: AppDimensions.paddingMedium.h ),
-                  decoration: BoxDecoration(
-                    gradient: isGradient
-                        ? LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [
-                        Color(0xffFF815A),
-                        Color(0xffFF815A),
-                        Color(0xffFF916E),
-                        Color(0xffFF916E),
-                        Color(0xffFF916E),
-                        Color(0xffFFC4B1),
-                        Color(0xffFFD4C7),
-                        Color(0xffFFD4C7),
-                        Color(0xffFFE4DC),
-                        Color(0xffFFFEFE),
-                        Color(0xffFFFEFE),
-                      ],
-                    ) : null,
-                  ),
-                  child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: totalCount,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
-                      mainAxisExtent: itemHeight,
-                      mainAxisSpacing: isMobile ? 8.h : 12.h,
-                      crossAxisSpacing: isMobile ? 8.w : 12.w,
+                  return Container(
+                    padding:EdgeInsets.only(left: AppDimensions.paddingMedium.w,right:AppDimensions.paddingMedium.w,top: AppDimensions.paddingMedium.h ),
+                    decoration: BoxDecoration(
+                      gradient: isGradient
+                          ? LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Color(0xffFF815A),
+                          Color(0xffFF815A),
+                          Color(0xffFF916E),
+                          Color(0xffFF916E),
+                          Color(0xffFF916E),
+                          Color(0xffFFC4B1),
+                          Color(0xffFFD4C7),
+                          Color(0xffFFD4C7),
+                          Color(0xffFFE4DC),
+                          Color(0xffFFFEFE),
+                          Color(0xffFFFEFE),
+                        ],
+                      ) : null,
                     ),
-                    itemBuilder: (context, index) {
-                      if (!isMobile && showPromoAtEnd && index == products.length) {
-                        return Padding(
-                        padding: const EdgeInsets.only(bottom: 0),
-                        child: LastShopCardView( lastRow: lastRow,),
-                      );
-                      }
-                      return ProductCard(
-                        product: products[index],
-                        isShowCarbonProduct: isCarbonView,
-                        isMobile: isMobile,
-                        isRatingShow: false,
-                      );
-                    },
-                  ),
-                );
-              } else {
-                // Horizontal List View
-                return SizedBox(
-                  height: isMobile ? Get.width * 0.45 : Get.height * 0.35, // Adjust height as needed
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: products.length,
-                    separatorBuilder: (context, index) => SizedBox(width: 12.w),
-                    itemBuilder: (context, index) {
-                      return SizedBox(
-                        width: isMobile ? Get.width * 0.35 : Get.width * 0.1, // width of each card
-                        child: ProductCard(product: products[index], isShowCarbonProduct: isCarbonView, isMobile: isMobile, isRatingShow: false),
-                      );
-                    },
-                  ),
-                );
-              }
-            }),
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: totalCount,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
+                        mainAxisExtent: itemHeight,
+                        mainAxisSpacing: isMobile ? 8.h : 12.h,
+                        crossAxisSpacing: isMobile ? 8.w : 12.w,
+                      ),
+                      itemBuilder: (context, index) {
+                        if (!isMobile && showPromoAtEnd && index == products.length) {
+                          return Padding(
+                          padding: const EdgeInsets.only(bottom: 0),
+                          child: LastShopCardView( lastRow: lastRow,),
+                        );
+                        }
+                        return ProductCard(
+                          product: products[index],
+                          isShowCarbonProduct: isCarbonView,
+                          isMobile: isMobile,
+                          isRatingShow: false,
+                          onFavorite: () => onFavorite?.call(products[index]),
+                          onAddToBag: () => onAddToBag?.call(products[index]),
+                          cartController: cartController,
+                          isAddToBagLoading: isAddToBagLoading,
+                          wishlistController: wishlistController,
+                        );
+                      },
+                    ),
+                  );
+                } else {
+                  // Horizontal List View
+                  return SizedBox(
+                    height: isMobile ? Get.width * 0.45 : Get.height * 0.35, // Adjust height as needed
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: products.length,
+                      separatorBuilder: (context, index) => SizedBox(width: 12.w),
+                      itemBuilder: (context, index) {
+                        return SizedBox(
+                          width: isMobile ? Get.width * 0.35 : Get.width * 0.1, // width of each card
+                          child: ProductCard(
+                            product: products[index],
+                            isShowCarbonProduct: isCarbonView,
+                            isMobile: isMobile,
+                            isRatingShow: false,
+                            onFavorite: () => onFavorite?.call(products[index]),
+                            onAddToBag: () => onAddToBag?.call(products[index]),
+                            cartController: cartController,
+                            wishlistController: wishlistController,
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                }
+              },
+            ),
           ],
         );
       },
@@ -131,19 +155,22 @@ class TrendingNowSection extends StatelessWidget {
                 children: [
           CommonText(
             text: titleText ?? "",
-            fontSize: 10.sp,
+            fontSize: 14.sp,
             fontWeight: AppFontWeights.extraBold,
             color: AppColors.buttonColor,
           ),
           Spacing.width(8),
           isDurationWidget == true ? DurationWidget() : SizedBox.shrink(),
           Spacer(),
-          CommonText(
-            text: "See All",
-            fontSize: 12.sp,
-            fontWeight: AppFontWeights.semiBold,
-            color: AppColors.blueLightGray,
-            decoration: TextDecoration.underline,
+          GestureDetector(
+            onTap: onSeeAll,
+            child: CommonText(
+              text: showAll ? "Show Less" : "See All",
+              fontSize: 12.sp,
+              fontWeight: AppFontWeights.semiBold,
+              color: AppColors.blueLightGray,
+              decoration: TextDecoration.underline,
+            ),
           ),
                 ],
               ),

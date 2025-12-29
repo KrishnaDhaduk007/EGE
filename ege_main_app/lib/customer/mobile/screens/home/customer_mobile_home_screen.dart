@@ -8,12 +8,14 @@ import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
+import 'package:ege_main_app/customer/widgets/best_sellers_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_banner_card_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -179,7 +181,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                   return Container(
                                     padding: EdgeInsets.all(4.r),
                                     constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                                    decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.3.w)),
+                                    decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
                                     alignment: Alignment.center,
                                     child: Text(
                                       '$count',
@@ -196,7 +198,10 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           ),
                         ),
                         Spacing.width(8),
-                        CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20)),
+                        InkWell(onTap: () {
+                          Get.to(() => NotificationScreen());
+                        },
+                            child: CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20))),
                       ],
                     )
                   ],
@@ -275,35 +280,67 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w),
                 child: CategoryCircles(),
               ),
-              Spacing.height(10),
+              Spacing.height(12),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    CommonText(
-                      text: AppTexts.bestSellers,
-                      fontSize: AppDimensions.fontMedium,
-                      fontWeight: AppFontWeights.semiBold,
-                      color: AppColors.buttonColor,
-                    ),
-                    CommonText(
-                      text: AppTexts.seeAll,
-                      fontSize: AppDimensions.fontSmall,
-                      fontWeight: AppFontWeights.semiBold,
-                      color: AppColors.blueLightGray,
-                      decoration: TextDecoration.underline,
-                    ),
-                  ],
-                ),
+                child: Obx(() => BestSellersWidget(
+                      bestSellersList: homeController.bestSellersList,
+                      isLoading: homeController.isBestSellersLoading.value,
+                      showAll: homeController.showAllBestSellers.value,
+                      onTapSeeAll: () {
+                        homeController.showAllBestSellers.value = !homeController.showAllBestSellers.value;
+                      },
+                    )),
               ),
-              Spacing.height(16),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: BannerWithCategoriesSection(isShowLeftBanner: true),
+              Spacing.height(22),
+              Obx(() {
+                  final flashSaleProductData = homeController.flashSaleList.map((p) => {
+                            'id': p.id ?? '',
+                            'name': p.name ?? '',
+                            'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                            'weight': p.weight ?? '0 kg',
+                            'price': (p.displayPrice != null && p.displayPrice != 0)
+                                ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'mrp': p.mrp ?? '00',
+                            'discount': p.offer ?? '00',
+                            'offer': p.offer ?? '00',
+                            'rating': p.averageRating?.toString() ?? '0.0',
+                            'isLiked': p.isLiked?.toString() ?? 'false'
+                          })
+                      .toList();
+                  return TrendingNowSection(
+                    cartController: cartController,
+                    wishlistController: wishlistController,
+                    titleText: AppTexts.flashSale,
+                    isDurationWidget: false,
+                    isGradient: true,
+                    isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    showAll: homeController.showAllFlashSale.value,
+                    productsOverride: flashSaleProductData,
+                    onAddToBag: (product) {
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        cartController.postCartData(productId: (product['id'] ?? ""));
+                      }
+                    },
+                    onFavorite: (product) {
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        final productId = product['id']!;
+                        if(product['isLiked'] == 'false') {
+                          wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                            homeController.getFlashSale();
+                          });
+                        } else {
+                          wishlistController.removeFromWishlist(product["wishlistItemId"] ?? '');
+                          homeController.getFlashSale();
+                        }
+                      }
+                    },
+                    onSeeAll: () {
+                      homeController.showAllFlashSale.value = !homeController.showAllFlashSale.value;
+                    },
+                  );
+                },
               ),
-              Spacing.height(18),
-              TrendingNowSection(titleText: AppTexts.flashSale, isDurationWidget: true, isGradient: true),
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),

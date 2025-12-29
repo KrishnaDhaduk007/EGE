@@ -213,6 +213,28 @@ class SettingsController extends GetxController {
   var loginAlerts = true.obs;
   var promos = false.obs;
   var recommendations = true.obs;
+  
+  /// Mark all notifications as read
+  var isMarkingAllRead = false.obs;
+  
+  void markAllNotificationsAsRead() {
+    isMarkingAllRead.value = true;
+    
+    ApiClient().patchRequest(
+      url: "${ApiConstant.notificationsUrl}/${ApiParams.readAll}",
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isMarkingAllRead.value = false;
+          final responseMessage = data["message"] ?? "All notifications marked as read";
+          Constant().showCommonSnackBar(message: responseMessage);
+        },
+        onErrorCallback: (message, statusCode) {
+          isMarkingAllRead.value = false;
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
 
    /// Notification Section
   final List<Map<String, String>> transactionsList = [

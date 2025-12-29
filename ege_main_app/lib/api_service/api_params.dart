@@ -8,7 +8,10 @@ class ApiParams {
   static const String mobile = "mobile";
   static const String email = "email";
   static const String otp = "otp";
+  static const String readAll = "read-all";
   static const String password = "password";
+  static const String bestSeller = "best_seller";
+  static const String flashSale = "flash_sale";
   static const String role = "role";
   static const String product = "product";
   static const String products = "products";

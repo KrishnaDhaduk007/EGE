@@ -18,8 +18,7 @@ class NotificationScreen extends StatefulWidget {
   State<NotificationScreen> createState() => _NotificationScreenState();
 }
 
-class _NotificationScreenState extends State<NotificationScreen>
-    with SingleTickerProviderStateMixin {
+class _NotificationScreenState extends State<NotificationScreen> with SingleTickerProviderStateMixin {
   final SettingsController controller = Get.put(SettingsController());
 
   TabController? _tabController;
@@ -66,8 +65,7 @@ class _NotificationScreenState extends State<NotificationScreen>
             children: [
               InkWell(
                 onTap: () {},
-                child: getSvgImage("bag_image.svg",
-                    color: AppColors.buttonColor, height: 24.h, width: 24.w),
+                child: getSvgImage("bag_image.svg", color: AppColors.buttonColor, height: 24.h, width: 24.w),
               ),
               Spacing.width(24),
             ],
@@ -78,37 +76,34 @@ class _NotificationScreenState extends State<NotificationScreen>
         padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
         child: Column(
           children: [
-            Container(
-              height: 44.h,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColors.lightXXGray,
-                borderRadius: BorderRadius.circular(30.r),
-              ),
-              child: TabBar(
-                controller: _tabController,
-                indicator: CustomTabIndicator(
-                  width: 155.w,
-                  height: 40.h,
-                  radius: 30.r,
-                  color: AppColors.pinkMagenta,
-                ),
-                dividerColor: Colors.transparent,
-                labelColor: AppColors.backGroundColor,
-                unselectedLabelColor: AppColors.blueLightGray,
-                labelStyle: TextStyle(
-                    fontSize: AppDimensions.fontMedium,
-                    fontWeight: FontWeight.w700),
-                unselectedLabelStyle: TextStyle(
-                    fontSize: AppDimensions.fontMedium,
-                    fontWeight: FontWeight.w500),
-                tabs: const [
-                  Tab(text: "General"),
-                  Tab(text: "Update"),
-                ],
-              ),
-            ),
-            Spacing.height(28),
+            // Container(
+            //   height: 44.h,
+            //   width: double.infinity,
+            //   decoration: BoxDecoration(
+            //     color: AppColors.lightXXGray,
+            //     borderRadius: BorderRadius.circular(30.r),
+            //   ),
+            //   child: TabBar(
+            //     controller: _tabController,
+            //     indicator: CustomTabIndicator(
+            //       width: 155.w,
+            //       height: 40.h,
+            //       radius: 30.r,
+            //       color: AppColors.pinkMagenta,
+            //     ),
+            //     dividerColor: Colors.transparent,
+            //     labelColor: AppColors.backGroundColor,
+            //     unselectedLabelColor: AppColors.blueLightGray,
+            //     labelStyle: TextStyle(fontSize: AppDimensions.fontMedium, fontWeight: FontWeight.w700),
+            //     unselectedLabelStyle: TextStyle(fontSize: AppDimensions.fontMedium, fontWeight: FontWeight.w500),
+            //     tabs: const [
+            //       Tab(text: "General"),
+            //       Tab(text: "Update"),
+            //     ],
+            //   ),
+            // ),
+            // Spacing.height(28),
+            Spacing.height(10),
             Expanded(
               child: TabBarView(
                 controller: _tabController,
@@ -138,29 +133,13 @@ class _NotificationScreenState extends State<NotificationScreen>
           //   onPressed: () => Get.to(PushNotificationScreen()),
           // ),
           // Spacing.height(16),
-          _buildNotificationItem(
-              title: 'Promotion',
-              subtitle: 'Hi Jackson, Vouchers for free ship...',
-              time: '10',
-              image: "promotion.svg"),
+          _buildNotificationItem(title: 'Promotion', subtitle: 'Hi Jackson, Vouchers for free ship...', time: '10', image: "promotion.svg"),
           Spacing.height(16),
-          _buildNotificationItem(
-              title: 'EGE Payment',
-              subtitle: 'Hi Jackson, Vouchers for free ship...',
-              time: '0',
-              image: "ege-payment.svg"),
+          _buildNotificationItem(title: 'EGE Payment', subtitle: 'Hi Jackson, Vouchers for free ship...', time: '0', image: "ege-payment.svg"),
           Spacing.height(16),
-          _buildNotificationItem(
-              title: 'Payment',
-              subtitle: 'Hi Jackson, Vouchers for free ship...',
-              time: '2',
-              image: "payment_card_rounded.svg"),
+          _buildNotificationItem(title: 'Payment', subtitle: 'Hi Jackson, Vouchers for free ship...', time: '2', image: "payment_card_rounded.svg"),
           Spacing.height(16),
-          _buildNotificationItem(
-              title: 'Info',
-              subtitle: 'Hi Jackson, Vouchers for free ship...',
-              time: '5',
-              image: "question-circle-outlined.svg"),
+          _buildNotificationItem(title: 'Info', subtitle: 'Hi Jackson, Vouchers for free ship...', time: '5', image: "question-circle-outlined.svg"),
           Spacing.height(32),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -240,10 +219,7 @@ class _NotificationScreenState extends State<NotificationScreen>
                     ],
                   ),
                   SizedBox(height: 14),
-                  if (!isLast)
-                    Divider(
-                        color: AppColors.blueLightGray.withOpacity(0.2),
-                        height: 1.h),
+                  if (!isLast) Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
                   SizedBox(height: 18),
                 ],
               );
@@ -255,18 +231,13 @@ class _NotificationScreenState extends State<NotificationScreen>
     );
   }
 
-  Widget _buildNotificationItem(
-      {String title = "",
-      String subtitle = "",
-      String time = "",
-      String image = ""}) {
+  Widget _buildNotificationItem({String title = "", String subtitle = "", String time = "", String image = ""}) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Container(
           padding: EdgeInsets.all(16.r),
-          decoration: BoxDecoration(
-              color: AppColors.lightXXGray, shape: BoxShape.circle),
+          decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
           child: getSvgImage(image, color: AppColors.buttonColor),
         ),
         Spacing.width(16),
@@ -296,8 +267,7 @@ class _NotificationScreenState extends State<NotificationScreen>
         Container(
           height: 20.h,
           width: 20.w,
-          decoration: BoxDecoration(
-              shape: BoxShape.circle, color: AppColors.notificationRed),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.notificationRed),
           child: Center(
             child: CommonText(
               text: time,
@@ -308,8 +278,7 @@ class _NotificationScreenState extends State<NotificationScreen>
           ),
         ),
         Spacing.width(4),
-        Icon(Icons.arrow_forward_ios,
-            size: 16.r, color: AppColors.blueLightGray),
+        Icon(Icons.arrow_forward_ios, size: 16.r, color: AppColors.blueLightGray),
       ],
     );
   }

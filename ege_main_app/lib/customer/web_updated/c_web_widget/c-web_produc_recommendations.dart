@@ -116,14 +116,18 @@ class ProductRecommendationsView extends StatelessWidget {
   Widget _recommendationsHeaderBar(bool isMobile) {
     return Row(
       children: [
-        Obx(() => CommonTabsFilterBar(
-            tabs: cWebHomeController!.deliveryHeaderList,
-            selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
-            isMobile:isMobile,
-            onTap: (index) => cWebHomeController!.selectItem(index))),
-        Spacing.width(10),
+        Expanded(
+          flex: 2,
+          child: Obx(() => CommonTabsFilterBar(
+              tabs: cWebHomeController!.deliveryHeaderList,
+              selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
+              isMobile:isMobile,
+              onTap: (index) => cWebHomeController!.selectItem(index))),
+        ),
         if (!isMobile) ...[
+          Spacing.width(10),
           Expanded(
+            flex: 1,
             child: Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
           ),
           Spacing.width(10),
