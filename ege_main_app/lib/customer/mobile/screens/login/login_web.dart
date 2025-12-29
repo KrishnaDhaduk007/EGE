@@ -540,7 +540,7 @@ class _LoginWebState extends State<LoginWeb> {
                   // backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightGreen,
                   onPressed: loginController.isMobileValid.value
                       ? () async {
-                    await loginController.forgotPassword(loginController.mobileController.text);
+                    await loginController.forgotPassword(loginController.mobileController.text,context);
                     // loginController.forgotPassword(loginController.mobileController.text);
                     //       if (loginController.webResetPassCheck.value == true) {
                     //        await loginController.forgotPassword(loginController.mobileController.text);

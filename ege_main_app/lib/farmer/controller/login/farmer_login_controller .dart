@@ -161,7 +161,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 
-class FLoginController extends GetxController {
+class FarmerLoginController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController webMobileNumberController = TextEditingController();
@@ -421,7 +421,16 @@ class FLoginController extends GetxController {
         },
         listener: CommonApiResponseListener(
           onSuccessCallback: (data) {
-            Constant().showCommonSnackBar(message: "$data");
+            try {
+              final response = data as Map<String, dynamic>;
+              final message = response['message'] ?? 'OTP resent successfully';
+              Constant().showCommonSnackBar(message: message);
+            } catch (e) {
+              Constant().showCommonSnackBar(message: 'OTP resent successfully');
+            }
+          },
+          onErrorCallback: (message, statusCode) {
+            Constant().showCommonSnackBar(message: message, isError: true);
           },
         ));
   }

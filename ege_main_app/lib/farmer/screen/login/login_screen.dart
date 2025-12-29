@@ -447,7 +447,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final FLoginController loginController = Get.put(FLoginController());
+  final FarmerLoginController loginController = Get.put(FarmerLoginController());
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
@@ -455,7 +455,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: FCommonAppBar(
-        fontSize: 18,
+        fontSize: AppDimensions.fontXMedium + 2.sp,
         shadowColor: AppColors.transparent,
         backgroundColor: AppColors.pinkMagenta,
         isAuth: true,
@@ -472,12 +472,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CommonText(
-                      text: 'Login to your account',
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.backGroundColor,
-                  ),
+                  CommonText(text: AppTexts.loginToYourAccount, fontSize: AppDimensions.fontXLarge, fontWeight: FontWeight.bold, color: AppColors.backGroundColor),
                   Spacing.height(20),
                   FCustomTextField(
                     controller: loginController.emailController,
@@ -517,7 +512,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       loginController.updateLoginEnabled();
                       _formKey.currentState!.validate();
                     },
-                    /// for testing
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return AppTexts.pleaseEnterYourPassword;
@@ -542,7 +536,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Spacing.height(24),
                   Obx(
-                        () {
+                    () {
                       return Row(
                         children: [
                           GestureDetector(
@@ -557,27 +551,20 @@ class _LoginScreenState extends State<LoginScreen> {
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.transparent,
-                                    border: Border.all(
-                                      color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.blackColor,//gray,
-                                      width: 0.9,
-                                    ),
+                                    border: Border.all(color: loginController.rememberMe.value ? AppColors.pinkMagenta : AppColors.blackColor, width: 0.9.w),
                                   ),
                                   child: loginController.rememberMe.value
                                       ? Center(
-                                    child: Icon(
-                                      Icons.check,
-                                      size: 15.sp,
-                                      color: AppColors.backGroundColor,
-                                    ),
-                                  )
+                                          child: Icon(Icons.check, size: 15.sp, color: AppColors.backGroundColor),
+                                        )
                                       : null,
                                 ),
                                 Spacing.width(8),
                                 CommonText(
-                                  text: "Remember me",
+                                  text: AppTexts.rememberMe,
                                   fontSize: AppDimensions.fontMedium,
                                   fontWeight: AppFontWeights.semiBold,
-                                  color: AppColors.buttonColor,//backGroundColor,
+                                  color: AppColors.buttonColor, //backGroundColor,
                                 ),
                               ],
                             ),
@@ -588,8 +575,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               _showResetPasswordDialog(context);
                             },
                             child: CommonText(
-                              text: "Forgot Password?",
-                              color: AppColors.buttonColor,//backGroundColor,
+                              text: AppTexts.forgotPassword,
+                              color: AppColors.buttonColor, //backGroundColor,
                               fontSize: AppDimensions.fontSmall,
                               fontWeight: AppFontWeights.bold,
                             ),
@@ -602,11 +589,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   Obx(() {
                     return CommonButton(
                       width: double.infinity,
-                      text: 'Sign in',//with email',
-                      isLoading:loginController.isLoading.value,
-                      backgroundColor: loginController.isLoginEnabled.value
-                          ? AppColors.pinkMagenta
-                          : AppColors.lightPinkMagenta,
+                      text: AppTexts.signInCap,
+                      isLoading: loginController.isLoading.value,
+                      backgroundColor: loginController.isLoginEnabled.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           loginController.login(context);
@@ -695,9 +680,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           Get.to(FarmerSignUpScreen());
                         },
                         child: CommonText(
-                          text: 'Get Started',
+                          text: AppTexts.getStarted,
                           fontSize: AppDimensions.fontSmall,
-                          color:  AppColors.buttonColor,
+                          color: AppColors.buttonColor,
                           fontWeight: AppFontWeights.semiBold,
                           // videoScreenCheck: true,
                         ),
@@ -721,11 +706,9 @@ class _LoginScreenState extends State<LoginScreen> {
   //   _isGoogleInitialized = true;
   // }
 
-
-
   void _showResetPasswordDialog(BuildContext context) {
     FocusScope.of(context).unfocus();
-    
+
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -734,139 +717,138 @@ class _LoginScreenState extends State<LoginScreen> {
       },
     );
   }
+
   final GlobalKey<FormState> _resetFormKey = GlobalKey<FormState>();
 
   Widget egeResetPasswordDialog({VoidCallback? onReturnToLogin}) {
     return Dialog(
-      backgroundColor: AppColors.backGroundColor,
-      alignment: Alignment.center,
-      insetPadding: AppDimensions.paddingAllMedium,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      child: Container(
-        padding: AppDimensions.paddingAllMedium.copyWith(top: 16.h),
-        decoration: BoxDecoration(
+        backgroundColor: AppColors.backGroundColor,
+        alignment: Alignment.center,
+        insetPadding: AppDimensions.paddingAllMedium,
+        shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r),
-          color: AppColors.backGroundColor,
         ),
-        child: Form(
-          key: _resetFormKey,
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
+        child: Container(
+          padding: AppDimensions.paddingAllMedium.copyWith(top: 16.h),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16.r),
+            color: AppColors.backGroundColor,
+          ),
+          child: Form(
+            key: _resetFormKey,
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: InkWell(
-                      onTap: () {
-                        loginController.mobileController.clear();
-                        FocusScope.of(context).unfocus(); // Clear focus before closing
-                        Get.back();
-                      },
-                      child: Icon(
-                        Icons.close,
-                        color: Colors.grey,
-                        size: 20,
-                      ),
-                    ),
-                  ),
-                  // Spacing.height(8),
-                  Row(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      getSvgImage(ImagePath.egeLogoNewSvg, height: 70, width: 70),
-                      // getSvgImage("app_logo_pink.svg", height: 44, width: 44),
-                      // Spacing.width(12),
-                      // CommonText(
-                      //   text: 'EDE',
-                      //   fontSize: AppDimensions.fontLarge,
-                      //   fontWeight: AppFontWeights.black,
-                      //   color: AppColors.blueColor,
-                      // ),
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: InkWell(
+                          onTap: () {
+                            loginController.mobileController.clear();
+                            FocusScope.of(context).unfocus(); // Clear focus before closing
+                            Get.back();
+                          },
+                          child: Icon(
+                            Icons.close,
+                            color: Colors.grey,
+                            size: 20,
+                          ),
+                        ),
+                      ),
+                      // Spacing.height(8),
+                      Row(
+                        children: [
+                          getSvgImage(ImagePath.egeLogoNewSvg, height: 70, width: 70),
+                          // getSvgImage("app_logo_pink.svg", height: 44, width: 44),
+                          // Spacing.width(12),
+                          // CommonText(
+                          //   text: 'EDE',
+                          //   fontSize: AppDimensions.fontLarge,
+                          //   fontWeight: AppFontWeights.black,
+                          //   color: AppColors.blueColor,
+                          // ),
+                        ],
+                      ),
+                      Spacing.height(15),
+                      CommonText(
+                        text: 'Reset your password',
+                        fontSize: AppDimensions.fontLarge,
+                        fontWeight: AppFontWeights.bold,
+                        color: AppColors.blueColor,
+                      ),
+                      Spacing.height(8),
+                      CommonText(
+                        text: 'Enter the email address associated with your account and we\'ll send you a link to reset your password.',
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.medium,
+                        color: AppColors.slateGray,
+                      ),
+                      Spacing.height(18),
+                      FCustomTextField(
+                        controller: loginController.mobileController,
+                        hintText: AppTexts.mobileNumber,
+                        fillColorCheck: true,
+                        fillColor: AppColors.gray,
+                        focusedPrefixIconColor: AppColors.buttonColor,
+                        focusedBorderColor: AppColors.transparent,
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(10),
+                        ],
+                        onChanged: (value) {
+                          loginController.updateMobileValidation(value);
+                          _resetFormKey.currentState!.validate();
+                          loginController.update();
+                        },
+                        validator: (value) => validateMobile(value),
+                        // validator: (phone) {
+                        //   if (phone == null || phone.isEmpty) {
+                        //     return 'Please enter mobile number';
+                        //   }
+                        //   if (phone.length < 10) {
+                        //     return 'Please enter valid mobile number';
+                        //   }
+                        //   return null;
+                        // },
+                      ),
+                      Spacing.height(22),
+                      InkWell(
+                        onTap: onReturnToLogin ??
+                            () {
+                              loginController.mobileController.clear();
+                              FocusScope.of(context).unfocus(); // Clear focus before closing
+                              Get.back();
+                            },
+                        child: CommonText(
+                          text: 'Return to login',
+                          fontSize: AppDimensions.fontMedium,
+                          fontWeight: AppFontWeights.bold,
+                          color: AppColors.pinkMagenta,
+                        ),
+                      ),
                     ],
                   ),
-                  Spacing.height(15),
-                  CommonText(
-                    text: 'Reset your password',
-                    fontSize: AppDimensions.fontLarge,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.blueColor,
-                  ),
-                  Spacing.height(8),
-                  CommonText(
-                    text:
-                    'Enter the email address associated with your account and we\'ll send you a link to reset your password.',
-                    fontSize: AppDimensions.fontMedium,
-                    fontWeight: AppFontWeights.medium,
-                    color: AppColors.slateGray,
-                  ),
-                  Spacing.height(18),
-                  FCustomTextField(
-                    controller: loginController.mobileController,
-                    hintText: AppTexts.mobileNumber,
-                    fillColorCheck: true,
-                    fillColor: AppColors.gray,
-                    focusedPrefixIconColor: AppColors.buttonColor,
-                    focusedBorderColor: AppColors.transparent,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(10),
-                    ],
-                    onChanged: (value) {
-                      loginController.updateMobileValidation(value);
-                      _resetFormKey.currentState!.validate();
-                      loginController.update();
-                    },
-                    validator: (value) => validateMobile(value),
-                    // validator: (phone) {
-                    //   if (phone == null || phone.isEmpty) {
-                    //     return 'Please enter mobile number';
-                    //   }
-                    //   if (phone.length < 10) {
-                    //     return 'Please enter valid mobile number';
-                    //   }
-                    //   return null;
-                    // },
-                  ),
-                  Spacing.height(22),
-                  InkWell(
-                    onTap: onReturnToLogin ?? () {
-                      loginController.mobileController.clear();
-                      FocusScope.of(context).unfocus(); // Clear focus before closing
-                      Get.back();
-                    },
-                    child: CommonText(
-                      text: 'Return to login',
-                      fontSize: AppDimensions.fontMedium,
-                      fontWeight: AppFontWeights.bold,
-                      color: AppColors.pinkMagenta,
-                    ),
-                  ),
+                  Spacing.height(16),
+                  Obx(() => CommonButton(
+                        width: double.infinity,
+                        text: 'Continue',
+                        isLoading: loginController.isForgotPassLoading.value,
+                        backgroundColor: loginController.isMobileValid.value ? AppColors.pinkMagenta : AppColors.lightPinkMagenta,
+                        onPressed: () {
+                          if (_resetFormKey.currentState!.validate()) {
+                            loginController.forgotPassword(loginController.mobileController.text, context);
+                          }
+                        },
+                      )),
                 ],
               ),
-              Spacing.height(16),
-              Obx(() => CommonButton(
-                width: double.infinity,
-                text: 'Continue',
-                isLoading: loginController.isForgotPassLoading.value,
-                backgroundColor: loginController.isMobileValid.value
-                    ? AppColors.pinkMagenta
-                    : AppColors.lightPinkMagenta,
-                onPressed: () {
-                  if (_resetFormKey.currentState!.validate()) {
-                    loginController.forgotPassword(loginController.mobileController.text,context);
-                  }
-                },
-              )),
-            ],
+            ),
           ),
-        ),
-      ),
-    ));
+        ));
   }
 }

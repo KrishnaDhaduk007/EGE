@@ -18,7 +18,7 @@ class FarmerEnterNewPasswordScreen extends StatefulWidget {
 }
 
 class _FarmerEnterNewPasswordScreenState extends State<FarmerEnterNewPasswordScreen> {
-  final FLoginController loginController = Get.put(FLoginController());
+  final FarmerLoginController loginController = Get.put(FarmerLoginController());
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   void clearPasswordFields() {

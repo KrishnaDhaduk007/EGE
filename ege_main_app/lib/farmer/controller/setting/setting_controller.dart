@@ -9,7 +9,7 @@ import '../../models/general/f_general_model.dart';
 import '../../models/logout/f_logout_response_model.dart';
 import '../../models/withdrawal/f_withdrawal_method_model.dart';
 import '../../screen/login/login_screen.dart';
-import '../login/farmer_login_controller .dart' show FLoginController;
+import '../login/farmer_login_controller .dart' show FarmerLoginController;
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
@@ -811,8 +811,8 @@ class FSettingController extends GetxController {
             GetStorageData().removeStorage("userId");
             
             // Reset login controller state if registered
-            if (Get.isRegistered<FLoginController>()) {
-              final loginController = Get.find<FLoginController>();
+            if (Get.isRegistered<FarmerLoginController>()) {
+              final loginController = Get.find<FarmerLoginController>();
               loginController.emailController.clear();
               loginController.passwordController.clear();
               loginController.rememberMe.value = false;

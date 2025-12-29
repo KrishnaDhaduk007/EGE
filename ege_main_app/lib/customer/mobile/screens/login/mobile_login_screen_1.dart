@@ -1,8 +1,9 @@
 import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/customer/controller/login/login_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/forgot_password/forgot_password_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/forgot_password/customer_mobile_forgot_password_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/sign_up/mobile_sign_up_screen_1.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
+import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -30,34 +31,41 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      appBar: FCommonAppBar(
+        fontSize: AppDimensions.fontXMedium + 2.sp,
+        shadowColor: AppColors.transparent,
+        backgroundColor: AppColors.pinkMagenta,
+        isAuth: true,
+        isAuthSection: true,
+        showGradient: true,
+      ),
       body: Stack(
         children: [
-          const AssetVideoPlayer(), // Background video
+          // const AssetVideoPlayer(), // Background video
           SingleChildScrollView(
             child: Padding(
-              padding:
-                  EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+              padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Spacing.height(50),
-                    getSvgImage(ImagePath.egeLogoNewSvg,
-                        height: 65.h, width: 65.w),
+                    Spacing.height(30),
+                    // getSvgImage(ImagePath.egeLogoNewSvg, height: 65.h, width: 65.w),
                     // getSvgImage(ImagePath.appLogoPinkMagenta, height: 44, width: 44),
-                    Spacing.height(25),
+                    // Spacing.height(25),
                     CommonText(
                       text: AppTexts.welcomeBack,
                       fontSize: AppDimensions.fontXLarge,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.backGroundColor,
+                      color: AppColors.buttonColor,
                     ),
                     Spacing.height(5),
                     CommonText(
                       text: AppTexts.pleaseEnterDetails,
                       fontSize: AppDimensions.fontMedium,
-                      color: AppColors.backGroundColor,
+                      color: AppColors.buttonColor,
                     ),
                     Spacing.height(30),
                     // AppConfig.appFlavor == AppFlavor.customer
@@ -72,45 +80,45 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                     //         keyboardType: TextInputType.number,
                     //         validator: validateMobile)
 
-                   (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
-                            ? CustomTextField(
-                                controller: loginController.emailController,
-                                hintText: AppTexts.emailOrMobile,
-                                videoScreen: true,
-                                prefixIcon: Icons.person_outline,
-                                prefixIconColor: AppColors.backGroundColor,
-                                focusedPrefixIconColor:
-                                    AppColors.backGroundColor,
-                                keyboardType: TextInputType.emailAddress,
-                                validator: validateEmailOrMobile,
-                              )
-                            : CustomTextField(
-                                controller: loginController.emailController,
-                                hintText: AppTexts.email,
-                                videoScreen: true,
-                                prefixIcon: Icons.email_outlined,
-                                prefixIconColor: AppColors.backGroundColor,
-                                // Default color
-                                focusedPrefixIconColor:
-                                    AppColors.backGroundColor,
-                                keyboardType: TextInputType.emailAddress,
-                                validator: (email) {
-                                  if (email == null ||
-                                      (!isValidEmail(email,
-                                          isRequired: true))) {
-                                    return AppTexts.pleaseEnterValidEmail;
-                                  }
-                                  return null;
-                                }),
+                    (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
+                        ? CustomTextField(
+                            controller: loginController.emailController,
+                            hintText: AppTexts.emailOrMobile,
+                            videoScreen: false,
+                            prefixIcon: Icons.person_outline,
+                            prefixIconColor: AppColors.blueLightGray,
+                            focusedPrefixIconColor: AppColors.buttonColor,
+                            focusedBorderColor: AppColors.pinkMagenta,
+                            // fillColor: AppColors.gray,
+                            // fillColorCheck: true,
+                            keyboardType: TextInputType.emailAddress,
+                            validator: validateEmailOrMobile,
+                          )
+                        : CustomTextField(
+                            controller: loginController.emailController,
+                            hintText: AppTexts.email,
+                            videoScreen: false,
+                            prefixIcon: Icons.email_outlined,
+                            prefixIconColor: AppColors.blueLightGray,
+                            focusedPrefixIconColor: AppColors.buttonColor,
+                            keyboardType: TextInputType.emailAddress,
+                            // fillColor: AppColors.gray,
+                            focusedBorderColor: AppColors.pinkMagenta,
+                            validator: (email) {
+                              if (email == null || (!isValidEmail(email, isRequired: true))) {
+                                return AppTexts.pleaseEnterValidEmail;
+                              }
+                              return null;
+                            }),
                     Spacing.height(15),
                     CustomTextField(
                       controller: loginController.passwordController,
                       hintText: AppTexts.password,
-                      videoScreen: true,
+                      videoScreen: false,
                       prefixIcon: Icons.lock_outline,
                       isPassword: true,
-                      prefixIconColor: AppColors.backGroundColor,
-                      focusedPrefixIconColor: AppColors.backGroundColor,
+                      prefixIconColor: AppColors.blueLightGray,
+                      focusedPrefixIconColor: AppColors.buttonColor,
                       validator: validatePassword,
                       // suffixIconColor: AppColors.blueLightGray,
                       // focusedSuffixIconColor: AppColors.buttonColor,
@@ -129,7 +137,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                       alignment: Alignment.bottomRight,
                       child: InkWell(
                         onTap: () {
-                          Get.to(ForgotPasswordScreen());
+                          Get.to(CustomerMobileForgotPasswordScreen());
                         },
                         child: CommonText(
                           text: AppTexts.forgotPassword,
@@ -145,14 +153,16 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                           width: double.infinity,
                           text: AppTexts.signIn,
                           isLoading: loginController.isLoading.value,
-                          textColor: AppColors.buttonColor,
-                          videoScreenCheck: true,
+                          textColor: AppColors.backGroundColor,
+                          backgroundColor: AppColors.pinkMagenta,
+                          videoScreenCheck: false,
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
                               loginController.login(context);
                             }
                           }),
                     ),
+
                     /// Hide Social Option
                     Spacing.height(30),
                     // Row(
@@ -244,20 +254,14 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                       children: [
                         CommonText(
                           text: AppTexts.donTHaveAnAccount,
-                          videoScreenCheck: true,
-                          fontSize: 14,
+                          videoScreenCheck: false,
+                          fontSize: AppDimensions.fontMedium,
                         ),
                         GestureDetector(
                           onTap: () {
-                            print('Sign up');
                             Get.to(MobileSignUpScreen1());
                           },
-                          child: CommonText(
-                            text: AppTexts.signUp,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.darkOrange,
-                          ),
+                          child: CommonText(text: AppTexts.signUp, fontSize: AppDimensions.fontMedium, fontWeight: FontWeight.w600, color: AppColors.darkOrange),
                         ),
                       ],
                     ),

@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/sign_up/sign_up_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/video_player/video_player_screen.dart';
+import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
@@ -12,7 +13,11 @@ import 'package:get/get.dart';
 class VerificationCodeScreen1 extends StatefulWidget {
   final String? email;
   final String? mobile;
-  const VerificationCodeScreen1({super.key,  this.email, this.mobile,});
+  const VerificationCodeScreen1({
+    super.key,
+    this.email,
+    this.mobile,
+  });
 
   @override
   State<VerificationCodeScreen1> createState() => _VerificationCodeScreen1State();
@@ -53,41 +58,50 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      appBar: FCommonAppBar(
+        fontSize: AppDimensions.fontXMedium + 2.sp,
+        shadowColor: AppColors.transparent,
+        backgroundColor: AppColors.pinkMagenta,
+        isAuth: true,
+        isAuthSection: true,
+        showGradient: true,
+      ),
       body: Stack(
         children: [
-          const AssetVideoPlayer(),
+          // const AssetVideoPlayer(),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Spacing.height(40),
+                Spacing.height(20),
                 InkWell(
-                  child: Icon(Icons.close, color: AppColors.backGroundColor, size: 24),
+                  child: Icon(Icons.close, color: AppColors.buttonColor, size: AppDimensions.fontXLarge),
                   onTap: () => Navigator.pop(context),
                 ),
                 Spacing.height(20),
                 CommonText(
                   text: 'Activate Account!',
-                  fontSize: 24,
-                  videoScreenCheck: true,
+                  fontSize: AppDimensions.fontXLarge,
+                  videoScreenCheck: false,
                   fontWeight: FontWeight.bold,
+                  color: AppColors.buttonColor,
                 ),
                 Spacing.height(10),
                 CommonText(
                   text: 'Enter the verification code sent to',
-                  fontSize: 14,
-                  videoScreenCheck: true,
-                  color: AppColors.blueLightGray,
+                  fontSize: AppDimensions.fontMedium,
+                  videoScreenCheck: false,
+                  color: AppColors.buttonColor,
                 ),
+
                 /// Added 01/09
                 CommonText(
-                  text: widget.email != null
-                      ? obscureEmail(widget.email!)
-                      : obscureMobile(widget.mobile ?? ""),
+                  text: widget.email != null ? obscureEmail(widget.email!) : obscureMobile(widget.mobile ?? ""),
                   // text: '*******dyne@mail.com',
-                  fontSize: 14,
-                  videoScreenCheck: true,
+                  fontSize: AppDimensions.fontMedium,
+                  videoScreenCheck: false,
                   color: AppColors.buttonColor,
                 ),
                 Spacing.height(40),
@@ -99,11 +113,7 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
                       height: 60.h,
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        border: Border.all(
-                          // color: verificationCode[index].isNotEmpty ? Colors.black : Colors.grey[300]!,
-                          color: AppColors.backGroundColor,
-                          width: 1.5,
-                        ),
+                        border: Border.all(color: AppColors.blueLightGray, width: 1.5.w),
                       ),
                       child: Center(
                         child: TextField(
@@ -111,15 +121,8 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
                           textAlign: TextAlign.center,
                           keyboardType: TextInputType.number,
                           maxLength: 1,
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.backGroundColor,
-                          ),
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            counterText: '',
-                          ),
+                          style: TextStyle(fontSize: AppDimensions.fontXLarge, fontWeight: FontWeight.w500, color: AppColors.buttonColor),
+                          decoration: InputDecoration(border: InputBorder.none, counterText: ''),
                           onChanged: (value) => _onCodeChanged(value, index),
                           onTap: () {
                             if (verificationCode[index].isNotEmpty) {
@@ -146,25 +149,30 @@ class _VerificationCodeScreen1State extends State<VerificationCodeScreen1> {
                   ),
                 ),
                 Spacer(),
-                Obx(() {
-                  return CommonButton(
-                    width: double.infinity,
-                    text: 'Confirm',
-                    textColor: AppColors.buttonColor,
-                    isLoading:dSignUpController.isVerifying.value,
-                    videoScreenCheck: true,
-                    onPressed: () {
-                      /// Added 05/09
-                      String fullCode = verificationCode.join();
-                      if (fullCode.length == 4) {
-                        dSignUpController.verifyOtp(fullCode);
-                      } else {
-                        Constant().showCommonSnackBar(message: "Please enter the 4-digit code", isError: true,);
-                      }
-                      // Get.to(FingerprintEnableScreen());
-                    },
-                  );
-                },),
+                Obx(
+                  () {
+                    return CommonButton(
+                      width: double.infinity,
+                      text: 'Confirm',
+                      textColor: AppColors.backGroundColor,
+                      isLoading: dSignUpController.isVerifying.value,
+                      videoScreenCheck: false,
+                      onPressed: () {
+                        /// Added 05/09
+                        String fullCode = verificationCode.join();
+                        if (fullCode.length == 4) {
+                          dSignUpController.verifyOtp(fullCode);
+                        } else {
+                          Constant().showCommonSnackBar(
+                            message: "Please enter the 4-digit code",
+                            isError: true,
+                          );
+                        }
+                        // Get.to(FingerprintEnableScreen());
+                      },
+                    );
+                  },
+                ),
                 Spacing.height(40),
               ],
             ),

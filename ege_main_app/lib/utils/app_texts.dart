@@ -570,6 +570,7 @@ class AppTexts {
   static const String availableQuantity = "Available Quantity";
   static const String billingAddress = "Billing Address";
   static const String addNew = "Add New";
+  static const String Continue = "Continue";
   static const String enterPromoCode = "Enter promo code";
   static const String pricePerUnit = "Price per unit";
   static const String notifiedCollectToday = "Notified - Collect today";

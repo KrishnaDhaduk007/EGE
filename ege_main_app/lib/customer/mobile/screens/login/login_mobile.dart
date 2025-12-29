@@ -1,5 +1,5 @@
 // import 'package:ege_main_app/controller/login/login_controller.dart';
-// import 'package:ege_main_app/screens/forgot_password/forgot_password_screen.dart';
+// import 'package:ege_main_app/screens/forgot_password/customer_mobile_forgot_password_screen.dart';
 // import 'package:ege_main_app/screens/sign_up/sign_up_responsive.dart';
 // import 'package:ege_main_app/utils/colors.dart';
 // import 'package:ege_main_app/utils/constant.dart';
