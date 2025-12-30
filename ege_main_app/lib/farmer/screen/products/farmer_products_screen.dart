@@ -491,7 +491,7 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
                               crossAxisCount: (MediaQuery.of(context).size.width ~/ 200).clamp(2, 4),
                               // crossAxisCount: 2,
                               // childAspectRatio: 0.62,
-                              childAspectRatio: 0.58,
+                              childAspectRatio: 0.56,
 
                               crossAxisSpacing: 12.w,
                               mainAxisSpacing: 12.h,
@@ -675,8 +675,8 @@ class ProductCard extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(12.r)),
                   child: productImage != null
-                      ? getNetworkImage(productImage ?? "", height: 120.h, width: double.infinity, isLoadingWidth: 40.w, isLoadingHeight: 40.h, boxFit: BoxFit.cover,)
-                      : getAssetImage("products_image.png", height: 120.h, width: double.infinity, boxFit: BoxFit.cover,),
+                      ? getNetworkImage(productImage ?? "", height: 100.h, width: double.infinity, isLoadingWidth: 40.w, isLoadingHeight: 40.h, boxFit: BoxFit.cover,)
+                      : getAssetImage("products_image.png", height: 100.h, width: double.infinity, boxFit: BoxFit.cover,),
                 ),
                 if (isMostSelling ?? false)
                   Positioned (
@@ -710,23 +710,19 @@ class ProductCard extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Flexible(
-                          child: CommonText(
-                            text: "${AppTexts.sKU}: ",
-                            fontSize: 8.sp,
-                            color: AppColors.slateGray,
-                            fontWeight: AppFontWeights.semiBold,
-                          ),
+                        CommonText(
+                          text: "${AppTexts.sKU}: ${productSKU ??""}",
+                          fontSize: 8.sp,
+                          color: AppColors.slateGray,
+                          fontWeight: AppFontWeights.semiBold,
                         ),
-                        Flexible(
-                          child: CommonText(
-                            text: productSKU ?? "S-0",
-                            fontSize: 9.sp,
-                            color: AppColors.slateGray,
-                            fontWeight: AppFontWeights.semiBold,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
+                        // CommonText(
+                        //   text: productSKU ?? "S-0",
+                        //   fontSize: 10.sp,
+                        //   color: AppColors.slateGray,
+                        //   fontWeight: AppFontWeights.semiBold,
+                        //   overflow: TextOverflow.ellipsis,
+                        // ),
                         Spacing.width(3),
                         InkWell(
                           onTap: viewBarcodeOnTap,
@@ -824,7 +820,7 @@ class ProductCard extends StatelessWidget {
                     Obx(() {
                       return CommonButton(
                         width: double.infinity,
-                        text: (isNotify ?? false) ? AppTexts.notifiedCollectToday : AppTexts.notify,
+                        text: (isNotify ?? false) ? AppTexts.readyToCollect : AppTexts.notify,
                         fontSize: 9.sp,
                         padding: EdgeInsets.all(0),
                         isLoading: productsController.isProductUpdating.value,

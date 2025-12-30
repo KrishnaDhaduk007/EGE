@@ -575,6 +575,7 @@ class AppTexts {
   static const String enterPromoCode = "Enter promo code";
   static const String pricePerUnit = "Price per unit";
   static const String notifiedCollectToday = "Notified - Collect today";
+  static const String readyToCollect = "Ready to collect";
   static const String welcome = "Welcome!";
   static const String letsGetStarted = "Let’s get started with a free EGE account.";
   static const String viewAndUpdateAccountDetails = "View and update your account details, profile, and more.";

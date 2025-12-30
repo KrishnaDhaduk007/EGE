@@ -323,9 +323,10 @@ class _SettingEditProfileScreenState extends State<SettingEditProfileScreen> {
                                                 () => CustomRatingBar(
                                                   currentRating: profileController.rating2.value,
                                                   onRatingChanged: (rating) {
-                                                    profileController.rating2.value = rating;
-                                                    profileController.setProfileRating(rating);
+                                                    // profileController.rating2.value = rating;
+                                                    // profileController.setProfileRating(rating);
                                                   },
+                                                  isReadOnly: true,
                                                   allowHalfRating: true,
                                                   size: 23,
                                                   activeColor: Color(0xffFFEC1A),

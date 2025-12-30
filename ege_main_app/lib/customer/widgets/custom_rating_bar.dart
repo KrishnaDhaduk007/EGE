@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// Custom Rating Bar Widget
 class CustomRatingBar extends StatefulWidget {
   final int maxRating;
   final double currentRating;

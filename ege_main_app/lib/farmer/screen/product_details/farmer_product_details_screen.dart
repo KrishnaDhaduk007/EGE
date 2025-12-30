@@ -1003,17 +1003,17 @@ class _FarmerProductDetailsScreenState extends State<FarmerProductDetailsScreen>
   }
 
   Widget _productDetailsCard() {
-    if (fProductsController.adminOrdersList.isEmpty ||
-        fProductsController.adminOrdersList.first.products.isEmpty) {
-      return Center(
-        child: CommonText(
-          text: AppTexts.noProductDetailsAvailable,
-          color: AppColors.slateGray,
-          fontSize: AppDimensions.fontMedium,
-          fontWeight: AppFontWeights.medium,
-        ),
-      );
-    }
+    // if (fProductsController.adminOrdersList.isEmpty ||
+    //     fProductsController.adminOrdersList.first.products.isEmpty) {
+    //   return Center(
+    //     child: CommonText(
+    //       text: AppTexts.noProductDetailsAvailable,
+    //       color: AppColors.slateGray,
+    //       fontSize: AppDimensions.fontMedium,
+    //       fontWeight: AppFontWeights.medium,
+    //     ),
+    //   );
+    // }
 
     final firstProduct = fProductsController.adminOrdersList.first.products.first.product;
 

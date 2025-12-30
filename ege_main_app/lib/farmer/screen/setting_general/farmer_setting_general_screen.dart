@@ -462,6 +462,7 @@ import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -515,7 +516,7 @@ class _FarmerSettingGeneralScreenState extends State<FarmerSettingGeneralScreen>
       body: BackgroundContainer(
         child: Obx(() {
           if (fSettingController.isGeneralLoading.value) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: CommonLoader());
           }
 
           return SingleChildScrollView(
