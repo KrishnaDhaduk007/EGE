@@ -1,11 +1,16 @@
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
+import 'package:ege_main_app/farmer/models/notification/f_notification_model.dart';
 import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/settings_menu/settings_menu_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -40,14 +45,15 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: _appBar(),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          _notificationsListView(),
-          _notificationsListView(filterType: "transaction"),
-          _notificationsListView(filterType: "update"),
-        ],
-      ),
+      body: _notificationsListView(),
+      // TabBarView(
+      //   controller: _tabController,
+      //   children: [
+      //     _notificationsListView(),
+      //     _notificationsListView(filterType: "transaction"),
+      //     _notificationsListView(filterType: "update"),
+      //   ],
+      // ),
     );
   }
 
@@ -55,42 +61,48 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
     return AppBar(
       backgroundColor: AppColors.backGroundColor,
       elevation: 0,
-      leading: IconButton(icon: Icon(Icons.arrow_back_ios, color: AppColors.blackColor, size: 20.sp), onPressed: () {
-        Get.back();
-      }),
+      leading: IconButton(
+          icon: Icon(Icons.arrow_back_ios, color: AppColors.blackColor, size: 20.sp),
+          onPressed: () {
+            Get.back();
+          }),
       title: Text(AppTexts.notifications, style: TextStyle(color: AppColors.buttonColor, fontSize: AppDimensions.fontXMedium + 2, fontWeight: AppFontWeights.bold)),
       actions: [
-        IconButton(icon: Icon(Icons.settings_outlined, color: AppColors.blackColor, size: 24.sp), onPressed: () {}),
+        IconButton(
+            icon: Icon(Icons.settings_outlined, color: AppColors.blackColor, size: 24.sp),
+            onPressed: () {
+              Get.to(() => FarmerSettingsMenuScreen());
+            }),
         Spacing.width(10),
       ],
-      bottom: PreferredSize(
-        preferredSize: Size.fromHeight(48),
-        child: Container(
-          color: AppColors.backGroundColor,
-          child: Obx(() {
-            final notifications = _notificationController.notifications;
-            final allCount = notifications.length;
-            final transactionCount = notifications.where((n) => n.type == "transaction").length;
-            final updatedCount = notifications.where((n) => n.type == "update").length;
-
-            return TabBar(
-              controller: _tabController,
-              indicatorColor: AppColors.pinkMagenta,
-              indicatorWeight: 3,
-              labelColor: AppColors.pinkMagenta,
-              unselectedLabelColor: Colors.grey,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w600),
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              tabs: [
-                _notificationHeaderBar("All", allCount),
-                _notificationHeaderBar("Transactions", transactionCount),
-                _notificationHeaderBar("Updated", updatedCount),
-              ],
-            );
-          }),
-        ),
-      ),
+      // bottom: PreferredSize(
+      //   preferredSize: Size.fromHeight(48),
+      //   child: Container(
+      //     color: AppColors.backGroundColor,
+      //     child: Obx(() {
+      //       final notifications = _notificationController.notifications;
+      //       final allCount = notifications.length;
+      //       final transactionCount = notifications.where((n) => n.type == "transaction").length;
+      //       final updatedCount = notifications.where((n) => n.type == "update").length;
+      //
+      //       return TabBar(
+      //         controller: _tabController,
+      //         indicatorColor: AppColors.pinkMagenta,
+      //         indicatorWeight: 3,
+      //         labelColor: AppColors.pinkMagenta,
+      //         unselectedLabelColor: Colors.grey,
+      //         labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+      //         isScrollable: true,
+      //         tabAlignment: TabAlignment.start,
+      //         tabs: [
+      //           _notificationHeaderBar("All", allCount),
+      //           _notificationHeaderBar("Transactions", transactionCount),
+      //           _notificationHeaderBar("Updated", updatedCount),
+      //         ],
+      //       );
+      //     }),
+      //   ),
+      // ),
     );
   }
 
@@ -128,9 +140,10 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
 
   Widget _notificationsListView({String? filterType}) {
     return Obx(() {
-      if (_notificationController.isLoading.value) {
-        return const Center(child: CircularProgressIndicator());
-      }
+      print("${_notificationController.isLoading.value}");
+      // if (_notificationController.isLoading.value) {
+      //   return const Center(child: CommonLoader());
+      // }
 
       final notifications = filterType == null ? _notificationController.notifications : _notificationController.notifications.where((n) => n.type == filterType).toList();
 
@@ -146,26 +159,25 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
 
       return ListView.separated(
         itemCount: notifications.length,
-        // separatorBuilder: (_, __) => _buildStockAlert(),
-        separatorBuilder: (_, __) => SizedBox(height: 0.h),
+        separatorBuilder: (_, index) => index == 0 && notifications.length > 1 ? _buildStockAlert() : const SizedBox.shrink(),
         itemBuilder: (context, index) {
           final notification = notifications[index];
-          return notification.type == "stock"
-              ? _buildStockAlert()
-              : _orderNotificationCard(
-                  name: "${notification.user.firstName} ${notification.user.lastName}",
-                  items: notification.message,
-                  amount: "00",
-                  time: timeago.format(DateTime.parse(notification.timestamp)),
-                  avatarColor: AppColors.pinkMagenta,
-                  avatarImage: notification.user.profileImage,
-                );
+          return _orderNotificationCard(
+            notification: notification,
+            name: "${notification.user.firstName} ${notification.user.lastName}",
+            items: notification.message,
+            amount: "00",
+            time: timeago.format(DateTime.parse(notification.timestamp)),
+            avatarColor: AppColors.pinkMagenta,
+            avatarImage: notification.user.profileImage,
+          );
         },
       );
     });
   }
 
   Widget _orderNotificationCard({
+    required NotificationModel notification,
     required String name,
     required String items,
     required String amount,
@@ -215,7 +227,7 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
                   text: TextSpan(
                     style: TextStyle(
                       fontFamily: 'GeneralSans',
-                      fontSize: AppDimensions.fontXMedium,
+                      fontSize: AppDimensions.fontXMedium - 2.sp,
                       color: AppColors.buttonColor,
                     ),
                     children: [
@@ -232,20 +244,20 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
                           color: AppColors.slateGray,
                         ),
                       ),
-                      TextSpan(
-                        text: ' totalling ',
-                        style: TextStyle(
-                          fontWeight: AppFontWeights.bold,
-                          color: AppColors.buttonColor,
-                        ),
-                      ),
-                      TextSpan(
-                        text: "₹$amount",
-                        style: TextStyle(
-                          fontWeight: AppFontWeights.extraBold,
-                          color: AppColors.mediumOrange,
-                        ),
-                      ),
+                      // TextSpan(
+                      //   text: ' totalling ',
+                      //   style: TextStyle(
+                      //     fontWeight: AppFontWeights.bold,
+                      //     color: AppColors.buttonColor,
+                      //   ),
+                      // ),
+                      // TextSpan(
+                      //   text: "₹$amount",
+                      //   style: TextStyle(
+                      //     fontWeight: AppFontWeights.extraBold,
+                      //     color: AppColors.mediumOrange,
+                      //   ),
+                      // ),
                     ],
                   ),
                 ),
@@ -254,6 +266,77 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
                   text: time,
                   color: AppColors.slateGray,
                   fontSize: AppDimensions.fontSmall,
+                ),
+                Spacing.height(12),
+                Row(
+                  children: [
+                   if (notification.metadata?.status != "rejected") ...[
+                    Expanded(
+                      flex: 1,
+                      child: SizedBox(
+                        height: 32.h,
+                        child: OutlinedButton(
+                          onPressed: (_notificationController.rejectingRestockId.value == notification.metadata?.restockRequestId)
+                              ? null
+                              : () {
+                            if (notification.metadata?.restockRequestId != null) {
+                              _notificationController.rejectRestockRequest(notification.metadata!.restockRequestId!, farmerMessage: "Restock request rejected");
+                            } else {
+                              Constant().showCommonSnackBar(message: "Restock ID not found", isError: true);
+                            }
+                          },
+                          style: OutlinedButton.styleFrom(
+                            backgroundColor: Colors.transparent,
+                            side: BorderSide(color: AppColors.pinkMagenta, width: 1.w),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                          ),
+                          child: (_notificationController.rejectingRestockId.value == notification.metadata?.restockRequestId)
+                              ? SizedBox(width: 14.w, height: 14.w, child: CommonLoader(color: AppColors.buttonColor))
+                              : CommonText(text: "Cancel", fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium, color: AppColors.pinkMagenta),
+                        ),
+                      ),
+                    ),
+                   ],
+                    Spacing.width(8),
+                    Expanded(
+                      flex: 1,
+                      child: Obx(() => SizedBox(
+                            height: 32.h,
+                            child: ElevatedButton(
+                              onPressed: (notification.metadata?.status != "pending" || _notificationController.approvingRestockId.value == notification.metadata?.restockRequestId)
+                                  ? null
+                                  : () {
+                                      if (notification.metadata?.restockRequestId != null) {
+                                        _notificationController.approveRestockRequest(notification.metadata!.restockRequestId!, farmerMessage: "Restock accepted, will deliver soon.");
+                                      } else {
+                                        Constant().showCommonSnackBar(message: "Restock ID not found", isError: true);
+                                      }
+                                    },
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: notification.metadata?.status != "pending" ? AppColors.blueGrey : AppColors.pinkMagenta,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                              ),
+                              child: (_notificationController.approvingRestockId.value == notification.metadata?.restockRequestId)
+                                  ? SizedBox(width: 14.w, height: 14.w, child: CommonLoader(color: AppColors.backGroundColor))
+                                  : CommonText(
+                                      text: notification.metadata?.status == "rejected"
+                                          ? "Rejected"
+                                          : notification.metadata?.status != "pending"
+                                              ? "Accepted"
+                                              : "Accept",
+                                      fontSize: AppDimensions.fontSmall,
+                                      fontWeight: AppFontWeights.medium,
+                                      color: notification.metadata?.status != "pending" ? AppColors.buttonColor : AppColors.backGroundColor),
+                            ),
+                          )),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -315,7 +398,8 @@ class FarmerNotificationsScreenState extends State<FarmerNotificationsScreen> wi
               CircleAvatar(
                 radius: 25.r,
                 backgroundColor: AppColors.pinkMagenta,
-                child: Icon(Icons.restaurant, color: AppColors.backGroundColor, size: 20),
+                child: getSvgImage(ImagePath.bagHappySvg, height: 25.h, width: 25.w),
+                // child: Icon(Icons.restaurant, color: AppColors.backGroundColor, size: 20),
               ),
               Positioned(
                 bottom: 0,

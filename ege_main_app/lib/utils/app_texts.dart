@@ -278,6 +278,7 @@ class AppTexts {
   static const String generalSans = "GeneralSans";
   static const String dateOfBirth = "Date of Birth";
   static const String gender = "Gender";
+  static const String restockRequestApprovedSuccessfully = "Restock request approved successfully";
   static const String fullNameIsRequired = "Full Name is required";
   static const String nameIsRequired = "Name is required";
   static const String name = "Name";

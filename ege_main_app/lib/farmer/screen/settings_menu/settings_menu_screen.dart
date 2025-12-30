@@ -16,14 +16,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../controller/setting/setting_controller.dart';
 
-class SettingsMenuScreen extends StatefulWidget {
-  const SettingsMenuScreen({super.key});
+class FarmerSettingsMenuScreen extends StatefulWidget {
+  const FarmerSettingsMenuScreen({super.key});
 
   @override
-  State<SettingsMenuScreen> createState() => _SettingsMenuScreenState();
+  State<FarmerSettingsMenuScreen> createState() => _FarmerSettingsMenuScreenState();
 }
 
-class _SettingsMenuScreenState extends State<SettingsMenuScreen> {
+class _FarmerSettingsMenuScreenState extends State<FarmerSettingsMenuScreen> {
   final FSettingController fSettingController = Get.put(FSettingController());
 
 

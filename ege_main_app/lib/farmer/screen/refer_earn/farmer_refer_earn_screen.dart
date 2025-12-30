@@ -326,6 +326,7 @@
 //     );
 //   }
 // }
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -359,12 +360,13 @@ class FarmerReferEarnScreen extends StatefulWidget {
 
 class _FarmerReferEarnScreenState extends State<FarmerReferEarnScreen> {
   final FReferralController fReferralController = Get.put(FReferralController());
+  final ProfileController profileController = Get.put(ProfileController());
 
-  final List<ReferrerModel> referrers = [
-    ReferrerModel(name: "John Doe", email: "john@gmail.com", mobile: "+1 (111) 256 6998"),
-    ReferrerModel(name: "Jane Smith", email: "jane@gmail.com", mobile: "+1 (222) 123 4567"),
-    ReferrerModel(name: "Alex Lee", email: "alex@gmail.com", mobile: "+1 (333) 789 6541"),
-  ];
+  // final List<ReferrerModel> referrers = [
+  //   ReferrerModel(name: "John Doe", email: "john@gmail.com", mobile: "+1 (111) 256 6998"),
+  //   ReferrerModel(name: "Jane Smith", email: "jane@gmail.com", mobile: "+1 (222) 123 4567"),
+  //   ReferrerModel(name: "Alex Lee", email: "alex@gmail.com", mobile: "+1 (333) 789 6541"),
+  // ];
 
   @override
   void initState() {
@@ -512,7 +514,10 @@ class _FarmerReferEarnScreenState extends State<FarmerReferEarnScreen> {
                 children: [
                   Expanded(
                     child: CommonText(
-                      text: inviteCode,
+                      text: (profileController.profileData.value?.referralCode.isNotEmpty == true)
+                          ? profileController.profileData.value!.referralCode
+                          : fReferralController.referralInfo.value?.data.user.referralCode ?? "",
+                      // text: inviteCode,
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: AppFontWeights.medium,
                     ),
@@ -652,9 +657,13 @@ class _FarmerReferEarnScreenState extends State<FarmerReferEarnScreen> {
                final firstName = parts.isNotEmpty ? parts.first : "";
                final lastName = parts.length > 1 ? parts.sublist(1).join(" ") : "";
 
+               final referralCode = profileController.profileData.value?.referralCode?.isNotEmpty == true
+                   ? profileController.profileData.value!.referralCode!
+                   : fReferralController.referralInfo.value?.data.user.referralCode ?? "";
+
 
                fReferralController.addReferrer(
-                 referralCode: fReferralController.referralInfo.value?.data.user.referralCode ?? "",
+                 referralCode: referralCode,
                  firstName: firstName,
                  lastName: lastName,
                  mobile: mobile,

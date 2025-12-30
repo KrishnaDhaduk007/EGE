@@ -127,4 +127,7 @@ class ApiConstant {
 
   /// Banners
   static const String banners = "${baseUrl}banners";
+
+  /// Restock Requests
+  static const String restockRequestsUrl = "${baseUrl}restock-request";
 }

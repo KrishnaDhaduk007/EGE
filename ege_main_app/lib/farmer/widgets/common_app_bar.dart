@@ -628,16 +628,14 @@
 //     )
 //         : appBar;
 //   }
-//
-//   @override
-//   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
-// }
+import 'dart:async';
 
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/farmer/controller/setting/setting_controller.dart';
 import 'package:ege_main_app/farmer/screen/setting_general/farmer_setting_general_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -689,10 +687,11 @@ class FCommonAppBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _FCommonAppBarState extends State<FCommonAppBar> {
-
   final ProfileController profileController = ProfileController();
   final FSettingController fSettingController = Get.put(FSettingController());
-  // final ProfileController profileController = Get.put(ProfileController());
+  final NotificationController notificationController = Get.put(NotificationController());
+  
+  Timer? _notificationTimer;
 
   @override
   void initState() {
@@ -700,7 +699,21 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
 
     if(!widget.isAuthSection){
       profileController.getProfileData();
+      notificationController.getNotifications();
+      _startPeriodicRefresh();
     }
+  }
+
+  void _startPeriodicRefresh() {
+    _notificationTimer = Timer.periodic(Duration(seconds: 20), (timer) {
+      notificationController.getNotifications();
+    });
+  }
+
+  @override
+  void dispose() {
+    _notificationTimer?.cancel();
+    super.dispose();
   }
 
   @override
@@ -742,9 +755,33 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
             // Spacing.width(12),
             InkWell(
               onTap: () => Get.to(FarmerNotificationsScreen()),
-              child: getSvgImage(
-                'notification.svg',
-                color: widget.showGradient ? AppColors.buttonColor : AppColors.backGroundColor, height: 20.h, width: 20.w,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  getSvgImage(
+                    'notification.svg',
+                    color: widget.showGradient ? AppColors.buttonColor : AppColors.backGroundColor, height: 24.h, width: 24.w,
+                  ),
+                  Obx(() {
+                    return  (notificationController.unreadCount.value > 0) ?
+                      Positioned(
+                        top: -0.h,
+                        right: 0.h,
+                        child: StreamBuilder(
+                          stream: notificationController.notifications.stream,
+                          builder: (context, snapshot) {
+                            final count = notificationController.unreadCount.value;
+                            return Container(
+                              padding: EdgeInsets.all(4.r),
+                              constraints: BoxConstraints(minWidth: 12.w, minHeight: 12.h),
+                              decoration: BoxDecoration(color: AppColors.primaryPink, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
+                              alignment: Alignment.center,
+                            );
+                          },
+                        ),
+                      ) : SizedBox.shrink();
+                  },)
+                ],
               ),
             ),
             Spacing.width(12),

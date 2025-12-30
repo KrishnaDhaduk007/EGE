@@ -2253,6 +2253,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/farmer/screen/orders/farmer_orders_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
@@ -2276,7 +2277,9 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
   final FHomeController fHomeController = Get.put(FHomeController());
   final ProfileController profileController = ProfileController();
   final GlobalKey _rangeAnchorKey = GlobalKey();
-  
+  final NotificationController _notificationController = Get.put(NotificationController());
+
+
   Future<void> _openRangeMenu([TapDownDetails? details]) async {
     final OverlayState? overlayState = Overlay.maybeOf(context) ?? Navigator.of(context).overlay;
     final RenderBox overlay = overlayState!.context.findRenderObject() as RenderBox;
@@ -2307,13 +2310,14 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
   @override
   void initState() {
     /// N. 30/06
-    profileController.getProfileData();
     initData();
     super.initState();
   }
 
   initData() {
     fHomeController.getDashboardData();
+    _notificationController.getNotifications();
+    profileController.getProfileData();
   }
 
   @override

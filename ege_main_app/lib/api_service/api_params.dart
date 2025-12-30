@@ -7,10 +7,12 @@ class ApiParams {
   static const String addresses = "addresses";
   static const String mobile = "mobile";
   static const String email = "email";
+  static const String approved = "approved";
   static const String otp = "otp";
   static const String readAll = "read-all";
   static const String password = "password";
   static const String bestSeller = "best_seller";
+  static const String farmerMessage = "farmerMessage";
   static const String flashSale = "flash_sale";
   static const String role = "role";
   static const String product = "product";
@@ -52,6 +54,7 @@ class ApiParams {
   static const String governmentIdImage = "governmentIdImage";
   static const String customer = "Customer";
   static const String farmer = "Farmer";
+  static const String accept = "accept";
   static const String delivery = "Delivery";
   static const String profile = "profile";
   static const String search = "search";

@@ -37,7 +37,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(SettingsMenuScreen());
+              Get.to(FarmerSettingsMenuScreen());
             },
             title: CommonText(
               text: "Setting",
@@ -132,7 +132,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.settings),
             onTap: () {
-              Get.to(SettingsMenuScreen());
+              Get.to(FarmerSettingsMenuScreen());
             },
             title: CommonText(
                 text: "Setting",

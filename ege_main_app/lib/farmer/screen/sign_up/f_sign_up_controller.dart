@@ -22,6 +22,7 @@ class FSignUpController extends GetxController {
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final TextEditingController mobileNumberController = TextEditingController();
+  final TextEditingController referralCodeController = TextEditingController();
 
   var isLoginEnabled = false.obs;
   var isLogin = false.obs;
@@ -86,7 +87,7 @@ class FSignUpController extends GetxController {
           ApiParams.lastName: lastNameController.text,
           ApiParams.mobile: mobileNumberController.text,
           ApiParams.password: passwordController.text,
-
+          if (referralCodeController.text.isNotEmpty) ApiParams.referralCode: referralCodeController.text,
           /// N. 02/07
           ApiParams.role: ApiParams.roleFarmer,
         },

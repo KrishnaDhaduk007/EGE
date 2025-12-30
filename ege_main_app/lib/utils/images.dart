@@ -80,6 +80,7 @@ class ImagePath {
   static const String wishlist = "wishlist.svg";
   static const String favorite = "favorite.svg";
   static const String star = "star.svg";
+  static const String bagHappySvg = "bag-happy.svg";
   static const String starFilled = "star-filled.svg";
   static const String share = "share.svg";
   static const String compare = "compare.svg";

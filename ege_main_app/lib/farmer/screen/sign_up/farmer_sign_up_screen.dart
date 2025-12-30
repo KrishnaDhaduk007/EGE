@@ -79,6 +79,7 @@ class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
                                   hintText: AppTexts.firstName,
                                   fillColor: AppColors.gray,
                                   fillColorCheck: true,
+                                  borderColor: AppColors.lightGray,
                                   focusedPrefixIconColor: AppColors.buttonColor,
                                   keyboardType: TextInputType.text,
                                   focusedBorderColor: AppColors.pinkMagenta,
@@ -100,6 +101,7 @@ class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
                                 child: FCustomTextField(
                                   controller: signUpController.lastNameController,
                                   hintText: AppTexts.lastName,
+                                  borderColor: AppColors.lightGray,
                                   fillColor: AppColors.gray,
                                   focusedBorderColor: AppColors.pinkMagenta,
                                   fillColorCheck: true,
@@ -131,6 +133,7 @@ class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
                             focusedPrefixIconColor: AppColors.buttonColor,
                             focusedBorderColor: AppColors.pinkMagenta,
                             keyboardType: TextInputType.number,
+                            borderColor: AppColors.lightGray,
                             inputFormatters: [
                               FilteringTextInputFormatter.digitsOnly,
                               LengthLimitingTextInputFormatter(10),
@@ -153,9 +156,12 @@ class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
                           Spacing.height(20),
                           FCustomTextField(
                             fillColor: AppColors.gray,
+                            borderColor: AppColors.lightGray,
                             focusedBorderColor: AppColors.pinkMagenta,
                             fillColorCheck: true,
                             controller: signUpController.passwordController,
+                            focusedPrefixIconColor: AppColors.buttonColor,
+                            prefixIconColor:AppColors.buttonColor,
                             hintText: AppTexts.password,
                             isPassword: true,
                             onChanged: (value) {
@@ -172,6 +178,18 @@ class _FarmerSignUpScreenState extends State<FarmerSignUpScreen> {
                             //   }
                             //   return null;
                             // },
+                          ),
+                          Spacing.height(20),
+                          FCustomTextField(
+                            fillColor: AppColors.gray,
+                            focusedBorderColor: AppColors.pinkMagenta,
+                            fillColorCheck: true,
+                            controller: signUpController.referralCodeController,
+                            hintText: AppTexts.referralCode,
+                            borderColor: AppColors.lightGray,
+                            focusedPrefixIconColor: AppColors.buttonColor,
+                            keyboardType: TextInputType.text,
+                            onChanged: (value) {},
                           ),
                           Spacing.height(24),
                           Obx(() {
