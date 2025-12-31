@@ -41,12 +41,14 @@ class DHomeController extends GetxController {
 
           if (data["orders"] != null && data["orders"] is List) {
             List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
-            
-            if (status.toLowerCase() == "all") {
-              deliveryOrders.value = allOrders;
-            } else {
-              deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
-            }
+            deliveryOrders.value = allOrders;
+            // if (status.toLowerCase() == "all") {
+            //   deliveryOrders.value = allOrders;
+            // } else {
+            //   deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
+            //   print("deliveryOrders   ${deliveryOrders.value.length}");
+            //
+            // }
 
           } else {
             deliveryOrders.clear();

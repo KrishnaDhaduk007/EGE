@@ -9,6 +9,7 @@ import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_swipe/common_swipe_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -51,10 +52,9 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   bool isTracking = false;
   late AnimationController _animationController;
   var showSwipeButton = true.obs;
-  var estimatedMinutes = 10.obs; // Reactive variable for estimated time
+  var estimatedMinutes = 10.obs;
 
   final LatLng defaultPickup = const LatLng(21.229640, 72.8904008);
-  final LatLng defaultDestination = const LatLng(21.2006491, 72.7979383);
 
   LatLng get pickupLocation {
     if (widget.deliveryLocation != null) return widget.deliveryLocation!;
@@ -66,7 +66,6 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
     return defaultPickup;
   }
 
-  // Calculate distance between two points in meters
   double calculateDistance(LatLng point1, LatLng point2) {
     return Geolocator.distanceBetween(
       point1.latitude,
@@ -76,12 +75,10 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
     );
   }
 
-  // Calculate estimated delivery time based on distance and traffic
   void calculateEstimatedTime() {
     try {
-      // Calculate distance from current truck location to destination
-      LatLng currentLocation = currentTruckLocation ?? pickupLocation;
-      double distanceInMeters = calculateDistance(currentLocation, defaultDestination);
+      LatLng? currentLocation = currentTruckLocation ;
+      double distanceInMeters = calculateDistance(currentLocation!, pickupLocation);
       double distanceInKm = distanceInMeters / 1000;
 
       // Average delivery speed (25-30 km/h for city delivery)
@@ -124,12 +121,15 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializeLocationTracking();
+    });
     dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
     _animationController = AnimationController(
       duration: Duration(seconds: 1),
       vsync: this,
     );
-    _initializeLocationTracking();
+
     
     // Calculate initial estimated time
     calculateEstimatedTime();
@@ -143,53 +143,111 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
 
   @override
   void dispose() {
-    _stopLocationTracking();
     _animationController.dispose();
+    _stopLocationTracking();
     super.dispose();
   }
 
   Future<void> _initializeLocationTracking() async {
-    if (widget.isStartDelivery) {
-      _startApiLocationTracking();
-    }
+    // if (widget.isStartDelivery) {
+      await _startCurrentLocationTracking();
+    // }
   }
 
-  void _startApiLocationTracking() {
+  Future<void> _startCurrentLocationTracking() async {
+    bool serviceEnabled;
+    LocationPermission permission;
+
+    // Check if location services are enabled
+    serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      // Location services are disabled. Don't continue
+      // accessing the position and request users of the 
+      // App to enable the location services.
+      Constant().showCommonSnackBar(message: "Location services are disabled. Please enable them.", isError: true);
+      return;
+    }
+
+    // Check for location permissions
+    permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        // Permissions are denied, next time you could try
+        // requesting permissions again (this is also where
+        // Android's shouldShowRequestPermissionRationale
+        // returned true. According to Android guidelines
+        // your App should show an explanatory UI now.
+        Constant().showCommonSnackBar(message: "Location permissions are denied", isError: true);
+        return;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      Constant().showCommonSnackBar(message: "Location permissions are permanently denied, we cannot request permissions.", isError: true);
+      return;
+    }
+
     setState(() {
       isTracking = true;
     });
 
-    locationUpdateTimer = Timer.periodic(const Duration(seconds: 2), (timer) async {
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: Duration(seconds: 10),
+      );
+      
+      setState(() {
+        currentPosition = position;
+        currentTruckLocation = LatLng(position.latitude, position.longitude);
+      });
+      
+      calculateEstimatedTime();
+    } catch (e) {
+      print("Error getting current location: $e");
+      Constant().showCommonSnackBar(message: "Unable to get current location", isError: true);
+    }
+
+    locationUpdateTimer = Timer.periodic(const Duration(seconds: 4), (timer) async {
+      print("fffffffiiiiiiii");
       try {
-         dHomeController.getOrderDetails(orderId: widget.orderId ?? "");
-
-        calculateEstimatedTime();
-
+        Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 5),
+        );
+        
+        if (mounted) {
+          setState(() {
+            currentPosition = position;
+            previousTruckLocation = currentTruckLocation;
+            currentTruckLocation = LatLng(position.latitude, position.longitude);
+            
+            // Calculate bearing if we have previous location
+            if (previousTruckLocation != null) {
+              currentBearing = _calculateBearing(previousTruckLocation!, currentTruckLocation!);
+            }
+          });
+          
+          calculateEstimatedTime();
+        }
       } catch (e) {
-        print("API location update error: $e");
+        print("Location update error: $e");
       }
     });
   }
 
   void _stopLocationTracking() {
     locationUpdateTimer?.cancel();
-    setState(() {
       isTracking = false;
-    });
   }
 
-  LatLng get truckLocation {
-    if (currentTruckLocation != null && widget.isStartDelivery) {
-      return currentTruckLocation!;
+  LatLng? get truckLocation {
+    if (currentTruckLocation != null && isTracking) {
+      return currentTruckLocation;
     }
     
-    final orderDetail = dHomeController.orderDetail.value?.order;
-    final currentLocation = orderDetail?.currentLocation;
-    if (currentLocation?.latitude != null && currentLocation?.longitude != null) {
-      return LatLng(currentLocation!.latitude!, currentLocation.longitude!);
-    }
-    
-    return defaultDestination;
+    return currentTruckLocation;
   }
 
   double _calculateBearing(LatLng start, LatLng end) {
@@ -226,10 +284,13 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   }
 
   Widget _mapPreview(BuildContext context) {
+    if(truckLocation==null){
+      return Center(child: CommonLoader());
+    }
 
     return FlutterMap(
       options: MapOptions(
-        initialCenter: truckLocation,
+        initialCenter: truckLocation!,
         initialZoom: 15.0,
         minZoom: 2.0,
         maxZoom: 18.0,
@@ -245,7 +306,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
         PolylineLayer(
           polylines: [
             Polyline(
-              points: [pickupLocation, defaultDestination],
+              points: [pickupLocation, truckLocation!],
               strokeWidth: 4.0,
               color: AppColors.buttonColor,
             ),
@@ -253,31 +314,31 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
         ),
         MarkerLayer(
           markers: [
+            // Marker(
+            //   point: pickupLocation,
+            //   width: 40.w,
+            //   height: 40.h,
+            //   child: Container(
+            //       decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.buttonColor),
+            //       child: Padding(
+            //         padding: const EdgeInsets.all(8.0),
+            //         child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 20.r),
+            //       )),
+            // ),
             Marker(
               point: pickupLocation,
-              width: 40.w,
-              height: 40.h,
-              child: Container(
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.buttonColor),
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 20.r),
-                  )),
-            ),
-            Marker(
-              point: truckLocation,
-              width: 40.w,
-              height: 40.h,
+              width: 30.w,
+              height: 30.h,
               child: AnimatedBuilder(
                 animation: _animationController,
                 builder: (context, child) {
                   return Transform.scale(
                     scale: 1.0 + (_animationController.value * 0.2),
                     child: Transform.rotate(
-                      angle: _calculateBearing(truckLocation, widget.isStartDelivery ? defaultDestination : pickupLocation),
+                      angle: widget.isStartDelivery && isTracking ? currentBearing : _calculateBearing(pickupLocation,truckLocation!),
                       child: Container(
-                        width: 40.w,
-                        height: 40.h,
+                        width: 30.w,
+                        height: 30.h,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           color: AppColors.buttonColor.withOpacity(0.9),
@@ -289,12 +350,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
                             ),
                           ],
                         ),
-                        child: SvgPicture.asset(
-                          'assets/svg_image/delivery-boy-marker.svg',
-                          color: AppColors.backGroundColor,
-                          width: 20.r,
-                          height: 20.r,
-                        ),
+                        child: Icon(Icons.circle_sharp, color: AppColors.backGroundColor, size: 15.r),
                       ),
                     ),
                   );
@@ -302,7 +358,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
               ),
             ),
             Marker(
-              point: defaultDestination,
+              point: truckLocation!,
               width: 160.w,
               height: 160.h,
               child: Container(

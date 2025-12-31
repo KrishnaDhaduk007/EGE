@@ -13,7 +13,7 @@ class OrderDetailModel {
 }
 
 class OrderDetail {
-  final CurrentLocation? currentLocation;
+  // final CurrentLocation? currentLocation;
   final LastUpdatedBy? lastUpdatedBy;
   final String id;
   final UserDetail user;
@@ -53,7 +53,7 @@ class OrderDetail {
   final String updatedAt;
 
   OrderDetail({
-    this.currentLocation,
+    // this.currentLocation,
     this.lastUpdatedBy,
     required this.id,
     required this.user,
@@ -95,9 +95,9 @@ class OrderDetail {
 
   factory OrderDetail.fromJson(Map<String, dynamic> json) {
     return OrderDetail(
-      currentLocation: json["currentLocation"] != null
-          ? CurrentLocation.fromJson(json["currentLocation"])
-          : null,
+      // currentLocation: json["currentLocation"] != null
+      //     ? CurrentLocation.fromJson(json["currentLocation"])
+      //     : null,
       lastUpdatedBy: json["lastUpdatedBy"] != null
           ? LastUpdatedBy.fromJson(json["lastUpdatedBy"])
           : null,
@@ -527,22 +527,22 @@ class DeliveryPartner {
   }
 }
 
-class CurrentLocation {
-  final double? latitude;
-  final double? longitude;
-
-  CurrentLocation({
-    this.latitude,
-    this.longitude,
-  });
-
-  factory CurrentLocation.fromJson(Map<String, dynamic> json) {
-    return CurrentLocation(
-      latitude: json["latitude"]?.toDouble(),
-      longitude: json["longitude"]?.toDouble(),
-    );
-  }
-}
+// class CurrentLocation {
+//   final double? latitude;
+//   final double? longitude;
+//
+//   CurrentLocation({
+//     this.latitude,
+//     this.longitude,
+//   });
+//
+//   factory CurrentLocation.fromJson(Map<String, dynamic> json) {
+//     return CurrentLocation(
+//       latitude: json["latitude"]?.toDouble(),
+//       longitude: json["longitude"]?.toDouble(),
+//     );
+//   }
+// }
 
 class LastUpdatedBy {
   final String? userId;

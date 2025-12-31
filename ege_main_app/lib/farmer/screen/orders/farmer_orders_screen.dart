@@ -1818,19 +1818,19 @@ class FarmerOrdersScreen extends StatefulWidget {
 class _FarmerOrdersScreenState extends State<FarmerOrdersScreen> {
   final FOrdersController fOrdersController = Get.put(FOrdersController());
 
-  final List<Map<String, dynamic>> dummyOrders = List.generate(
-    50,
-    (index) => {
-      "name": "Tomatoes",
-      "id": "#32${50000 + index}",
-      "price": "₹10.$index/kg",
-      "stock": "${200 + index}kg",
-      "billing": "₹${2000 + index * 10}.00",
-      "date": "Apr ${10 + (index % 20)}, 2025",
-      "payment": index % 2 == 0 ? "Paid" : "Pending",
-      "status": index % 3 == 0 ? "Collected" : "Will be collected",
-    },
-  );
+  // final List<Map<String, dynamic>> dummyOrders = List.generate(
+  //   50,
+  //   (index) => {
+  //     "name": "Tomatoes",
+  //     "id": "#32${50000 + index}",
+  //     "price": "₹10.$index/kg",
+  //     "stock": "${200 + index}kg",
+  //     "billing": "₹${2000 + index * 10}.00",
+  //     "date": "Apr ${10 + (index % 20)}, 2025",
+  //     "payment": index % 2 == 0 ? "Paid" : "Pending",
+  //     "status": index % 3 == 0 ? "Collected" : "Will be collected",
+  //   },
+  // );
   String selectedTimeFilter = 'All Time';
 
   @override
