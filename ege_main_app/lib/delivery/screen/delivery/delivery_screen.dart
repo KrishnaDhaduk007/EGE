@@ -122,9 +122,9 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             // isMoreItems: false,
             isMoreItems: order.products.length > 1,
             distance: order.deliveryDistance,
-            buttonText: widget.isStartDelivery ? AppTexts.startDelivery : AppTexts.checkOrder,
+            buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
             onPayNow: () {
-              if (widget.isStartDelivery) {
+              if (dHomeController.selectStatusIndex.value == 3) {
                 Get.to(() => OrderCheckScreen(
                   isStartDelivery: true,
                   orderId: order.id,
