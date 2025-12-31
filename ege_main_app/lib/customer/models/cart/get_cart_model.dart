@@ -63,7 +63,7 @@ class ProductModel {
   final String? expiryDate;
   final String? barcodeValue;
   final String? barcodeImage;
-  final String? barcodeMetadata;
+  final BarcodeMetadata? barcodeMetadata;
   final bool notify;
   final int retailMarkupPercent;
   final int averageCo2Rating;
@@ -71,6 +71,7 @@ class ProductModel {
   final String? coldStorageId;
   final DateTime createdAt;
   final DateTime updatedAt;
+  final String? flashSaleEndTime;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
 
@@ -105,6 +106,7 @@ class ProductModel {
     this.coldStorageId,
     required this.createdAt,
     required this.updatedAt,
+    this.flashSaleEndTime,
     this.carbonFootprint,
     this.nutritionInfo,
   });
@@ -133,7 +135,9 @@ class ProductModel {
       expiryDate: json['expiryDate'],
       barcodeValue: json['barcode_value'],
       barcodeImage: json['barcode_image'],
-      barcodeMetadata: json['barcode_metadata'],
+      barcodeMetadata: json['barcode_metadata'] != null
+          ? BarcodeMetadata.fromJson(json['barcode_metadata'])
+          : null,
       notify: json['notify'] ?? false,
       retailMarkupPercent: json['retailMarkupPercent'] ?? 0,
       averageCo2Rating: json['average_co2_rating'] ?? 0,
@@ -141,6 +145,7 @@ class ProductModel {
       coldStorageId: json['coldStorageId'],
       createdAt: json['createdAt'] != null ? DateTime.parse(json['createdAt']) : DateTime.now(),
       updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : DateTime.now(),
+      flashSaleEndTime: json['flashSaleEndTime'],
       carbonFootprint: json['carbon_footprint'] != null
           ? CarbonFootprint.fromJson(json['carbon_footprint'])
           : null,
@@ -196,6 +201,34 @@ class NutritionInfo {
       dietaryFiberG: json['dietary_fiber_g'] ?? 0,
       sodiumMg: json['sodium_mg'] ?? 0,
       servingSizeG: json['serving_size_g'] ?? 0,
+    );
+  }
+}
+
+class BarcodeMetadata {
+  final String productId;
+  final String categoryId;
+  final String name;
+  final String status;
+  final DateTime generatedAt;
+
+  BarcodeMetadata({
+    required this.productId,
+    required this.categoryId,
+    required this.name,
+    required this.status,
+    required this.generatedAt,
+  });
+
+  factory BarcodeMetadata.fromJson(Map<String, dynamic> json) {
+    return BarcodeMetadata(
+      productId: json['productId'] ?? '',
+      categoryId: json['categoryId'] ?? '',
+      name: json['name'] ?? '',
+      status: json['status'] ?? '',
+      generatedAt: json['generatedAt'] != null 
+          ? DateTime.parse(json['generatedAt']) 
+          : DateTime.now(),
     );
   }
 }

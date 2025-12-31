@@ -308,11 +308,12 @@ class ProductCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         child: CommonText(
                           text: product['name'] ?? "",
-                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontMedium,
+                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-3.sp: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.extraBold,
                           color: AppColors.buttonColor,
                           overflow: TextOverflow.ellipsis,
@@ -320,16 +321,26 @@ class ProductCard extends StatelessWidget {
                       ),
                       Spacing.width(4),
                       getSvgImage("carbon.svg", color: AppColors.darkGreen,height: 8.h,width: 8.w),
-                      Spacer(),
-                      CommonText(
-                        text: product['weight'] ?? "",
-                        fontSize: (isMobile ?? false)
-                            ? AppDimensions.fontSmall - 8
-                            : AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.extraBold,
-                        color: AppColors.buttonColor,
-                      ),
+                      /// temp: hide this section
+                      // Spacer(),
+                      // CommonText(
+                      //   text: product['weight'] ?? "",
+                      //   fontSize: (isMobile ?? false)
+                      //       ? AppDimensions.fontSmall - 8
+                      //       : AppDimensions.fontMedium,
+                      //   fontWeight: AppFontWeights.extraBold,
+                      //   color: AppColors.buttonColor,
+                      // ),
                     ],
+                  ),
+                  SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                  CommonText(
+                    text: product['weight'] ?? "",
+                    fontSize: (isMobile ?? false)
+                        ? AppDimensions.fontSmall - 4.sp
+                        : AppDimensions.fontMedium,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.buttonColor,
                   ),
                   SizedBox(height: (isMobile ?? false)? 0.w :4.h),
                   if (isRatingShow)

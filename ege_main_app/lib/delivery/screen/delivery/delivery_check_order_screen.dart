@@ -277,7 +277,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
           if (widget.isStartDelivery) _reachTime(),
           // /// Temp
           // _orderDeliveredButton(),
-          widget.isStartDelivery ? _swipeToSStartDeliveryButton() : _collectAcceptDeliveryButton(),
+          widget.isStartDelivery ? SizedBox.shrink() : _collectAcceptDeliveryButton(),
         ],
       ),
     );
