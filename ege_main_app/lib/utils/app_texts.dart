@@ -78,6 +78,8 @@ class AppTexts {
   static const String emptyWishlist = "Your wishlist is empty";
   static const String product = "Product";
   static const String products = "Products";
+  static const String addVoucher = "Add Voucher";
+  static const String selectVoucher = "selectVoucher";
   static const String noProductFound = "No product found";
   static const String addToCart = "Add to Cart";
   static const String addToBag = "Add to Bag";

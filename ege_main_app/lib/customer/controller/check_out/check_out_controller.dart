@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../api_service/api_client.dart';
+import '../../../api_service/api_const.dart';
+import '../../../api_service/api_listener.dart';
+import '../../../api_service/api_params.dart';
+import '../../../utils/constant.dart';
+import '../../models/coupon/get_coupon.dart';
+
 class CheckOutController extends GetxController {
   final selectedPaymentMethod = ''.obs;
   final selectedBillingAddress = ''.obs;
+  final RxBool isGetCouponLoading = false.obs;
 
   final List<Map<String, dynamic>> paymentMethods = [
     {
@@ -60,7 +68,7 @@ class CheckOutController extends GetxController {
     // Add more methods here if needed
   ];
 
-  RxString selectedDebitCard = 'Credit/Debit Card'.obs;
+  var validatedCouponData = Rxn<Map<String, dynamic>>();
   final List<Map<String, dynamic>> debitCreditCardList = [
     {
       'title': 'Credit/Debit Card',
@@ -86,6 +94,7 @@ class CheckOutController extends GetxController {
 
   RxBool verifyUPICheck = false.obs;
   RxBool upiCheck = false.obs;
+  var getCouponsData = Rx<GetCoupons?>(null);
 
   final TextEditingController promoCodeController = TextEditingController();
 
@@ -94,7 +103,6 @@ class CheckOutController extends GetxController {
   final List<Map<String, dynamic>> promoList = [
     {
       'icon': "money.svg",
-      // 'icon': Icons.account_balance_wallet,
       'title': 'Cashback',
       'discount': 'Up to 50%',
       'validity': 'Valid until July 14, 2022',
@@ -118,4 +126,57 @@ class CheckOutController extends GetxController {
       'validity': 'Valid until July 15, 2022',
     },
   ];
+
+  void getCoupon(double orderAmount) {
+    isGetCouponLoading(true);
+
+    String bestSellersUrl = "${ApiConstant.couponsUrl}?orderAmount=$orderAmount";
+
+    ApiClient().getRequest(
+      url: bestSellersUrl,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          getCouponsData.value = GetCoupons.fromJson(data as Map<String, dynamic>);
+          isGetCouponLoading(false);
+        },
+        onErrorCallback: (message, statusCode) {
+          isGetCouponLoading(false);
+        },
+      ),
+    );
+  }
+
+  void postCouponValidate({
+    required String code,
+    required double orderAmount,
+  }) {
+    ApiClient().postRequest(
+      url: ApiConstant.couponsValidateUrl,
+      body: {
+        ApiParams.code: code,
+        ApiParams.orderAmount: orderAmount,
+      },
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          try {
+            if (data != null && data is Map<String, dynamic>) {
+              validatedCouponData.value = data;
+              String message = data['message'] ?? 'Coupon validated successfully';
+              Constant().showCommonSnackBar(message: message);
+            } else {
+              Constant().showCommonSnackBar(message: "Invalid coupon response", isError: true);
+            }
+          } catch (e) {
+            Constant().showCommonSnackBar(message: "Error processing coupon", isError: true);
+          }
+        },
+        onErrorCallback: (error, statusCode) {
+          validatedCouponData.value = null;
+          Constant().showCommonSnackBar(message: error, isError: true);
+        },
+      ),
+    );
+  }
+
+
 }

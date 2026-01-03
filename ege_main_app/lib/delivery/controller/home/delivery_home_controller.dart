@@ -9,6 +9,7 @@ import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_scree
 import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 /// Added 01/09
 class DHomeController extends GetxController {
@@ -42,13 +43,7 @@ class DHomeController extends GetxController {
           if (data["orders"] != null && data["orders"] is List) {
             List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
             deliveryOrders.value = allOrders;
-            // if (status.toLowerCase() == "all") {
-            //   deliveryOrders.value = allOrders;
-            // } else {
-            //   deliveryOrders.value = allOrders.where((order) => order.status.toLowerCase() == status.toLowerCase()).toList();
-            //   print("deliveryOrders   ${deliveryOrders.value.length}");
-            //
-            // }
+            calculateCustomerLocationsForOrders();
 
           } else {
             deliveryOrders.clear();
@@ -318,6 +313,41 @@ class DHomeController extends GetxController {
         },
       ),
     );
+  }
+
+  /// Get customer location from address
+  Future<void> getCustomerLocationFromAddress(String address, String orderId) async {
+    if (address.isEmpty) return;
+
+    try {
+      List<Location> locations = await locationFromAddress(address);
+      print("Customer location from address: $address -> ${locations}");
+
+      if (locations.isNotEmpty) {
+        // Find the order and update its customer location
+        final orderIndex = deliveryOrders.indexWhere((order) => order.id == orderId);
+        if (orderIndex != -1) {
+          deliveryOrders[orderIndex].customerLatitude = locations.first.latitude;
+          deliveryOrders[orderIndex].customerLongitude = locations.first.longitude;
+          deliveryOrders.refresh(); // Refresh the observable list
+          print("Updated customer location for order $orderId: ${locations.first.latitude}, ${locations.first.longitude}");
+        }
+      }
+    } catch (e) {
+      print("Geocoding error for order $orderId: $e");
+    }
+  }
+
+  /// Calculate customer locations for all orders
+  void calculateCustomerLocationsForOrders() {
+    for (var order in deliveryOrders) {
+      if (order.deliveryAddress != null &&
+          order.deliveryAddress!.isNotEmpty &&
+          order.customerLatitude == null &&
+          order.customerLongitude == null) {
+        getCustomerLocationFromAddress(order.deliveryAddress!, order.id);
+      }
+    }
   }
 
 }

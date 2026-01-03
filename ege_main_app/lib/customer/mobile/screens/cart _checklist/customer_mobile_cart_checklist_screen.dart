@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
@@ -20,6 +21,11 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../../../utils/storage.dart';
+import '../order_waiting_payment/promo_select_promo_available_screen.dart';
+import '../../../../customer/models/coupon/get_coupon.dart';
+
 class CartChecklistScreen extends StatefulWidget {
   const CartChecklistScreen({super.key});
 
@@ -28,10 +34,14 @@ class CartChecklistScreen extends StatefulWidget {
 }
 
 class _CartChecklistScreenState extends State<CartChecklistScreen> {
+
+  final PaymentController paymentController = Get.put(PaymentController());
   CartCheckListController cartCheckListController = Get.put(CartCheckListController());
-  final CartController cartController = Get.put(CartController());
+  final CartController  cartController = Get.put(CartController());
   final WishListController wishListController = Get.put(WishListController());
+  final ProfileController profileController = Get.find<ProfileController>();
   RxBool rxValue = false.obs;
+  RxInt discount = 0.obs;
 
   @override
   void initState() {
@@ -85,24 +95,86 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       onPressed: () {}),
                 ),
                 Spacing.height(10),
-                Container(
-                  margin: AppDimensions.paddingHorizontalXMedium,
-                  padding: EdgeInsets.all(12.r),
-                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), border: Border.all(color: AppColors.lightXGray)),
-                  child: Row(
-                    children: [
-                      getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
-                      Spacing.width(8),
-                      CommonText(text: '1 ${AppTexts.voucherUsed}', fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold),
-                      Spacer(),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.r), border: Border.all(color: AppColors.successGreen)),
-                        child: CommonText(text: '${AppTexts.discount} \$10', fontSize: AppDimensions.fontSmall - 2.sp, fontWeight: AppFontWeights.medium, color: AppColors.successGreen),
-                      ),
-                      Spacing.width(3),
-                      Icon(Icons.chevron_right, color: AppColors.blueLightGray),
-                    ],
+                GestureDetector(
+                  onTap: () async {
+                    final result = await showDialog(
+                      context: context,
+                      builder: (context) {
+                        return Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
+                        );
+                      },
+                    );
+                    if (result != null && result is Map<String, dynamic>) {
+                      try {
+                        final couponData = result;
+                        if (couponData['success'] == true) {
+                          final couponInfo = couponData['coupon'] as Map<String, dynamic>?;
+                          if (couponInfo != null) {
+                            final coupon = Coupon(
+                              code: couponInfo['code']?.toString() ?? '',
+                              description: couponInfo['description']?.toString() ?? '',
+                              discountType: couponInfo['discountType']?.toString() ?? '',
+                              discountValue: couponInfo['discountValue'] ?? 0,
+                              minOrderAmount: 0,
+                              maxDiscountAmount: 0,
+                              userUsedCount: 0,
+                            );
+                            final discountAmount = (couponData['discountAmount'] as num?)?.toDouble() ?? 0.0;
+                            final originalAmount = (couponData['originalAmount'] as num?)?.toDouble() ?? 0.0;
+                            final finalAmount = (couponData['finalAmount'] as num?)?.toDouble() ?? 0.0;
+
+                            cartController.applyValidatedCoupon(
+                              coupon, 
+                              discountAmount,
+                              originalAmount,
+                              finalAmount,
+                            );
+                          } else {
+                            Constant().showCommonSnackBar(message: "Invalid coupon data", isError: true);
+                          }
+                        } else {
+                          Constant().showCommonSnackBar(message: couponData['message']?.toString() ?? "Coupon validation failed", isError: true);
+                        }
+                      } catch (e) {
+                        Constant().showCommonSnackBar(message: "Error applying coupon", isError: true);
+                      }
+                    }
+                  },
+
+                  child: Container(
+                    margin: AppDimensions.paddingHorizontalXMedium,
+                    padding: EdgeInsets.all(12.r),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), border: Border.all(color: AppColors.lightXGray)),
+                    child: Row(
+                      children: [
+                        getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
+                        Spacing.width(8),
+                        Obx(() => CommonText(
+                          text: cartController.selectedCoupon.value != null 
+                            ? '${cartController.selectedCoupon.value!.code} applied'
+                            : AppTexts.selectVoucher, 
+                          fontSize: AppDimensions.fontMedium, 
+                          fontWeight: AppFontWeights.bold
+                        )),
+                        Spacer(),
+                        Obx(() => Container(
+                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.r), border: Border.all(color: AppColors.successGreen)),
+                          child: CommonText(
+                            text: cartController.discountAmount.value > 0 
+                              ? '${AppTexts.discount} ₹${cartController.discountAmount.value.toStringAsFixed(0)}'
+                              : AppTexts.addVoucher, 
+                            fontSize: AppDimensions.fontSmall - 2.sp, 
+                            fontWeight: AppFontWeights.medium, 
+                            color: AppColors.successGreen
+                          ),
+                        )),
+                        Spacing.width(3),
+                        Icon(Icons.chevron_right, color: AppColors.blueLightGray),
+                      ],
+                    ),
                   ),
                 ),
                 Spacing.height(30),
@@ -278,7 +350,32 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                           CommonText(text: AppTexts.totalPrice, fontSize: AppDimensions.fontSmall, color: AppColors.blueLightGray),
                           Obx(
                             () {
-                              return CommonText(text: '${cartController.totalAmount.value}', fontSize: AppDimensions.fontLarge, fontWeight: AppFontWeights.bold);
+                              if (cartController.discountAmount.value > 0) {
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    CommonText(
+                                      text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}', 
+                                      fontSize: AppDimensions.fontSmall, 
+                                      fontWeight: AppFontWeights.medium,
+                                      color: AppColors.blueLightGray,
+                                      decoration: TextDecoration.lineThrough,
+                                    ),
+                                    CommonText(
+                                      text: '₹${cartController.finalAmount.value.toStringAsFixed(2)}', 
+                                      fontSize: AppDimensions.fontLarge, 
+                                      fontWeight: AppFontWeights.bold,
+                                      color: AppColors.successGreen,
+                                    ),
+                                  ],
+                                );
+                              } else {
+                                return CommonText(
+                                  text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}', 
+                                  fontSize: AppDimensions.fontLarge, 
+                                  fontWeight: AppFontWeights.bold
+                                );
+                              }
                             },
                           )
                         ],
@@ -290,7 +387,55 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                             isLoading: cartCheckListController.isCheckoutLoading.value,
                             fontSize: AppDimensions.fontSmall + 1.sp,
                             onPressed: () {
-                              cartCheckListController.checkoutOrder(paymentStatus: "", paymentType: "", pinCode: "", status: "");
+                              final loginData = GetStorageData().getLoginData();
+                              final profileData = profileController.profileData.value;
+                              String userName = '';
+                              String userEmail = '';
+                              String userContact = '';
+                              
+                              if (loginData?.user != null) {
+                                final user = loginData!.user!;
+                                userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
+                                userContact = user.mobile ?? '';
+                              }
+                              if (profileData != null) {
+                                if (userName.isEmpty) {
+                                  userName = '${profileData.firstName} ${profileData.lastName}'.trim();
+                                }
+                                if (userContact.isEmpty) {
+                                  userContact = profileData.mobile;
+                                }
+                                userEmail = profileData.email ?? '';
+                              }
+                              if (userName.isEmpty) {
+                                Get.snackbar(
+                                  'Profile Required ',
+                                  'Please complete your profile before checkout',
+                                  snackPosition: SnackPosition.BOTTOM,
+                                  backgroundColor: Colors.orange.withOpacity(0.9),
+                                  colorText: Colors.white,
+                                );
+                                return;
+                              }
+
+                              final totalAmount = cartController.finalAmount.value;
+                              cartCheckListController.isCheckoutLoading(true);
+                              
+                              Future.delayed(const Duration(milliseconds: 100), () {
+                                paymentController.openCheckout(
+                                  amount: totalAmount.toInt() * 100,
+                                  name: userName.isNotEmpty ? userName : 'Customer',
+                                  email: userEmail.isNotEmpty ? userEmail : 'customer@example.com',
+                                  contact: userContact.isNotEmpty ? userContact : '0000000000',
+                                );
+                                
+                                Future.delayed(const Duration(seconds: 2), () {
+                                  if (cartCheckListController.isCheckoutLoading.value) {
+                                    cartCheckListController.isCheckoutLoading(false);
+                                  }
+                                });
+                              });
+
                             },
                           )),
                     ],

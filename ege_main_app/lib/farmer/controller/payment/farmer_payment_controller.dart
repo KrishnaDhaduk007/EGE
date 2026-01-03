@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
+import '../../../customer/controller/cart_checklist/cart_check_list_controller.dart';
+
 class PaymentController extends GetxController {
   late Razorpay _razorpay;
 
@@ -24,17 +26,38 @@ class PaymentController extends GetxController {
     String? email,
     String? contact,
   }) {
+    // Validate amount
+    if (amount <= 0) {
+      Get.snackbar(
+        'Invalid Amount ',
+        'Payment amount must be greater than 0',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.withOpacity(0.9),
+        colorText: Colors.white,
+      );
+      return;
+    }
+
     var options = {
       'key': 'rzp_test_R7aKSq3MmQm8zj',
       'amount': amount,
-      'name': name ?? 'My App',
+      'currency': 'INR',
+      'name': name?.isNotEmpty == true ? name : 'EGE Customer',
       'description': 'Payment for order',
       'prefill': {
-        'contact': contact ?? '9123456789',
-        'email': email ?? 'test@example.com',
+        'contact': contact?.isNotEmpty == true ? contact : '9123456789',
+        'email': email?.isNotEmpty == true ? email : 'customer@example.com',
       },
       'external': {
         'wallets': ['paytm']
+      },
+      'theme': {
+        'color': '#22c55e'
+      },
+      'modal': {
+        'backdropclose': false,
+        'escape': false,
+        'handleback': true
       }
     };
 
@@ -44,6 +67,13 @@ class PaymentController extends GetxController {
       _razorpay.open(options);
     } catch (e) {
       debugPrint('❌ Razorpay Error while opening: $e');
+      Get.snackbar(
+        'Payment Error ❌',
+        'Unable to open payment gateway. Please try again.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.withOpacity(0.9),
+        colorText: Colors.white,
+      );
     }
   }
 
@@ -54,11 +84,35 @@ class PaymentController extends GetxController {
     debugPrint("   Order ID     : ${response.orderId}");
     debugPrint("   Signature    : ${response.signature}");
 
+    try {
+      CartCheckListController cartController = Get.find<CartCheckListController>();
+      cartController.isCheckoutLoading(false);
+    } catch (e) {
+      debugPrint("❌ Error resetting loading state: $e");
+    }
+
+    // Show success message immediately
     Get.snackbar(
       'Payment Success ✅',
       'Payment ID: ${response.paymentId}',
       snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.green.withOpacity(0.9),
+      colorText: Colors.white,
+      duration: const Duration(seconds: 3),
     );
+
+    try {
+      CartCheckListController controller = Get.find<CartCheckListController>();
+      controller.checkoutOrder(
+        paymentStatus: "",
+        paymentType: "",
+        pinCode: "",
+        status: ""
+      );
+    } catch (e) {
+      debugPrint(" Error finding CartCheckListController: $e");
+      Get.offAllNamed('/home');
+    }
   }
 
   /// Payment Failure Callback
@@ -66,6 +120,13 @@ class PaymentController extends GetxController {
     debugPrint("❌ PAYMENT FAILED");
     debugPrint("   Code    : ${response.code}");
     debugPrint("   Message : ${response.message}");
+
+    try {
+      CartCheckListController cartController = Get.find<CartCheckListController>();
+      cartController.isCheckoutLoading(false);
+    } catch (e) {
+      debugPrint("❌ Error resetting loading state: $e");
+    }
 
     Get.snackbar(
       'Payment Failed ❌',
@@ -76,8 +137,6 @@ class PaymentController extends GetxController {
 
   /// External Wallet Callback
   void _handleExternalWallet(ExternalWalletResponse response) {
-    debugPrint("💳 EXTERNAL WALLET SELECTED");
-    debugPrint("   Wallet Name : ${response.walletName}");
 
     Get.snackbar(
       'External Wallet 💳',

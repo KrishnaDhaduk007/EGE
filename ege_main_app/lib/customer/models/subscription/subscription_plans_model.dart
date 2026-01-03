@@ -41,10 +41,10 @@ class SubscriptionPlanModel {
   final String? durationType;
   final bool? isActive;
   final String? image;
-  final String? category;
+  final dynamic category;
   final double? discount;
   final List<String>? features;
-  final String? createdBy;
+  final Map<String, dynamic>? createdBy;
   final String? lastModifiedBy;
   final int? subscriberCount;
   final int? maxSubscribers;
@@ -95,10 +95,10 @@ class SubscriptionPlanModel {
       durationType: json['durationType'] as String?,
       isActive: json['isActive'] as bool?,
       image: json['image'] as String?,
-      category: json['category'] as String?,
+      category: json['category'],
       discount: (json['discount'] as num?)?.toDouble(),
       features: (json['features'] as List?)?.map((e) => e.toString()).toList(),
-      createdBy: json['createdBy'] as String?,
+      createdBy: json['createdBy'] as Map<String, dynamic>?,
       lastModifiedBy: json['lastModifiedBy'] as String?,
       subscriberCount: json['subscriberCount'] as int?,
       maxSubscribers: json['maxSubscribers'] as int?,

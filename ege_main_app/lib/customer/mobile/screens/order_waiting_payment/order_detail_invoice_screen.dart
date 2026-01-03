@@ -96,7 +96,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(15),
                       InkWell(
                         onTap: () {
-                          Get.to(PromoCodeSelectScreen());
+                          Get.to(PromoCodeSelectScreen(orderAmount: 0,));
                         },
                         child: Container(
                           margin: EdgeInsets.only(bottom: 15.h),

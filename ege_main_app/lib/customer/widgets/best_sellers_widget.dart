@@ -7,7 +7,11 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:shimmer/shimmer.dart';
+
+import '../mobile/screens/products_detail/products_detail_screen.dart';
 
 class BestSellersWidget extends StatelessWidget {
   final bool isLoading;
@@ -71,7 +75,9 @@ class BestSellersWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   final bestSellers = bestSellersList[index];
                   return GestureDetector(
-                    // onTap: () => onTap?.call(bestSellers),
+                    onTap: () {
+                      Get.to(()=> ProductDetailScreen(productId: bestSellersList[index].id.toString(),));
+                    },
                     child: Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16.r),

@@ -38,6 +38,16 @@ class CommonText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    TextStyle style;
+
+    try {
+      style = GoogleFonts.plusJakartaSans(
+        textStyle: TextStyle(fontSize: fontSize.sp, fontWeight: fontWeight, color: videoScreenCheck == true ? AppColors.backGroundColor : color, decoration: decoration, decorationColor: decorationColor, decorationThickness: decorationThickness),
+      );
+    } catch (_) {
+      style =  TextStyle(fontSize: fontSize.sp, fontWeight: fontWeight, color: videoScreenCheck == true ? AppColors.backGroundColor : color, decoration: decoration, decorationColor: decorationColor, decorationThickness: decorationThickness);
+    }
+
     return (AppConfig.appFlavor == AppFlavor.farmer)
         ? Text(
             text,
@@ -55,20 +65,6 @@ class CommonText extends StatelessWidget {
               decorationColor: decorationColor,
             ),
           )
-        : Text(
-            text,
-            textAlign: textAlign,
-            maxLines: maxLines,
-            overflow: overflow,
-            style: GoogleFonts.plusJakartaSans(
-              textStyle: TextStyle(
-                  fontSize: fontSize.sp,
-                  fontWeight: fontWeight,
-                  color: videoScreenCheck == true ? AppColors.backGroundColor : color,
-                  decoration: decoration,
-                  decorationColor: decorationColor,
-                  decorationThickness: decorationThickness),
-            ),
-          );
+        : Text(text, textAlign: textAlign, maxLines: maxLines, overflow: overflow, style: style);
   }
 }

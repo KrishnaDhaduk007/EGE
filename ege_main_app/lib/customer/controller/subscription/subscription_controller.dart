@@ -28,6 +28,12 @@ class SubscriptionController extends GetxController {
   var isSingleSubscriptionLoading = false.obs;
   var isDeletingSubscription = false.obs;
 
+@override
+  void onInit() {
+  getSubscriptionPlans();
+    super.onInit();
+  }
+
   void deleteSubscription(String subscriptionId) {
     isDeletingSubscription(true);
 
@@ -169,13 +175,24 @@ class SubscriptionController extends GetxController {
   /// Get Subscription Plans API
   void getSubscriptionPlans() {
     isSubscriptionPlansLoading(true);
-
     ApiClient().getRequest<Map<String, dynamic>>(
       url: ApiConstant.subscriptionPlansUrl,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isSubscriptionPlansLoading(false);
-          subscriptionPlansData.value = SubscriptionPlansModel.fromJson(data);
+          print("API Response data ==> $data");
+          print("subscriptionPlansData ==> ${subscriptionPlansData.value}");
+
+          try {
+            final parsedData = SubscriptionPlansModel.fromJson(data);
+            print("Parsed data: $parsedData");
+            print("Parsed plans count: ${parsedData.subscriptionPlans?.length}");
+            subscriptionPlansData.value = parsedData;
+            print("After assignment: ${subscriptionPlansData.value}");
+          } catch (e) {
+            print("Error during parsing: $e");
+            print("Stack trace: ${StackTrace.current}");
+          }
         },
         onErrorCallback: (message, code) {
           isSubscriptionPlansLoading(false);

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
 
 // class SubscriptionPackSection extends StatelessWidget {
 //   final SubscriptionController subscriptionController;
@@ -177,17 +178,20 @@ class SubscriptionPackSection extends StatelessWidget {
                 height: MediaQuery.of(context).size.height * 0.28,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: plans.length,
+                  itemCount: subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.length,
                   itemBuilder: (context, index) {
-                    final plan = plans[index];
+                    final plan = subscriptionController.subscriptionPlansData.value?.subscriptionPlans?[index];
+
                     final isSelected = subscriptionController.selectedPlans
-                        .contains(plan['id']);
+                        .contains(plan?.id);
 
                     return Padding(
                       padding: EdgeInsets.symmetric(horizontal: 6.w),
                       child: SizedBox(
                         width: MediaQuery.of(context).size.width * 0.45,
                         child: _buildSubscriptionCard(
+                          subscriptionPlanModel: subscriptionController.subscriptionPlansData.value!.subscriptionPlans?[index],
+                          index: index,
                           plan: plan,
                           isSelected: isSelected,
                           isMobile: true,
@@ -220,6 +224,8 @@ class SubscriptionPackSection extends StatelessWidget {
                             child: SizedBox(
                               width: cardWidth,
                               child: _buildSubscriptionCard(
+                                subscriptionPlanModel: subscriptionController.subscriptionPlansData.value!.subscriptionPlans?[index],
+                                index: index,
                                 plan: plan,
                                 isSelected: isSelected,
                                 isMobile: false,
@@ -255,16 +261,20 @@ class SubscriptionPackSection extends StatelessWidget {
   }
 
   Widget _buildSubscriptionCard({
-    required Map<String, dynamic> plan,
+    required dynamic plan,
     required bool isSelected,
     required bool isMobile,
+    required int index,
+    SubscriptionPlanModel? subscriptionPlanModel
   }) {
+
     double containerHeight = isMobile ? 160.h : 220.h;
     double letterFontSize = isMobile ? 50.sp : 80.sp;
     double titleFontSize =
         isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
     double priceFontSize =
         isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
+
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,22 +284,23 @@ class SubscriptionPackSection extends StatelessWidget {
           padding: EdgeInsets.all(
               isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
           decoration: BoxDecoration(
-            color: plan['color'],
+            color: _getPlanColor(index),
             borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
           ),
           child: Center(
             child: CommonText(
-              text: "${plan['letter']}",
+              text:_getPlanLetter(index),
               fontSize: letterFontSize,
               fontWeight: AppFontWeights.bold,
-              color: plan['textColor'] ?? AppColors.blueLightGray,
+              color: _getPlanTextColor(index),
+              // color: AppColors.blueLightGray,
             ),
           ),
         ),
         Spacing.height(isMobile ? 8.h : 12.h),
         CommonText(
-          text: "${plan['title']}",
-          fontSize: titleFontSize,
+          text: subscriptionPlanModel?.name??"",
+          fontSize:11,
           fontWeight: AppFontWeights.bold,
           color: AppColors.buttonColor,
         ),
@@ -298,13 +309,13 @@ class SubscriptionPackSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text: "${plan['price']}",
+              text:"${subscriptionPlanModel?.totalPrice}",
               fontSize: priceFontSize,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
             ),
             CommonText(
-              text: "${plan['purchased']}",
+              text:"${subscriptionPlanModel?.discount}",
               fontSize: priceFontSize,
               overflow: TextOverflow.ellipsis,
               fontWeight: AppFontWeights.medium,
@@ -314,5 +325,32 @@ class SubscriptionPackSection extends StatelessWidget {
         ),
       ],
     );
+  }
+  Color _getPlanColor(int index) {
+    final colors = [
+      Color(0xFFFFE1E6),
+      Color(0xFFE1F3FF),
+      Color(0xFFFFE8D1),
+      Color(0xFFFFE1FF),
+      Color(0xFFFFF3E8),
+      Color(0xFFDDFFE7),
+    ];
+    return colors[index % colors.length];
+  }
+  Color _getPlanTextColor(int index) {
+    final textColors = [
+      Color(0xFFFF6B9D),
+      Color(0xFF4AC8FF),
+      Color(0xFFFF8C42),
+      Color(0xFFFF6BFF),
+      Color(0xFFE6B17C),
+      Color(0xFF7EEB9F),
+    ];
+    return textColors[index % textColors.length];
+  }
+
+  String _getPlanLetter(int index) {
+    final letters = ['A', 'B', 'C', 'E', 'P', 'Cl'];
+    return letters[index % letters.length];
   }
 }

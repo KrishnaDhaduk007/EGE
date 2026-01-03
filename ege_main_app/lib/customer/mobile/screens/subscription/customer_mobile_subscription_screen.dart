@@ -36,12 +36,12 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
       ),
       body:
       // Obx(
-        // () {
-        //   if (controller.subscriptionListCheck.value == true) {
-        //     return
-        //       SubscriptionListScreen();
-          // } else {
-          //   return
+      // () {
+      //   if (controller.subscriptionListCheck.value == true) {
+      //     return
+      //       SubscriptionListScreen();
+      // } else {
+      //   return
       SingleChildScrollView(
         child: Column(
           children: [
@@ -56,250 +56,285 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
           ],
         ),
       ),
-        //   }
-        // },
+      //   }
+      // },
       // ),
     );
   }
 
   Widget subscriptionView() {
-    List<int> weekCounts = List.filled(controller.subscriptionPlans.length, 1);
+    return Obx(() {
+      if (controller.isSubscriptionPlansLoading.value) {
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.all(50.h),
+            child: CircularProgressIndicator(color: AppColors.buttonColor),
+          ),
+        );
+      }
 
-    return ListView.builder(
-      shrinkWrap: true,
-      padding: AppDimensions.paddingAllXMedium,
-      itemCount: controller.subscriptionPlans.length,
-      itemBuilder: (context, index) {
-        final plan = controller.subscriptionPlans[index];
-        final isSelected = controller.selectedPlan.value == plan['id'];
+      final subscriptionPlans = controller.subscriptionPlansData.value?.subscriptionPlans;
 
-        int weekCount = weekCounts[index];
+      if (subscriptionPlans == null || subscriptionPlans.isEmpty) {
+        return Center(
+          child: Padding(
+            padding: EdgeInsets.all(50.h),
+            child: CommonText(
+              text: "No subscription plans available",
+              fontSize: AppDimensions.fontMedium,
+              color: AppColors.blueLightGray,
+            ),
+          ),
+        );
+      }
 
-        return Padding(
-          padding: AppDimensions.paddingBottomLarge,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 82.w,
-                height: 88.h,
-                decoration: BoxDecoration(
-                  color: plan['color'],
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-                child: Center(
-                  child: CommonText(
-                    text: plan['letter'],
-                    fontSize: 35.sp,
-                    fontWeight: AppFontWeights.bold,
-                    color: plan['textColor'],
+      List<int> weekCounts = List.filled(subscriptionPlans.length, 1);
+
+      return ListView.builder(
+        shrinkWrap: true,
+        padding: AppDimensions.paddingAllXMedium,
+        itemCount: subscriptionPlans.length,
+        itemBuilder: (context, index) {
+          final plan = subscriptionPlans[index];
+          int weekCount = weekCounts[index];
+
+          return Padding(
+            padding: AppDimensions.paddingBottomLarge,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Container(
+                  width: 82.w,
+                  height: 88.h,
+                  decoration: BoxDecoration(
+                    color: _getPlanColor(index),
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
-                ),
-              ),
-              Spacing.width(16),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CommonText(
-                    text: plan['title'],
-                    fontSize: AppDimensions.fontSmall,
-                    fontWeight: AppFontWeights.semiBold,
-                  ),
-                  Spacing.height(10),
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          if (weekCount > 1) {
-                            setState(() {
-                              weekCounts[index]--;
-                            });
-                          }
-                        },
-                        child: Container(
-                          width: 24.w,
-                          height: 24.h,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.lightGray),
-                            borderRadius: BorderRadius.circular(6.r),
-                          ),
-                          child: Icon(Icons.remove,
-                              size: 16.sp, color: AppColors.blueLightGray),
-                        ),
-                      ),
-                      Spacing.width(5),
-                      CommonText(
-                        text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
-                        fontSize: AppDimensions.fontSmall,
-                        fontWeight: AppFontWeights.bold,
-                      ),
-                      Spacing.width(5),
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            weekCounts[index]++;
-                          });
-                        },
-                        child: Container(
-                          width: 24.w,
-                          height: 24.h,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.lightGray),
-                            borderRadius: BorderRadius.circular(6.r),
-                          ),
-                          child: Icon(Icons.add,
-                              size: 16.sp, color: AppColors.blueLightGray),
-                        ),
-                      ),
-                      Spacing.width(5),
-                      getSvgImage('calendar-edit.svg', color: AppColors.buttonColor,height: 18.h),
-                    ],
-                  ),
-                ],
-              ),
-              Spacer(),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
-                      });
-                    },
-                    child: isSelected
-                        ? Icon(Icons.favorite)
-                        : Icon(
-                      Icons.favorite_border,
-                      color: AppColors.blueGrey,
+                  child: Center(
+                    child: CommonText(
+                      text: _getPlanLetter(index),
+                      fontSize: 35.sp,
+                      fontWeight: AppFontWeights.bold,
+                      color: _getPlanTextColor(index),
                     ),
                   ),
-                  Spacing.height(10),
-                  CommonText(
-                    text: plan['price'],
-                    fontSize: AppDimensions.fontMedium,
-                    color: AppColors.buttonColor,
-                    fontWeight: AppFontWeights.bold,
+                ),
+                Spacing.width(16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: CommonText(
+                              text: plan.name ?? "Subscription Plan",
+                              fontSize: AppDimensions.fontSmall,
+                              fontWeight: AppFontWeights.semiBold,
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              setState(() {
+                                // controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
+                              });
+                            },
+                            child: plan.isActive  != true
+                                ? Icon(Icons.favorite)
+                                : Icon(
+                              Icons.favorite_border,
+                              color: AppColors.blueGrey,
+                            ),
+                          ),
+
+                        ],
+                      ),
+                      Spacing.height(10),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  if (weekCount > 1) {
+                                    setState(() {
+                                      weekCounts[index]--;
+                                    });
+                                  }
+                                },
+                                child: Container(
+                                  width: 24.w,
+                                  height: 24.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: AppColors.lightGray),
+                                    borderRadius: BorderRadius.circular(6.r),
+                                  ),
+                                  child: Icon(Icons.remove,
+                                      size: 16.sp, color: AppColors.blueLightGray),
+                                ),
+                              ),
+                              Spacing.width(5),
+                              CommonText(
+                                text: '${weekCounts[index]} ${plan.durationType}${weekCounts[index] > 1 ? 's' : ''}',
+                                fontSize: AppDimensions.fontSmall,
+                                fontWeight: AppFontWeights.bold,
+                              ),
+                              Spacing.width(5),
+                              GestureDetector(
+                                onTap: () {
+                                  setState(() {
+                                    weekCounts[index]++;
+                                  });
+                                },
+                                child: Container(
+                                  width: 24.w,
+                                  height: 24.h,
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: AppColors.lightGray),
+                                    borderRadius: BorderRadius.circular(6.r),
+                                  ),
+                                  child: Icon(Icons.add,
+                                      size: 16.sp, color: AppColors.blueLightGray),
+                                ),
+                              ),
+                              Spacing.width(5),
+                              GestureDetector(
+                                onTap: () async {
+                                  DateTime now = DateTime.now();
+                                  DateTime firstDayOfMonth = DateTime(now.year, now.month, 1);
+                                  DateTime lastDayOfMonth = DateTime(now.year, now.month + 1, 0);
+
+                                  DateTimeRange? picked = await showDateRangePicker(
+                                    context: context,
+                                    firstDate: firstDayOfMonth,
+                                    lastDate: lastDayOfMonth,
+                                    initialDateRange: DateTimeRange(
+                                      start: firstDayOfMonth,
+                                      end: lastDayOfMonth,
+                                    ),
+                                    builder: (context, child) {
+                                      return Dialog(
+                                        backgroundColor: AppColors.backGroundColor,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(20.r),
+                                        ),
+                                        child: SizedBox(
+                                          width: 350,
+                                          height: 450,
+                                          child: Column(
+                                            children: [
+                                              Expanded(child: child!),
+                                              Row(
+                                                mainAxisAlignment: MainAxisAlignment.end,
+                                                children: [
+                                                  TextButton(
+                                                    onPressed: () => Navigator.pop(context),
+                                                    child: const Text("Cancel"),
+                                                  ),
+                                                  TextButton(
+                                                    onPressed: () {
+                                                      Navigator.pop(context);
+                                                    },
+                                                    child: const Text("OK"),
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  );
+
+                                  if (picked != null) {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) => AlertDialog(
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(16),
+                                        ),
+                                        title: const Text("Selected range"),
+                                        content: Text(
+                                          "${picked.start.toLocal().toString().split(' ')[0]} - ${picked.end.toLocal().toString().split(' ')[0]}",
+                                        ),
+                                        actions: [
+                                          TextButton(
+                                            onPressed: () => Navigator.pop(context),
+                                            child: const Text("OK"),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }
+                                },
+                                child: getSvgImage(
+                                  'calendar-edit.svg',
+                                  color: AppColors.buttonColor,
+                                  height: 18.h,
+                                ),
+                              ),
+
+                            ],
+                          ),
+                          CommonText(
+                            text: "₹${plan.totalPrice?.toStringAsFixed(2) ?? "0.00"}",
+                            fontSize: AppDimensions.fontMedium,
+                            color: AppColors.buttonColor,
+                            fontWeight: AppFontWeights.bold,
+                          ),
+                        ],
+                      ),
+                      Spacing.height(8),
+                      if (plan.description != null && plan.description!.isNotEmpty)
+                        CommonText(
+                          text: plan.description!,
+                          fontSize: AppDimensions.fontSmall - 2,
+                          color: AppColors.blueLightGray,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
                   ),
-                ],
-              ),
-            ],
-          ),
-          // InkWell(
-          //   onTap: () {
-          //     // controller.subscriptionListCheck.value = true;
-          //     // print("subscriptionListCheck====>${controller.subscriptionListCheck.value}");
-          //   },
-          //   child
-          //       : Row(
-          //     mainAxisAlignment: MainAxisAlignment.start,
-          //     crossAxisAlignment: CrossAxisAlignment.start,
-          //     children: [
-          //       Container(
-          //         width: 82.w,
-          //         height: 88.h,
-          //         decoration: BoxDecoration(
-          //           color: plan['color'],
-          //           borderRadius: BorderRadius.circular(12.r),
-          //         ),
-          //         child: Center(
-          //           child: CommonText(
-          //             text: plan['letter'],
-          //             fontSize: 35.sp,
-          //             fontWeight: AppFontWeights.bold,
-          //             color: plan['textColor'],
-          //           ),
-          //         ),
-          //       ),
-          //       Spacing.width(16),
-          //       Column(
-          //         crossAxisAlignment: CrossAxisAlignment.start,
-          //         children: [
-          //           CommonText(
-          //             text: plan['title'],
-          //             fontSize: AppDimensions.fontSmall,
-          //             fontWeight: AppFontWeights.semiBold,
-          //           ),
-          //           Spacing.height(10),
-          //           Row(
-          //             children: [
-          //               Row(
-          //                 children: [
-          //                   GestureDetector(
-          //                     onTap: () {
-          //                       if (weekCount > 1) {
-          //                         setState(() {
-          //                           weekCounts[index]--;
-          //                         });
-          //                       }
-          //                     },
-          //                     child: Container(
-          //                       width: 24.w,
-          //                       height: 24.h,
-          //                       decoration: BoxDecoration(
-          //                         border: Border.all(color: AppColors.lightGray),
-          //                         borderRadius: BorderRadius.circular(6.r),
-          //                       ),
-          //                       child: Icon(Icons.remove,
-          //                           size: 16.sp, color: AppColors.blueLightGray),
-          //                     ),
-          //                   ),
-          //                   Spacing.width(5),
-          //                   CommonText(
-          //                     text: '${weekCounts[index]} Week${weekCounts[index] > 1 ? 's' : ''}',
-          //                     fontSize: AppDimensions.fontSmall,
-          //                     fontWeight: AppFontWeights.bold,
-          //                   ),
-          //                   Spacing.width(5),
-          //                   GestureDetector(
-          //                     onTap: () {
-          //                       setState(() {
-          //                         weekCounts[index]++;
-          //                       });
-          //                     },
-          //                     child: Container(
-          //                       width: 24.w,
-          //                       height: 24.h,
-          //                       decoration: BoxDecoration(
-          //                         border: Border.all(color: AppColors.lightGray),
-          //                         borderRadius: BorderRadius.circular(6.r),
-          //                       ),
-          //                       child: Icon(Icons.add,
-          //                           size: 16.sp, color: AppColors.blueLightGray),
-          //                     ),
-          //                   ),
-          //                 ],
-          //               ),
-          //               CommonText(
-          //                 text: plan['price'],
-          //                 fontSize: AppDimensions.fontMedium,
-          //                 color: AppColors.buttonColor,
-          //                 fontWeight: AppFontWeights.bold,
-          //               ),
-          //             ],
-          //           ),
-          //         ],
-          //       ),
-          //       Spacer(),
-          //       GestureDetector(
-          //         onTap: () {
-          //           setState(() {
-          //             controller.selectedPlan.value = controller.selectedPlan.value == plan['id'] ? null : plan['id'];
-          //           });
-          //         },
-          //         child: isSelected
-          //             ? Icon(Icons.favorite)
-          //             : Icon(
-          //                 Icons.favorite_border,
-          //                 color: AppColors.blueGrey,
-          //               ),
-          //       ),
-          //     ],
-          //   ),
-          // ),
-        );
-      },
-    );
+                ),
+
+              ],
+            ),
+          );
+        },
+      );
+    });
+  }
+
+  // Helper methods for plan colors and letters
+  Color _getPlanColor(int index) {
+    final colors = [
+      Color(0xFFFFE1E6),
+      Color(0xFFE1F3FF),
+      Color(0xFFFFE8D1),
+      Color(0xFFFFE1FF),
+      Color(0xFFFFF3E8),
+      Color(0xFFDDFFE7),
+    ];
+    return colors[index % colors.length];
+  }
+
+  Color _getPlanTextColor(int index) {
+    final textColors = [
+      Color(0xFFFF6B9D),
+      Color(0xFF4AC8FF),
+      Color(0xFFFF8C42),
+      Color(0xFFFF6BFF),
+      Color(0xFFE6B17C),
+      Color(0xFF7EEB9F),
+    ];
+    return textColors[index % textColors.length];
+  }
+
+  String _getPlanLetter(int index) {
+    final letters = ['A', 'B', 'C', 'E', 'P', 'Cl'];
+    return letters[index % letters.length];
   }
 }

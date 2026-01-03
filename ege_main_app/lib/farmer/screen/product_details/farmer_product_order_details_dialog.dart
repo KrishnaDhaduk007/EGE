@@ -1,14 +1,20 @@
 import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
 
+import 'package:barcode/barcode.dart';
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class FarmerProductOrderDetailsDialog extends StatelessWidget {
   final String userId;
@@ -198,7 +204,7 @@ class BarcodeImageWidget extends StatelessWidget {
   }
 }
 
-class ProductOrderDetailsDialogNew extends StatelessWidget {
+class ProductOrderDetailsDialogNew extends StatefulWidget {
   final String userId;
   final String date;
   final String time;
@@ -210,9 +216,67 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
     required this.userId,
     required this.date,
     required this.time,
-    // required this.paymentStatus,
     required this.barcode,
   });
+
+  @override
+  State<ProductOrderDetailsDialogNew> createState() => _ProductOrderDetailsDialogNewState();
+}
+
+class _ProductOrderDetailsDialogNewState extends State<ProductOrderDetailsDialogNew> {
+  final GlobalKey _barcodeKey = GlobalKey();
+  Future<void> _downloadBarcodeImage() async {
+    try {
+      var status = await Permission.storage.request();
+      if (!status.isGranted) {
+        Get.snackbar('Permission Denied', 'Storage permission is required to save images');
+        return;
+      }
+
+      Get.dialog(
+        const Center(child: CircularProgressIndicator()),
+        barrierDismissible: false,
+      );
+      RenderRepaintBoundary boundary = _barcodeKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      ui.Image image = await boundary.toImage(pixelRatio: 3.0);
+      ByteData? byteData = await image.toByteData(format: ui.ImageByteFormat.png);
+      
+      if (byteData == null) {
+        Get.back();
+        Get.snackbar('Error', 'Failed to capture barcode image');
+        return;
+      }
+
+      Uint8List bytes = byteData.buffer.asUint8List();
+      Directory? downloadsDirectory;
+      if (Platform.isAndroid) {
+        downloadsDirectory = Directory('/storage/emulated/0/Download');
+      } else {
+        downloadsDirectory = await getDownloadsDirectory();
+      }
+
+      if (downloadsDirectory == null) {
+        Get.back();
+        Get.snackbar('Error', 'Could not access downloads directory');
+        return;
+      }
+
+      String fileName = "barcode_${DateTime.now().millisecondsSinceEpoch}.png";
+      File file = File('${downloadsDirectory.path}/$fileName');
+      await file.writeAsBytes(bytes);
+
+      Get.back();
+
+      if (await file.exists()) {
+        Get.snackbar('Success', 'Barcode image saved to Downloads folder');
+      } else {
+        Get.snackbar('Error', 'Failed to save image');
+      }
+    } catch (e) {
+      Get.back();
+      Get.snackbar('Error', 'Failed to download barcode: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -230,13 +294,20 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
           children: [
             // ✅ Header
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 CommonText(
                   text: 'Product & Order Details',
                   fontSize: AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.semiBold,
+                ),Spacer(),
+                InkWell(
+                  onTap: () {
+                    _downloadBarcodeImage();
+                  },
+                  child: const Icon(Icons.download, color: Colors.grey),
                 ),
+                SizedBox(width: 10,),
                 InkWell(
                   onTap: () {
                     Get.back();
@@ -259,7 +330,7 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
                   color: AppColors.slateGray,
                 ),
                 CommonText(
-                  text: userId,
+                  text: widget.userId,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.medium,
                 ),
@@ -279,7 +350,7 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
                   color: AppColors.slateGray,
                 ),
                 CommonText(
-                  text: date,
+                  text:  widget.date,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.medium,
                 ),
@@ -299,7 +370,7 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
                   color: AppColors.slateGray,
                 ),
                 CommonText(
-                  text: time,
+                  text:  widget.time,
                   fontSize: AppDimensions.fontMedium,
                   fontWeight: AppFontWeights.medium,
                 ),
@@ -338,15 +409,18 @@ class ProductOrderDetailsDialogNew extends StatelessWidget {
 
             Spacing.height(25),
 
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: AppColors.gray,
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 23.w, vertical: 12.h),
-                child: BarcodeImageWidget(
-                  barcodeBase64: barcode,
+            RepaintBoundary(
+              key: _barcodeKey,
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: AppColors.gray,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 23.w, vertical: 12.h),
+                  child: BarcodeImageWidget(
+                    barcodeBase64: widget.barcode,
+                  ),
                 ),
               ),
             )

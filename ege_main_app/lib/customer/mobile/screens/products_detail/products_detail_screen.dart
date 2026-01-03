@@ -347,7 +347,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class ProductDetailScreen extends StatefulWidget {
-  const ProductDetailScreen({super.key});
+  final String productId;
+  const ProductDetailScreen({super.key, required this.productId});
 
   @override
   ProductDetailScreenState createState() => ProductDetailScreenState();
@@ -356,6 +357,15 @@ class ProductDetailScreen extends StatefulWidget {
 class ProductDetailScreenState extends State<ProductDetailScreen> {
 
   final ProductsDetailController controller = Get.put(ProductsDetailController());
+
+
+  @override
+  void initState() {
+    controller.getProductById(widget.productId);
+    super.initState();
+  }
+
+
   @override
   void dispose() {
     controller.pageController.dispose();
@@ -371,18 +381,36 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
         title:"" ,
         actions: [],
       ),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
+      body: Obx(() {
+        if (controller.isProductDetailsLoading.value) {
+          return Center(child: CircularProgressIndicator());
+        }
+        
+        if (controller.getIdByProductData.value == null) {
+          return Center(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Icon(Icons.error_outline, size: 64, color: Colors.grey),
+                SizedBox(height: 16),
+                Text('Product not found', style: TextStyle(fontSize: 18, color: Colors.grey)),
+              ],
+            ),
+          );
+        }
+        
+        return Stack(
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                children: [
                 SizedBox(
                   height: 400.h,
                   child: Stack(
                     children: [
                       PageView.builder(
                         controller: controller.pageController,
-                        itemCount: controller.imageUrls.length,
+                        itemCount: controller.getIdByProductData.value?.images?.length,
                         onPageChanged: (index) {
                           controller.currentPage.value = index;
                         },
@@ -393,7 +421,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                               color: Color(0xFFF5F5F5),
                             ),
                             child: Image.network(
-                              controller.imageUrls[index],
+                              controller.getIdByProductData.value?.images?[index] ?? '',
                               fit: BoxFit.cover,
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
@@ -422,12 +450,12 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                               onTap: () {
                                 Get.back();
                               },
-                              child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
+                              child: const Icon(Icons.arrow_back,color: AppColors.backGroundColor),
                             ),
                             Spacer(),
-                            getSvgImage('share_image.svg'),
+                            getSvgImage('share_image.svg',color: AppColors.backGroundColor),
                             const SizedBox(width: 12),
-                            getSvgImage('bag.svg'),
+                            getSvgImage('bag.svg',color: AppColors.backGroundColor),
                           ],
                         ),
                       ),
@@ -438,7 +466,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: List.generate(
-                            controller.imageUrls.length,
+                            controller.getIdByProductData.value?.images?.length ?? 0,
                                 (index) => Container(
                               width: controller.currentPage.value == index ? 30 : 8,
                               height: 4,
@@ -463,7 +491,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                       Row(
                         children: [
                           CommonText(
-                            text: 'White onions 100kg',
+                            text: controller.getIdByProductData.value?.name ?? 'White onions 100kg',
                             fontSize: AppDimensions.fontXMedium -2,
                             fontWeight: AppFontWeights.extraBold,
                             color: AppColors.buttonColor,
@@ -483,7 +511,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                                   getSvgImage("carbon.svg"),
                                   SizedBox(width: 4),
                                   Text(
-                                    "Low Carbon",
+                                    controller.getIdByProductData.value?.carbonFootprint?.tag ?? "Low Carbon",
                                     style: TextStyle(
                                       color: AppColors.backGroundColor,
                                       fontSize: 10,
@@ -514,7 +542,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                           getSvgImage("carbon.svg", color: AppColors.pinkMagenta),
                           Spacing.width(4),
                           CommonText(
-                            text: 'Carbon footprint rating: 10% CO2 saved',
+                            text: 'Carbon footprint rating: ${controller.getIdByProductData.value?.carbonFootprint?.rating}% CO2 saved',
                             fontWeight: AppFontWeights.semiBold,
                             // text: 'Carbon Footprint: 3/5 leaves',
                             fontSize: AppDimensions.fontSmall-2,
@@ -534,7 +562,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                           Padding(
                             padding: EdgeInsets.only(top: 2.h),
                             child: CommonText(
-                              text: ' Central Asia',
+                              text:controller.getIdByProductData.value?.sourceLocation ??"",
                               fontSize: AppDimensions.fontSmall,
                               fontWeight: AppFontWeights.bold,
                               color: AppColors.buttonColor,
@@ -561,7 +589,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                                 return Padding(
                                   padding: EdgeInsets.only(top: 3.h),
                                   child: CustomRatingBar(
-                                    currentRating: controller.rating2.value,
+                                    currentRating: controller.getIdByProductData.value?.averageRating,
                                     onRatingChanged: (rating) {
                                       setState(() {
                                         controller.rating2.value = rating;
@@ -578,7 +606,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                             Padding(
                               padding: EdgeInsets.only(top: 2.h),
                               child: CommonText(
-                                text: controller.rating2.value.toStringAsFixed(1),
+                                text: "${controller.getIdByProductData.value?.averageRating}",
                                 fontSize: AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.medium,
                                 color: AppColors.buttonColor,
@@ -588,7 +616,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                             Padding(
                               padding: EdgeInsets.only(top: 2.h),
                               child: CommonText(
-                                text: '260 kg sold',
+                                text: '${controller.getIdByProductData.value?.soldKg} kg sold',
                                 fontSize: AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.medium,
                                 color: AppColors.buttonColor,
@@ -601,13 +629,13 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                       Row(
                         children: [
                           CommonText(
-                            text: "₹40 ",
+                            text: "₹${controller.getIdByProductData.value?.displayPrice}",
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.medium,
                             color: AppColors.buttonColor,
                           ),
                           CommonText(
-                            text: "MRP ₹48",
+                            text: " MRP ₹${controller.getIdByProductData.value?.mrp}",
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.semiBold,
                             color: AppColors.blueLightGray,
@@ -620,7 +648,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                             child: CommonText(
-                              text: "24% OFF",
+                              text: "${controller.getIdByProductData.value?.offer}",
                               fontSize:AppDimensions.fontSmall-6 ,
                               fontWeight: AppFontWeights.extraBold,
                               color: AppColors.backGroundColor,
@@ -632,12 +660,12 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                             child: ElevatedButton(
                               onPressed: () {},
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppColors.pinkMagenta,
+                                backgroundColor: controller.getIdByProductData.value?.status == "Available" ?AppColors.pinkMagenta  :AppColors.grayColorWild,
                                 padding: EdgeInsets.symmetric(horizontal: 16),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))
                               ),
                               child:  CommonText(
-                                text: "Add to Bag",
+                                text: controller.getIdByProductData.value?.status == "Available" ?"Add to Bag" : "Sold out",
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.backGroundColor,
                                 fontSize:AppDimensions.fontMedium,
@@ -651,21 +679,20 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                       ),
                       // Description
                       CommonText(
-                        text:
-                        'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
+                        text:"${controller.getIdByProductData.value?.description}",
                         color: AppColors.buttonColor,
                         fontSize: AppDimensions.fontMedium,
                       ),
-                      Divider(
-                        color: AppColors.lightGray,
-                      ),
-                      // Description
-                      CommonText(
-                        text:
-                        'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
-                        color: AppColors.buttonColor,
-                        fontSize: AppDimensions.fontMedium,
-                      ),
+                      // Divider(
+                      //   color: AppColors.lightGray,
+                      // ),
+                      // // Description
+                      // CommonText(
+                      //   text:
+                      //   'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
+                      //   color: AppColors.buttonColor,
+                      //   fontSize: AppDimensions.fontMedium,
+                      // ),
                     ],
                   ),
                 ),
@@ -712,7 +739,8 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
           //   ),
           // ),
         ],
-      ),
+      );
+        }),
     );
   }
 }

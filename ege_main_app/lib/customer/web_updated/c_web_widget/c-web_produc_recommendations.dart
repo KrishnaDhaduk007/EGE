@@ -80,6 +80,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
+import '../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../mobile/screens/products_detail/products_detail_screen.dart';
+
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
@@ -159,6 +162,10 @@ class ProductRecommendationsView extends StatelessWidget {
                     child: SizedBox(
                       width: cardWidth,
                       child: ProductCard(
+                        onTap: (){
+                          print("product['id'].toString()v  ${product['id'].toString()}");
+                          // Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
+                        },
                         product: product,
                         isShowCarbonProduct: true,
                         isMobile: false,
@@ -217,6 +224,10 @@ class ProductRecommendationsView extends StatelessWidget {
         itemBuilder: (context, index) {
           final product = products[index];
           return ProductCard(
+            onTap: (){
+              print("product['id'] ${product['id'].toString()}");
+              Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
+            },
             product: product,
             isShowCarbonProduct: false,
             isMobile: true,

@@ -89,7 +89,9 @@ class ApiConstant {
   static String orderReviewUrl(String orderId) {
     return "${baseUrl}orders/$orderId/review";
   }
-
+  static String getLocationUrl(String orderId) {
+    return "${baseUrl}live-tracking/orders/$orderId/location";
+  }
   static const String referralShareUrls = "${baseUrl}referral/share-urls";
   static const String referralInfoUrl = "${baseUrl}referral/info";
   static const String referralRequestPayoutUrl = "${baseUrl}referral/request-payout";
@@ -115,7 +117,9 @@ class ApiConstant {
   static String updateCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
 
   /// Subscription Plans
-  static const String subscriptionPlansUrl = "${baseUrl}subscriptions/plans";
+  static const String subscriptionPlansUrl = "${baseUrl}subscriptions/plans/all";
+  static const String couponsUrl = "${baseUrl}coupons/available";
+  static const String couponsValidateUrl = "${baseUrl}coupons/validate";
   static String subscribePlanUrl(String planId) => "${baseUrl}subscriptions/subscribe/$planId";
   static const String mySubscriptionsUrl = "${baseUrl}subscriptions/my-subscriptions";
   static String subscriptionByIdUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId";

@@ -19,6 +19,8 @@ class ApiParams {
   static const String products = "products";
   static const String quantity = "quantity";
   static const String productId = "productId";
+  static const String code = "code";
+  static const String orderAmount = "orderAmount";
   static const String onboardingStep2 = "onboarding-step-2";
   static const String userId = "userId";
   static const String rating = "rating";

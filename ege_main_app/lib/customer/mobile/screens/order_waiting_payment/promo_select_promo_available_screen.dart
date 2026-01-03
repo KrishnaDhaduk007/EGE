@@ -10,9 +10,11 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../customer/models/coupon/get_coupon.dart';
 
 class PromoCodeSelectScreen extends StatefulWidget {
-  const PromoCodeSelectScreen({super.key});
+  final double orderAmount;
+  const PromoCodeSelectScreen({super.key, required this.orderAmount});
 
   @override
   State<PromoCodeSelectScreen> createState() => _PromoCodeSelectScreenState();
@@ -25,6 +27,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
   bool showResults = false;
   List<String> searchResults = [];
   String? selectedPromoCode;
+  Rxn<Coupon> selectedCoupon = Rxn<Coupon>();
 
   // Sample promo codes - Replace with your actual data source
   List<String> availablePromoCodes = [
@@ -67,6 +70,13 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
       checkOutController.promoCodeController.text = promoCode;
       showResults = false;
     });
+  }
+
+
+  @override
+  void initState() {
+    checkOutController.getCoupon(widget.orderAmount);
+    super.initState();
   }
 
   @override
@@ -168,25 +178,52 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                     ),
                   ),
                   Spacing.height(30),
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: checkOutController.promoList.length,
-                    itemBuilder: (context, index) {
-                      final promo = checkOutController.promoList[index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _buildPromoCard(
-                          index: index,
-                          icon: promo['icon'],
-                          title: promo['title'],
-                          discount: promo['discount'],
-                          validity: promo['validity'],
-                          isSelected: checkOutController.selectedPromoIndex == index,
+                  Obx(() {
+                    final couponsData = checkOutController.getCouponsData.value;
+                    
+                    if (checkOutController.isGetCouponLoading.value) {
+                      return Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    }
+                    
+                    if (couponsData == null || couponsData.coupons.isEmpty) {
+                      return Center(
+                        child: Text(
+                          "No Coupon Code",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Colors.grey.shade600,
+                          ),
                         ),
                       );
-                    },
-                  ),
+                    }
+                    
+                    return ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: couponsData.coupons.length,
+                      itemBuilder: (context, index) {
+                        final promo = couponsData.coupons[index];
+
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _buildPromoCard(
+                            onTap: (){
+                              selectedCoupon.value = promo;
+                              checkOutController.selectedPromoIndex = index;
+                             },
+                            index: index,
+                            icon:  "money.svg",
+                            title: promo.discountType,
+                            discount: promo.code ,
+                            validity: promo.description,
+                            isSelected: selectedCoupon.value?.code == promo.code,
+                          ),
+                        );
+                      },
+                    );
+                  }),
                 ],
               ),
             ),
@@ -213,11 +250,13 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                         color: AppColors.blueLightGray,
                       ),
                       const SizedBox(height: 4),
-                      CommonText(
-                        text: '\$10.00',
+                      Obx(() => CommonText(
+                        text: selectedCoupon.value != null 
+                          ? '₹${_calculateDiscount(selectedCoupon.value!).toStringAsFixed(2)}'
+                          : '\$0.00',
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
-                      ),
+                      )),
                     ],
                   ),
                   CommonButton(
@@ -225,7 +264,24 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                     height: 50,
                     text: AppTexts.useVoucher,
                     fontSize: 13,
-                    onPressed: () {},
+                    onPressed: () {
+                      if (selectedCoupon.value != null) {
+                        checkOutController.postCouponValidate(code: selectedCoupon.value!.code, orderAmount:widget.orderAmount);
+                        ever(checkOutController.validatedCouponData, (data) {
+                          if (data != null && data['success'] == true) {
+                            Navigator.pop(context, data);
+                          }
+                        });
+                      } else {
+                        Get.snackbar(
+                          'No Coupon Selected',
+                          'Please select a coupon to continue',
+                          snackPosition: SnackPosition.BOTTOM,
+                          backgroundColor: Colors.orange.withOpacity(0.9),
+                          colorText: Colors.white,
+                        );
+                      }
+                    },
                   ),
                 ],
               ),
@@ -236,6 +292,19 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
     );
   }
 
+  double _calculateDiscount(Coupon coupon) {
+    if (coupon.discountType == 'percentage') {
+      double discount = (widget.orderAmount * coupon.discountValue / 100);
+      if (coupon.maxDiscountAmount > 0 && discount > coupon.maxDiscountAmount) {
+        discount = coupon.maxDiscountAmount.toDouble();
+      }
+      return discount;
+    } else {
+      // Fixed amount discount
+      return coupon.discountValue.toDouble();
+    }
+  }
+
   Widget _buildPromoCard({
     required int index,
     required String icon,
@@ -244,12 +313,14 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
     required String discount,
     required String validity,
     required bool isSelected,
+    required void Function()? onTap
   }) {
     return GestureDetector(
       onTap: () {
         setState(() {
           checkOutController.selectedPromoIndex = index;
         });
+        onTap!();
       },
       child: Container(
         padding: EdgeInsets.all(16.r),

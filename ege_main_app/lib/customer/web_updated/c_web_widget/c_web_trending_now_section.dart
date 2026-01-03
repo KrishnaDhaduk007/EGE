@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
+import '../../mobile/screens/products_detail/products_detail_screen.dart';
+
 class TrendingNowSection extends StatelessWidget {
   final String? titleText;
   final bool isGridView;
@@ -100,6 +102,9 @@ class TrendingNowSection extends StatelessWidget {
                         );
                         }
                         return ProductCard(
+                          onTap: (){
+                            Get.to(()=> ProductDetailScreen(productId: products[index]['id'].toString(),));
+                          },
                           product: products[index],
                           isShowCarbonProduct: isCarbonView,
                           isMobile: isMobile,
@@ -125,6 +130,9 @@ class TrendingNowSection extends StatelessWidget {
                         return SizedBox(
                           width: isMobile ? Get.width * 0.35 : Get.width * 0.1, // width of each card
                           child: ProductCard(
+                            onTap: (){
+                              print("ddf");
+                            },
                             product: products[index],
                             isShowCarbonProduct: isCarbonView,
                             isMobile: isMobile,
@@ -207,210 +215,213 @@ class ProductCard extends StatelessWidget {
   final CartController? cartController;
   final WishListController? wishlistController;
   final void Function()? onFavorite;
+  final void Function()? onTap;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<CWebHomeController>();
     final imageHeight = isMobile! ? Get.width * 0.3 : Get.height * 0.18;
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        // color: AppColors.backGroundColor,
-      ),
-      child: SingleChildScrollView(
-        physics: NeverScrollableScrollPhysics(),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12.r),
-                  child: Image.network(
-                    (product['image']?.isNotEmpty == true)
-                        ? product['image']!
-                        : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-                    height: imageHeight,
-                    // height: imageHeight,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Image.network(
-                        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-                        height: imageHeight,
-                        width: double.infinity,
-                        fit: BoxFit.cover,
-                      );
-                    },
-                  ),
-                ),
-                if ((product['offer']?.isNotEmpty ?? false))
-                  Positioned(top: 0, left: 0, child: _offerTag()),
-                Positioned(
-                  top: 8.h,
-                  right: 8.w,
-                  child: InkWell(
-                    onTap: wishlistController?.loadingProductId.value == product['id'] 
-                        ? null 
-                        : () {
-                            if (onFavorite != null) {
-                              onFavorite!();
-                            }
-                          },
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Icon(
-                          (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
-                              ? Icons.favorite 
-                              : Icons.favorite_border,
-                          color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) 
-                              ? AppColors.pinkMagenta 
-                              : AppColors.darkGray,
-                          size: isMobile! ? 16.sp : 20.sp,
-                        ),
-                      ],
+    return GestureDetector(onTap: onTap,
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12.r),
+          // color: AppColors.backGroundColor,
+        ),
+        child: SingleChildScrollView(
+          physics: NeverScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: Image.network(
+                      (product['image']?.isNotEmpty == true)
+                          ? product['image']!
+                          : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                      height: imageHeight,
+                      // height: imageHeight,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.network(
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                          height: imageHeight,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        );
+                      },
                     ),
                   ),
-                ),
-                // if(isCarbonView??false)
-                if (isShowCarbonProduct??false && !isMobile!)
+                  if ((product['offer']?.isNotEmpty ?? false))
+                    Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
-                    bottom: isMobile! ? 50.h : 45.h,
-                    left: 20.w,
-                    right: 20.w,
-                    child: _lowCarbonBadge(),
-                  ),
-                Positioned(
-                  bottom: 12.h,
-                  left: 12.w,
-                  right: 12.w,
-                  child: InkWell(
-                    onTap: isAddToBagLoading == true
-                        ? null
-                        : () {
-                            print("Product: ${product['name']}");
-                            if (onAddToBag != null) {
-                              onAddToBag!();
-                            }
-                          },
-                    child: _addToBagButton(),
-                  ),
-                ),
-              ],
-            ),
-            Padding(
-              padding: EdgeInsets.all(isMobile! ? 4.w : 8.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: CommonText(
-                          text: product['name'] ?? "",
-                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-3.sp: AppDimensions.fontMedium,
-                          fontWeight: AppFontWeights.extraBold,
-                          color: AppColors.buttonColor,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                    top: 8.h,
+                    right: 8.w,
+                    child: InkWell(
+                      onTap: wishlistController?.loadingProductId.value == product['id']
+                          ? null
+                          : () {
+                              if (onFavorite != null) {
+                                onFavorite!();
+                              }
+                            },
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Icon(
+                            (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
+                                ? AppColors.pinkMagenta
+                                : AppColors.darkGray,
+                            size: isMobile! ? 16.sp : 20.sp,
+                          ),
+                        ],
                       ),
-                      Spacing.width(4),
-                      getSvgImage("carbon.svg", color: AppColors.darkGreen,height: 8.h,width: 8.w),
-                      /// temp: hide this section
-                      // Spacer(),
-                      // CommonText(
-                      //   text: product['weight'] ?? "",
-                      //   fontSize: (isMobile ?? false)
-                      //       ? AppDimensions.fontSmall - 8
-                      //       : AppDimensions.fontMedium,
-                      //   fontWeight: AppFontWeights.extraBold,
-                      //   color: AppColors.buttonColor,
-                      // ),
-                    ],
+                    ),
                   ),
-                  SizedBox(height: (isMobile ?? false)? 0.w :4.h),
-                  CommonText(
-                    text: product['weight'] ?? "",
-                    fontSize: (isMobile ?? false)
-                        ? AppDimensions.fontSmall - 4.sp
-                        : AppDimensions.fontMedium,
-                    fontWeight: AppFontWeights.extraBold,
-                    color: AppColors.buttonColor,
-                  ),
-                  SizedBox(height: (isMobile ?? false)? 0.w :4.h),
-                  if (isRatingShow)
-                  Row(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(top: 3.h),
-                        child: CustomRatingBar(
-                          currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
-                          onRatingChanged: (rating) {},
-                          allowHalfRating: true,
-                          size: 8.sp,
-                          activeColor: AppColors.darkOrange,
-                          isReadOnly: true,
-                        ),
-                      ),
-                      Spacing.width(2),
-                      CommonText(
-                        text: product['rating'] ?? "0",
-                        fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 5 : AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.semiBold,
-                        color: AppColors.buttonColor,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: (isMobile ?? false)? 0.w :4.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Row(
-                          children: [
-                            CommonText(
-                              text: product['price'] ?? "",
-                              fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall,
-                              fontWeight: AppFontWeights.bold,
-                              color: AppColors.buttonColor,
-                            ),
-                            Spacing.width((isMobile ?? false) ? 0 : 4),
-                            Flexible(
-                              child: CommonText(
-                                text: "MRP ${product['mrp'] ?? ""}",
-                                fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-8 : AppDimensions.fontSmall,
-                                fontWeight: AppFontWeights.medium,
-                                color: AppColors.buttonColor,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h :4.h),
-                        decoration: BoxDecoration(
-                          color: AppColors.blue,
-                          borderRadius: BorderRadius.circular(4.r),
-                        ),
-                        child: CommonText(
-                          text: product['discount'] ?? "",
-                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall - 2,
-                          fontWeight: AppFontWeights.extraBold,
-                          color: AppColors.backGroundColor,
-                        ),
-                      ),
-                    ],
+                  // if(isCarbonView??false)
+                  if (isShowCarbonProduct??false && !isMobile!)
+                    Positioned(
+                      bottom: isMobile! ? 50.h : 45.h,
+                      left: 20.w,
+                      right: 20.w,
+                      child: _lowCarbonBadge(),
+                    ),
+                  Positioned(
+                    bottom: 12.h,
+                    left: 12.w,
+                    right: 12.w,
+                    child: InkWell(
+                      onTap: isAddToBagLoading == true
+                          ? null
+                          : () {
+                              print("Product: ${product['name']}");
+                              if (onAddToBag != null) {
+                                onAddToBag!();
+                              }
+                            },
+                      child: _addToBagButton(),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
+              Padding(
+                padding: EdgeInsets.all(isMobile! ? 4.w : 8.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: CommonText(
+                            text: product['name'] ?? "",
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-3.sp: AppDimensions.fontMedium,
+                            fontWeight: AppFontWeights.extraBold,
+                            color: AppColors.buttonColor,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Spacing.width(4),
+                        getSvgImage("carbon.svg", color: AppColors.darkGreen,height: 8.h,width: 8.w),
+                        /// temp: hide this section
+                        // Spacer(),
+                        // CommonText(
+                        //   text: product['weight'] ?? "",
+                        //   fontSize: (isMobile ?? false)
+                        //       ? AppDimensions.fontSmall - 8
+                        //       : AppDimensions.fontMedium,
+                        //   fontWeight: AppFontWeights.extraBold,
+                        //   color: AppColors.buttonColor,
+                        // ),
+                      ],
+                    ),
+                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                    CommonText(
+                      text: product['weight'] ?? "",
+                      fontSize: (isMobile ?? false)
+                          ? AppDimensions.fontSmall - 4.sp
+                          : AppDimensions.fontMedium,
+                      fontWeight: AppFontWeights.extraBold,
+                      color: AppColors.buttonColor,
+                    ),
+                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                    if (isRatingShow)
+                    Row(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 3.h),
+                          child: CustomRatingBar(
+                            currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
+                            onRatingChanged: (rating) {},
+                            allowHalfRating: true,
+                            size: 8.sp,
+                            activeColor: AppColors.darkOrange,
+                            isReadOnly: true,
+                          ),
+                        ),
+                        Spacing.width(2),
+                        CommonText(
+                          text: product['rating'] ?? "0",
+                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 5 : AppDimensions.fontMedium,
+                          fontWeight: AppFontWeights.semiBold,
+                          color: AppColors.buttonColor,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: product['price'] ?? "",
+                                fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall,
+                                fontWeight: AppFontWeights.bold,
+                                color: AppColors.buttonColor,
+                              ),
+                              Spacing.width((isMobile ?? false) ? 0 : 4),
+                              Flexible(
+                                child: CommonText(
+                                  text: "MRP ${product['mrp'] ?? ""}",
+                                  fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-8 : AppDimensions.fontSmall,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.buttonColor,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h :4.h),
+                          decoration: BoxDecoration(
+                            color: AppColors.blue,
+                            borderRadius: BorderRadius.circular(4.r),
+                          ),
+                          child: CommonText(
+                            text: product['discount'] ?? "",
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall - 2,
+                            fontWeight: AppFontWeights.extraBold,
+                            color: AppColors.backGroundColor,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

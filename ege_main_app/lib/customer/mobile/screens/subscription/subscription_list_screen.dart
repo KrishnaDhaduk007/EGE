@@ -242,7 +242,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                   Spacing.height(14),
                   InkWell(
                       onTap: () {
-                        Get.to(()=> ProductDetailScreen());
+                        Get.to(()=> ProductDetailScreen(productId: "",));
                       },
                       child: Text("Details of Product")),
                   Spacing.height(14),

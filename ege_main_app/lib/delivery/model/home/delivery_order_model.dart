@@ -38,6 +38,8 @@ class DeliveryOrderModel {
   final dynamic coupon;
   final String? couponCode;
   final double discountAmount;
+  double? customerLatitude;
+  double? customerLongitude;
 
   DeliveryOrderModel({
     required this.id,
@@ -78,6 +80,8 @@ class DeliveryOrderModel {
     this.coupon,
     this.couponCode,
     required this.discountAmount,
+    this.customerLatitude,
+    this.customerLongitude,
   });
 
   static String? _extractString(dynamic value, {String? mapKey}) {
@@ -135,6 +139,8 @@ class DeliveryOrderModel {
       coupon: json["coupon"],
       couponCode: _extractString(json["couponCode"]),
       discountAmount: (json["discountAmount"] ?? 0).toDouble(),
+      customerLatitude: json["customerLatitude"]?.toDouble(),
+      customerLongitude: json["customerLongitude"]?.toDouble(),
     );
   }
 }

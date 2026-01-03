@@ -7,11 +7,15 @@ import '../../../model/rating/rating_model.dart';
 import '../../../utils/constant.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import '../../models/cart/get_cart_model.dart';
+import '../../models/coupon/get_coupon.dart';
 
 class CartController extends GetxController {
   var getCartList = <CartItemModel>[].obs;
   var addCartList = Rxn<CartItemModel>();
   var totalAmount = 0.0.obs;
+  var discountAmount = 0.0.obs;
+  var finalAmount = 0.0.obs;
+  var selectedCoupon = Rxn<Coupon>();
   var isCartLoading = false.obs;
   var isAddToCartLoading = false.obs;
   var isPutCartLoading = false.obs;
@@ -26,6 +30,7 @@ class CartController extends GetxController {
           final cartResponse = GetCartModel.fromJson(data as Map<String, dynamic>);
           getCartList.value = cartResponse.cart;
           totalAmount.value = cartResponse.totalAmount.toDouble();
+          _calculateFinalAmount();
           isCartLoading(false);
         },
         onErrorCallback: (code, message) {
@@ -33,6 +38,101 @@ class CartController extends GetxController {
         },
       ),
     );
+  }
+
+  void _calculateFinalAmount() {
+    print("=== CALCULATING FINAL AMOUNT ===");
+    print("Selected Coupon: ${selectedCoupon.value?.code}");
+    print("Total Amount: ${totalAmount.value}");
+    print("Discount Amount: ${discountAmount.value}");
+    
+    if (selectedCoupon.value != null) {
+      finalAmount.value = totalAmount.value - discountAmount.value;
+      print("Final Amount (with discount): ${finalAmount.value}");
+    } else {
+      finalAmount.value = totalAmount.value;
+      discountAmount.value = 0.0;
+      print("Final Amount (no discount): ${finalAmount.value}");
+    }
+    print("=== END FINAL AMOUNT CALCULATION ===");
+  }
+
+  void applyCoupon(Coupon coupon) {
+    print("=== APPLYING COUPON ===");
+    print("Coupon Code: ${coupon.code}");
+    print("Coupon Discount Type: ${coupon.discountType}");
+    print("Coupon Discount Value: ${coupon.discountValue}");
+    print("Current Total Amount: ${totalAmount.value}");
+    print("Min Order Amount Required: ${coupon.minOrderAmount}");
+    
+    if (totalAmount.value >= coupon.minOrderAmount) {
+      selectedCoupon.value = coupon;
+      
+      if (coupon.discountType == 'percentage') {
+        discountAmount.value = (totalAmount.value * coupon.discountValue / 100);
+        print("Percentage Discount Calculated: ${discountAmount.value}");
+        // Apply max discount limit if specified
+        if (coupon.maxDiscountAmount > 0 && discountAmount.value > coupon.maxDiscountAmount) {
+          discountAmount.value = coupon.maxDiscountAmount.toDouble();
+          print("Discount capped at max amount: ${discountAmount.value}");
+        }
+      } else {
+        // Fixed amount discount
+        discountAmount.value = coupon.discountValue.toDouble();
+        print("Fixed Discount Applied: ${discountAmount.value}");
+      }
+      
+      _calculateFinalAmount();
+      print("Final Amount after discount: ${finalAmount.value}");
+      Constant().showCommonSnackBar(message: "Coupon applied successfully! Discount: ₹${discountAmount.value.toStringAsFixed(0)}", isError: false);
+    } else {
+      print("Coupon application failed: Minimum order amount not met");
+      Constant().showCommonSnackBar(message: "Minimum order amount ₹${coupon.minOrderAmount} required", isError: true);
+    }
+    print("=== END COUPON APPLICATION ===");
+  }
+
+  void applyValidatedCoupon(Coupon coupon, double validatedDiscount, double originalAmount, double finalAmountValue) {
+    print("=== APPLYING VALIDATED COUPON ===");
+    print("Coupon: $coupon");
+    print("Coupon Code: ${coupon?.code}");
+    print("Validated Discount: $validatedDiscount");
+    print("Original Amount: $originalAmount");
+    print("Final Amount: $finalAmountValue");
+    
+    try {
+      if (coupon == null) {
+        print("Error: Coupon is null");
+        Constant().showCommonSnackBar(message: "Invalid coupon data", isError: true);
+        return;
+      }
+      
+      selectedCoupon.value = coupon;
+      discountAmount.value = validatedDiscount;
+      // Update amounts with validated values
+      totalAmount.value = originalAmount;
+      finalAmount.value = finalAmountValue;
+      
+      print("Coupon applied with validated amounts!");
+      print("Selected Coupon: ${selectedCoupon.value?.code}");
+      print("Discount Amount: ${discountAmount.value}");
+      print("Total Amount: ${totalAmount.value}");
+      print("Final Amount: ${finalAmount.value}");
+      
+      Constant().showCommonSnackBar(message: "Coupon applied successfully! Discount: ₹${discountAmount.value.toStringAsFixed(0)}", isError: false);
+    } catch (e) {
+      print("Error applying validated coupon: $e");
+      print("Stack trace: ${StackTrace.current}");
+      Constant().showCommonSnackBar(message: "Error applying coupon", isError: true);
+    }
+    print("=== END VALIDATED COUPON APPLICATION ===");
+  }
+
+  void removeCoupon() {
+    selectedCoupon.value = null;
+    discountAmount.value = 0.0;
+    _calculateFinalAmount();
+    Constant().showCommonSnackBar(message: "Coupon removed", isError: false);
   }
 
   postCartData1({String? productId, int? quantity}) {

@@ -19,6 +19,7 @@ class NutritionInfo {
 
   factory NutritionInfo.fromJson(Map<String, dynamic>? json) {
     if (json == null) return NutritionInfo();
+    
     return NutritionInfo(
       energyKj: (json['energy_kj'] as num?)?.toDouble(),
       proteinG: (json['protein_g'] as num?)?.toDouble(),
