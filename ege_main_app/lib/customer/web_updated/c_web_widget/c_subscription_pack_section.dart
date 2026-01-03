@@ -190,7 +190,7 @@ class SubscriptionPackSection extends StatelessWidget {
                       child: SizedBox(
                         width: MediaQuery.of(context).size.width * 0.45,
                         child: _buildSubscriptionCard(
-                          subscriptionPlanModel: subscriptionController.subscriptionPlansData.value!.subscriptionPlans?[index],
+                          subscriptionPlanModel: subscriptionController.subscriptionPlansData.value?.subscriptionPlans?[index],
                           index: index,
                           plan: plan,
                           isSelected: isSelected,

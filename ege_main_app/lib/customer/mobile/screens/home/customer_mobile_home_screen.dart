@@ -308,7 +308,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             'isLiked': p.isLiked?.toString() ?? 'false'
                           })
                       .toList();
-                  return TrendingNowSection(
+                  return homeController.isFlashSaleLoading.value ? CommonLoader() : TrendingNowSection(
                     cartController: cartController,
                     wishlistController: wishlistController,
                     titleText: AppTexts.flashSale,
