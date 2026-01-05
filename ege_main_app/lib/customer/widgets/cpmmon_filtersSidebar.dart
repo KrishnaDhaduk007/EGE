@@ -271,7 +271,7 @@ class _ProductFilterWidgetState extends State<ProductFilterWidget> {
                       border: Border.all(color: const Color(0xFFE0E0E0)),
                     ),
                     child: Text(
-                      '\$${priceRange.start.round()}.00',
+                      '₹${priceRange.start.round()}.00',
                       style: const TextStyle(
                         fontSize: 14,
                         color: Color(0xFF333333),
@@ -310,7 +310,7 @@ class _ProductFilterWidgetState extends State<ProductFilterWidget> {
                       border: Border.all(color: const Color(0xFFE0E0E0)),
                     ),
                     child: Text(
-                      '\$${priceRange.end.round()}.00',
+                      '₹${priceRange.end.round()}.00',
                       style: const TextStyle(
                         fontSize: 14,
                         color: Color(0xFF333333),
@@ -338,7 +338,7 @@ class _ProductFilterWidgetState extends State<ProductFilterWidget> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Price: \$${priceRange.start.round()}.00 - \$${priceRange.end.round()}.00',
+          'Price: ₹${priceRange.start.round()}.00 - ₹${priceRange.end.round()}.00',
           style: const TextStyle(
             fontSize: 12,
             color: Color(0xFF666666),
@@ -378,7 +378,7 @@ class _ProductFilterWidgetState extends State<ProductFilterWidget> {
     // Handle the filter application logic here
     print('Selected Category: $selectedCategory');
     print('Selected Weights: $selectedWeights');
-    print('Price Range: \$${priceRange.start.round()} - \$${priceRange.end.round()}');
+    print('Price Range: ₹${priceRange.start.round()} - ₹${priceRange.end.round()}');
   }
 }
 

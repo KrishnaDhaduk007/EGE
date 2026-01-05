@@ -335,28 +335,28 @@ class HomeController extends GetxController {
   final List<Map<String, dynamic>> productsSection = [
     {
       'name': 'Carrots',
-      'price': '\$6.24 per kg',
+      'price': '₹6.24 per kg',
       'image': 'assets/carrots.jpg',
       'rating': 4.8,
       'lowCarbon': true,
     },
     {
       'name': 'Celery',
-      'price': '\$18.10 per kg',
+      'price': '₹18.10 per kg',
       'image': 'assets/celery.jpg',
       'rating': 4.8,
       'lowCarbon': false,
     },
     {
       'name': 'Curry Leaves',
-      'price': '\$7.00 per kg',
+      'price': '₹7.00 per kg',
       'image': 'assets/curry_leaves.jpg',
       'rating': 4.8,
       'lowCarbon': true,
     },
     {
       'name': 'Indian Marrow',
-      'price': '\$4.25 per kg',
+      'price': '₹4.25 per kg',
       'image': 'assets/indian_marrow.jpg',
       'rating': 4.8,
       'lowCarbon': false,

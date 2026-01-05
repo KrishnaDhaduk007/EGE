@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -107,11 +108,8 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                             height: 55,
                             decoration: BoxDecoration(
                               color:AppColors.backGroundColor,
-                              borderRadius: BorderRadius.circular(30),
-                              border: Border.all(
-                                color: Colors.grey.shade300,
-                                width: 1,
-                              ),
+                              borderRadius: BorderRadius.circular(30.r),
+                              border: Border.all(color: AppColors.blueGrey, width: 1.w),
                             ),
                             child: TextField(
                               controller: checkOutController.promoCodeController,
@@ -134,19 +132,14 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                                     ? Padding(
                                         padding: EdgeInsets.all(12),
                                         child: SizedBox(
-                                          width: 20,
-                                          height: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            valueColor: AlwaysStoppedAnimation<Color>(
-                                              Colors.grey.shade600,
-                                            ),
-                                          ),
+                                          width: 20.w,
+                                          height: 20.h,
+                                          child: CommonLoader(),
                                         ),
                                       )
                                     : Icon(
                                         Icons.search,
-                                        color: Colors.grey.shade500,
+                                        color: AppColors.blueGrey
                                       ),
                               ),
                             ),
@@ -183,7 +176,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                     
                     if (checkOutController.isGetCouponLoading.value) {
                       return Center(
-                        child: CircularProgressIndicator(),
+                        child: CommonLoader(),
                       );
                     }
                     
@@ -192,8 +185,8 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                         child: Text(
                           "No Coupon Code",
                           style: TextStyle(
-                            fontSize: 16,
-                            color: Colors.grey.shade600,
+                            fontSize: AppDimensions.fontXMedium,
+                            color: AppColors.blueGrey
                           ),
                         ),
                       );
@@ -253,36 +246,33 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                       Obx(() => CommonText(
                         text: selectedCoupon.value != null 
                           ? '₹${_calculateDiscount(selectedCoupon.value!).toStringAsFixed(2)}'
-                          : '\$0.00',
+                          : '₹0.00',
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.bold,
                       )),
                     ],
                   ),
-                  CommonButton(
-                    width: 160,
-                    height: 50,
-                    text: AppTexts.useVoucher,
-                    fontSize: 13,
-                    onPressed: () {
-                      if (selectedCoupon.value != null) {
-                        checkOutController.postCouponValidate(code: selectedCoupon.value!.code, orderAmount:widget.orderAmount);
-                        ever(checkOutController.validatedCouponData, (data) {
-                          if (data != null && data['success'] == true) {
-                            Navigator.pop(context, data);
-                          }
-                        });
-                      } else {
-                        Get.snackbar(
-                          'No Coupon Selected',
-                          'Please select a coupon to continue',
-                          snackPosition: SnackPosition.BOTTOM,
-                          backgroundColor: Colors.orange.withOpacity(0.9),
-                          colorText: Colors.white,
-                        );
-                      }
-                    },
-                  ),
+                  Obx(() {
+                    return CommonButton(
+                      width: 160.w,
+                      // height: 50,
+                      text: AppTexts.useVoucher,
+                      // fontSize: 13,
+                      isLoading: checkOutController.isCouponValidateLoading.value,
+                      onPressed: () {
+                        if (selectedCoupon.value != null) {
+                          checkOutController.postCouponValidate(code: selectedCoupon.value!.code, orderAmount:widget.orderAmount);
+                          ever(checkOutController.validatedCouponData, (data) {
+                            if (data != null && data['success'] == true) {
+                              Navigator.pop(context, data);
+                            }
+                          });
+                        } else {
+                          Constant().showCommonSnackBar(message: "No Coupon Selected, Please select a coupon to continue", isError: true);
+                        }
+                      },
+                    );
+                  },),
                 ],
               ),
             ),
@@ -300,7 +290,6 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
       }
       return discount;
     } else {
-      // Fixed amount discount
       return coupon.discountValue.toDouble();
     }
   }
@@ -326,7 +315,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
           // color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: isSelected ? AppColors.darkOrange : AppColors.lightGray,
           ),
@@ -375,13 +364,13 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.blueLightGray,
                       ),
-                      Spacer(),
-                      CommonText(
-                        text:AppTexts.details,
-                        fontSize: AppDimensions.fontSmall,
-                        fontWeight: AppFontWeights.medium,
-                        color: AppColors.darkOrange,
-                      ),
+                      // Spacer(),
+                      // CommonText(
+                      //   text:AppTexts.details,
+                      //   fontSize: AppDimensions.fontSmall,
+                      //   fontWeight: AppFontWeights.medium,
+                      //   color: AppColors.darkOrange,
+                      // ),
                     ],
                   ),
                 ],

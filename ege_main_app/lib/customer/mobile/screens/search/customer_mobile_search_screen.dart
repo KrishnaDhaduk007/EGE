@@ -235,17 +235,16 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                                             color: product.isLiked == true ? AppColors.pinkMagenta : AppColors.blueGrey,
                                           ),
                                           onTap: () {
+                                            print("product.name----${product.name}");
+                                            print("product.id----${product.id}");
+                                            print("product.isLiked----${product.isLiked}");
                                             if (product.isLiked == true) {
-                                              wishlistController.removeFromWishlist(product.wishlistItemId ?? '');
-                                              print("Remove from wishlist - Product ID: ${product.id}");
-                                              product.wishlistItemId = null;
+                                              wishlistController.removeFromWishList(productId: product.id);
+                                              product.isLiked = false;
                                               searchController.searchList.refresh();
-
                                             } else {
-                                              print("Adding to wishlist product ID: ${product.id}");
                                               wishlistController.addToWishlist(product.id ?? '', onSuccess: (wishlistItemId) {
-                                                print("Wishlist item ID: $wishlistItemId");
-                                                product.wishlistItemId = wishlistItemId;
+                                                product.isLiked = true;
                                                 searchController.searchList.refresh();
                                               });
                                             }

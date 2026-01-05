@@ -29,13 +29,13 @@ class ProfileController extends GetxController {
         {
           'id': '#220615V6EDR4FS',
           'method': 'Credit Card',
-          'amount': '+\$79.97',
+          'amount': '+₹79.97',
           'status': 'Completed',
         },
         {
           'id': '#220615V5E8758F',
           'method': 'UPI',
-          'amount': '-\$164.00',
+          'amount': '-₹164.00',
           'status': 'Canceled',
         },
       ]
@@ -46,18 +46,18 @@ class ProfileController extends GetxController {
         {
           'id': '#220615V5D96D7',
           'method': 'UPI',
-          'amount': '+\$150.00',
+          'amount': '+₹150.00',
           'status': 'Completed',
         },
         {
           'id': '#220615V5D88DA',
           'method': 'UPI',
-          'amount': '+\$90.00',
+          'amount': '+₹90.00',
           'status': 'Completed',
         },{
           'id': '#220615V5UTVXJ',
           'method': 'Debit Card',
-          'amount': '+\$50.00',
+          'amount': '+₹50.00',
           'status': 'Completed',
         },
       ]
@@ -68,13 +68,13 @@ class ProfileController extends GetxController {
         {
           'id': '#220615V5XZ123',
           'method': 'Credit Card',
-          'amount': '-\$45.00',
+          'amount': '-₹45.00',
           'status': 'Refunded',
         },
         {
           'id': '#220615V5XZ124',
           'method': 'Wallet',
-          'amount': '+\$20.00',
+          'amount': '+₹20.00',
           'status': 'Completed',
         },
       ]
@@ -85,19 +85,19 @@ class ProfileController extends GetxController {
         {
           'id': '#220615V5YT567',
           'method': 'UPI',
-          'amount': '-\$100.00',
+          'amount': '-₹100.00',
           'status': 'Canceled',
         },
         {
           'id': '#220615V5YT568',
           'method': 'Debit Card',
-          'amount': '+\$200.00',
+          'amount': '+₹200.00',
           'status': 'Completed',
         },
         {
           'id': '#220615V5YT569',
           'method': 'Credit Card',
-          'amount': '+\$75.00',
+          'amount': '+₹75.00',
           'status': 'Completed',
         },
       ]

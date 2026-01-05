@@ -195,7 +195,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                           final product = item.product;
 
                           final productName = product?.name ?? '-';
-                          final productPrice = product != null ? '\$${product.pricePerKg.toStringAsFixed(2)} per kg' : '\$0.00 per kg';
+                          final productPrice = product != null ? '₹${product.pricePerKg.toStringAsFixed(2)} per kg' : '₹0.00 per kg';
                           final productImage = (product?.images.isNotEmpty ?? false) ? product!.images.first : 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop';
 
                           return Padding(
@@ -258,7 +258,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                   ),
                                   InkWell(
                                     onTap: () {
-                                      wishListController.removeFromWishlist(item.id);
+                                      wishListController.removeFromWishList(productId: item.product?.id);
                                     },
                                     child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: 24.sp),
                                     // child: Icon(Icons.favorite_border, color: AppColors.blueGrey, size: 24.sp),
@@ -314,7 +314,8 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                     customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
                                   });
                                 } else {
-                                  wishListController.removeFromWishlist(product["wishlistItemId"] ?? '');
+                                  wishListController.removeFromWishList(productId : productId ?? '');
+                                  // wishListController.removeFromWishList(productId : product["wishlistItemId"] ?? '');
                                   customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
                                 }
                               }

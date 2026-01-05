@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
@@ -15,17 +16,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class DetailCheckoutScreen extends StatefulWidget {
-  const DetailCheckoutScreen({super.key});
+class CustomerMobileDetailCheckoutScreen extends StatefulWidget {
+  final String deliveryType;
+  const CustomerMobileDetailCheckoutScreen({super.key, required this.deliveryType});
 
   @override
-  State<DetailCheckoutScreen> createState() => _DetailCheckoutScreenState();
+  State<CustomerMobileDetailCheckoutScreen> createState() => _CustomerMobileDetailCheckoutScreenState();
 }
 
-class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
-  CartCheckListController controller = Get.put(CartCheckListController());
+class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetailCheckoutScreen> {
+  CartCheckListController cartCheckListController = Get.put(CartCheckListController());
+  final CartController cartController = Get.find<CartController>();
   @override
   Widget build(BuildContext context) {
+    print("deliveryType=====checkout-==${widget.deliveryType}");
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
@@ -34,6 +38,7 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
+            Get.back();
             Get.back();
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
@@ -54,70 +59,73 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                   fontWeight: AppFontWeights.bold,
                 ),
                 Spacing.height(20),
-                ListView.separated(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: controller.items.length,
-                  separatorBuilder: (context, index) => SizedBox(),
-                  itemBuilder: (context, index) {
-                    final item = controller.items[index];
-                    // final itemId = item['id'];
+                Obx(
+                  () {
+                    return ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: cartController.getCartList.length,
+                      separatorBuilder: (context, index) => SizedBox(),
+                      itemBuilder: (context, index) {
+                        final item = cartController.getCartList[index];
 
-                    return InkWell(
-                      onTap: () {},
-                      child: Container(
-                        color: AppColors.backGroundColor,
-                        child: Padding(
-                          padding: EdgeInsets.only(bottom: 15.h),
-                          child: Row(
-                            children: [
-                              Container(
-                                height: 88.h,
-                                width: 88.w,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  color: Colors.grey[200],
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(8.r),
-                                  child: Image.network(
-                                    "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop",
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return Container(color: Colors.grey[300], child: const Icon(Icons.error),);
-                                    },
+                        return InkWell(
+                          onTap: () {},
+                          child: Container(
+                            color: AppColors.backGroundColor,
+                            child: Padding(
+                              padding: EdgeInsets.only(bottom: 15.h),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    height: 88.h,
+                                    width: 88.w,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      color: AppColors.blueGrey,
+                                    ),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(8.r),
+                                      child: Image.network(
+                                        item.product.images.isEmpty ? "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop" : item.product.images.first,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (context, error, stackTrace) {
+                                          return Container(color: AppColors.blueGrey, child: const Icon(Icons.error));
+                                        },
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                  Spacing.width(16),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        CommonText(
+                                          text: item.product.name,
+                                          fontSize: AppDimensions.fontMedium,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                        Spacing.height(6),
+                                        CommonText(
+                                          text: "${AppTexts.quantity}: ${item.quantity}",
+                                          fontSize: AppDimensions.fontSmall,
+                                          fontWeight: AppFontWeights.medium,
+                                        ),
+                                        Spacing.height(6),
+                                        CommonText(
+                                          text: "₹${item.product.pricePerKg.toStringAsFixed(2)}",
+                                          fontSize: AppDimensions.fontMedium,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
-                              Spacing.width(16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CommonText(
-                                      text: item['name'],
-                                      fontSize: AppDimensions.fontMedium,
-                                      fontWeight: AppFontWeights.bold,
-                                    ),
-                                    Spacing.height(6),
-                                    CommonText(
-                                      text: "${AppTexts.quantity}: ${item['quantity_text']}",
-                                      fontSize: AppDimensions.fontSmall,
-                                      fontWeight: AppFontWeights.medium,
-                                    ),
-                                    Spacing.height(6),
-                                    CommonText(
-                                      text: "\$${item['price'].toStringAsFixed(2)}",
-                                      fontSize: AppDimensions.fontMedium,
-                                      fontWeight: AppFontWeights.bold,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     );
                   },
                 ),
@@ -210,19 +218,27 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                   ),
                 ),
                 Spacing.height(20),
-                OrderSummaryRow(
-                  label: AppTexts.subTotal,
-                  value: '\$96.97',
+                Obx(
+                  () {
+                    return OrderSummaryRow(
+                      label: AppTexts.subTotal,
+                      value: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                    );
+                  },
                 ),
                 Spacing.height(10),
-                OrderSummaryRow(
-                  label: AppTexts.discount,
-                  value: '-\$10.00',
+                Obx(
+                  () {
+                    return OrderSummaryRow(
+                      label: AppTexts.discount,
+                      value: cartController.discountAmount.value > 0 ? '-₹${cartController.discountAmount.value.toStringAsFixed(2)}' : '₹0.00',
+                    );
+                  },
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.subscriptionBenefit,
-                  value: '\$0.00',
+                  value: '₹0.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
@@ -233,17 +249,21 @@ class _DetailCheckoutScreenState extends State<DetailCheckoutScreen> {
                 Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.carbonImpact,
-                  value: '-\$5.00',
+                  value: '-₹5.00',
                   image: ImagePath.carbon,
                   valueColor: AppColors.pinkMagenta,
                   labelColor: AppColors.pinkMagenta,
                 ),
                 Spacing.height(10),
-                OrderSummaryRow(
-                  label: AppTexts.total,
-                  value: '\$79.97',
-                  valueColor: AppColors.buttonColor,
-                  labelColor: AppColors.buttonColor,
+                Obx(
+                  () {
+                    return OrderSummaryRow(
+                      label: AppTexts.total,
+                      value: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
+                      valueColor: AppColors.buttonColor,
+                      labelColor: AppColors.buttonColor,
+                    );
+                  },
                 ),
                 Spacing.height(30),
                 TrendingNowSection(titleText: AppTexts.youMightAlsoLike),

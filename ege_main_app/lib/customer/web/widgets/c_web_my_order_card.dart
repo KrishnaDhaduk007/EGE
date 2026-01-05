@@ -113,7 +113,7 @@ class WebMyOrderCard extends StatelessWidget {
                       ),
                       Spacing.height(5),
                       CommonText(
-                        text: '\$${order.price.toStringAsFixed(2)}',
+                        text: '₹${order.price.toStringAsFixed(2)}',
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.buttonColor,
@@ -137,7 +137,7 @@ class WebMyOrderCard extends StatelessWidget {
                     ),
                     Spacing.height(5),
                     CommonText(
-                      text: '\$${order.price.toStringAsFixed(2)}',
+                      text: '₹${order.price.toStringAsFixed(2)}',
                       fontSize: AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.bold,
                     ),

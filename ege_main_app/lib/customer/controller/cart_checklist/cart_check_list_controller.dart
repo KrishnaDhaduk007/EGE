@@ -17,9 +17,49 @@ class CartCheckListController extends GetxController {
     {'id': 'carrot', 'name': 'Carrot', 'price': 2.80, 'quantity_text': '1 kg'},
   ];
 
-  @override
-  void onInit() {
-    super.onInit();
+  // @override
+  // void onInit() {
+  //   super.onInit();
+  // }
+
+  void checkoutPayment({
+    required String deliveryAddressId,
+    required String deliverySpeed,
+    required String paymentMethod,
+  }) {
+    isCheckoutLoading(true);
+    
+    final CartController cartController = Get.find<CartController>();
+
+    List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
+      return {
+        ApiParams.product: item.product.id,
+        ApiParams.quantity: item.quantity,
+      };
+    }).toList();
+
+    ApiClient().postRequest(
+      url: ApiConstant.ordersPaymentUrl,
+      body: {
+        ApiParams.products: products,
+        ApiParams.deliveryAddressId: deliveryAddressId,
+        ApiParams.deliverySpeed: deliverySpeed,
+        ApiParams.paymentMethod: paymentMethod,
+      },
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          final response = data as Map<String, dynamic>;
+          String message = response['message'] ?? 'Payment checkout initiated successfully';
+          
+          Constant().showCommonSnackBar(message: message, isError: false);
+          isCheckoutLoading(false);
+          },
+        onErrorCallback: (error, statusCode) {
+          isCheckoutLoading(false);
+          Constant().showCommonSnackBar(message: error, isError: true);
+        },
+      ),
+    );
   }
 
   void checkoutOrder({String? status,String? paymentStatus,String? paymentType,String? pinCode }) {

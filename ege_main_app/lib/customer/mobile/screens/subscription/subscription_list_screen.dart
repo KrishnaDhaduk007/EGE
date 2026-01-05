@@ -72,7 +72,7 @@
 //                                     text: TextSpan(
 //                                       children: [
 //                                         TextSpan(
-//                                           text: '\$29.00',
+//                                           text: '₹29.00',
 //                                           style: TextStyle(
 //                                             color: AppColors.backGroundColor,
 //                                             fontSize: AppDimensions.fontXMedium,
@@ -284,7 +284,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                                 text: TextSpan(
                                   children: [
                                     TextSpan(
-                                      text: '\$29.00',
+                                      text: '₹29.00',
                                       style: TextStyle(
                                         color: AppColors.backGroundColor,
                                         fontSize: AppDimensions.fontMedium,

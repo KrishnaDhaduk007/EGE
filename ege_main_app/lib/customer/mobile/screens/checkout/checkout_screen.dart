@@ -242,17 +242,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Spacing.height(15),
                 OrderSummaryRow(
                   label: AppTexts.subTotal,
-                  value: '\$96.97',
+                  value: '₹96.97',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.discount,
-                  value: '-\$10.00',
+                  value: '-₹10.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.subscriptionBenefit,
-                  value: '\$0.00',
+                  value: '₹0.00',
                 ),
                 Spacing.height(10),
                 OrderSummaryRow(
@@ -263,7 +263,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.carbonImpact,
-                  value: '-\$5.00',
+                  value: '-₹5.00',
                   image: ImagePath.carbon,
                   valueColor: AppColors.pinkMagenta,
                   labelColor: AppColors.pinkMagenta,
@@ -306,7 +306,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             color: AppColors.blueLightGray,
                           ),
                           CommonText(
-                            text: '\$81.97',
+                            text: '₹81.97',
                             fontSize: AppDimensions.fontLarge,
                             fontWeight: AppFontWeights.bold,
                           ),

@@ -156,12 +156,12 @@ class _ProductCardState extends State<ProductCardStatic> {
               Row(
                 children: [
                   CommonText(
-                    text: "\$${widget.product.price.toStringAsFixed(2)}",
+                    text: "₹${widget.product.price.toStringAsFixed(2)}",
                     fontSize: AppDimensions.fontMedium,
                     fontWeight: AppFontWeights.bold,
                   ),
                   CommonText(
-                    text: "\$${widget.product.originalPrice.toStringAsFixed(2)}",
+                    text: "₹${widget.product.originalPrice.toStringAsFixed(2)}",
                     fontSize: 10.sp,
                     fontWeight: AppFontWeights.medium,
                     color: AppColors.blueLightGray,

@@ -15,7 +15,7 @@ class TellUsAboutYourSelfController extends GetxController {
   // Step 1 data
   String selectedSelling = "I'm not selling products yet";
   List<String> selectedSources = [];
-  String selectedRevenue = '\$100 - \$1,000';
+  String selectedRevenue = '₹100 - ₹1,000';
   String selectedIndustry = 'Trading';
 
   // Step 2 data
@@ -70,7 +70,8 @@ class TellUsAboutYourSelfController extends GetxController {
 
   final List<String> sourceOptions = ['Instagram', 'Facebook', 'Personal Website', 'Others'];
 
-  final List<String> revenueOptions = ['\$0 - \$100', '\$100 - \$1,000', '\$1,000 - \$5,000', '\$5,000 - \$10,000', '\$10,000+'];
+  final List<String> revenueOptions = ['₹0 - ₹100', '₹100 - ₹1,000', '₹1,000 - ₹5,000', '₹5,000 - ₹10,000', '₹10,000+'];
+  // final List<String> revenueOptions = ['\$0 - \$100', '\$100 - \$1,000', '\$1,000 - \$5,000', '\$5,000 - \$10,000', '\$10,000+'];
 
   final List<String> industryOptions = ['Trading', 'Agriculture', 'Livestock', 'Organic Farming', 'Dairy', 'Others'];
 

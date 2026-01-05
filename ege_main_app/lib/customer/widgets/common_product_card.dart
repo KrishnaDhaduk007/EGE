@@ -180,7 +180,7 @@ class _ProductCardState extends State<ProductCard> {
               Row(
                 children: [
                   CommonText(
-                    text: "\$${(widget.product.pricePerKg??0).toStringAsFixed(2)}",
+                    text: "₹${(widget.product.pricePerKg??0).toStringAsFixed(2)}",
                     fontSize: AppDimensions.fontMedium,
                     fontWeight: AppFontWeights.bold,
                   ),

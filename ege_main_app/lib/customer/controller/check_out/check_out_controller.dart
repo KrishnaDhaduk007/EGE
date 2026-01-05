@@ -12,6 +12,7 @@ class CheckOutController extends GetxController {
   final selectedPaymentMethod = ''.obs;
   final selectedBillingAddress = ''.obs;
   final RxBool isGetCouponLoading = false.obs;
+  final RxBool isCouponValidateLoading = false.obs;
 
   final List<Map<String, dynamic>> paymentMethods = [
     {
@@ -110,7 +111,7 @@ class CheckOutController extends GetxController {
     {
       'icon': "money.svg",
       'title': 'Free Shipping',
-      'discount': 'Up to \$12',
+      'discount': 'Up to ₹12',
       'validity': 'End in 12 hours',
     },
     {
@@ -150,6 +151,8 @@ class CheckOutController extends GetxController {
     required String code,
     required double orderAmount,
   }) {
+    isCouponValidateLoading(true);
+    
     ApiClient().postRequest(
       url: ApiConstant.couponsValidateUrl,
       body: {
@@ -158,6 +161,7 @@ class CheckOutController extends GetxController {
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
+          isCouponValidateLoading(false);
           try {
             if (data != null && data is Map<String, dynamic>) {
               validatedCouponData.value = data;
@@ -171,6 +175,7 @@ class CheckOutController extends GetxController {
           }
         },
         onErrorCallback: (error, statusCode) {
+          isCouponValidateLoading(false);
           validatedCouponData.value = null;
           Constant().showCommonSnackBar(message: error, isError: true);
         },

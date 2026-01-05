@@ -21,28 +21,28 @@ class CWebTransactionScreen extends StatelessWidget {
       "order": "Order #220615V6EDR4FS",
       "date": "Today, Jul 20, 2025",
       "type": "Credit Card",
-      "price": "+\$79.97",
+      "price": "+₹79.97",
       "status": "Completed"
     },
     {
       "order": "Order #220615V6EDR4FS",
       "date": "Today, Jul 20, 2025",
       "type": "Debit Card",
-      "price": "-\$164.00",
+      "price": "-₹164.00",
       "status": "Canceled"
     },
     {
       "order": "Order #220615V6EDR4FS",
       "date": "Today, Jul 20, 2025",
       "type": "UPI",
-      "price": "-\$164.00",
+      "price": "-₹164.00",
       "status": "Completed"
     },
     {
       "order": "Order #220615V6EDR4FS",
       "date": "Today, Jul 20, 2025",
       "type": "Debit Card",
-      "price": "-\$164.00",
+      "price": "-₹164.00",
       "status": "Canceled"
     },
   ];
@@ -118,7 +118,7 @@ class CWebTransactionScreen extends StatelessWidget {
                             ),
                             Spacing.width(4),
                             CommonText(
-                              text: '\$1,245.00',
+                              text: '₹1,245.00',
                               fontSize: AppDimensions.fontXMedium,
                               color: AppColors.backGroundColor,
                               fontWeight: AppFontWeights.originalBold,

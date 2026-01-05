@@ -103,11 +103,10 @@ class PaymentController extends GetxController {
 
     try {
       CartCheckListController controller = Get.find<CartCheckListController>();
-      controller.checkoutOrder(
-        paymentStatus: "",
-        paymentType: "",
-        pinCode: "",
-        status: ""
+      controller.checkoutPayment(
+        deliveryAddressId: "dfvf",
+        deliverySpeed: "quick",
+        paymentMethod: "razorpay",
       );
     } catch (e) {
       debugPrint(" Error finding CartCheckListController: $e");

@@ -99,7 +99,7 @@
 //               ),
 //               Spacing.height(8),
 //               CommonText(
-//                 text: '\$1,245.00',
+//                 text: '₹1,245.00',
 //                 color: AppColors.backGroundColor,
 //                 fontSize: AppDimensions.fontLarge + 20,
 //                 fontWeight: FontWeight.w700,

@@ -122,7 +122,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                                   ),
                                   Spacing.height(3),
                                   CommonText(
-                                    text: '\$79.97',
+                                    text: '₹79.97',
                                     fontSize: AppDimensions.fontMedium,
                                     fontWeight: AppFontWeights.bold,
                                   ),
@@ -159,7 +159,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(10),
                       OrderSummaryRow(
                         label: 'Celery',
-                        value: '\$72.40',
+                        value: '₹72.40',
                         image: "carbon.svg",
                         // valueColor: AppColors.pinkMagenta,
                         fontSize: AppDimensions.fontSmall,
@@ -175,7 +175,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(12),
                       OrderSummaryRow(
                         label: AppTexts.broadBeans,
-                        value: '\$4.36',
+                        value: '₹4.36',
                         fontSize: AppDimensions.fontSmall,
                         labelColor: AppColors.buttonColor,
                       ),
@@ -212,17 +212,17 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(10),
                       OrderSummaryRow(
                         label: AppTexts.subTotal,
-                        value: '\$96.97',
+                        value: '₹96.97',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
                         label: AppTexts.discount,
-                        value: '-\$10.00',
+                        value: '-₹10.00',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
                         label: AppTexts.subscriptionBenefit,
-                        value: '\$0.00',
+                        value: '₹0.00',
                       ),
                       Spacing.height(10),
                       OrderSummaryRow(
@@ -233,7 +233,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(10),
                       OrderSummaryRow(
                         label: AppTexts.carbonImpact,
-                        value: '-\$5.00',
+                        value: '-₹5.00',
                         image: "carbon.svg",
                         valueColor: AppColors.pinkMagenta,
                         labelColor: AppColors.pinkMagenta,
@@ -244,7 +244,7 @@ class _OrderDetailInvoiceScreenState extends State<OrderDetailInvoiceScreen> {
                       Spacing.height(5),
                       OrderSummaryRow(
                         label: AppTexts.orderTotal,
-                        value: '\$79.97',
+                        value: '₹79.97',
                         valueColor: AppColors.buttonColor,
                         labelColor: AppColors.buttonColor,
                       ),

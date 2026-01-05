@@ -330,7 +330,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             homeController.getFlashSale();
                           });
                         } else {
-                          wishlistController.removeFromWishlist(product["wishlistItemId"] ?? '');
+                          wishlistController.removeFromWishList(productId: productId ?? '');
                           homeController.getFlashSale();
                         }
                       }
@@ -382,19 +382,15 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       }
                     },
                     onFavorite: (product) {
-                      print("product name: ${product['name']}");
-                      print("product id: ${product['id']}");
                       if (product['id'] != null && product['id'].toString().isNotEmpty) {
                         final productId = product['id']!;
 
                         if(product['isLiked'] == 'false') {
                           wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                            print("Wishlist item ID: $wishlistItemId");
                             cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
                           });
                         } else {
-                          wishlistController.removeFromWishlist(product["wishlistItemId"] ?? '');
-                          print("Remove from wishlist - Product ID: ${product['wishlistItemId']}");
+                          wishlistController.removeFromWishList(productId: productId ?? '');
                           cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
                         }
                       }

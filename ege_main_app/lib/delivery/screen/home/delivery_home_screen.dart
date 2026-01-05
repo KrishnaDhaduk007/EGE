@@ -127,7 +127,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                   child: PerformanceCard(
                     title: AppTexts.netIncome,
                     value: "₹${getStatisticsData?.netIncome ?? '0'}",
-                    // value: "\$8,245.00",
+                    // value: "₹8,245.00",
                     change: 0,
                     changeColor: AppColors.pinkMagenta,
                     image: "dollar_circle_image.svg",

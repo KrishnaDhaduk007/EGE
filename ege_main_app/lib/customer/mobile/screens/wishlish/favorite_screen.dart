@@ -193,7 +193,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                         ),
                                         Spacing.height(5),
                                         CommonText(
-                                          text: "\$6.20 per kg",
+                                          text: "₹6.20 per kg",
                                           fontSize: AppDimensions.fontXMedium,
                                           fontWeight: AppFontWeights.bold,
                                         ),

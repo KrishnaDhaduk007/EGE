@@ -151,7 +151,7 @@ Widget customOfferCard(BuildContext context, Color color, String title,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       CommonText(
-                        text: "\$",
+                        text: "₹",
                         fontSize: screenWidth * 0.012,
                         color: AppColors.backGroundColor,
                         fontWeight: AppFontWeights.medium,

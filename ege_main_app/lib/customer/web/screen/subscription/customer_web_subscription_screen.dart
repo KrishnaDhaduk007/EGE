@@ -295,7 +295,7 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
                                       text: TextSpan(
                                         children: [
                                           TextSpan(
-                                            text: '\$29.00',
+                                            text: '₹29.00',
                                             style: TextStyle(
                                               color: AppColors.backGroundColor,
                                               fontSize:

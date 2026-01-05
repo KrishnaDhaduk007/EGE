@@ -88,8 +88,8 @@ class RecommendedProductCard extends StatelessWidget {
                 Row(
                   children: [
                     CommonText(
-                      text: '\$${product.pricePerKg}',
-                      // text: '\$${product.price.toStringAsFixed(2)} ${product.unit}',
+                      text: '₹${product.pricePerKg}',
+                      // text: '₹${product.price.toStringAsFixed(2)} ${product.unit}',
                       fontSize: AppDimensions.fontSmall-1,
                       fontWeight: AppFontWeights.bold,
                     ),

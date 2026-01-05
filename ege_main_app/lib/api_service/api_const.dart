@@ -51,7 +51,7 @@ class ApiConstant {
   static const String fDashboardUrl = "${baseUrl}dashboard";
   static const String cartUrl = "${baseUrl}cart";
   static const String wishlistUrl = "${baseUrl}wishlist";
-  static String removeFromWishlist(String wishlistId) => "${baseUrl}wishlist/$wishlistId";
+  static String removeFromWishlist(String productId) => "${baseUrl}wishlist/$productId";
   static const String clearWishlist = "${baseUrl}cart/clear";
 
   static const String farmerAccountUrl = "${baseUrl}farmer-account";
@@ -78,6 +78,7 @@ class ApiConstant {
   static const String deliveryEarningsUrl = "${baseUrl}orders/delivery-partner/earnings";
   static const String farmerProductsUrl = "${baseUrl}products/farmer/products";
   static const String ordersUrl = "${baseUrl}orders";
+  static const String ordersPaymentUrl = "${baseUrl}payment/checkout";
   static const String deliveryZoneUrl = "${baseUrl}delivery-partner/delivery-zone";
   static const String deliveryPartnerAvailabilityUrl = "${baseUrl}orders/delivery-partner/availability";
   static const String farmerOrderStatsUrl = "${baseUrl}orders/farmer/order-stats";

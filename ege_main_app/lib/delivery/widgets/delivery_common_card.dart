@@ -188,7 +188,7 @@ class DeliverOrderCard extends StatelessWidget {
                     ),
                     Spacing.height(5),
                     CommonText(
-                      text: '\$${totalPrice.toStringAsFixed(2)}',
+                      text: '₹${totalPrice.toStringAsFixed(2)}',
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
                     ),

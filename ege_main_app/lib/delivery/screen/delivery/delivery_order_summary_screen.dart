@@ -214,7 +214,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                       fontWeight: AppFontWeights.medium
                   ),
                   CommonText(
-                      text: '${AppTexts.earningOnOrder}: \$${product.price.toStringAsFixed(2)}',
+                      text: '${AppTexts.earningOnOrder}: ₹${product.price.toStringAsFixed(2)}',
                       fontSize: AppDimensions.fontSmall+1,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.bold
@@ -233,7 +233,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
       {"label": "Customer Name", "value": orderDetail.user.fullName, "hasIcon": false},
       {"label": "Contact Number", "value": orderDetail.customerContactNumber ?? orderDetail.user.mobile, "hasIcon": true},
       {"label": "Total Distance", "value": "${orderDetail.deliveryDistance?.toStringAsFixed(2) ?? '0.0'}km", "hasIcon": false},
-      {"label": "Payment Collection", "value": "\$${orderDetail.totalAmount.toStringAsFixed(2)}", "hasIcon": false},
+      {"label": "Payment Collection", "value": "₹${orderDetail.totalAmount.toStringAsFixed(2)}", "hasIcon": false},
     ];
 
     return Column(

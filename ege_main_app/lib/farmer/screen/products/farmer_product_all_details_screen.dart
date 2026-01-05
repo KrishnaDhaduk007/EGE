@@ -62,7 +62,7 @@
 //               _buildLabelValue("Name", product.name ?? "-"),
 //               _buildLabelValue("Description", product.description ?? "-"),
 //               // _buildLabelValue("Category", product.category ?? "-"),
-//               _buildLabelValue("Price per Kg", "\$${product.pricePerKg ?? "-"}"),
+//               _buildLabelValue("Price per Kg", "₹${product.pricePerKg ?? "-"}"),
 //               _buildLabelValue("Total Stock", "${product.totalStockKg ?? "-"} Kg"),
 //               _buildLabelValue("Reserved", "${product.reservedKg ?? "-"} Kg"),
 //               _buildLabelValue("Sold", "${product.soldKg ?? "-"} Kg"),

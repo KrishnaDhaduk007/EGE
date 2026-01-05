@@ -117,7 +117,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                               cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
                             });
                           } else {
-                            wishlistController.removeFromWishlist(product["wishlistItemId"] ?? '');
+                            wishlistController.removeFromWishList(productId: product["id"] ?? '');
                             cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
                           }
                         }
@@ -171,7 +171,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       onFavorite: (product) {
                         final wishlistItemId = product['wishlistItemId'] ?? '';
                         if (wishlistItemId.isNotEmpty) {
-                          wishlistController.removeFromWishlist(wishlistItemId);
+                          wishlistController.removeFromWishList(productId: product['id'] ?? '');
                         }
                       },
                     );

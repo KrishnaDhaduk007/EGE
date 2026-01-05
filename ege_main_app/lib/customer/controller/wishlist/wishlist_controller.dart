@@ -49,21 +49,21 @@ class WishListController extends GetxController {
       'netWorkImage': 'https://media.istockphoto.com/id/450035867/photo/celery.jpg?s=612x612&w=0&k=20&c=98YJaCPO9vpVFg0dAzE5zHkbCTFHmKcyEP65xf4wzXg=',
       'name': 'Celery',
       'quantity': 'Quantity: 4 kg',
-      'price': '\$72.40',
+      'price': '₹72.40',
     },
     {
       'image': 'assets/images/broad_beans.png',
       'netWorkImage': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9M1wLc4YpK-NZORC1lOksFIQeQZcEs6DUWw&s',
       'name': 'Broad Beans',
       'quantity': 'Quantity: 1 kg',
-      'price': '\$4.36',
+      'price': '₹4.36',
     },
     {
       'image': 'assets/images/courgettes.png',
       'netWorkImage': 'https://media.istockphoto.com/id/450035867/photo/celery.jpg?s=612x612&w=0&k=20&c=98YJaCPO9vpVFg0dAzE5zHkbCTFHmKcyEP65xf4wzXg=',
       'name': 'Courgettes',
       'quantity': 'Quantity: 2 kg',
-      'price': '\$20.21',
+      'price': '₹20.21',
     },
   ].obs;
   var isCheckoutTapped = false.obs;
@@ -181,24 +181,24 @@ class WishListController extends GetxController {
     );
   }
 
-  void removeFromWishlist(String wishlistId, {String? productId}) {
+  void removeFromWishList({String? productId}) {
     if (productId != null) {
       loadingProductId.value = productId;
+      ApiClient().deleteRequest(
+        url: ApiConstant.removeFromWishlist(productId),
+        listener: CommonApiResponseListener<Map<String, dynamic>>(
+          onSuccessCallback: (data) {
+            loadingProductId.value = '';
+            getWishlist();
+            Constant().showCommonSnackBar(message: data['message'] ?? "Product removed from wishlist");
+          },
+          onErrorCallback: (message, statusCode) {
+            loadingProductId.value = '';
+            Constant().showCommonSnackBar(message: message, isError: true);
+          },
+        ),
+      );
     }
-    ApiClient().deleteRequest(
-      url: ApiConstant.removeFromWishlist(wishlistId),
-      listener: CommonApiResponseListener<Map<String, dynamic>>(
-        onSuccessCallback: (data) {
-          loadingProductId.value = '';
-          getWishlist();
-          Constant().showCommonSnackBar(message: data['message'] ?? "Product removed from wishlist");
-        },
-        onErrorCallback: (message, statusCode) {
-          loadingProductId.value = '';
-          Constant().showCommonSnackBar(message: message, isError: true);
-        },
-      ),
-    );
   }
 
   void clearWishlistAll() {

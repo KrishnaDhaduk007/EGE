@@ -2,8 +2,8 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/detail_checkout_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/select_payment_method_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/checkout/customer_mobile_detail_checkout_screen.dart';
+import 'package:ege_main_app/customer/widgets/delivery_type_bottom_sheet.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -101,7 +101,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       context: context,
                       builder: (context) {
                         return Padding(
-                          padding: const EdgeInsets.all(8.0),
+                          padding:  EdgeInsets.all(8.0.r),
                           child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
                         );
                       },
@@ -126,7 +126,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                             final finalAmount = (couponData['finalAmount'] as num?)?.toDouble() ?? 0.0;
 
                             cartController.applyValidatedCoupon(
-                              coupon, 
+                              coupon,
                               discountAmount,
                               originalAmount,
                               finalAmount,
@@ -152,10 +152,10 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                         getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
                         Spacing.width(8),
                         Obx(() => CommonText(
-                          text: cartController.selectedCoupon.value != null 
+                          text: cartController.selectedCoupon.value != null
                             ? '${cartController.selectedCoupon.value!.code} applied'
-                            : AppTexts.selectVoucher, 
-                          fontSize: AppDimensions.fontMedium, 
+                            : AppTexts.selectVoucher,
+                          fontSize: AppDimensions.fontMedium,
                           fontWeight: AppFontWeights.bold
                         )),
                         Spacer(),
@@ -163,11 +163,11 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
                           decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.r), border: Border.all(color: AppColors.successGreen)),
                           child: CommonText(
-                            text: cartController.discountAmount.value > 0 
+                            text: cartController.discountAmount.value > 0
                               ? '${AppTexts.discount} ₹${cartController.discountAmount.value.toStringAsFixed(0)}'
-                              : AppTexts.addVoucher, 
-                            fontSize: AppDimensions.fontSmall - 2.sp, 
-                            fontWeight: AppFontWeights.medium, 
+                              : AppTexts.addVoucher,
+                            fontSize: AppDimensions.fontSmall - 2.sp,
+                            fontWeight: AppFontWeights.medium,
                             color: AppColors.successGreen
                           ),
                         )),
@@ -202,7 +202,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                     final wishlistItem = wishListController.wishlistItems.where((wishlistItem) => wishlistItem.product?.id == item.product.id).firstOrNull;
 
                                     if (wishlistItem != null) {
-                                      wishListController.removeFromWishlist(wishlistItem.id, productId: item.product.id);
+                                      wishListController.removeFromWishList(productId: item.product.id);
                                     }
                                   } else {
                                     wishListController.addToWishlist(item.product.id, onSuccess: (wishlistItemId) {
@@ -355,15 +355,15 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     CommonText(
-                                      text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}', 
-                                      fontSize: AppDimensions.fontSmall, 
+                                      text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                                      fontSize: AppDimensions.fontSmall,
                                       fontWeight: AppFontWeights.medium,
                                       color: AppColors.blueLightGray,
                                       decoration: TextDecoration.lineThrough,
                                     ),
                                     CommonText(
-                                      text: '₹${cartController.finalAmount.value.toStringAsFixed(2)}', 
-                                      fontSize: AppDimensions.fontLarge, 
+                                      text: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
+                                      fontSize: AppDimensions.fontLarge,
                                       fontWeight: AppFontWeights.bold,
                                       color: AppColors.successGreen,
                                     ),
@@ -371,8 +371,8 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 );
                               } else {
                                 return CommonText(
-                                  text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}', 
-                                  fontSize: AppDimensions.fontLarge, 
+                                  text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                                  fontSize: AppDimensions.fontLarge,
                                   fontWeight: AppFontWeights.bold
                                 );
                               }
@@ -381,12 +381,22 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                         ],
                       ),
                       Obx(() => CommonButton(
-                            width: 150,
-                            height: 50,
+                            width: 150.w,
+                            height: 50.h,
                             text: cartCheckListController.isCheckoutLoading.value ? "Processing..." : "${AppTexts.checkout} (${cartController.getCartList.value.length})",
                             isLoading: cartCheckListController.isCheckoutLoading.value,
                             fontSize: AppDimensions.fontSmall + 1.sp,
                             onPressed: () {
+                              DeliveryTypeBottomSheet.show(
+                                context: context,
+                                onDeliverySelected: (deliveryType) {
+                                  print("deliveryType=====$deliveryType");
+                                  Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: deliveryType));
+                                },
+                              );
+                              
+                              // Hidden payment logic - can be restored later if needed
+                              /*
                               final loginData = GetStorageData().getLoginData();
                               final profileData = profileController.profileData.value;
                               String userName = '';
@@ -435,7 +445,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                   }
                                 });
                               });
-
+                              */
                             },
                           )),
                     ],
@@ -492,15 +502,15 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
               Spacing.height(20),
               CommonText(text: AppTexts.orderSummary, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
               Spacing.height(15),
-              OrderSummaryRow(label: AppTexts.subTotal, value: '\$960.97'),
+              OrderSummaryRow(label: AppTexts.subTotal, value: '₹960.97'),
               Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.discount, value: '-\$100.00'),
+              OrderSummaryRow(label: AppTexts.discount, value: '-₹100.00'),
               Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.subscriptionBenefit, value: '\$30.00'),
+              OrderSummaryRow(label: AppTexts.subscriptionBenefit, value: '₹30.00'),
               Spacing.height(10),
               OrderSummaryRow(label: AppTexts.deliveryFee, value: 'Free', valueColor: AppColors.alertRed),
               Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.carbonImpact, value: '-\$50.00', image: ImagePath.carbon, valueColor: AppColors.pinkMagenta, labelColor: AppColors.pinkMagenta),
+              OrderSummaryRow(label: AppTexts.carbonImpact, value: '-₹50.00', image: ImagePath.carbon, valueColor: AppColors.pinkMagenta, labelColor: AppColors.pinkMagenta),
             ],
           ),
         );

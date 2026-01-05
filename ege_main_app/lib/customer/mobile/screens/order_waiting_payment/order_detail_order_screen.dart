@@ -196,7 +196,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                                       ),
                                       Spacing.height(6),
                                       CommonText(
-                                        text: "\$${item['price'].toStringAsFixed(2)}",
+                                        text: "₹${item['price'].toStringAsFixed(2)}",
                                         fontSize: AppDimensions.fontMedium,
                                         fontWeight: AppFontWeights.bold,
                                       ),
@@ -259,17 +259,17 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   Spacing.height(10),
                   OrderSummaryRow(
                     label: AppTexts.subTotal,
-                    value: '\$96.97',
+                    value: '₹96.97',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
                     label: AppTexts.discount,
-                    value: '-\$10.00',
+                    value: '-₹10.00',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
                     label: AppTexts.subscriptionBenefit,
-                    value: '\$0.00',
+                    value: '₹0.00',
                   ),
                   Spacing.height(10),
                   OrderSummaryRow(
@@ -280,7 +280,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   Spacing.height(10),
                   OrderSummaryRow(
                     label: AppTexts.carbonImpact,
-                    value: '-\$5.00',
+                    value: '-₹5.00',
                     image: "carbon.svg",
                     valueColor: AppColors.pinkMagenta,
                     labelColor: AppColors.pinkMagenta,
@@ -291,7 +291,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                   Spacing.height(5),
                   OrderSummaryRow(
                     label: AppTexts.total,
-                    value: '\$79.97',
+                    value: '₹79.97',
                     valueColor: AppColors.buttonColor,
                     labelColor: AppColors.buttonColor,
                   ),

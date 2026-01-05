@@ -94,31 +94,31 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
       children: [
         ProfileDetailsWidget(
           invoiceNumber: '#220615V5UTVXJ',
-          totalPayment: '\$79.97',
+          totalPayment: '₹79.97',
           purchaseTime: '20 July 2026',
           purchasedItems: [
             {
               'name': 'Celery',
               'quantity': 'Quantity: 4 kg',
-              'price': '\$72.40',
+              'price': '₹72.40',
               'hasLowCarbonIcon': true,
             },
             {
               'name': 'Broad Beans',
               'quantity': 'Quantity: 1 kg',
-              'price': '\$4.36',
+              'price': '₹4.36',
               'hasLowCarbonIcon': false,
             },
           ],
           paymentMethod: 'random@upi',
           orderSummary: {
-            'Subtotal': '\$84.97',
-            'Discount': '-\$10.00',
-            'Subscription Benefit': '\$0.00',
+            'Subtotal': '₹84.97',
+            'Discount': '-₹10.00',
+            'Subscription Benefit': '₹0.00',
             'Delivery Fee': 'Free',
-            'Carbon Impact': '-\$5.00',
+            'Carbon Impact': '-₹5.00',
           },
-          orderTotal: '\$79.97',
+          orderTotal: '₹79.97',
         )
       ],
     );
@@ -157,12 +157,12 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
         Spacing.height(18),
         CWebPaymentSummaryCard(
           paymentMethod: 'random@upi',
-          subtotal: '\$96.97',
-          discount: '-\$10.00',
-          subscriptionBenefit: '\$0.00',
+          subtotal: '₹96.97',
+          discount: '-₹10.00',
+          subscriptionBenefit: '₹0.00',
           deliveryFee: 'Free',
-          carbonImpact: '-\$5.00',
-          total: '\$79.97',
+          carbonImpact: '-₹5.00',
+          total: '₹79.97',
         ),
       ],
     );

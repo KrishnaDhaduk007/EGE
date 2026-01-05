@@ -41,6 +41,13 @@ class AppTexts {
   static const String rememberMe = "Remember Me";
   static const String pleaseEnterDetails = "Please enter your details.";
   static const String google = "Google";
+  static const String chooseDeliveryType = "Choose Delivery Type";
+  static const String regularDelivery = "Regular Delivery";
+  static const String quickDelivery = "Quick Delivery";
+  static const String getYourOrderIn5To7Days = "Get your order in 5-7 days";
+  static const String getYourOrderByTomorrowOrSameDay = "Get your order by tomorrow or same day";
+  static const String standard = "Standard";
+  static const String express = "Express";
   static const String apple = "Apple";
   static const String guestUser = "Guest User";
   static const String user = "User";

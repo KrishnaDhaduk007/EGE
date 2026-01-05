@@ -139,7 +139,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                   'netWorkImage': cartItem.product.images.isNotEmpty ? cartItem.product.images.first : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                   'name': cartItem.product.name,
                   'quantity': '${cartItem.quantity}kg',
-                  'price': '\$${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
+                  'price': '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
                 })
             .toList(),
         quantities: cartController.getCartList.map((item) => item.quantity).toList(),
@@ -157,7 +157,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
           final product = cartItem.product;
           
           if (product.isLiked == true) {
-            wishListController.removeFromWishlist(product.id ?? '');
+            wishListController.removeFromWishList(productId: cartItem.product.id);
             print("Remove from wishlist - Product ID: ${product.id}");
             cartController.getCartData();
           } else {
@@ -366,11 +366,11 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
         Spacing.height(20),
         OrderSummaryCard(
           orderSummaryTitle: 'Order Summary',
-          subtotal: "\$${cartController.totalAmount.value.toStringAsFixed(2)}",
-          discount: "-\$10.00",
-          subscriptionBenefit: "\$0.00",
+          subtotal: "₹${cartController.totalAmount.value.toStringAsFixed(2)}",
+          discount: "-₹10.00",
+          subscriptionBenefit: "₹0.00",
           deliveryFee: "Free",
-          carbonImpact: "-\$5.00",
+          carbonImpact: "-₹5.00",
         ),
         Spacing.height(30),
         Obx(() {
@@ -515,7 +515,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
               ),
             ),
             child: CommonText(
-              text: "${AppTexts.discount} \$10",
+              text: "${AppTexts.discount} ₹10",
               color: AppColors.successGreen,
               fontSize: AppDimensions.fontMedium - 2,
               fontWeight: AppFontWeights.medium,
