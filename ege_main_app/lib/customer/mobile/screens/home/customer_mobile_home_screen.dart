@@ -6,6 +6,7 @@ import 'package:ege_main_app/customer/controller/subscription/subscription_contr
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
@@ -268,7 +269,10 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(11),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: RewardVoucherCard(),
+                child: InkWell(onTap: () {
+                  Get.to(MyOrderScreen());
+                },
+                    child: RewardVoucherCard()),
               ),
               Spacing.height(24),
               Padding(

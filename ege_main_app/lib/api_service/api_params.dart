@@ -11,6 +11,9 @@ class ApiParams {
   static const String deliveryAddressId = "deliveryAddressId";
   static const String deliverySpeed = "deliverySpeed";
   static const String paymentMethod = "paymentMethod";
+  static const String razorpayOrderId = "razorpay_order_id";
+  static const String razorpaySignature = "razorpay_signature";
+  static const String razorpayPaymentId = "razorpay_payment_id";
   static const String otp = "otp";
   static const String readAll = "read-all";
   static const String password = "password";

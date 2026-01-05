@@ -76,20 +76,24 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                 children: [
                   CommonButton(
                     width: double.infinity,
-                    text: AppTexts.buyAgain,
-                    fontSize: 13,
+                    text: AppTexts.exploreMore,
+                    // text: AppTexts.buyAgain,
+                    // fontSize: 13,
                     onPressed: () {
                       Get.to(MyOrderScreen());
                     },
                   ),
                   Spacing.height(15),
                   CommonButton(
-                    text: AppTexts.trackOrder,
+                    text: AppTexts.myOrder,
+                    // text: AppTexts.trackOrder,
                     width: double.infinity,
                     backgroundColor: Colors.transparent,
-                    textColor: AppColors.buttonColor,
-                    borderColor: AppColors.lightGray,
-                    onPressed: () {},
+                    textColor: AppColors.pinkMagenta,
+                    borderColor: AppColors.pinkMagenta,
+                    onPressed: () {
+                      Get.to(MyOrderScreen());
+                    },
                   ),
                 ],
               ),

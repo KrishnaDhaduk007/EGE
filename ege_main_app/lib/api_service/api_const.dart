@@ -78,7 +78,8 @@ class ApiConstant {
   static const String deliveryEarningsUrl = "${baseUrl}orders/delivery-partner/earnings";
   static const String farmerProductsUrl = "${baseUrl}products/farmer/products";
   static const String ordersUrl = "${baseUrl}orders";
-  static const String ordersPaymentUrl = "${baseUrl}payment/checkout";
+  static const String ordersPaymentUrl = "${baseUrl}payments/checkout";
+  static const String paymentVerifyUrl = "${baseUrl}payments/verify";
   static const String deliveryZoneUrl = "${baseUrl}delivery-partner/delivery-zone";
   static const String deliveryPartnerAvailabilityUrl = "${baseUrl}orders/delivery-partner/availability";
   static const String farmerOrderStatsUrl = "${baseUrl}orders/farmer/order-stats";

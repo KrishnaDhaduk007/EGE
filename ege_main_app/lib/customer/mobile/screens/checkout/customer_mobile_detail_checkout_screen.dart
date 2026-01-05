@@ -23,9 +23,10 @@ import 'package:get/get.dart';
 class CustomerMobileDetailCheckoutScreen extends StatefulWidget {
   final String deliveryType;
   final GetAddressModel? selectedAddress;
+  final String? selectAddressId;
   final String? fullAddress;
   final String? addressLabel;
-  const CustomerMobileDetailCheckoutScreen({super.key, required this.deliveryType, this.selectedAddress, this.fullAddress, this.addressLabel});
+  const CustomerMobileDetailCheckoutScreen({super.key, required this.deliveryType, this.selectedAddress, this.fullAddress, this.addressLabel,this.selectAddressId});
 
   @override
   State<CustomerMobileDetailCheckoutScreen> createState() => _CustomerMobileDetailCheckoutScreenState();
@@ -300,6 +301,12 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 isLoading: cartCheckListController.isCheckoutLoading.value,
                 fontSize: AppDimensions.fontSmall + 1.sp,
                 onPressed: () {
+                  // Store checkout data before payment
+                  cartCheckListController.setCheckoutData(
+                    deliveryAddressId: widget.selectAddressId ?? '',
+                    deliverySpeed: widget.deliveryType,
+                  );
+
                   final loginData = GetStorageData().getLoginData();
                   final profileData = profileController.profileData.value;
                   String userName = '';

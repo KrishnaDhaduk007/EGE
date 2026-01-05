@@ -158,12 +158,19 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                                 final addressList = controller.filteredAddressList;
                                 if (addressList.isNotEmpty && controller.selectedAddIndex.value < addressList.length) {
                                   final selectedAddress = addressList[controller.selectedAddIndex.value];
+                                  final selectedAddressId = controller.addressList.isNotEmpty &&
+                                      controller.selectedAddIndex.value < controller.addressList.length
+                                      ? controller.addressList[controller.selectedAddIndex.value].id
+                                      : '';
                                   final fullAddress = '${selectedAddress.address}, ${selectedAddress.city}, ${selectedAddress.province}, ${selectedAddress.postalCode}, ${selectedAddress.country}';
+
+
                                   Get.to(() => CustomerMobileDetailCheckoutScreen(
                                     deliveryType: "${widget.deliveryType}",
                                     selectedAddress: selectedAddress,
                                     fullAddress: fullAddress,
                                     addressLabel: selectedAddress.label,
+                                    selectAddressId: selectedAddressId,
                                   ));
                                 } else {
                                   Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: "${widget.deliveryType}"));

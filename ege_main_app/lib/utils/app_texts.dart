@@ -685,6 +685,7 @@ class AppTexts {
   static const String createYourEGEId = "Create your EGE ID";
   static const String gettingLocation = "Getting location...";
   static const String buyAgain = "Buy Again";
+  static const String exploreMore = "Explore More";
   static const String random123upi = "random123@upi";
   static const String enableFingerprint = "Enable Fingerprint";
   static const String useMyCurrentLocation = "Use my current location";
