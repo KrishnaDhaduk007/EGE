@@ -2,7 +2,7 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/customer_mobile_detail_checkout_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/widgets/delivery_type_bottom_sheet.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -35,11 +35,9 @@ class CartChecklistScreen extends StatefulWidget {
 
 class _CartChecklistScreenState extends State<CartChecklistScreen> {
 
-  final PaymentController paymentController = Get.put(PaymentController());
   CartCheckListController cartCheckListController = Get.put(CartCheckListController());
   final CartController  cartController = Get.put(CartController());
   final WishListController wishListController = Get.put(WishListController());
-  final ProfileController profileController = Get.find<ProfileController>();
   RxBool rxValue = false.obs;
   RxInt discount = 0.obs;
 
@@ -332,14 +330,14 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
               width: double.infinity,
               child: Column(
                 children: [
-                  CommonButton(
+                  Obx(() => CommonButton(
                     width: double.infinity,
-                    text: AppTexts.youAreSavingCO2OnThisOrder(2.5),
+                    text: AppTexts.youAreSavingCO2OnThisOrder(cartController.totalCo2Savings.value),
                     fontSize: 13,
                     backgroundColor: AppColors.pinkMagenta,
                     icon: getSvgImage(ImagePath.carbon, width: 19.w, height: 19.h),
                     onPressed: () {},
-                  ),
+                  )),
                   Spacing.height(20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -391,7 +389,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 context: context,
                                 onDeliverySelected: (deliveryType) {
                                   print("deliveryType=====$deliveryType");
-                                  Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: deliveryType));
+                                  Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
                                 },
                               );
                               

@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/new_address_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/checkout/customer_mobile_detail_checkout_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -14,7 +15,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class CustomerAddressScreen extends StatefulWidget {
-  const CustomerAddressScreen({super.key});
+  final String? deliveryType;
+  const CustomerAddressScreen({super.key, this.deliveryType});
 
   @override
   State<CustomerAddressScreen> createState() => _CustomerAddressScreenState();
@@ -31,6 +33,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
         title: "Address",
         leading: InkWell(
           onTap: () {
+            Get.back();
             Get.back();
           },
           child: Icon(
@@ -53,13 +56,13 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
               child: Row(
                 children: [
                   getSvgImage("edit.svg", 
-                    color: canEdit ? AppColors.darkOrange : AppColors.lightGray, 
+                    color: canEdit ? AppColors.pinkMagenta : AppColors.lightGray,
                     height: 20.h, 
                     width: 20.w),
                   Spacing.width(4),
                   CommonText(
                     text: "Edit",
-                    color: canEdit ? AppColors.darkOrange : AppColors.lightGray,
+                    color: canEdit ? AppColors.pinkMagenta : AppColors.lightGray,
                     fontSize: AppDimensions.fontXMedium,
                     fontWeight: FontWeight.w700,
                   ),
@@ -148,6 +151,26 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                         return Column(
                           children: [
                             Spacing.height(26),
+                            CommonButton(
+                              width: double.infinity,
+                              text: 'Save',
+                              onPressed: () {
+                                final addressList = controller.filteredAddressList;
+                                if (addressList.isNotEmpty && controller.selectedAddIndex.value < addressList.length) {
+                                  final selectedAddress = addressList[controller.selectedAddIndex.value];
+                                  final fullAddress = '${selectedAddress.address}, ${selectedAddress.city}, ${selectedAddress.province}, ${selectedAddress.postalCode}, ${selectedAddress.country}';
+                                  Get.to(() => CustomerMobileDetailCheckoutScreen(
+                                    deliveryType: "${widget.deliveryType}",
+                                    selectedAddress: selectedAddress,
+                                    fullAddress: fullAddress,
+                                    addressLabel: selectedAddress.label,
+                                  ));
+                                } else {
+                                  Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: "${widget.deliveryType}"));
+                                }
+                              },
+                            ),
+                            Spacing.height(16),
                             _newAddressButton(),
                             Spacing.height(16),
                           ],
@@ -171,7 +194,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
       decoration: BoxDecoration(
           color: AppColors.backGroundColor,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: (isSelected ?? false) ? AppColors.darkOrange : AppColors.lightGray, width: 1.w)),
+          border: Border.all(color: (isSelected ?? false) ? AppColors.pinkMagenta : AppColors.lightGray, width: 1.w)),
       child: Column(
         children: [
           Row(
@@ -185,7 +208,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                 fontWeight: FontWeight.w700,
               ),
               Spacer(),
-              if (isSelected ?? false) Icon(Icons.check_rounded, color: AppColors.darkOrange, size: 24),
+              if (isSelected ?? false) Icon(Icons.check_rounded, color: AppColors.pinkMagenta, size: 24),
             ],
           ),
           Spacing.height(16),
@@ -240,8 +263,8 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
       width: double.infinity,
       text: 'New Address',
       backgroundColor: Colors.transparent,
-      textColor: AppColors.buttonColor,
-      borderColor: AppColors.buttonColor,
+      textColor: AppColors.pinkMagenta,
+      borderColor: AppColors.pinkMagenta,
       onPressed: () {
         Get.to(NewAddressScreen(isEditAddress: false));
       },

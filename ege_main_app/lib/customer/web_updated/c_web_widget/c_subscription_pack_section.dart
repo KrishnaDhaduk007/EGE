@@ -309,18 +309,18 @@ class SubscriptionPackSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text:"${subscriptionPlanModel?.totalPrice}",
+              text:"₹${subscriptionPlanModel?.totalPrice}",
               fontSize: priceFontSize,
-              fontWeight: AppFontWeights.bold,
+              fontWeight: AppFontWeights.black,
               color: AppColors.buttonColor,
             ),
-            CommonText(
-              text:"${subscriptionPlanModel?.discount}",
-              fontSize: priceFontSize,
-              overflow: TextOverflow.ellipsis,
-              fontWeight: AppFontWeights.medium,
-              color: AppColors.blueLightGray,
-            ),
+            // CommonText(
+            //   text:"${subscriptionPlanModel?.discount}",
+            //   fontSize: priceFontSize,
+            //   overflow: TextOverflow.ellipsis,
+            //   fontWeight: AppFontWeights.medium,
+            //   color: AppColors.blueLightGray,
+            // ),
           ],
         ),
       ],

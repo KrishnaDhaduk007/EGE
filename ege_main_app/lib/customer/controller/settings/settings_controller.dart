@@ -91,7 +91,9 @@ class SettingsController extends GetxController {
           Constant().showCommonSnackBar(message: AppTexts.addressAdded, isError: false,);
           clearAddressForm();
           getAddresses();
-          Get.back();
+          Future.delayed(Duration(milliseconds: 500), () {
+            Navigator.of(Get.context!).pop();
+          });
         },
         onErrorCallback: (message, statusCode) {
           Constant().showCommonSnackBar(message: message, isError: false);
@@ -133,7 +135,9 @@ class SettingsController extends GetxController {
           clearAddressForm();
           selectedAddressForEdit.value = null;
           getAddresses();
-          Get.back();
+          Future.delayed(Duration(milliseconds: 500), () {
+            Navigator.of(Get.context!).pop();
+          });
         },
         onErrorCallback: (message, statusCode) {
           Constant().showCommonSnackBar(message: message, isError: true);

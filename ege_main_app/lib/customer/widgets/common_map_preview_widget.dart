@@ -48,19 +48,19 @@ class MapPreviewCard extends StatelessWidget {
               markers: [
                 Marker(
                   point: LatLng(latitude, longitude),
-                  width: 40.w,
-                  height: 40.h,
+                  width: 45.w,
+                  height: 45.h,
                   // builder: (ctx) =>
                    child:Column(
                     children: [
-                      Icon(Icons.location_pin, color: Colors.red, size: 24.r),
+                      Icon(Icons.location_pin, color: Colors.red, size: 16.r),
                       if (markerLabel != null)
                         Text(
                           markerLabel!,
-                          style: const TextStyle(
+                          style:  TextStyle(
                             color: AppColors.backGroundColor,
                             backgroundColor: AppColors.blackColor,
-                            fontSize: 10,
+                            fontSize: 8.sp,
                           ),
                         ),
                     ],

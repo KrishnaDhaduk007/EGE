@@ -1,17 +1,35 @@
 class GetCartModel {
+  final bool success;
   final List<CartItemModel> cart;
+  final num subtotal;
+  final num discount;
+  final num carbonImpactPoints;
+  final num carbonDiscountAmount;
+  final num deliveryFee;
   final num totalAmount;
 
   GetCartModel({
+    required this.success,
     required this.cart,
+    required this.subtotal,
+    required this.discount,
+    required this.carbonImpactPoints,
+    required this.carbonDiscountAmount,
+    required this.deliveryFee,
     required this.totalAmount,
   });
 
   factory GetCartModel.fromJson(Map<String, dynamic> json) {
     return GetCartModel(
+      success: json['success'] ?? false,
       cart: (json['cart'] as List)
           .map((e) => CartItemModel.fromJson(e))
           .toList(),
+      subtotal: json['subtotal'] ?? 0,
+      discount: json['discount'] ?? 0,
+      carbonImpactPoints: json['carbonImpactPoints'] ?? 0,
+      carbonDiscountAmount: json['carbonDiscountAmount'] ?? 0,
+      deliveryFee: json['deliveryFee'] ?? 0,
       totalAmount: json['totalAmount'] ?? 0,
     );
   }
@@ -74,6 +92,8 @@ class ProductModel {
   final String? flashSaleEndTime;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
+  final int basePrice;
+  final int markupPercent;
 
   ProductModel({
     required this.id,
@@ -109,6 +129,8 @@ class ProductModel {
     this.flashSaleEndTime,
     this.carbonFootprint,
     this.nutritionInfo,
+    required this.basePrice,
+    required this.markupPercent,
   });
 
   factory ProductModel.fromJson(Map<String, dynamic> json) {
@@ -152,6 +174,8 @@ class ProductModel {
       nutritionInfo: json['nutrition_info'] != null
           ? NutritionInfo.fromJson(json['nutrition_info'])
           : null,
+      basePrice: json['basePrice'] ?? 0,
+      markupPercent: json['markupPercent'] ?? 0,
     );
   }
 }

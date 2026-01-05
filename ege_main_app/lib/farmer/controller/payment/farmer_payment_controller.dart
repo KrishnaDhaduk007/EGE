@@ -1,3 +1,4 @@
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
@@ -28,13 +29,15 @@ class PaymentController extends GetxController {
   }) {
     // Validate amount
     if (amount <= 0) {
-      Get.snackbar(
-        'Invalid Amount ',
-        'Payment amount must be greater than 0',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.withOpacity(0.9),
-        colorText: Colors.white,
-      );
+      Constant().showCommonSnackBar(message: "Invalid Amount, Payment amount must be greater than 0", isError: true);
+
+      // Get.snackbar(
+      //   'Invalid Amount ',
+      //   'Payment amount must be greater than 0',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.red.withOpacity(0.9),
+      //   colorText: Colors.white,
+      // );
       return;
     }
 
@@ -67,13 +70,15 @@ class PaymentController extends GetxController {
       _razorpay.open(options);
     } catch (e) {
       debugPrint('❌ Razorpay Error while opening: $e');
-      Get.snackbar(
-        'Payment Error ❌',
-        'Unable to open payment gateway. Please try again.',
-        snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.withOpacity(0.9),
-        colorText: Colors.white,
-      );
+      Constant().showCommonSnackBar(message: "Payment Error, Unable to open payment gateway. Please try again.", isError: true);
+
+      // Get.snackbar(
+      //   'Payment Error ❌',
+      //   'Unable to open payment gateway. Please try again.',
+      //   snackPosition: SnackPosition.BOTTOM,
+      //   backgroundColor: Colors.red.withOpacity(0.9),
+      //   colorText: Colors.white,
+      // );
     }
   }
 

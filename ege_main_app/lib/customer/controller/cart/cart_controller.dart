@@ -11,10 +11,12 @@ import '../../models/coupon/get_coupon.dart';
 
 class CartController extends GetxController {
   var getCartList = <CartItemModel>[].obs;
+  var cartResponseData = Rxn<GetCartModel>();
   var addCartList = Rxn<CartItemModel>();
   var totalAmount = 0.0.obs;
   var discountAmount = 0.0.obs;
   var finalAmount = 0.0.obs;
+  var totalCo2Savings = 0.0.obs;
   var selectedCoupon = Rxn<Coupon>();
   var isCartLoading = false.obs;
   var isAddToCartLoading = false.obs;
@@ -28,6 +30,7 @@ class CartController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final cartResponse = GetCartModel.fromJson(data as Map<String, dynamic>);
+          cartResponseData.value = cartResponse;
           getCartList.value = cartResponse.cart;
           totalAmount.value = cartResponse.totalAmount.toDouble();
           _calculateFinalAmount();
