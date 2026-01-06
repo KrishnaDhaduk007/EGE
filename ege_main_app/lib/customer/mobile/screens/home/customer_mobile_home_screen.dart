@@ -66,6 +66,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
       }
     });
 
+    ever(profileController.profileData, (profile) {
+      if (profile != null) {
+        final isBusiness = profile.customerType == "b2b";
+        homeController.rxValue.value = isBusiness;
+      }
+    });
+
     homeController.initData();
     homeController.updateTime();
     homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
@@ -216,19 +223,24 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     text: AppTexts.switchToBusiness,
                     rightIcon: Padding(
                       padding: EdgeInsets.only(left: 90.w),
-                      child: Obx(() => FlutterSwitch(
-                            value: homeController.rxValue.value,
-                            onToggle: (val) => homeController.rxValue.value = val,
-                            activeColor: AppColors.successActionGreen,
-                            inactiveColor: AppColors.lightGray,
-                            toggleColor: AppColors.backGroundColor,
-                            width: 46.0.w,
-                            height: 26.0.h,
-                            toggleSize: 24.0,
-                            borderRadius: 30.0,
-                            padding: 2.0,
-                            showOnOff: false,
-                          )),
+                      child: Obx(() {
+                        return FlutterSwitch(
+                          value: homeController.rxValue.value,
+                          onToggle: (value) {
+                                homeController.rxValue.value = value;
+                                _updateCustomerType(value);
+                              },
+                              activeColor: AppColors.successActionGreen,
+                              inactiveColor: AppColors.lightGray,
+                              toggleColor: AppColors.backGroundColor,
+                              width: 46.0.w,
+                              height: 26.0.h,
+                              toggleSize: 24.0,
+                              borderRadius: 30.0,
+                              padding: 2.0,
+                              showOnOff: false,
+                            );
+                          }),
                     ),
                     onPressed: () {}),
               ),
@@ -413,6 +425,27 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
         ),
       ),
     );
+  }
+
+  void _updateCustomerType(bool isBusiness) {
+    final profile = profileController.profileData.value;
+    if (profile != null) {
+      profileController.updateProfileData(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        email: profile.email ?? '',
+        mobile: profile.mobile,
+        address: profile.address ?? '',
+        city: profile.city,
+        province: profile.province ?? '',
+        postalCode: profile.postalCode,
+        country: profile.country,
+        industry: profile.industry ?? '',
+        customerType: isBusiness ? "b2b" : "b2c",
+        shouldNavigateBack: false,
+        showSnackbar: false,
+      );
+    }
   }
 
   Widget bannerCard(BuildContext context, PageController controller) {

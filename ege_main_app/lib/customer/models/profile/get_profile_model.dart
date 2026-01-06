@@ -442,6 +442,7 @@ class GetProfileModel {
   final String? address;
   final List<dynamic> bankAccounts;
   final List<String> vehicles;
+  final String? customerType;
 
   GetProfileModel({
     required this.id,
@@ -479,6 +480,7 @@ class GetProfileModel {
     this.address,
     this.bankAccounts = const [],
     this.vehicles = const [],
+    this.customerType,
   });
 
   factory GetProfileModel.fromJson(Map<String, dynamic> json) {
@@ -519,6 +521,7 @@ class GetProfileModel {
       address: json["address"],
       bankAccounts: json["bankAccounts"] ?? [],
       vehicles: List<String>.from(json["vehicles"] ?? []),
+      customerType: json["customerType"],
     );
   }
 }

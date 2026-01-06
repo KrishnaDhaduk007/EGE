@@ -38,6 +38,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
   CartCheckListController cartCheckListController = Get.put(CartCheckListController());
   final CartController  cartController = Get.put(CartController());
   final WishListController wishListController = Get.put(WishListController());
+  final ProfileController profileController = Get.put(ProfileController());
   RxBool rxValue = false.obs;
   RxInt discount = 0.obs;
 
@@ -45,6 +46,25 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
   void initState() {
     super.initState();
     cartController.getCartData();
+    
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (profileController.profileData.value == null) {
+        profileController.getProfileData();
+      }
+    });
+    
+    ever(profileController.profileData, (profile) {
+      if (profile != null) {
+        final isBusiness = profile.customerType == "b2b";
+        cartCheckListController.rxValue.value = isBusiness;
+      }
+    });
+    
+    if (profileController.profileData.value != null) {
+      final profile = profileController.profileData.value!;
+      final isBusiness = profile.customerType == "b2b";
+      cartCheckListController.rxValue.value = isBusiness;
+    }
   }
 
   @override
@@ -76,9 +96,16 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       text: AppTexts.switchToBusiness,
                       rightIcon: Padding(
                         padding: EdgeInsets.only(left: 90.w),
-                        child: Obx(() => FlutterSwitch(
-                              value: cartCheckListController.rxValue.value,
-                              onToggle: (val) => cartCheckListController.rxValue.value = val,
+                        child: Obx(() {
+                        final profile = profileController.profileData.value;
+                        final isBusiness = profile?.customerType == "b2b";
+                        
+                        return FlutterSwitch(
+                              value: isBusiness,
+                              onToggle: (value) {
+                                cartCheckListController.rxValue.value = value;
+                                _updateCustomerType(value);
+                              },
                               activeColor: AppColors.successActionGreen,
                               inactiveColor: AppColors.lightGray,
                               toggleColor: AppColors.backGroundColor,
@@ -88,7 +115,8 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                               borderRadius: 30.0,
                               padding: 2.0,
                               showOnOff: false,
-                            )),
+                            );
+                          }),
                       ),
                       onPressed: () {}),
                 ),
@@ -455,6 +483,27 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
         ],
       ),
     );
+  }
+
+  void _updateCustomerType(bool isBusiness) {
+    final profile = profileController.profileData.value;
+    if (profile != null) {
+      profileController.updateProfileData(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        email: profile.email ?? '',
+        mobile: profile.mobile,
+        address: profile.address ?? '',
+        city: profile.city,
+        province: profile.province ?? '',
+        postalCode: profile.postalCode,
+        country: profile.country,
+        industry: profile.industry ?? '',
+        customerType: isBusiness ? "b2b" : "b2c",
+        shouldNavigateBack: false,
+        showSnackbar: false,
+      );
+    }
   }
 
   void _showAvailabilityBottomSheet(BuildContext context) {

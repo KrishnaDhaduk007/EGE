@@ -61,6 +61,7 @@ class ApiParams {
   static const String decrease = "decrease";
   static const String governmentIdImage = "governmentIdImage";
   static const String customer = "Customer";
+  static const String customerType = "customerType";
   static const String farmer = "Farmer";
   static const String accept = "accept";
   static const String delivery = "Delivery";

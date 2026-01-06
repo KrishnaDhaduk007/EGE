@@ -515,7 +515,10 @@ class ProfileController extends GetxController {
     required String postalCode,
     required String country,
     required String industry,
+    String? customerType,
     File? profileImage,
+    bool shouldNavigateBack = true,
+    bool showSnackbar = true,
   }) async {
     isProfileLoading(true);
 
@@ -531,6 +534,10 @@ class ProfileController extends GetxController {
       ApiParams.postalCode: postalCode,
       ApiParams.country: country,
     };
+
+    if (customerType != null) {
+      fields[ApiParams.customerType] = customerType;
+    }
 
     // if (profileImage != null) {
     //   MultipartFile file = await ApiClient().createMultipartFile(profileImage.path);
@@ -551,7 +558,9 @@ class ProfileController extends GetxController {
       isProfileUrl: true,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) async {
-          Constant().showCommonSnackBar(message: AppTexts.profileUpdatedSuccessfully);
+          if (showSnackbar) {
+            Constant().showCommonSnackBar(message: AppTexts.profileUpdatedSuccessfully);
+          }
           getProfileData();
 
           profileImageFile.value = null;
@@ -560,10 +569,12 @@ class ProfileController extends GetxController {
           
           await Future.delayed(const Duration(milliseconds: 300));
           
-          if (Get.isOverlaysOpen) {
-            Get.back(closeOverlays: true);
-          } else {
-            Get.back();
+          if (shouldNavigateBack) {
+            if (Get.isOverlaysOpen) {
+              Get.back(closeOverlays: true);
+            } else {
+              Get.back();
+            }
           }
         },
         onErrorCallback: (error, code) {
