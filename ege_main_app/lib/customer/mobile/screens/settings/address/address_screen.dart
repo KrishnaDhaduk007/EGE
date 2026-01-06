@@ -179,7 +179,7 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                             ),
                             Spacing.height(16),
                             _newAddressButton(),
-                            Spacing.height(16),
+                            Spacing.height(30),
                           ],
                         );
                       }

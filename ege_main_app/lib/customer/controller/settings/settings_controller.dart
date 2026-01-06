@@ -65,7 +65,8 @@ class SettingsController extends GetxController {
 
   void addAddress() {
     if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
-        cityController.text.isEmpty || stateNAController.text.isEmpty || phoneController.text.isEmpty) {
+        cityController.text.isEmpty || stateNAController.text.isEmpty || 
+        phoneController.text.isEmpty || pinCodeController.text.isEmpty) {
       Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
       return;
     }
@@ -79,7 +80,7 @@ class SettingsController extends GetxController {
          ApiParams.address: addressController.text.trim(),
          ApiParams.city: cityController.text.trim(),
          ApiParams.province: stateNAController.text.trim(),
-         ApiParams.postalCode: "10001",
+         ApiParams.postalCode: pinCodeController.text.trim(),
          ApiParams.country: selectedCountry.value,
          ApiParams.phone: phoneController.text.trim(),
          ApiParams.latitude: selectedLatitude.value,
@@ -111,7 +112,8 @@ class SettingsController extends GetxController {
     }
 
     if (fullNameController.text.isEmpty || addressController.text.isEmpty ||
-        cityController.text.isEmpty || stateNAController.text.isEmpty) {
+        cityController.text.isEmpty || stateNAController.text.isEmpty ||
+        pinCodeController.text.isEmpty) {
       Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
       return;
     }
@@ -124,7 +126,7 @@ class SettingsController extends GetxController {
         ApiParams.address: addressController.text.trim(),
         ApiParams.city: cityController.text.trim(),
         ApiParams.province: stateNAController.text.trim(),
-        ApiParams.postalCode: selectedAddressForEdit.value!.postalCode,
+        ApiParams.postalCode: pinCodeController.text.trim(),
         ApiParams.latitude: selectedLatitude.value,
         ApiParams.longitude: selectedLongitude.value,
       },
@@ -175,6 +177,7 @@ class SettingsController extends GetxController {
     cityController.text = address.city;
     stateNAController.text = address.province;
     phoneController.text = address.phone;
+    pinCodeController.text = address.postalCode;
     selectedCountry.value = address.country;
     selectedLatitude.value = address.latitude ?? 0.0;
     selectedLongitude.value = address.longitude ?? 0.0;
@@ -186,6 +189,7 @@ class SettingsController extends GetxController {
     cityController.clear();
     stateNAController.clear();
     phoneController.clear();
+    pinCodeController.clear();
     selectedAddressForEdit.value = null;
     selectedLatitude.value = 0.0;
     selectedLongitude.value = 0.0;
@@ -197,6 +201,7 @@ class SettingsController extends GetxController {
   final TextEditingController addressController = TextEditingController();
   final TextEditingController cityController = TextEditingController();
   final TextEditingController stateNAController = TextEditingController();
+  final TextEditingController pinCodeController = TextEditingController();
 
   RxString selectedCountry = AppTexts.india.obs;
   RxBool isAddingAddress = false.obs;

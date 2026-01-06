@@ -16,7 +16,7 @@ import 'package:get/get.dart';
 class OnboardingScreen extends StatelessWidget {
   OnboardingScreen({super.key});
 
-  final OnboardingController controller = Get.put(OnboardingController());
+  final OnboardingController onboardingController = Get.put(OnboardingController());
   final PageController pageController = PageController();
 
   @override
@@ -31,21 +31,21 @@ class OnboardingScreen extends StatelessWidget {
                 () {
                   return PageView.builder(
                     controller: pageController,
-                    itemCount: controller.onboardingPages.length,
-                    onPageChanged: (index) => controller.currentPage.value = index,
+                    itemCount: onboardingController.onboardingPages.length,
+                    onPageChanged: (index) => onboardingController.currentPage.value = index,
                     itemBuilder: (context, index) {
-                      final data = controller.onboardingPages[index];
+                      final data = onboardingController.onboardingPages[index];
                       return Padding(
                         padding: AppDimensions.paddingHorizontalXMedium,
                         child: Column(
                           children: [
                             Spacing.height(40),
-                            getAssetImage(data.image, height: 300),
+                            getAssetImage(data.image, height: 280.h),
                             Spacing.height(30),
                             CommonText(
                               text: data.title,
                               textAlign: TextAlign.center,
-                              fontSize: 22.sp,
+                              fontSize: AppDimensions.fontLarge,
                               fontWeight: FontWeight.w700,
                               color: AppColors.buttonColor,
                             ),
@@ -53,7 +53,7 @@ class OnboardingScreen extends StatelessWidget {
                             CommonText(
                               text: data.description,
                               textAlign: TextAlign.center,
-                              fontSize: 13,
+                              fontSize: AppDimensions.fontMedium - 1.sp,
                               color: AppColors.blueLightGray,
                             ),
                           ],
@@ -64,7 +64,7 @@ class OnboardingScreen extends StatelessWidget {
                 },
               ),
             ),
-            Obx(() => _buildIndicator(controller)),
+            Obx(() => _buildIndicator(onboardingController)),
             Spacing.height(20),
             _buildGetStartedButton(),
             Spacing.height(30),
@@ -83,12 +83,12 @@ class OnboardingScreen extends StatelessWidget {
         return Obx(() {
           return AnimatedContainer(
             duration: const Duration(milliseconds: 300),
-            margin: const EdgeInsets.symmetric(horizontal: 5),
+            margin: EdgeInsets.symmetric(horizontal: 5.w),
             height: 6.h,
             width: controller.currentPage.value == index ? 32.w : 6.w,
             decoration: BoxDecoration(
               color: controller.currentPage.value == index ? AppColors.buttonColor : Colors.black26,
-              borderRadius: BorderRadius.circular(4),
+              borderRadius: BorderRadius.circular(4.r),
             ),
           );
         });
@@ -103,9 +103,9 @@ class OnboardingScreen extends StatelessWidget {
         width: double.infinity,
         text: AppTexts.getStarted,
         onPressed: () {
-          if (controller.currentPage.value < controller.onboardingPages.length - 1) {
+          if (onboardingController.currentPage.value < onboardingController.onboardingPages.length - 1) {
             pageController.animateToPage(
-              controller.currentPage.value + 1,
+              onboardingController.currentPage.value + 1,
               duration: const Duration(milliseconds: 500),
               curve: Curves.ease,
             );
@@ -123,14 +123,15 @@ class OnboardingScreen extends StatelessWidget {
       child: Text.rich(
         TextSpan(
           text: AppTexts.getStartedAgreement,
-          style: TextStyle(fontSize: 11.sp, color: AppColors.buttonColor),
+          style: TextStyle(fontSize: AppDimensions.fontSmall - 1.sp, color: AppColors.buttonColor),
           children: [
             TextSpan(
               text: AppTexts.termsOfService,
               style: TextStyle(color: AppColors.darkOrange),
               recognizer: TapGestureRecognizer()
                 ..onTap = () {
-                  launchURL(ApiConstant.termsOfServiceUrl);},
+                  launchURL(ApiConstant.termsOfServiceUrl);
+                },
             ),
             TextSpan(text: ' ${AppTexts.and} '),
             TextSpan(
@@ -146,4 +147,5 @@ class OnboardingScreen extends StatelessWidget {
         textAlign: TextAlign.center,
       ),
     );
-  }}
+  }
+}

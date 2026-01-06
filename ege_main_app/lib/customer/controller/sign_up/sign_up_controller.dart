@@ -84,6 +84,7 @@ class DSignUpController extends GetxController {
   /// Mobile section
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailOrMobileController = TextEditingController();
+  final TextEditingController pinCodeController = TextEditingController();
   // final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
 
@@ -93,7 +94,11 @@ class DSignUpController extends GetxController {
   var isVerifying = false.obs;
 
   void validateSignUpFields() {
-    isLoginEnabled.value = fullNameController.text.isNotEmpty && emailOrMobileController.text.isNotEmpty && passwordController.text.isNotEmpty;
+    if (AppConfig.appFlavor == AppFlavor.delivery) {
+      isLoginEnabled.value = fullNameController.text.isNotEmpty && emailOrMobileController.text.isNotEmpty && pinCodeController.text.isNotEmpty && passwordController.text.isNotEmpty;
+    } else {
+      isLoginEnabled.value = fullNameController.text.isNotEmpty && emailOrMobileController.text.isNotEmpty && passwordController.text.isNotEmpty;
+    }
   }
 
   @override
@@ -128,6 +133,7 @@ class DSignUpController extends GetxController {
       ApiParams.firstName: fullNameController.text,
       ApiParams.lastName: kIsWeb ? lastNameController.text : "demo",
       ApiParams.password: passwordController.text,
+      if (AppConfig.appFlavor == AppFlavor.delivery) ApiParams.pincode: pinCodeController.text,
       ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery ? ApiParams.roleDeliveryPartner : ApiParams.roleCustomer,
       // ApiParams.role: ApiParams.roleDeliveryPartner,
     };

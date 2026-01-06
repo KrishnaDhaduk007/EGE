@@ -767,6 +767,10 @@ class AppTexts {
   static const String manageWhereYouCollectTaxesAndDuties = "Manage where you collect taxes and duties. Check with a tax expert if you're unsure where you have a tax obligation.";
   static const String contactUs247 = "Contact Us 24/7 : +1800 4548 98745";
   static const String english = "English";
+  static const String pinCodeIsRequired = "PIN code is required";
+  static const String pinCodeShouldOnlyContainDigits = "PIN code should only contain digits";
+  static const String pleaseEnterAValidDigitPINCode = "Please enter a valid 6-digit PIN code";
+  static const String pinCode = "PIN Code";
   static const String canceled = "Canceled";
   static const String creditCard = "Credit Card";
   static const String debitCard = "Debit Card";

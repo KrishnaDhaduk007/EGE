@@ -12,14 +12,14 @@ class NotificationController extends GetxController {
   var isLoading = false.obs;
   var isAcceptingOrder = false.obs;
   var isApprovingRestock = false.obs;
-  var approvingRestockId = ''.obs; // Track which specific restock is being approved
-  var rejectingRestockId = ''.obs; // Track which specific restock is being rejected
+  var approvingRestockId = ''.obs;
+  var rejectingRestockId = ''.obs;
   var unreadCount = 0.obs;
 
   @override
   void onInit() {
     super.onInit();
-    getNotifications();
+    // getNotifications();
   }
 
   void getNotifications() async {

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -250,6 +251,25 @@ String? validateConfirmPassword(String? value, String password) {
   if (value != password) {
     return 'Passwords do not match';
   }
+  return null;
+}
+
+/// ✅ Pincode Validator (6-digit Indian PIN code)
+String? validatePinCode(String? pinCode) {
+  if (pinCode == null || pinCode.trim().isEmpty) {
+    return AppTexts.pinCodeIsRequired;
+  }
+  
+  String trimmedPinCode = pinCode.trim();
+  
+  if (trimmedPinCode.length != 6) {
+    return AppTexts.pleaseEnterAValidDigitPINCode;
+  }
+  
+  if (!RegExp(r'^[0-9]{6}$').hasMatch(trimmedPinCode)) {
+    return AppTexts.pinCodeShouldOnlyContainDigits;
+  }
+  
   return null;
 }
 

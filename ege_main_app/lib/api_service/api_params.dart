@@ -1,6 +1,6 @@
 class ApiParams {
   static const String roleFarmer = "farmer";
-  static const String roleDeliveryPartner = "delivery partner";
+  static const String roleDeliveryPartner = "delivery_partner";
   static const String roleCustomer = "customer";
   static const String firstName = "firstName";
   static const String lastName = "lastName";
