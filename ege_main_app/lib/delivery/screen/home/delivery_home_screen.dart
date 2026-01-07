@@ -20,6 +20,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../farmer/background_container_screen.dart';
 
@@ -47,6 +49,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   }
 
   initData() {
+    dHomeController.updateAvailabilityFromProfile();
     dHomeController.getDeliveryStatistics();
     dHomeController.getDailyCapacity();
     dHomeController.getDeliveryOrders(status: "all");
@@ -94,24 +97,33 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   Widget _availabilityButton() {
     return Padding(
       padding: AppDimensions.paddingAllMedium,
-      child: CommonButton(
-        width: double.infinity,
-        text: 'Availability "ON"',
-        rightIcon: Padding(
-          padding: EdgeInsets.only(left: 90.w),
-          child: Obx(() => FlutterSwitch(
-              value: dHomeController.isAvailable.value,
-              onToggle: dHomeController.toggleAvailability,
+      child: Obx(() {
+        final isProfileAvailable = deliveryProfileController.profileData.value?.availability == AppTexts.available;
+        final availabilityStatus = deliveryProfileController.profileData.value?.availability ?? AppTexts.offline;
+        
+        return CommonButton(
+          width: double.infinity,
+          text: 'Availability "$availabilityStatus"',
+          rightIcon: Padding(
+            padding: EdgeInsets.only(left: 90.w),
+            child: FlutterSwitch(
+              value: isProfileAvailable,
+              onToggle: (value) {
+                dHomeController.toggleAvailability(value);
+              },
               activeColor: AppColors.successActionGreen,
               inactiveColor: AppColors.lightGray,
               toggleColor: AppColors.backGroundColor,
-              width: 44.w, height: 24.h,
-              toggleSize: 24, borderRadius: 30, padding: 2,
+              width: 44.w,
+              height: 24.h,
+              toggleSize: 24,
+              borderRadius: 30,
+              padding: 2,
             ),
           ),
-        ),
-        onPressed: () {},
-      ),
+          onPressed: () {},
+        );
+      }),
     );
   }
 
@@ -327,7 +339,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                   ));
                 });
               } else {
-                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
+                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen,distance: order.deliveryDistance ?? 0.0));
               }
             },
           );

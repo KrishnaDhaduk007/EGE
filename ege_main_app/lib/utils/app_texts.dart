@@ -68,6 +68,7 @@ class AppTexts {
   static const String setting = "Setting";
   static const String settings = "Settings";
   static const String offline = "Offline";
+  static const String available = "Available";
   static const String dashboard = "Dashboard";
   static const String orders = "Orders";
   static const String orderHistory = "Order History";

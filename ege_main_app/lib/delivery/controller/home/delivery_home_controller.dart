@@ -9,6 +9,7 @@ import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_scree
 import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
 import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
@@ -53,7 +54,8 @@ class DHomeController extends GetxController {
             await calculateDistanceForOrder(element);
           });
 
-            calculateCustomerLocationsForOrders();
+          calculateCustomerLocationsForOrders();
+          deliveryOrders.refresh();
 
           } else {
             deliveryOrders.clear();
@@ -350,15 +352,28 @@ class DHomeController extends GetxController {
         if (orderIndex != -1) {
           deliveryOrders[orderIndex].customerLatitude = locations.first.latitude;
           deliveryOrders[orderIndex].customerLongitude = locations.first.longitude;
-          deliveryOrders.refresh(); // Refresh the observable list
+          deliveryOrders.refresh(); // Refresh UI immediately
           print("Updated customer location for order $orderId: ${locations.first.latitude}, ${locations.first.longitude}");
 
           // Calculate distance after updating location
           await calculateDistanceForOrder(deliveryOrders[orderIndex]);
         }
+      } else {
+        // Set default coordinates if geocoding fails
+        final orderIndex = deliveryOrders.indexWhere((order) => order.id == orderId);
+        if (orderIndex != -1) {
+          deliveryOrders[orderIndex].deliveryDistance = 0.0;
+          deliveryOrders.refresh();
+        }
       }
     } catch (e) {
       print("Geocoding error for order $orderId: $e");
+      // Set default distance on geocoding error
+      final orderIndex = deliveryOrders.indexWhere((order) => order.id == orderId);
+      if (orderIndex != -1) {
+        deliveryOrders[orderIndex].deliveryDistance = 0.0;
+        deliveryOrders.refresh();
+      }
     }
   }
 
@@ -370,16 +385,23 @@ class DHomeController extends GetxController {
     }
 
     int attempts = 0;
-    while (attempts < 10) {
+    while (attempts < 5) { // Reduced attempts from 10 to 5
       if (order.customerLatitude != null && order.customerLongitude != null) {
         break;
       }
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(Duration(milliseconds: 500)); // Reduced delay from 1s to 500ms
       attempts++;
     }
 
     if (order.customerLatitude == null || order.customerLongitude == null) {
-      print("Customer location not available for order ${order.id}");
+      print("Customer location not available for order ${order.id} after 5 attempts");
+      // Set default distance to prevent null issues
+      order.deliveryDistance = 0.0;
+      final orderIndex = deliveryOrders.indexWhere((o) => o.id == order.id);
+      if (orderIndex != -1) {
+        deliveryOrders[orderIndex].deliveryDistance = 0.0;
+      }
+      deliveryOrders.refresh();
       return;
     }
 
@@ -398,13 +420,28 @@ class DHomeController extends GetxController {
       final orderIndex = deliveryOrders.indexWhere((o) => o.id == order.id);
       if (orderIndex != -1) {
         deliveryOrders[orderIndex].deliveryDistance = distanceInKm;
-        deliveryOrders.refresh();
+        deliveryOrders.refresh(); // Refresh UI immediately
       }
 
       print("Distance calculated for order ${order.id}: ${distanceInKm.toStringAsFixed(2)} km");
     } catch (e) {
       print("Error calculating distance for order ${order.id}: $e");
+      // Set default distance on error
+      order.deliveryDistance = 0.0;
+      final orderIndex = deliveryOrders.indexWhere((o) => o.id == order.id);
+      if (orderIndex != -1) {
+        deliveryOrders[orderIndex].deliveryDistance = 0.0;
+      }
+      deliveryOrders.refresh();
     }
+  }
+
+  void updateAvailabilityFromProfile() {
+      final profileController = Get.find<DeliveryProfileController>();
+      final availability = profileController.profileData.value?.availability;
+      if (availability != null) {
+        isAvailable.value = availability == AppTexts.available;
+      }
   }
 
   /// Calculate customer locations for all orders
@@ -414,11 +451,20 @@ class DHomeController extends GetxController {
           order.deliveryAddress!.isNotEmpty &&
           order.customerLatitude == null &&
           order.customerLongitude == null) {
+        // Initialize with default distance
+        order.deliveryDistance = 0.0;
+        
         getCustomerLocationFromAddress(order.deliveryAddress!, order.id).then((_) {
           calculateDistanceForOrder(order);
         });
+      } else if (order.deliveryDistance == null) {
+        // If coordinates exist but distance is null, calculate it
+        order.deliveryDistance = 0.0; // Default value
+        calculateDistanceForOrder(order);
       }
     }
+    // Initial refresh to show default distances
+    deliveryOrders.refresh();
   }
 
 }

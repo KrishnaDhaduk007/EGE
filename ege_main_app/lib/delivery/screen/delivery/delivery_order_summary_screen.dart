@@ -22,9 +22,10 @@ import 'package:latlong2/latlong.dart';
 
 class DOrderSummaryScreen extends StatefulWidget {
   final String orderId;
+  final double distance;
   final String? sourceScreen;
 
-  const DOrderSummaryScreen({super.key, required this.orderId, this.sourceScreen});
+  const DOrderSummaryScreen({super.key, required this.orderId, this.sourceScreen, required this.distance});
 
   @override
   State<DOrderSummaryScreen> createState() => _DOrderSummaryScreenState();
@@ -236,8 +237,9 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
   Widget _customerDetails(OrderDetail orderDetail) {
     final details = [
       {"label": "Customer Name", "value": orderDetail.user.fullName, "hasIcon": false},
-      {"label": "Contact Number", "value": orderDetail.customerContactNumber ?? orderDetail.user.mobile, "hasIcon": true},
-      {"label": "Total Distance", "value": "${orderDetail.deliveryDistance?.toStringAsFixed(2) ?? '0.0'}km", "hasIcon": false},
+      {"label": "Contact Number", "value": orderDetail.deliveryAddressId?.phone ?? orderDetail.user.mobile, "hasIcon": true},
+      {"label": "Total Distance", "value": "${widget.distance.toStringAsFixed(2) ?? '0.0'}km", "hasIcon": false},
+      // {"label": "Total Distance", "value": "${orderDetail.deliveryDistance?.toStringAsFixed(2) ?? '0.0'}km", "hasIcon": false},
       {"label": "Payment Collection", "value": "₹${orderDetail.totalAmount.toStringAsFixed(2)}", "hasIcon": false},
     ];
 

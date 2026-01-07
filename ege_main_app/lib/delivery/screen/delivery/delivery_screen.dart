@@ -143,7 +143,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
         );
       }
 
-      return ListView.builder(
+      return Obx(() => ListView.builder(
         physics: const BouncingScrollPhysics(),
         itemCount: dHomeController.deliveryOrders.length,
         itemBuilder: (context, index) {
@@ -178,12 +178,12 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                   ));
                 });
               } else {
-                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
+                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen,distance: order.deliveryDistance ?? 0.0,));
               }
             },
           );
         },
-      );
+      ));
     });
   }
 
