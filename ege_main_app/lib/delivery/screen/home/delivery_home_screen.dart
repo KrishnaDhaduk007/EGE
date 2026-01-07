@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
+import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -31,6 +32,7 @@ class DeliveryHomeScreen extends StatefulWidget {
 
 class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   final DHomeController dHomeController = Get.put(DHomeController(), tag: ApiParams.deliveryHomeScreen);
+  final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
 
   var customerLatitude = Rx<double?>(null);
   var customerLongitude = Rx<double?>(null);
@@ -264,7 +266,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   }
 
   Widget _deliveryTabs() {
-    return Obx(() => CommonTabsFilterBar(
+    return Obx(() => deliveryProfileController.profileData.value?.availability == AppTexts.offline ? Container() : CommonTabsFilterBar(
       tabs: dHomeController.deliveryHeaderList,
       selectedIndex: dHomeController.selectStatusIndex.value,
       onTap: (index) => dHomeController.selectItem(index),
@@ -273,6 +275,10 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
 
   Widget _deliverySectionList() {
     return Obx(() {
+      if (deliveryProfileController.profileData.value?.availability == AppTexts.offline) {
+        return Container();
+      }
+
       if (dHomeController.isOrdersLoading.value) {
         return Padding(
           padding:EdgeInsets.only(top: 40.0.h),

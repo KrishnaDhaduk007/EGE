@@ -4,6 +4,7 @@ import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
+import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_order_summary_screen.dart';
 import 'package:ege_main_app/delivery/widgets/delivery_common_card.dart';
@@ -29,6 +30,7 @@ class DeliveryScreen extends StatefulWidget {
 }
 
 class _DeliveryScreenState extends State<DeliveryScreen> {
+  final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
   late final DHomeController dHomeController;
   
   var customerLatitude = Rx<double?>(null);
@@ -80,7 +82,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         showGradient: true,
-        title: "Delivery",
+        title: AppTexts.delivery,
         actions: [],
       ),
       body: Padding(
@@ -106,7 +108,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   // }
 
   Widget _deliveryTabs() {
-    return Obx(() => CommonTabsFilterBar(
+    return Obx(() => deliveryProfileController.profileData.value?.availability == AppTexts.offline ? Container() : CommonTabsFilterBar(
       tabs: dHomeController.deliveryHeaderList,
       selectedIndex: dHomeController.selectStatusIndex.value,
       onTap: (index) {
@@ -119,6 +121,10 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
 
   Widget _deliverySectionList() {
     return Obx(() {
+      if (deliveryProfileController.profileData.value?.availability == AppTexts.offline) {
+        return Container();
+      }
+
       if (dHomeController.isOrdersLoading.value) {
         return Center(
           child: Padding(
@@ -132,7 +138,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
         return Center(
           child: Padding(
             padding: EdgeInsets.only(top: 40.0.h),
-            child: NoDataFound(message: "No orders found"),
+            child: NoDataFound(message: AppTexts.noOrdersFound),
           ),
         );
       }

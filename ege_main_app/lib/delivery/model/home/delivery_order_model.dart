@@ -32,7 +32,7 @@ class DeliveryOrderModel {
   final String? customerNotes;
   final LastUpdatedBy? lastUpdatedBy;
   final List<dynamic>? updateHistory;
-  final double? deliveryDistance;
+  double? deliveryDistance;
   final double? co2SavedGrams;
   final String? co2CalculatedAt;
   final String orderType;

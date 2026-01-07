@@ -6,6 +6,7 @@ import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
+import 'package:ege_main_app/delivery/controller/home/delivery_home_controller.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -386,6 +387,15 @@ class DeliveryProfileController extends GetxController {
             }
 
             profileImageFile.value = null;
+          }
+
+          // Update availability in home controller if it exists
+          try {
+            final homeController = Get.find<DHomeController>();
+            homeController.updateAvailabilityFromProfile();
+          } catch (e) {
+            // Home controller might not be initialized yet
+            print("Home controller not found: $e");
           }
 
           if (showLoading) {

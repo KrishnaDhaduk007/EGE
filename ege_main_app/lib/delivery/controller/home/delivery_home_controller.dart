@@ -8,9 +8,13 @@ import 'package:ege_main_app/delivery/model/home/delivery_statistics_model.dart'
 import 'package:ege_main_app/delivery/screen/delivery/delivery_check_order_screen.dart';
 import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
+import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:latlong2/latlong.dart';
+
 /// Added 01/09
 class DHomeController extends GetxController {
   RxBool isAvailable = false.obs;
@@ -22,6 +26,7 @@ class DHomeController extends GetxController {
   var declineOrderLoading = false.obs;
   var collectOrderLoading = false.obs;
   var acceptOrderLoading = false.obs;
+  LatLng? currentLocation;
 
   var orderDetail = Rx<OrderDetailModel?>(null);
   var isOrderDetailLoading = false.obs;
@@ -43,6 +48,11 @@ class DHomeController extends GetxController {
           if (data["orders"] != null && data["orders"] is List) {
             List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
             deliveryOrders.value = allOrders;
+
+          allOrders.forEach((element) async {
+            await calculateDistanceForOrder(element);
+          });
+
             calculateCustomerLocationsForOrders();
 
           } else {
@@ -81,6 +91,7 @@ class DHomeController extends GetxController {
           }
 
           Constant().showCommonSnackBar(message: message);
+          Get.find<DeliveryProfileController>().getProfileData();
         },
         onErrorCallback: (message, code) {
           Constant().showCommonSnackBar(message: message, isError: true);
@@ -132,8 +143,18 @@ class DHomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    getCurrentLocation();
     getDailyCapacity();
     getDeliveryStatistics();
+  }
+
+  getCurrentLocation() async {
+    Position position = await Geolocator.getCurrentPosition(
+      desiredAccuracy: LocationAccuracy.high,
+      timeLimit: Duration(seconds: 10),
+    );
+
+    currentLocation = LatLng(position.latitude, position.longitude);
   }
 
   void getDailyCapacity() {
@@ -316,12 +337,12 @@ class DHomeController extends GetxController {
   }
 
   /// Get customer location from address
-  Future<void> getCustomerLocationFromAddress(String address, String orderId) async {
+  getCustomerLocationFromAddress(String address, String orderId) async {
     if (address.isEmpty) return;
 
     try {
       List<Location> locations = await locationFromAddress(address);
-      print("Customer location from address: $address -> ${locations}");
+      print("Customer location from address: $address -> $locations");
 
       if (locations.isNotEmpty) {
         // Find the order and update its customer location
@@ -331,10 +352,58 @@ class DHomeController extends GetxController {
           deliveryOrders[orderIndex].customerLongitude = locations.first.longitude;
           deliveryOrders.refresh(); // Refresh the observable list
           print("Updated customer location for order $orderId: ${locations.first.latitude}, ${locations.first.longitude}");
+
+          // Calculate distance after updating location
+          await calculateDistanceForOrder(deliveryOrders[orderIndex]);
         }
       }
     } catch (e) {
       print("Geocoding error for order $orderId: $e");
+    }
+  }
+
+  /// Calculate distance between current location and customer location for an order
+  Future<void> calculateDistanceForOrder(DeliveryOrderModel order) async {
+    if (currentLocation == null) {
+      print("Current location is null, cannot calculate distance");
+      return;
+    }
+
+    int attempts = 0;
+    while (attempts < 10) {
+      if (order.customerLatitude != null && order.customerLongitude != null) {
+        break;
+      }
+      await Future.delayed(Duration(seconds: 1));
+      attempts++;
+    }
+
+    if (order.customerLatitude == null || order.customerLongitude == null) {
+      print("Customer location not available for order ${order.id}");
+      return;
+    }
+
+    try {
+      double distanceInMeters = Geolocator.distanceBetween(
+        currentLocation!.latitude,
+        currentLocation!.longitude,
+        order.customerLatitude!,
+        order.customerLongitude!,
+      );
+
+      double distanceInKm = distanceInMeters / 1000;
+
+      order.deliveryDistance = distanceInKm;
+
+      final orderIndex = deliveryOrders.indexWhere((o) => o.id == order.id);
+      if (orderIndex != -1) {
+        deliveryOrders[orderIndex].deliveryDistance = distanceInKm;
+        deliveryOrders.refresh();
+      }
+
+      print("Distance calculated for order ${order.id}: ${distanceInKm.toStringAsFixed(2)} km");
+    } catch (e) {
+      print("Error calculating distance for order ${order.id}: $e");
     }
   }
 
@@ -345,7 +414,9 @@ class DHomeController extends GetxController {
           order.deliveryAddress!.isNotEmpty &&
           order.customerLatitude == null &&
           order.customerLongitude == null) {
-        getCustomerLocationFromAddress(order.deliveryAddress!, order.id);
+        getCustomerLocationFromAddress(order.deliveryAddress!, order.id).then((_) {
+          calculateDistanceForOrder(order);
+        });
       }
     }
   }
