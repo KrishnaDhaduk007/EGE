@@ -308,32 +308,20 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             onPayNow: () {
               if (dHomeController.selectStatusIndex.value == 3) {
                 WidgetsBinding.instance.addPostFrameCallback((_) async {
-                  // Check if coordinates are already available in the order
-                  double? deliveryLatitude = order.customerLatitude ?? order.deliveryAddressId?.latitude;
-                  double? deliveryLongitude = order.customerLongitude ?? order.deliveryAddressId?.longitude;
-                  
-                  // If coordinates are not available, try to get them from address
-                  if (deliveryLatitude == null || deliveryLongitude == null) {
-                    await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
-                    
-                    // Wait a bit for the reactive variables to update
-                    await Future.delayed(Duration(milliseconds: 100));
-                    
-                    // Get updated coordinates
-                    deliveryLatitude = customerLatitude.value;
-                    deliveryLongitude = customerLongitude.value;
-                  }
-                  
+                  await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
+
+                  await Future.delayed(Duration(milliseconds: 100));
+
                   Get.to(() => OrderCheckScreen(
                     isStartDelivery: true,
                     orderId: order.id,
-                    deliveryLatitude: deliveryLatitude,
-                    deliveryLongitude: deliveryLongitude,
+                    deliveryLatitude: customerLatitude.value,
+                    deliveryLongitude: customerLongitude.value,
                     deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,
                   ));
                 });
               } else {
-                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliveryHomeScreen));
+                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
               }
             },
           );

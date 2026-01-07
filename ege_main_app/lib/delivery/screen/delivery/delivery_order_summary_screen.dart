@@ -40,7 +40,12 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
   @override
   void initState() {
     super.initState();
-    dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
+    try {
+      dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
+    } catch (e) {
+      final tag = widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen;
+      dHomeController = Get.put(DHomeController(), tag: tag);
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       dHomeController.getOrderDetails(orderId: widget.orderId);
     });
