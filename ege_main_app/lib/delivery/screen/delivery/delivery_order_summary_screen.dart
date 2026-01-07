@@ -274,14 +274,46 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
       final deliveryLongitude = customerLongitude.value;
 
       return InkWell(
-        onTap: () {
-          Get.to(() => OrderCheckScreen(
-            orderId: orderDetail.id,
-            deliveryLocation: (deliveryLatitude != null && deliveryLongitude != null) ? LatLng(deliveryLatitude, deliveryLongitude)
-                : const LatLng(21.229640, 72.8904008),
-            deliveryLatitude:deliveryLatitude ,deliveryLongitude: deliveryLongitude,
-            sourceScreen: widget.sourceScreen,
-          ));
+        onTap: () async {
+          if (orderDetail.deliveryAddress.isEmpty) {
+            Constant().showCommonSnackBar(message: AppTexts.deliveryAddressNotAvailable,isError: true);
+            return;
+          }
+          
+          // If coordinates are not available yet, try to get them first
+          if (deliveryLatitude == null || deliveryLongitude == null) {
+            await _getCustomerLocationFromAddress(orderDetail.deliveryAddress);
+            
+            // Wait a bit for the reactive variables to update
+            await Future.delayed(Duration(milliseconds: 100));
+            
+            // Get updated coordinates
+            final updatedLatitude = customerLatitude.value;
+            final updatedLongitude = customerLongitude.value;
+
+            print("updatedLatitude==$deliveryLatitude");
+            print("updatedLongitude==$deliveryLongitude");
+            
+            Get.to(() => OrderCheckScreen(
+              orderId: orderDetail.id,
+              deliveryLatitude: updatedLatitude,
+              deliveryLongitude: updatedLongitude,
+              deliveryMobileNumber: orderDetail.deliveryAddressId?.phone ?? orderDetail.user.mobile,
+              sourceScreen: widget.sourceScreen,
+            ));
+          } else {
+            print("deliveryLatitude==$deliveryLatitude");
+            print("deliveryLongitude==$deliveryLongitude");
+
+            // Coordinates are already available, navigate directly
+            Get.to(() => OrderCheckScreen(
+              orderId: orderDetail.id,
+              deliveryLatitude: deliveryLatitude,
+              deliveryLongitude: deliveryLongitude,
+              deliveryMobileNumber: orderDetail.deliveryAddressId?.phone ?? orderDetail.user.mobile,
+              sourceScreen: widget.sourceScreen,
+            ));
+          }
         },
         child: Row(
           children: [
@@ -292,13 +324,10 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                   ? Container(
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8.r),
-                        color: Colors.grey[300],
+                        color: AppColors.blueGrey,
                       ),
                       child: Center(
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(AppColors.buttonColor),
-                        ),
+                        child: CircularProgressIndicator(strokeWidth: 2.w, valueColor: AlwaysStoppedAnimation<Color>(AppColors.pinkMagenta)),
                       ),
                     )
                   : deliveryLatitude != null && deliveryLongitude != null

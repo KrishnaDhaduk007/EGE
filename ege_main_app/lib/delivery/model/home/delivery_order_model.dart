@@ -2,12 +2,14 @@
 class DeliveryOrderModel {
   String id;
   final User? user;
+  final String? farmer;
+  final String? farmerStatus;
   final String status;
   final String trackingStatus;
   final double totalAmount;
   final String? deliveryAddress;
-  final String? deliveryAddressId;
-  final String? pincode;
+  final DeliveryAddressId? deliveryAddressId;
+  final String? pinCode;
   final String paymentStatus;
   final String paymentType;
   final String? stripePaymentIntentId;
@@ -34,6 +36,7 @@ class DeliveryOrderModel {
   final double? co2SavedGrams;
   final String? co2CalculatedAt;
   final String orderType;
+  final String? deliverySpeed;
   final String? subscriptionId;
   final dynamic coupon;
   final String? couponCode;
@@ -44,12 +47,14 @@ class DeliveryOrderModel {
   DeliveryOrderModel({
     required this.id,
     this.user,
+    this.farmer,
+    this.farmerStatus,
     required this.status,
     required this.trackingStatus,
     required this.totalAmount,
     this.deliveryAddress,
     this.deliveryAddressId,
-    this.pincode,
+    this.pinCode,
     required this.paymentStatus,
     required this.paymentType,
     this.stripePaymentIntentId,
@@ -76,6 +81,7 @@ class DeliveryOrderModel {
     this.co2SavedGrams,
     this.co2CalculatedAt,
     required this.orderType,
+    this.deliverySpeed,
     this.subscriptionId,
     this.coupon,
     this.couponCode,
@@ -97,12 +103,14 @@ class DeliveryOrderModel {
     return DeliveryOrderModel(
       id: json["_id"] ?? "",
       user: json["user"] != null ? User.fromJson(json["user"]) : null,
+      farmer: _extractString(json["farmer"]),
+      farmerStatus: _extractString(json["farmerStatus"]),
       status: json["status"] ?? "",
       trackingStatus: json["trackingStatus"] ?? "",
       totalAmount: (json["totalAmount"] ?? 0).toDouble(),
-      deliveryAddress: _extractString(json["deliveryAddress"], mapKey: "address"),
-      deliveryAddressId: _extractString(json["deliveryAddressId"]),
-      pincode: _extractString(json["pincode"]),
+      deliveryAddress: json["deliveryAddress"],
+      deliveryAddressId: json["deliveryAddressId"] != null ? DeliveryAddressId.fromJson(json["deliveryAddressId"]) : null,
+      pinCode: _extractString(json["pincode"]),
       paymentStatus: json["paymentStatus"] ?? "",
       paymentType: json["paymentType"] ?? "",
       stripePaymentIntentId: _extractString(json["stripePaymentIntentId"]),
@@ -135,12 +143,69 @@ class DeliveryOrderModel {
       co2SavedGrams: json["co2SavedGrams"]?.toDouble(),
       co2CalculatedAt: _extractString(json["co2CalculatedAt"]),
       orderType: json["orderType"] ?? "regular",
+      deliverySpeed: _extractString(json["deliverySpeed"]),
       subscriptionId: _extractString(json["subscriptionId"]),
       coupon: json["coupon"],
       couponCode: _extractString(json["couponCode"]),
       discountAmount: (json["discountAmount"] ?? 0).toDouble(),
       customerLatitude: json["customerLatitude"]?.toDouble(),
       customerLongitude: json["customerLongitude"]?.toDouble(),
+    );
+  }
+}
+
+class DeliveryAddressId {
+  final String id;
+  final String userId;
+  final String type;
+  final String label;
+  final String address;
+  final String city;
+  final String province;
+  final String postalCode;
+  final String country;
+  final String phone;
+  final double latitude;
+  final double longitude;
+  final String createdAt;
+  final String updatedAt;
+  final int v;
+
+  DeliveryAddressId({
+    required this.id,
+    required this.userId,
+    required this.type,
+    required this.label,
+    required this.address,
+    required this.city,
+    required this.province,
+    required this.postalCode,
+    required this.country,
+    required this.phone,
+    required this.latitude,
+    required this.longitude,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.v,
+  });
+
+  factory DeliveryAddressId.fromJson(Map<String, dynamic> json) {
+    return DeliveryAddressId(
+      id: json["_id"] ?? "",
+      userId: json["userId"] ?? "",
+      type: json["type"] ?? "",
+      label: json["label"] ?? "",
+      address: json["address"] ?? "",
+      city: json["city"] ?? "",
+      province: json["province"] ?? "",
+      postalCode: json["postalCode"] ?? "",
+      country: json["country"] ?? "",
+      phone: json["phone"] ?? "",
+      latitude: (json["latitude"] ?? 0).toDouble(),
+      longitude: (json["longitude"] ?? 0).toDouble(),
+      createdAt: json["createdAt"] ?? "",
+      updatedAt: json["updatedAt"] ?? "",
+      v: json["__v"] ?? 0,
     );
   }
 }
@@ -209,6 +274,9 @@ class ProductModel {
   final bool isMostSelling;
   final String? expiryDate;
   final String? coldStorageId;
+  final double averageCo2Rating;
+  final int co2RatingCount;
+  final String? flashSaleEndTime;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
   final String createdAt;
@@ -241,6 +309,9 @@ class ProductModel {
     required this.isMostSelling,
     this.expiryDate,
     this.coldStorageId,
+    required this.averageCo2Rating,
+    required this.co2RatingCount,
+    this.flashSaleEndTime,
     this.carbonFootprint,
     this.nutritionInfo,
     required this.createdAt,
@@ -299,6 +370,9 @@ class ProductModel {
       isMostSelling: json["isMostSelling"] ?? false,
       expiryDate: json["expiryDate"],
       coldStorageId: json["coldStorageId"],
+      averageCo2Rating: (json["average_co2_rating"] ?? 0).toDouble(),
+      co2RatingCount: json["co2_rating_count"] ?? 0,
+      flashSaleEndTime: json["flashSaleEndTime"],
       carbonFootprint: json["carbon_footprint"] != null
           ? CarbonFootprint.fromJson(json["carbon_footprint"])
           : null,

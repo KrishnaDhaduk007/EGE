@@ -12,6 +12,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -19,8 +20,9 @@ import 'package:get/get.dart';
 class DeliveryScreen extends StatefulWidget {
   final bool isStartDelivery;
   final String? orderId;
+  final bool showCollectedTab;
 
-  const DeliveryScreen({super.key, this.isStartDelivery = false, this.orderId});
+  const DeliveryScreen({super.key, this.isStartDelivery = false, this.orderId, this.showCollectedTab = false});
 
   @override
   State<DeliveryScreen> createState() => _DeliveryScreenState();
@@ -28,13 +30,41 @@ class DeliveryScreen extends StatefulWidget {
 
 class _DeliveryScreenState extends State<DeliveryScreen> {
   late final DHomeController dHomeController;
+  
+  var customerLatitude = Rx<double?>(null);
+  var customerLongitude = Rx<double?>(null);
+  var isGeocodingLoading = false.obs;
 
   @override
   void initState() {
     super.initState();
     dHomeController = Get.put(DHomeController(), tag: ApiParams.deliverScreen);
-    dHomeController.selectStatusIndex.value = 0;
-    dHomeController.getDeliveryOrders(status: 'all');
+    
+    // Show collected tab if coming from collectOrder, otherwise show all orders
+    if (widget.showCollectedTab) {
+      dHomeController.selectStatusIndex.value = 3; // Collected index
+      dHomeController.getDeliveryOrders(status: 'collected');
+    } else {
+      dHomeController.selectStatusIndex.value = 0;
+      dHomeController.getDeliveryOrders(status: 'all');
+    }
+  }
+
+  Future<void> _getCustomerLocationFromAddress(String address) async {
+    if (address.isEmpty) return;
+
+    isGeocodingLoading(true);
+    try {
+      List<Location> locations = await locationFromAddress(address);
+      if (locations.isNotEmpty) {
+        customerLatitude.value = locations.first.latitude;
+        customerLongitude.value = locations.first.longitude;
+      }
+    } catch (e) {
+      print("Geocoding error: $e");
+    } finally {
+      isGeocodingLoading(false);
+    }
   }
 
   @override
@@ -127,12 +157,31 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
             buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
             onPayNow: () {
               if (dHomeController.selectStatusIndex.value == 3) {
-                Get.to(() => OrderCheckScreen(
-                  isStartDelivery: true,
-                  orderId: order.id,
-                  deliveryLatitude: order.currentLocation?.latitude,
-                  deliveryLongitude: order.currentLocation?.longitude,
-                ));
+                WidgetsBinding.instance.addPostFrameCallback((_) async {
+                  // Check if coordinates are already available in the order
+                  double? deliveryLatitude = order.customerLatitude ?? order.deliveryAddressId?.latitude;
+                  double? deliveryLongitude = order.customerLongitude ?? order.deliveryAddressId?.longitude;
+                  
+                  // If coordinates are not available, try to get them from address
+                  if (deliveryLatitude == null || deliveryLongitude == null) {
+                    await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
+                    
+                    // Wait a bit for the reactive variables to update
+                    await Future.delayed(Duration(milliseconds: 100));
+                    
+                    // Get updated coordinates
+                    deliveryLatitude = customerLatitude.value;
+                    deliveryLongitude = customerLongitude.value;
+                  }
+                  
+                  Get.to(() => OrderCheckScreen(
+                    isStartDelivery: true,
+                    orderId: order.id,
+                    deliveryLatitude: deliveryLatitude,
+                    deliveryLongitude: deliveryLongitude,
+                    deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,
+                  ));
+                });
               } else {
                 Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen));
               }

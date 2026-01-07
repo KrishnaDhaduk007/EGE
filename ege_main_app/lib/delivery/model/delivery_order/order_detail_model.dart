@@ -13,13 +13,15 @@ class OrderDetailModel {
 }
 
 class OrderDetail {
-  // final CurrentLocation? currentLocation;
+  final CurrentLocation? currentLocation;
   final LastUpdatedBy? lastUpdatedBy;
   final String id;
   final UserDetail user;
+  final String? farmer;
+  final String? farmerStatus;
   final List<OrderProductDetail> products;
   final double totalAmount;
-  final Coupon? coupon;
+  final dynamic coupon;
   final String? couponCode;
   final double discountAmount;
   final String status;
@@ -30,9 +32,9 @@ class OrderDetail {
   final String? razorpayOrderId;
   final String? razorpayPaymentId;
   final DeliveryPartner? deliveryPartner;
-  final String deliveryAddressId;
+  final DeliveryAddressId? deliveryAddressId;
   final String deliveryAddress;
-  final String? pincode;
+  final String? pinCode;
   final String? cancellationReason;
   final String? estimatedDeliveryTime;
   final String? deliveryNotes;
@@ -47,16 +49,19 @@ class OrderDetail {
   final double? co2SavedGrams;
   final String? co2CalculatedAt;
   final String orderType;
+  final String? deliverySpeed;
   final String? subscriptionId;
   final List<dynamic>? updateHistory;
   final String createdAt;
   final String updatedAt;
 
   OrderDetail({
-    // this.currentLocation,
+    this.currentLocation,
     this.lastUpdatedBy,
     required this.id,
     required this.user,
+    this.farmer,
+    this.farmerStatus,
     required this.products,
     required this.totalAmount,
     this.coupon,
@@ -70,9 +75,9 @@ class OrderDetail {
     this.razorpayOrderId,
     this.razorpayPaymentId,
     this.deliveryPartner,
-    required this.deliveryAddressId,
+    this.deliveryAddressId,
     required this.deliveryAddress,
-    this.pincode,
+    this.pinCode,
     this.cancellationReason,
     this.estimatedDeliveryTime,
     this.deliveryNotes,
@@ -87,6 +92,7 @@ class OrderDetail {
     this.co2SavedGrams,
     this.co2CalculatedAt,
     required this.orderType,
+    this.deliverySpeed,
     this.subscriptionId,
     this.updateHistory,
     required this.createdAt,
@@ -95,19 +101,21 @@ class OrderDetail {
 
   factory OrderDetail.fromJson(Map<String, dynamic> json) {
     return OrderDetail(
-      // currentLocation: json["currentLocation"] != null
-      //     ? CurrentLocation.fromJson(json["currentLocation"])
-      //     : null,
+      currentLocation: json["currentLocation"] != null
+          ? CurrentLocation.fromJson(json["currentLocation"])
+          : null,
       lastUpdatedBy: json["lastUpdatedBy"] != null
           ? LastUpdatedBy.fromJson(json["lastUpdatedBy"])
           : null,
       id: json["_id"] ?? "",
       user: UserDetail.fromJson(json["user"] ?? {}),
+      farmer: json["farmer"],
+      farmerStatus: json["farmerStatus"],
       products: (json["products"] as List<dynamic>? ?? [])
           .map((e) => OrderProductDetail.fromJson(e))
           .toList(),
       totalAmount: (json["totalAmount"] ?? 0).toDouble(),
-      coupon: json["coupon"] != null ? Coupon.fromJson(json["coupon"]) : null,
+      coupon: json["coupon"],
       couponCode: json["couponCode"],
       discountAmount: (json["discountAmount"] ?? 0).toDouble(),
       status: json["status"] ?? "",
@@ -120,9 +128,11 @@ class OrderDetail {
       deliveryPartner: json["deliveryPartner"] != null
           ? DeliveryPartner.fromJson(json["deliveryPartner"])
           : null,
-      deliveryAddressId: json["deliveryAddressId"] ?? "",
+      deliveryAddressId: json["deliveryAddressId"] != null
+          ? DeliveryAddressId.fromJson(json["deliveryAddressId"])
+          : null,
       deliveryAddress: json["deliveryAddress"] ?? "",
-      pincode: json["pincode"],
+      pinCode: json["pincode"],
       cancellationReason: json["cancellationReason"],
       estimatedDeliveryTime: json["estimatedDeliveryTime"],
       deliveryNotes: json["deliveryNotes"],
@@ -137,6 +147,7 @@ class OrderDetail {
       co2SavedGrams: json["co2SavedGrams"]?.toDouble(),
       co2CalculatedAt: json["co2CalculatedAt"],
       orderType: json["orderType"] ?? "",
+      deliverySpeed: json["deliverySpeed"],
       subscriptionId: json["subscriptionId"],
       updateHistory: json["updateHistory"] as List<dynamic>?,
       createdAt: json["createdAt"] ?? "",
@@ -151,7 +162,7 @@ class UserDetail {
   final String lastName;
   final String mobile;
   final String email;
-  final bool isVerified;
+  final String? password;
   final String? profileImage;
   final String? governmentIdImage;
   final String platform;
@@ -171,7 +182,12 @@ class UserDetail {
   final List<dynamic> vehicles;
   final String createdAt;
   final String updatedAt;
-  final String referralCode;
+  final bool isVerified;
+  final String? address;
+  final String? city;
+  final String? country;
+  final String? industry;
+  final String? postalCode;
 
   UserDetail({
     required this.id,
@@ -179,7 +195,7 @@ class UserDetail {
     required this.lastName,
     required this.mobile,
     required this.email,
-    required this.isVerified,
+    this.password,
     this.profileImage,
     this.governmentIdImage,
     required this.platform,
@@ -199,7 +215,12 @@ class UserDetail {
     required this.vehicles,
     required this.createdAt,
     required this.updatedAt,
-    required this.referralCode,
+    required this.isVerified,
+    this.address,
+    this.city,
+    this.country,
+    this.industry,
+    this.postalCode,
   });
 
   factory UserDetail.fromJson(Map<String, dynamic> json) {
@@ -209,7 +230,7 @@ class UserDetail {
       lastName: json["lastName"] ?? "",
       mobile: json["mobile"] ?? "",
       email: json["email"] ?? "",
-      isVerified: json["isVerified"] ?? false,
+      password: json["password"],
       profileImage: json["profileImage"],
       governmentIdImage: json["governmentIdImage"],
       platform: json["platform"] ?? "",
@@ -231,7 +252,12 @@ class UserDetail {
       vehicles: json["vehicles"] as List<dynamic>? ?? [],
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
-      referralCode: json["referralCode"] ?? "",
+      isVerified: json["isVerified"] ?? false,
+      address: json["address"],
+      city: json["city"],
+      country: json["country"],
+      industry: json["industry"],
+      postalCode: json["postalCode"],
     );
   }
 
@@ -283,7 +309,6 @@ class ProductDetail {
   final double seasonalCapacity;
   final List<String> productSKUs;
   final double pricePerKg;
-  final double b2bDiscountPercent;
   final List<String> images;
   final Map<String, dynamic>? barcodeMetadata;
   final String? barcodeValue;
@@ -300,6 +325,9 @@ class ProductDetail {
   final bool isMostSelling;
   final String? expiryDate;
   final String? coldStorageId;
+  final double averageCo2Rating;
+  final int co2RatingCount;
+  final String? flashSaleEndTime;
   final String createdAt;
   final String updatedAt;
 
@@ -315,7 +343,6 @@ class ProductDetail {
     required this.seasonalCapacity,
     required this.productSKUs,
     required this.pricePerKg,
-    required this.b2bDiscountPercent,
     required this.images,
     this.barcodeMetadata,
     this.barcodeValue,
@@ -332,6 +359,9 @@ class ProductDetail {
     required this.isMostSelling,
     this.expiryDate,
     this.coldStorageId,
+    required this.averageCo2Rating,
+    required this.co2RatingCount,
+    this.flashSaleEndTime,
     required this.createdAt,
     required this.updatedAt,
   });
@@ -355,7 +385,6 @@ class ProductDetail {
           .map((e) => e.toString())
           .toList(),
       pricePerKg: (json["price_per_kg"] ?? 0).toDouble(),
-      b2bDiscountPercent: (json["b2bDiscountPercent"] ?? 0).toDouble(),
       images: (json["images"] as List<dynamic>? ?? [])
           .map((e) => e.toString())
           .toList(),
@@ -374,6 +403,9 @@ class ProductDetail {
       isMostSelling: json["isMostSelling"] ?? false,
       expiryDate: json["expiryDate"],
       coldStorageId: json["coldStorageId"],
+      averageCo2Rating: (json["average_co2_rating"] ?? 0).toDouble(),
+      co2RatingCount: json["co2_rating_count"] ?? 0,
+      flashSaleEndTime: json["flashSaleEndTime"],
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
     );
@@ -527,22 +559,78 @@ class DeliveryPartner {
   }
 }
 
-// class CurrentLocation {
-//   final double? latitude;
-//   final double? longitude;
-//
-//   CurrentLocation({
-//     this.latitude,
-//     this.longitude,
-//   });
-//
-//   factory CurrentLocation.fromJson(Map<String, dynamic> json) {
-//     return CurrentLocation(
-//       latitude: json["latitude"]?.toDouble(),
-//       longitude: json["longitude"]?.toDouble(),
-//     );
-//   }
-// }
+class DeliveryAddressId {
+  final String id;
+  final String userId;
+  final String type;
+  final String label;
+  final String address;
+  final String city;
+  final String province;
+  final String postalCode;
+  final String country;
+  final String phone;
+  final double latitude;
+  final double longitude;
+  final String createdAt;
+  final String updatedAt;
+  final int v;
+
+  DeliveryAddressId({
+    required this.id,
+    required this.userId,
+    required this.type,
+    required this.label,
+    required this.address,
+    required this.city,
+    required this.province,
+    required this.postalCode,
+    required this.country,
+    required this.phone,
+    required this.latitude,
+    required this.longitude,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.v,
+  });
+
+  factory DeliveryAddressId.fromJson(Map<String, dynamic> json) {
+    return DeliveryAddressId(
+      id: json["_id"] ?? "",
+      userId: json["userId"] ?? "",
+      type: json["type"] ?? "",
+      label: json["label"] ?? "",
+      address: json["address"] ?? "",
+      city: json["city"] ?? "",
+      province: json["province"] ?? "",
+      postalCode: json["postalCode"] ?? "",
+      country: json["country"] ?? "",
+      phone: json["phone"] ?? "",
+      latitude: (json["latitude"] ?? 0).toDouble(),
+      longitude: (json["longitude"] ?? 0).toDouble(),
+      createdAt: json["createdAt"] ?? "",
+      updatedAt: json["updatedAt"] ?? "",
+      v: json["__v"] ?? 0,
+    );
+  }
+}
+
+class CurrentLocation {
+  final double? latitude;
+  final double? longitude;
+
+  CurrentLocation({
+    this.latitude,
+    this.longitude,
+  });
+
+  factory CurrentLocation.fromJson(Map<String, dynamic> json) {
+    return CurrentLocation(
+      latitude: json["latitude"]?.toDouble(),
+      longitude: json["longitude"]?.toDouble(),
+    );
+  }
+}
 
 class LastUpdatedBy {
   final String? userId;

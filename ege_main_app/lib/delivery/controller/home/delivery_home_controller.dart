@@ -257,7 +257,7 @@ class DHomeController extends GetxController {
           /// Refresh orders list after collect
           final status = _getStatusFromIndex(selectStatusIndex.value);
           getDeliveryOrders(status: status);
-          Get.offAll(() => DeliveryScreen(isStartDelivery: true, orderId: orderId));
+          Get.offAll(() => DeliveryScreen(showCollectedTab: true));
         },
         onErrorCallback: (message, code) {
           collectOrderLoading(false);

@@ -118,6 +118,7 @@ class AppTexts {
   static const String paymentStatus = "Payment Status";
   static const String delivery = "Delivery";
   static const String deliveryAddress = "Delivery Address";
+  static const String deliveryAddressNotAvailable = "Delivery address not available";
   static const String deliveryTime = "Delivery Time";
   static const String deliveryDate = "Delivery Date";
   static const String deliveryStatus = "Delivery Status";

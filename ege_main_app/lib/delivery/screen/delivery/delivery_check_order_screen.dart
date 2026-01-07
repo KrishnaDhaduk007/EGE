@@ -24,6 +24,7 @@ import 'dart:math';
 class OrderCheckScreen extends StatefulWidget {
   final bool isStartDelivery;
   final String? orderId;
+  final String? deliveryMobileNumber;
   final double? deliveryLatitude;
   final double? deliveryLongitude;
   final LatLng? deliveryLocation;
@@ -36,7 +37,7 @@ class OrderCheckScreen extends StatefulWidget {
     this.deliveryLatitude,
     this.deliveryLongitude,
     this.deliveryLocation,
-    this.sourceScreen,
+    this.sourceScreen, this.deliveryMobileNumber,
   });
 
   @override
@@ -54,16 +55,16 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   var showSwipeButton = true.obs;
   var estimatedMinutes = 10.obs;
 
-  final LatLng defaultPickup = const LatLng(21.229640, 72.8904008);
+  final LatLng defaultDeliveryLocation = const LatLng(21.229640, 72.8904008);
 
-  LatLng get pickupLocation {
-    if (widget.deliveryLocation != null) return widget.deliveryLocation!;
-
+  LatLng get deliveryLocation {
+    print("widget.deliveryLatitude==${widget.deliveryLatitude}");
+    print("widget.deliveryLongitude==${widget.deliveryLongitude}");
     if (widget.deliveryLatitude != null && widget.deliveryLongitude != null) {
       return LatLng(widget.deliveryLatitude!, widget.deliveryLongitude!);
     }
 
-    return defaultPickup;
+    return defaultDeliveryLocation;
   }
 
   double calculateDistance(LatLng point1, LatLng point2) {
@@ -78,7 +79,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   void calculateEstimatedTime() {
     try {
       LatLng? currentLocation = currentTruckLocation ;
-      double distanceInMeters = calculateDistance(currentLocation!, pickupLocation);
+      double distanceInMeters = calculateDistance(currentLocation!, deliveryLocation);
       double distanceInKm = distanceInMeters / 1000;
 
       // Average delivery speed (25-30 km/h for city delivery)
@@ -209,7 +210,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
       Constant().showCommonSnackBar(message: "Unable to get current location", isError: true);
     }
 
-    locationUpdateTimer = Timer.periodic(const Duration(seconds: 4), (timer) async {
+    locationUpdateTimer = Timer.periodic(const Duration(seconds: 10), (timer) async {
       print("fffffffiiiiiiii");
       try {
         Position position = await Geolocator.getCurrentPosition(
@@ -306,7 +307,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
         PolylineLayer(
           polylines: [
             Polyline(
-              points: [pickupLocation, truckLocation!],
+              points: [deliveryLocation, truckLocation!],
               strokeWidth: 4.0,
               color: AppColors.buttonColor,
             ),
@@ -315,7 +316,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
         MarkerLayer(
           markers: [
             // Marker(
-            //   point: pickupLocation,
+            //   point: deliveryLocation,
             //   width: 40.w,
             //   height: 40.h,
             //   child: Container(
@@ -326,7 +327,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
             //       )),
             // ),
             Marker(
-              point: pickupLocation,
+              point: deliveryLocation,
               width: 30.w,
               height: 30.h,
               child: AnimatedBuilder(
@@ -335,7 +336,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
                   return Transform.scale(
                     scale: 1.0 + (_animationController.value * 0.2),
                     child: Transform.rotate(
-                      angle: widget.isStartDelivery && isTracking ? currentBearing : _calculateBearing(pickupLocation,truckLocation!),
+                      angle: widget.isStartDelivery && isTracking ? currentBearing : _calculateBearing(deliveryLocation,truckLocation!),
                       child: Container(
                         width: 30.w,
                         height: 30.h,
@@ -434,7 +435,14 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
               color: AppColors.buttonColor,
             ),
             Spacer(),
-            Container(padding: EdgeInsets.all(10.r), decoration: BoxDecoration(color: AppColors.buttonColor, shape: BoxShape.circle), child: getSvgImage("call.svg", color: AppColors.backGroundColor, height: 20.h)),
+            InkResponse(
+              onTap: () {
+                final phoneNumber = widget.deliveryMobileNumber;
+                if (phoneNumber != null && phoneNumber.isNotEmpty) {
+                  launchURL('tel:$phoneNumber');
+                }
+              },
+                child: Container(padding: EdgeInsets.all(10.r), decoration: BoxDecoration(color: AppColors.buttonColor, shape: BoxShape.circle), child: getSvgImage("call.svg", color: AppColors.backGroundColor, height: 20.h))),
           ],
         ),
       ),
@@ -446,11 +454,12 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
       bottom: 25.h,
       left: 20.w,
       right: 20.w,
-      child: CommonButton(
+      child: Obx(() => CommonButton(
         width: double.infinity,
         text: 'Collect & Accept Delivery',
         backgroundColor: AppColors.pinkMagenta,
         textColor: AppColors.backGroundColor,
+        isLoading: dHomeController.collectOrderLoading.value,
         onPressed: () {
           if (widget.orderId != null) {
             dHomeController.collectOrder(orderId: widget.orderId!);
@@ -458,7 +467,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
             Constant().showCommonSnackBar(message: "Order ID not available", isError: true);
           }
         },
-      ),
+      ))
     );
   }
 

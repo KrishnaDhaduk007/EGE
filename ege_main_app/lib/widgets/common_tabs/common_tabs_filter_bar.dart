@@ -89,7 +89,7 @@ class CommonTabsFilterBar extends StatelessWidget {
                   border: Border.all(
                     color: isSelected ? AppColors.darkOrange : AppColors.lightGray,
                   ),
-                  color: AppColors.backGroundColor,
+                  color: isSelected ? AppColors.darkOrange : AppColors.backGroundColor,
                   borderRadius: BorderRadius.circular(isMobile ? 20.r : 30.r),
                 ),
                 alignment: Alignment.center,
@@ -97,7 +97,7 @@ class CommonTabsFilterBar extends StatelessWidget {
                   text: tabs[index],
                   fontSize: isMobile ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall,
                   fontWeight: isSelected ? AppFontWeights.bold : AppFontWeights.medium,
-                  color: isSelected ? AppColors.darkOrange : AppColors.buttonColor,
+                  color: isSelected ? AppColors.backGroundColor : AppColors.buttonColor,
                 ),
               ),
             );
