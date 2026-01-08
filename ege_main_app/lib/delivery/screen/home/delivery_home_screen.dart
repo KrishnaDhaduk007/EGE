@@ -83,7 +83,11 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               Spacing.height(30),
               _availabilityButton(),
                _statisticsSection(),
-              _dailyDeliveriesCap(),
+              Obx(() {
+                return deliveryProfileController.profileData.value?.availability != AppTexts.available
+                    ? SizedBox.shrink()
+                    : _dailyDeliveriesCap();
+              }),
               Spacing.height(10),
               _deliveryTabs(),
               _deliverySectionList(),
@@ -99,7 +103,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
       padding: AppDimensions.paddingAllMedium,
       child: Obx(() {
         final isProfileAvailable = deliveryProfileController.profileData.value?.availability == AppTexts.available;
-        final availabilityStatus = deliveryProfileController.profileData.value?.availability ?? AppTexts.offline;
+        final availabilityStatus = isProfileAvailable ? AppTexts.on : AppTexts.off;
         
         return CommonButton(
           width: double.infinity,
@@ -114,10 +118,10 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               activeColor: AppColors.successActionGreen,
               inactiveColor: AppColors.lightGray,
               toggleColor: AppColors.backGroundColor,
-              width: 44.w,
+              width: 42.w,
               height: 24.h,
               toggleSize: 24,
-              borderRadius: 30,
+              borderRadius: 30.r,
               padding: 2,
             ),
           ),
@@ -234,14 +238,15 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             ),
           ),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
                 text: AppTexts.dailyDeliveriesCapacity,
                 color: AppColors.pinkMagenta,
                 fontWeight: AppFontWeights.bold,
-                fontSize: AppDimensions.fontMedium,
+                fontSize: AppDimensions.fontSmall,
               ),
-              const Spacer(),
+              // const Spacer(),
               Row(
                 children: [
                   _capacityButton(Icons.remove, dHomeController.decrementCapacity),
@@ -250,7 +255,7 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                     text: "${dHomeController.dailyCapacity.value}",
                     color: AppColors.buttonColor,
                     fontWeight: FontWeight.bold,
-                    fontSize: AppDimensions.fontXMedium,
+                    fontSize: AppDimensions.fontSmall,
                   )),
                   Spacing.width(12),
                   _capacityButton(Icons.add, dHomeController.incrementCapacity),
@@ -266,8 +271,8 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 26.w,
-        height: 26.h,
+        width: 22.w,
+        height: 22.h,
         decoration: BoxDecoration(
           border: Border.all(color: AppColors.countingBorderColor),
           borderRadius: BorderRadius.circular(6.r),

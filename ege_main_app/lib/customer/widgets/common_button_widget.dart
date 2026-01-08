@@ -183,7 +183,7 @@ class CommonButton extends StatelessWidget {
                     text: text,
                     fontWeight: FontWeight.w700,
                     color: textColor ?? AppColors.backGroundColor,
-                    fontSize: fontSize ?? AppDimensions.fontMedium,
+                    fontSize: fontSize ?? AppDimensions.fontSmall,
                   ),
                   if (rightIcon != null) ...[
                     rightIcon!,

@@ -16,6 +16,7 @@ import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class MobileLoginScreen1 extends StatefulWidget {
@@ -160,9 +161,16 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                             textColor: AppColors.backGroundColor,
                             backgroundColor: AppColors.pinkMagenta,
                             videoScreenCheck: false,
-                            onPressed: () {
+                            onPressed: () async {
                               if (_formKey.currentState!.validate()) {
-                                loginController.login(context);
+                                Position? position = await Constant().handleLocationPermission(
+                                  permissionDeniedMessage: AppTexts.locationPermissionIsRequiredForLoginToProvideBetterService,
+                                  locationDisabledMessage: AppTexts.pleasEnableLocationServicesToContinueWithLogin,
+                                );
+                                
+                                if (position != null && mounted && context.mounted) {
+                                  loginController.login(context);
+                                }
                               }
                             }),
                       ),

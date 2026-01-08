@@ -18,6 +18,11 @@ class AppTexts {
   static const String donTHaveAccount = "Don't have an account?";
   static const String donTHaveAnAccount  = "Don’t have an account? ";
   static const String password = "Password";
+  static const String locationPermissionIsRequiredToUseThisFeature = "Location permission is required to use this feature";
+  static const String pleaseEnableLocationServicesToContinue = "Please enable location services to continue";
+  static const String locationPermissionPermanentlyDeniedPleaseEnable = "Location permission permanently denied. Please enable in app settings.";
+  static const String locationPermissionIsRequiredForLoginToProvideBetterService = "Location permission is required for login to provide better service";
+  static const String pleasEnableLocationServicesToContinueWithLogin = "Please enable location services to continue with login";
   static const String forgotPassword = "Forgot Password?";
   static const String resetPassword = "Reset Password";
   static const String enterPassword = "Enter your password";
@@ -828,6 +833,8 @@ class AppTexts {
   static const String whiteOnions = "White onions";
   static const String centralAsia = "Central Asia";
   static const String share = "Share";
+  static const String on = "ON";
+  static const String off = "OFF";
   static const String createYourAccount = "Create your account";
   static const String wrongUPI = "Wrong UPI";
   static const String uPIVerified = "UPI Verified";

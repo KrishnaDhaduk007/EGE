@@ -11,6 +11,8 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class Constant {
   static String assetImagePath = "assets/images/";
@@ -29,6 +31,134 @@ class Constant {
       margin: const EdgeInsets.only(bottom: 30, left: 16, right: 16),
       duration: Duration(seconds: 2),
     );
+  }
+
+  /// ✅ Location Permission Handler
+  /// Handles location permission requests and returns current position
+  /// Returns [Position] if permission granted and location available
+  /// Returns [null] if permission denied or location unavailable
+  Future<Position?> handleLocationPermission({
+    bool showSettingsDialog = true,
+    String permissionDeniedMessage = AppTexts.locationPermissionIsRequiredToUseThisFeature,
+    String locationDisabledMessage = AppTexts.pleaseEnableLocationServicesToContinue,
+  }) async {
+    try {
+      // Check if location services are enabled
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        if (showSettingsDialog) {
+          _showLocationSettingsDialog(locationDisabledMessage);
+        } else {
+          showCommonSnackBar(message: locationDisabledMessage, isError: true);
+        }
+        return null;
+      }
+
+      // Check location permissions
+      LocationPermission permission = await Geolocator.checkPermission();
+      
+      if (permission == LocationPermission.denied) {
+        // Request permission
+        permission = await Geolocator.requestPermission();
+        
+        if (permission == LocationPermission.denied) {
+          showCommonSnackBar(message: permissionDeniedMessage, isError: true);
+          return null;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        if (showSettingsDialog) {
+          _showPermissionSettingsDialog(permissionDeniedMessage);
+        } else {
+          showCommonSnackBar(message: AppTexts.locationPermissionPermanentlyDeniedPleaseEnable, isError: true);
+        }
+        return null;
+      }
+
+      if (permission == LocationPermission.whileInUse || 
+          permission == LocationPermission.always) {
+        // Get current position
+        return await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        );
+      }
+
+      return null;
+    } catch (e) {
+      showCommonSnackBar(message: "Error getting location: ${e.toString()}", isError: true);
+      return null;
+    }
+  }
+
+  /// ✅ Show Location Settings Dialog
+  /// Shows dialog to open device location settings
+  void _showLocationSettingsDialog(String message) {
+    Get.dialog(
+      AlertDialog(
+        title: Text("Location Services Disabled"),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () {
+              Get.back();
+              Geolocator.openLocationSettings();
+            },
+            child: Text("Settings"),
+          ),
+        ],
+      ),
+      barrierDismissible: false,
+    );
+  }
+
+  /// ✅ Show Permission Settings Dialog
+  /// Shows dialog to open app settings for permission
+  void _showPermissionSettingsDialog(String message) {
+    Get.dialog(
+      AlertDialog(
+        title: Text("Permission Required"),
+        content: Text(message),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(),
+            child: Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () {
+              Get.back();
+              openAppSettings();
+            },
+            child: Text("Settings"),
+          ),
+        ],
+      ),
+      barrierDismissible: false,
+    );
+  }
+
+  /// ✅ Check Location Permission Status
+  /// Returns current permission status without requesting
+  Future<LocationPermission> checkLocationPermissionStatus() async {
+    return await Geolocator.checkPermission();
+  }
+
+  /// ✅ Request Single Location Update
+  /// Gets one-time location update with permission handling
+  Future<Position?> getCurrentLocation({
+    LocationAccuracy accuracy = LocationAccuracy.high,
+    Duration timeLimit = const Duration(seconds: 10),
+  }) async {
+    Position? position = await handleLocationPermission();
+    if (position != null) {
+      return position;
+    }
+    return null;
   }
 
   /// Added 08/09
