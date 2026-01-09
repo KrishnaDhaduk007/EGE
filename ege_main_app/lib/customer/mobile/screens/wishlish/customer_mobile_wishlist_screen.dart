@@ -3,7 +3,7 @@ import 'package:ege_main_app/customer/controller/favorite/favorite_controller.da
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';

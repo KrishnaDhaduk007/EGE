@@ -1,10 +1,13 @@
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +27,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
         forceMaterialTransparency: true,
         iconColor: AppColors.backGroundColor,
         textColor: AppColors.backGroundColor,
-        title: "Carbon Impact",
+        title: AppTexts.carbonImpactTitle,
         leading: InkWell(
           onTap: () {
             Get.back();
@@ -36,11 +39,10 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            icon: getSvgImage(
-              "question-circle-outlined.svg",
-              color: AppColors.backGroundColor,
-            ),
-            onPressed: () {},
+            icon: getSvgImage(ImagePath.questionCircleOutlined, color: AppColors.backGroundColor),
+            onPressed: () {
+              Get.to(FarmerGetHelpScreen());
+            },
           ),
         ],
       ),
@@ -190,7 +192,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                         children: [
                           Spacing.height(80),
                           CommonText(
-                            text: "Benefit",
+                            text: AppTexts.benefit,
                             color: AppColors.buttonColor,
                             fontSize: AppDimensions.fontXMedium,
                             fontWeight: FontWeight.w700,
@@ -298,23 +300,23 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                     lineHeight: 12.0.h,
                     percent: 0.7,
                     progressColor: AppColors.buttonColor,
-                    backgroundColor: AppColors.successGreen,
+                    backgroundColor: AppColors.pinkMagenta,
                     barRadius: Radius.circular(20.r),
                     linearStrokeCap: LinearStrokeCap.roundAll,
                     animation: true,
                     animationDuration: 1000,
                     center: CommonText(
-                      text: "You",
+                      text: AppTexts.you,
                       color: AppColors.backGroundColor,
-                      fontSize: AppDimensions.fontSmall - 4,
+                      fontSize: AppDimensions.fontSmall - 4.sp,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                   Spacing.height(16),
                   CommonText(
-                    text: "Others are saving more CO2 and earn their you. Compare and discover easy ways to catch up!",
+                    text: AppTexts.othersAreSavingMoreCO2AndEarnTheir,
                     color: AppColors.blueLightGray,
-                    fontSize: AppDimensions.fontSmall - 2,
+                    fontSize: AppDimensions.fontSmall - 2.sp,
                     fontWeight: FontWeight.w500,
                   ),
                   Spacing.height(16),

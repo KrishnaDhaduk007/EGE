@@ -14,6 +14,7 @@ class CommonText extends StatelessWidget {
   final TextOverflow? overflow;
   final TextDecoration? decoration;
   final bool videoScreenCheck;
+  final bool softWrap;
   final Color? decorationColor;
   final double? decorationThickness;
   final double? letterSpacing;
@@ -30,6 +31,7 @@ class CommonText extends StatelessWidget {
     this.overflow,
     this.decoration,
     this.videoScreenCheck = false,
+    this.softWrap = false,
     this.decorationColor,
     this.decorationThickness,
     this.letterSpacing,
@@ -54,6 +56,7 @@ class CommonText extends StatelessWidget {
             textAlign: textAlign,
             maxLines: maxLines,
             overflow: overflow,
+            softWrap: softWrap,
             style: TextStyle(
               fontFamily: "GeneralSans",
               fontSize: fontSize.sp,

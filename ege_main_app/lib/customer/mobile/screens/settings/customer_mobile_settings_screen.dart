@@ -27,6 +27,7 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
         title: AppTexts.setting,
+        showGradient: true,
         leading: InkWell(
           onTap: () {
             Get.back();
@@ -42,7 +43,12 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Spacing.height(8),
-              CommonText(text: AppTexts.general, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
+              CommonText(
+                text: AppTexts.general,
+                color: AppColors.blueLightGray,
+                fontSize: AppDimensions.fontXMedium,
+                fontWeight: AppFontWeights.originalBold,
+              ),
               Spacing.height(20),
               ..._buildSettingItem(
                 ImagePath.personSvg,
@@ -60,11 +66,17 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
               ),
               ..._buildSettingItem(ImagePath.paymentCardSvg, AppTexts.managePayment, onTap: () {}, isLastItem: true),
               Spacing.height(20),
-              CommonText(text: AppTexts.setting, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
+              CommonText(
+                text: AppTexts.setting,
+                color: AppColors.blueLightGray,
+                fontSize: AppDimensions.fontXMedium,
+                fontWeight: AppFontWeights.originalBold,
+              ),
               Spacing.height(20),
               ..._buildSettingItem(
                 ImagePath.location,
                 AppTexts.notifications,
+                isLastItem: true,
                 onTap: () {
                   Get.to(NotificationScreen());
                 },
@@ -79,26 +91,31 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
               //   },
               // ),
               Spacing.height(20),
-              CommonText(text: AppTexts.others, color: AppColors.blueLightGray, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
+              CommonText(
+                text: AppTexts.others,
+                color: AppColors.blueLightGray,
+                fontSize: AppDimensions.fontXMedium,
+                fontWeight: AppFontWeights.originalBold,
+              ),
               Spacing.height(20),
               ..._buildSettingItem(ImagePath.questionCircleOutlined, AppTexts.getHelp, onTap: () {}),
               ..._buildSettingItem(ImagePath.lockSvg, AppTexts.privacyAndPolicy, onTap: () {}),
               ..._buildSettingItem(ImagePath.star, AppTexts.rateUs, onTap: () {}, isLastItem: true),
-              ..._buildSettingItem("star.svg", 'No Connection Widget', onTap: () {
-                Get.to(NoConnectionWidget());
-              }, isLastItem: true),
-              ..._buildSettingItem("star.svg", 'Error 404 Widget', onTap: () {
-                Get.to(Error404Screen());
-              }, isLastItem: true),
-              ..._buildSettingItem("star.svg", 'No Results Widget', onTap: () {
-                Get.to(NoResultsWidget(searchText: "FSFSD", onTryAnotherKeyword: () {}));
-              }, isLastItem: true),
-              ..._buildSettingItem("star.svg", 'Server Down Widget', onTap: () {
-                Get.to(ServerDownWidget());
-              }, isLastItem: true),
-              ..._buildSettingItem("star.svg", 'Cancel Order Screen', onTap: () {
-                Get.to(CancelOrderScreen());
-              }, isLastItem: true),
+              // ..._buildSettingItem("star.svg", 'No Connection Widget', onTap: () {
+              //   Get.to(NoConnectionWidget());
+              // }, isLastItem: true),
+              // ..._buildSettingItem("star.svg", 'Error 404 Widget', onTap: () {
+              //   Get.to(Error404Screen());
+              // }, isLastItem: true),
+              // ..._buildSettingItem("star.svg", 'No Results Widget', onTap: () {
+              //   Get.to(NoResultsWidget(searchText: "FSFSD", onTryAnotherKeyword: () {}));
+              // }, isLastItem: true),
+              // ..._buildSettingItem("star.svg", 'Server Down Widget', onTap: () {
+              //   Get.to(ServerDownWidget());
+              // }, isLastItem: true),
+              // ..._buildSettingItem("star.svg", 'Cancel Order Screen', onTap: () {
+              //   Get.to(CancelOrderScreen());
+              // }, isLastItem: true),
             ],
           ),
         ),
@@ -134,7 +151,7 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
         ),
       ),
       Spacing.height(3),
-      if (!isLastItem) Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
+      if (!isLastItem) Divider(color: AppColors.blueLightGray.withOpacity(0.4), height: 1.h),
       Spacing.height(3),
     ];
   }

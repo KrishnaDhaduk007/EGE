@@ -1,7 +1,8 @@
-import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/transaction_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_transaction_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -145,7 +146,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               image: "wallet_gray.svg",
                               title: 'Transaction',
                               onTap: () {
-                                Get.to(TransactionScreen());
+                                Get.to(CustomerMobileTransactionScreen());
                               },
                             ),
                             _buildMenuItem(
@@ -166,7 +167,9 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               image: "question-circle-outlined.svg",
                               title: 'Get Help',
                               isLast: true,
-                              onTap: () {},
+                              onTap: () {
+                                Get.to(FarmerGetHelpScreen());
+                              },
                             ),
                             Spacing.height(32),
                           ],

@@ -39,8 +39,6 @@ class ImagePath {
   static const String more = "more.svg";
   static const String mapPng = "map.png";
   static const String personSvg = "person.svg";
-
-  // Navigation & Bottom Bar Icons
   static const String home = "home.svg";
   static const String bag = "bag.svg";
   static const String deliveryBag = "delivery_bag.svg";
@@ -50,8 +48,6 @@ class ImagePath {
   static const String carImage = "car_image.svg";
   static const String profile = "profile.svg";
   static const String profileImage = "profile_image.svg";
-  
-  // Common UI Icons
   static const String mail = "mail.svg";
   static const String setting = "setting.svg";
   static const String questionCircleOutlined = "question-circle-outlined.svg";
@@ -65,8 +61,7 @@ class ImagePath {
   static const String forward = "forward.svg";
   static const String next = "next.svg";
   static const String previous = "previous.svg";
-  
-  // Payment & Transaction Icons
+  static const String shareImageSvg = "share_image.svg";
   static const String creditCard = "credit-card.svg";
   static const String card = "card.svg";
   static const String upi = "upi.svg";
@@ -74,8 +69,7 @@ class ImagePath {
   static const String money = "money.svg";
   static const String payment = "payment.svg";
   static const String bank = "bank.svg";
-  
-  // Product & Shopping Icons
+  static const String settingSvg = "setting.svg";
   static const String cart = "cart.svg";
   static const String wishlist = "wishlist.svg";
   static const String favorite = "favorite.svg";
@@ -84,8 +78,6 @@ class ImagePath {
   static const String starFilled = "star-filled.svg";
   static const String share = "share.svg";
   static const String compare = "compare.svg";
-  
-  // Status & Action Icons
   static const String success = "success.svg";
   static const String error = "error.svg";
   static const String warning = "warning.svg";
@@ -93,59 +85,41 @@ class ImagePath {
   static const String check = "check.svg";
   static const String cross = "cross.svg";
   static const String tick = "tick.svg";
-  
-  // Location & Map Icons
   static const String location = "location.svg";
   static const String mapSvg = "map.svg";
   static const String gps = "gps.svg";
   static const String direction = "direction.svg";
   static const String layoutListSvg = "layout_list.svg";
   static const String paymentCardSvg = "payment_card.svg";
-
-  // Communication Icons
   static const String call = "call.svg";
   static const String message = "message.svg";
   static const String chat = "chat.svg";
   static const String chatImage = "chat_image.svg";
   static const String email = "email.svg";
-  
-  // Time & Calendar Icons
   static const String clock = "clock.svg";
   static const String calendar = "calendar.svg";
   static const String time = "time.svg";
   static const String date = "date.svg";
-  
-  // User & Profile Icons
   static const String user = "user.svg";
   static const String users = "users.svg";
   static const String account = "account.svg";
   static const String avatar = "avatar.svg";
-  
-  // Filter & Sort Icons
   static const String filter = "filter.svg";
   static const String sort = "sort.svg";
   static const String sortAsc = "sort-asc.svg";
   static const String sortDesc = "sort-desc.svg";
-  
-  // Menu & Navigation Icons
   static const String menuSvg = "menu.svg";
   static const String menuDotsSvg = "menu-dots.svg";
   static const String hamburgerSvg = "hamburger.svg";
   static const String drawerSvg = "drawer.svg";
-  
-  // File & Document Icons
   static const String fileSvg = "file.svg";
   static const String documentSvg = "document.svg";
   static const String pdfSvg = "pdf.svg";
   static const String imageSvg = "image.svg";
-  
-  // Security Icons
   static const String lockSvg = "lock.svg";
   static const String unlockSvg = "unlock.svg";
   static const String keySvg = "key.svg";
   static const String fingerprintSvg = "fingerprint.svg";
-  
-  // Social Media Icons
   static const String facebookSvg = "facebook.svg";
   static const String twitterSvg = "twitter.svg";
   static const String instagramSvg = "instagram.svg";

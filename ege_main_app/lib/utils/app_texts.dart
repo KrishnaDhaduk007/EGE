@@ -4,6 +4,7 @@ class AppTexts {
   static const String login = "Login";
   static const String signUp = "Sign Up";
   static const String logout = "Logout";
+  static const String totalSpend = "Total Spend";
   static const String signIn = "Sign in";
   static const String signInCap = "Sign In";
   static const String getInTouch = "Get In Touch";
@@ -73,8 +74,13 @@ class AppTexts {
   static const String setting = "Setting";
   static const String settings = "Settings";
   static const String offline = "Offline";
+  static const String cO2Saved = "CO2 saved";
   static const String available = "Available";
+  static const String sourceLocation = "Source location";
+  static const String carbonFootprintRating = "Carbon footprint rating";
+  static const String productNotFound = "Product not found";
   static const String dashboard = "Dashboard";
+  static const String order = "Order";
   static const String orders = "Orders";
   static const String orderHistory = "Order History";
   static const String orderPlaced = "Order Placed";
@@ -97,6 +103,7 @@ class AppTexts {
   static const String noProductFound = "No product found";
   static const String addToCart = "Add to Cart";
   static const String addToBag = "Add to Bag";
+  static const String soldOut = "Sold out";
   static const String buyNow = "Buy Now";
   static const String inStock = "In Stock";
   static const String outOfStock = "Out of Stock";
@@ -148,6 +155,7 @@ class AppTexts {
   static const String cO2ReviewSubmittedSuccessfully = "CO2 Review submitted successfully";
   static const String cO2ReviewDeletedSuccessfully = "CO2 Review deleted successfully";
   static const String cO2ReviewUpdatedSuccessfully = "CO2 Review updated successfully";
+  static const String noTransactionsFound = "No transactions found";
   static const String monday = "Monday";
   static const String tuesday = "Tuesday";
   static const String wednesday = "Wednesday";
@@ -225,6 +233,7 @@ class AppTexts {
   static const String pleaseWait = "Please wait...";
   static const String processing = "Processing...";
   static const String completed = "Completed";
+  static const String succeeded = "succeeded";
   static const String inProgress = "In Progress";
   static const String waitingPayment = "Waiting Payment";
   static const String pending = "Pending";
@@ -365,6 +374,8 @@ class AppTexts {
   static const String averageRating = "Average Rating";
   static const String ratingCount = "Rating Count";
   static const String notify = "Notify";
+  static const String productNotificationSentSuccessfully = "Product notification sent successfully!";
+  static const String notifyMe = "Notify Me";
   static const String mostSelling = "Most Selling";
   static const String status = "Status";
   static const String deliveryPartner = "Delivery Partner";
@@ -500,6 +511,9 @@ class AppTexts {
   static const String validTill = "Valid Till";
   static const String termsApply = "Terms & Conditions Apply";
   static const String apply = "Apply";
+  static const String benefit = "Benefit";
+  static const String you = "You";
+  static const String othersAreSavingMoreCO2AndEarnTheir = "Others are saving more CO2 and earn their you. Compare and discover easy ways to catch up!";
   static const String checkout = "Checkout";
   static const String placeYourOrder = "Place Your Order";
   static const String limitedTimeOffer = "Limited Time Offer";
@@ -574,6 +588,7 @@ class AppTexts {
   static const String orderOverview = "Orders Overview";
   static const String allTime = "All Time";
   static const String transactions = "Transactions";
+  static const String transaction = "Transaction";
   static const String requestToEdit = "Request to Edit";
   static const String viewBarcode = "View Barcode";
   static const String todaySRate = "Today's rate";
@@ -658,6 +673,7 @@ class AppTexts {
   static const String cO2Review = "CO₂ Review";
   static const String getPaid = "Get Paid";
   static const String preferred = "Preferred";
+  static const String kgSold = "kg sold";
   static const String addMethod = "Add Method";
   static const String availableBalance = "Available balance";
   static const String nonPreferred = "Non-Preferred";

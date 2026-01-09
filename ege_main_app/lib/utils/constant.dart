@@ -428,6 +428,36 @@ String obscureEmail(String email) {
   return visible + hidden + email.substring(atIndex);
 }
 
+String getCreateAtDate(String dateKey) {
+  if (dateKey.isEmpty) return '';
+
+  try {
+    DateTime date = DateFormat('yyyy-MM-dd').parse(dateKey);
+    DateTime now = DateTime.now();
+    DateTime today = DateTime(now.year, now.month, now.day);
+    DateTime transactionDate = DateTime(date.year, date.month, date.day);
+
+    if (transactionDate.isAtSameMomentAs(today)) {
+      return "Today, ${DateFormat('MMM d, yyyy').format(date)}";
+    } else {
+      return DateFormat('MMM d, yyyy').format(date);
+    }
+  } catch (e) {
+    return dateKey;
+  }
+}
+
+String getDateFormatting(String? dateString) {
+  if (dateString == null || dateString.isEmpty) return '';
+
+  try {
+    DateTime date = DateTime.parse(dateString);
+    return DateFormat('yyyy-MM-dd').format(date);
+  } catch (e) {
+    return dateString;
+  }
+}
+
 String obscureMobile(String mobile) {
   if (mobile.length == 10) {
     return "******${mobile.substring(6)}"; // ex: ******1234

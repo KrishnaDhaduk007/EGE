@@ -39,7 +39,7 @@ class GetAllProductModel {
   final String? offer;
   final String? weight;
   final String? mrp;
-  final bool? isLiked;
+  bool? isLiked;
 
   GetAllProductModel({
     this.id,

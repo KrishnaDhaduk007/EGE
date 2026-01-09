@@ -1,347 +1,21 @@
-// import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
-// import 'package:ege_main_app/customer/mobile/screens/products_detail/product_review_screen.dart';
-// import 'package:ege_main_app/utils/colors.dart';
-// import 'package:ege_main_app/utils/constant.dart';
-// import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
-// import 'package:ege_main_app/customer/widgets/common_text.dart';
-// import 'package:ege_main_app/customer/widgets/constant_widget.dart';
-// import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
-// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:get/get.dart';
-//
-// class ProductDetailScreen extends StatefulWidget {
-//   const ProductDetailScreen({super.key});
-//
-//   @override
-//   _ProductDetailScreenState createState() => _ProductDetailScreenState();
-// }
-//
-// class _ProductDetailScreenState extends State<ProductDetailScreen> {
-//   // void _showReviewsBottomSheet(String reviewType) {
-//   //   showModalBottomSheet(
-//   //     context: context,
-//   //     backgroundColor: Colors.transparent,
-//   //     isScrollControlled: true,
-//   //     builder: (BuildContext context) {
-//   //       return ReviewsBottomSheet(reviewType: reviewType);
-//   //     },
-//   //   );
-//   // }
-//
-//   final ProductsDetailController controller = Get.put(ProductsDetailController());
-//   @override
-//   void dispose() {
-//     controller.pageController.dispose();
-//     super.dispose();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.backGroundColor,
-//       body: Stack(
-//         children: [
-//           SingleChildScrollView(
-//             child: Column(
-//               children: [
-//                 Container(
-//                   height: 400.h,
-//                   child: Stack(
-//                     children: [
-//                       PageView.builder(
-//                         controller: controller.pageController,
-//                         itemCount: controller.imageUrls.length,
-//                         onPageChanged: (index) {
-//                           controller.currentPage.value = index;
-//                         },
-//                         itemBuilder: (context, index) {
-//                           return Container(
-//                             width: double.infinity,
-//                             decoration: BoxDecoration(
-//                               color: Color(0xFFF5F5F5),
-//                             ),
-//                             child: Image.network(
-//                               controller.imageUrls[index],
-//                               fit: BoxFit.cover,
-//                               errorBuilder: (context, error, stackTrace) {
-//                                 return Container(
-//                                   color: Color(0xFFE8F5E8),
-//                                   child: Center(
-//                                     child: Icon(
-//                                       Icons.eco,
-//                                       size: 80,
-//                                       color: Colors.green[300],
-//                                     ),
-//                                   ),
-//                                 );
-//                               },
-//                             ),
-//                           );
-//                         },
-//                       ),
-//                       Positioned(
-//                         top: 40.h,
-//                         left: 15.w,
-//                         right: 15.w,
-//                         child: Row(
-//                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                           children: [
-//                             InkWell(
-//                               onTap: () {
-//                                 Get.back();
-//                               },
-//                               child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
-//                             ),
-//                             Spacer(),
-//                             getSvgImage('share_image.svg'),
-//                             const SizedBox(width: 12),
-//                             getSvgImage('bag.svg'),
-//                           ],
-//                         ),
-//                       ),
-//
-//                       // Page Indicator
-//                       Positioned(
-//                         bottom: 20,
-//                         left: 0,
-//                         right: 0,
-//                         child: Row(
-//                           mainAxisAlignment: MainAxisAlignment.center,
-//                           children: List.generate(
-//                             controller.imageUrls.length,
-//                             (index) => Container(
-//                               width: controller.currentPage.value == index ? 30 : 8,
-//                               height: 4,
-//                               margin: EdgeInsets.symmetric(horizontal: 4),
-//                               decoration: BoxDecoration(
-//                                 color: controller.currentPage.value == index ? AppColors.backGroundColor: Colors.white.withOpacity(0.5),
-//                                 borderRadius: BorderRadius.circular(2),
-//                               ),
-//                             ),
-//                           ),
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 Spacing.height(24),
-//                 Padding(
-//                   padding: AppDimensions.paddingHorizontalXMedium,
-//                   child: Column(
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: [
-//                       // Title and Badge
-//                       Row(
-//                         children: [
-//                           CommonText(
-//                             text: 'White onions 100kg',
-//                             fontSize: AppDimensions.fontXMedium,
-//                             fontWeight: AppFontWeights.bold,
-//                             color: AppColors.buttonColor,
-//                           ),
-//                           Spacing.width(8),
-//                           Padding(
-//                             padding: EdgeInsets.only(top: 7.h),
-//                             child: Container(
-//                               padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-//                               decoration: BoxDecoration(
-//                                 color: AppColors.pinkMagenta,//Colors.green,
-//                                 borderRadius: BorderRadius.circular(6.r),
-//                               ),
-//                               child: Row(
-//                                 mainAxisSize: MainAxisSize.min,
-//                                 children: [
-//                                   getSvgImage("carbon.svg"),
-//                                   SizedBox(width: 4),
-//                                   Text(
-//                                     "Low Carbon",
-//                                     style: TextStyle(
-//                                       color: AppColors.backGroundColor,
-//                                       fontSize: 10,
-//                                       fontWeight: FontWeight.w500,
-//                                     ),
-//                                   ),
-//                                 ],
-//                               ),
-//                             ),
-//                           ),
-//                           Spacer(),
-//                           GestureDetector(
-//                             onTap: () {
-//                               setState(() {
-//                                 controller.isFavorite.value = !controller.isFavorite.value;
-//                               });
-//                             },
-//                             child: Icon(
-//                               controller.isFavorite.value ? Icons.favorite : Icons.favorite_outline,
-//                               color: controller.isFavorite.value ? AppColors.buttonColor : Colors.grey[600],
-//                             ),
-//                           ),
-//                         ],
-//                       ),
-//                       Spacing.height(10),
-//                       Row(
-//                         children: [
-//                           getSvgImage("carbon.svg", color: AppColors.pinkMagenta),
-//                           Spacing.width(4),
-//                           CommonText(
-//                             text: 'Carbon Footprint: 3/5 leaves',
-//                             // color: AppColors.blueLightGray,
-//                             fontSize: AppDimensions.fontMedium,
-//                           ),
-//                         ],
-//                       ),
-//                       Spacing.height(8),
-//                       Row(
-//                         children: [
-//                           CommonText(
-//                             text: 'Source location:',
-//                             fontSize: AppDimensions.fontMedium,
-//                           ),
-//                           Padding(
-//                             padding: EdgeInsets.only(top: 2.h),
-//                             child: CommonText(
-//                               text: ' Central Asia',
-//                               fontSize: AppDimensions.fontMedium,
-//                               fontWeight: AppFontWeights.bold,
-//                             ),
-//                           ),
-//                         ],
-//                       ),
-//                       Spacing.height(4),
-//
-//                       InkWell(
-//                         onTap: () {
-//                           Get.to(ProductReviewScreen(reviewType: "Product Review"));
-//                         },
-//                         child: Row(
-//                           children: [
-//                             CommonText(
-//                               text: 'Product review: ',
-//                               color: AppColors.buttonColor,
-//                               fontSize: AppDimensions.fontMedium,
-//                             ),
-//                             Obx(
-//                               () {
-//                                 return Padding(
-//                                   padding: EdgeInsets.only(top: 3.h),
-//                                   child: CustomRatingBar(
-//                                     currentRating: controller.rating2.value,
-//                                     onRatingChanged: (rating) {
-//                                       setState(() {
-//                                         controller.rating2.value = rating;
-//                                       });
-//                                     },
-//                                     allowHalfRating: true,
-//                                     size: 16,
-//                                     activeColor: Colors.orange,
-//                                   ),
-//                                 );
-//                               },
-//                             ),
-//                             SizedBox(width: 4),
-//                             Padding(
-//                               padding: EdgeInsets.only(top: 2.h),
-//                               child: CommonText(
-//                                 text: controller.rating2.value.toStringAsFixed(1),
-//                                 color: AppColors.buttonColor,
-//                                 fontSize: 12,
-//                                 fontWeight: FontWeight.w500,
-//                               ),
-//                             ),
-//                             SizedBox(width: 8),
-//                             Padding(
-//                               padding: EdgeInsets.only(top: 2.h),
-//                               child: CommonText(
-//                                 text: '260 kg sold',
-//                                 color: AppColors.buttonColor,
-//                                 fontSize: AppDimensions.fontMedium,
-//                               ),
-//                             ),
-//                           ],
-//                         ),
-//                       ),
-//                       Divider(
-//                         color: AppColors.lightGray,
-//                       ),
-//                       // Description
-//                       CommonText(
-//                         text:
-//                             'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
-//                         color: AppColors.buttonColor,
-//                         fontSize: AppDimensions.fontMedium,
-//                       ),
-//                       Divider(
-//                         color: AppColors.lightGray,
-//                       ),
-//                       // Description
-//                       CommonText(
-//                         text:
-//                             'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
-//                         color: AppColors.buttonColor,
-//                         fontSize: AppDimensions.fontMedium,
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//                 Spacing.height(100),
-//               ],
-//             ),
-//           ),
-//           SizedBox(height: MediaQuery.of(context).size.height),
-//           Positioned(
-//             bottom: 0,
-//             left: 0,
-//             right: 0,
-//             child: Container(
-//               color: AppColors.backGroundColor,
-//               padding: EdgeInsets.all(12),
-//               child: Row(
-//                 children: [
-//                   GestureDetector(
-//                     onTap: () {
-//                       setState(() {
-//                         controller.isStar.value = !controller.isStar.value;
-//                       });
-//                     },
-//                     child: Container(
-//                       padding: EdgeInsets.all(12.r),
-//                       decoration: BoxDecoration(
-//                           color: AppColors.backGroundColor,
-//                           border: Border.all(color: AppColors.buttonColor),
-//                           // borderRadius: BorderRadius.circular(12),
-//                           shape: BoxShape.circle),
-//                       child: Icon(
-//                         controller.isStar.value ? Icons.star : Icons.star_border,
-//                         color: AppColors.buttonColor,
-//                         size: 30,
-//                       ),
-//                     ),
-//                   ),
-//                   SizedBox(width: 16),
-//                   Expanded(
-//                     child: CommonButton(text: 'Add to Bag', onPressed: () {}),
-//                   ),
-//                 ],
-//               ),
-//             ),
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-// }
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
+import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/products_detail/product_review_screen.dart';
+import 'package:ege_main_app/customer/widgets/best_sellers_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -355,20 +29,21 @@ class ProductDetailScreen extends StatefulWidget {
 }
 
 class ProductDetailScreenState extends State<ProductDetailScreen> {
-
-  final ProductsDetailController controller = Get.put(ProductsDetailController());
-
+  final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
+  final WishListController wishListController = Get.put(WishListController());
+  final HomeController homeController = Get.put(HomeController());
+  final CartController cartController = Get.put(CartController());
 
   @override
   void initState() {
-    controller.getProductById(widget.productId);
+    productsDetailController.getProductById(widget.productId);
+    cartController.getCartData();
     super.initState();
   }
 
-
   @override
   void dispose() {
-    controller.pageController.dispose();
+    productsDetailController.pageController.dispose();
     super.dispose();
   }
 
@@ -376,371 +51,435 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
-      appBar: CommonAppBar(
-        showGradient: true,
-        title:"" ,
-        actions: [],
-      ),
       body: Obx(() {
-        if (controller.isProductDetailsLoading.value) {
-          return Center(child: CircularProgressIndicator());
+        if (productsDetailController.isProductDetailsLoading.value) {
+          return Center(child: CommonLoader());
         }
-        
-        if (controller.getIdByProductData.value == null) {
+
+        if (productsDetailController.getIdByProductData.value == null) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.error_outline, size: 64, color: Colors.grey),
-                SizedBox(height: 16),
-                Text('Product not found', style: TextStyle(fontSize: 18, color: Colors.grey)),
+                Icon(Icons.error_outline, size: 64.sp, color: Colors.grey),
+                Spacing.height(16),
+                Text(AppTexts.productNotFound, style: TextStyle(fontSize: AppDimensions.fontXMedium + 2.sp, color: Colors.grey)),
               ],
             ),
           );
         }
-        
+
         return Stack(
           children: [
             SingleChildScrollView(
               child: Column(
                 children: [
-                SizedBox(
-                  height: 400.h,
-                  child: Stack(
-                    children: [
-                      PageView.builder(
-                        controller: controller.pageController,
-                        itemCount: controller.getIdByProductData.value?.images?.length,
-                        onPageChanged: (index) {
-                          controller.currentPage.value = index;
-                        },
-                        itemBuilder: (context, index) {
-                          return Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: Color(0xFFF5F5F5),
-                            ),
-                            child: Image.network(
-                              controller.getIdByProductData.value?.images?[index] ?? '',
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color: Color(0xFFE8F5E8),
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.eco,
-                                      size: 80,
-                                      color: Colors.green[300],
+                  SizedBox(
+                    height: 360.h,
+                    child: Stack(
+                      children: [
+                        PageView.builder(
+                          controller: productsDetailController.pageController,
+                          itemCount: productsDetailController.getIdByProductData.value?.images?.length,
+                          onPageChanged: (index) {
+                            productsDetailController.currentPage.value = index;
+                          },
+                          itemBuilder: (context, index) {
+                            return Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(color: AppColors.lightPick),
+                              child: Image.network(
+                                productsDetailController.getIdByProductData.value?.images?[index] ?? '',
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(color: AppColors.blueGrey, child: const Icon(Icons.error));
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                        Positioned(
+                          top: 40.h,
+                          left: 15.w,
+                          right: 15.w,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  Get.back();
+                                },
+                                child: Icon(Icons.arrow_back, color: AppColors.backGroundColor),
+                              ),
+                              // Spacer(),
+                              // getSvgImage(ImagePath.shareImageSvg, color: AppColors.backGroundColor),
+                              // Spacing.width(16),
+                              InkWell(
+                                onTap: () {
+                                  Get.to(() => CartChecklistScreen());
+                                },
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    getSvgImage(ImagePath.bag, color: AppColors.backGroundColor),
+                                    Positioned(
+                                      top: -6.h,
+                                      right: -4.h,
+                                      child: Obx(() {
+                                        final count = cartController.getCartList.length;
+                                        if (count == 0) return SizedBox.shrink();
+                                        return Container(
+                                          padding: EdgeInsets.all(4.r),
+                                          constraints: BoxConstraints(minWidth: 14.w, minHeight: 14.h),
+                                          decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
+                                          alignment: Alignment.center,
+                                          child: Text(
+                                            '$count',
+                                            style: TextStyle(
+                                              color: AppColors.backGroundColor,
+                                              fontSize: AppDimensions.fontSmall - 4.sp,
+                                              fontWeight: AppFontWeights.bold,
+                                            ),
+                                          ),
+                                        );
+                                      }),
                                     ),
-                                  ),
-                                );
-                              },
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 20.h,
+                          left: 0.w,
+                          right: 0.w,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(
+                              productsDetailController.getIdByProductData.value?.images?.length ?? 0,
+                              (index) => Container(
+                                width: productsDetailController.currentPage.value == index ? 30 : 8,
+                                height: 4.h,
+                                margin: EdgeInsets.symmetric(horizontal: 4.w),
+                                decoration: BoxDecoration(
+                                  color: productsDetailController.currentPage.value == index ? AppColors.backGroundColor : Colors.white.withOpacity(0.5),
+                                  borderRadius: BorderRadius.circular(2.r),
+                                ),
+                              ),
                             ),
-                          );
-                        },
-                      ),
-                      Positioned(
-                        top: 40.h,
-                        left: 15.w,
-                        right: 15.w,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Spacing.height(20),
+                  Padding(
+                    padding: AppDimensions.paddingHorizontalXMedium,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
                           children: [
-                            InkWell(
-                              onTap: () {
-                                Get.back();
-                              },
-                              child: const Icon(Icons.arrow_back,color: AppColors.backGroundColor),
+                            Expanded(
+                              child: CommonText(
+                                text: productsDetailController.getIdByProductData.value?.name ?? '-',
+                                fontSize: AppDimensions.fontXMedium + 2.sp,
+                                fontWeight: AppFontWeights.extraBold,
+                                color: AppColors.buttonColor,
+                                overflow: TextOverflow.ellipsis,
+                              ),
                             ),
-                            Spacer(),
-                            getSvgImage('share_image.svg',color: AppColors.backGroundColor),
-                            const SizedBox(width: 12),
-                            getSvgImage('bag.svg',color: AppColors.backGroundColor),
+                            GestureDetector(
+                              onTap: () {
+                                final product = productsDetailController.getIdByProductData.value;
+
+                                print("productname=====+${product?.name}");
+                                print("productid=====+${product?.id}");
+                                if (product?.id == null) return;
+
+                                final productId = product!.id!;
+
+                                if (product.isLiked == true) {
+                                  wishListController.removeFromWishList(productId: productId);
+                                  product.isLiked = false;
+                                } else {
+                                  wishListController.addToWishlist(
+                                    productId,
+                                    onSuccess: (wishlistItemId) {
+                                      product.isLiked = true;
+                                      productsDetailController.getIdByProductData.refresh();
+                                    },
+                                  );
+                                }
+                              },
+                              child: Obx(() {
+                                final product = productsDetailController.getIdByProductData.value;
+                                final isLiked = product?.isLiked ?? false;
+                                final isLoading = wishListController.loadingProductId.value == product?.id;
+
+                                return Container(
+                                  padding: EdgeInsets.all(8.r),
+                                  child: isLoading
+                                      ? SizedBox(
+                                          width: 24.r,
+                                          height: 24.r,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2.w,
+                                            valueColor: AlwaysStoppedAnimation<Color>(
+                                              isLiked ? AppColors.pinkMagenta : AppColors.blueGrey,
+                                            ),
+                                          ),
+                                        )
+                                      : Icon(
+                                          isLiked ? Icons.favorite : Icons.favorite_outline,
+                                          color: isLiked ? AppColors.pinkMagenta : AppColors.blueGrey,
+                                          size: 26.r,
+                                        ),
+                                );
+                              }),
+                            ),
                           ],
                         ),
-                      ),
-                      Positioned(
-                        bottom: 20,
-                        left: 0,
-                        right: 0,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: List.generate(
-                            controller.getIdByProductData.value?.images?.length ?? 0,
-                                (index) => Container(
-                              width: controller.currentPage.value == index ? 30 : 8,
-                              height: 4,
-                              margin: EdgeInsets.symmetric(horizontal: 4),
-                              decoration: BoxDecoration(
-                                color: controller.currentPage.value == index ? AppColors.backGroundColor: Colors.white.withOpacity(0.5),
-                                borderRadius: BorderRadius.circular(2),
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                          decoration: BoxDecoration(
+                            color: AppColors.pinkMagenta,
+                            borderRadius: BorderRadius.circular(6.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              getSvgImage("carbon.svg", height: 16.h, width: 16.w),
+                              Spacing.width(4),
+                              CommonText(
+                                text: productsDetailController.getIdByProductData.value?.carbonFootprint?.tag ?? AppTexts.lowCarbon,
+                                fontSize: AppDimensions.fontSmall - 2.sp,
+                                fontWeight: AppFontWeights.bold,
+                                color: AppColors.backGroundColor,
                               ),
-                            ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                Spacing.height(24),
-                Padding(
-                  padding: AppDimensions.paddingHorizontalXMedium,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CommonText(
-                            text: controller.getIdByProductData.value?.name ?? 'White onions 100kg',
-                            fontSize: AppDimensions.fontXMedium -2,
-                            fontWeight: AppFontWeights.extraBold,
-                            color: AppColors.buttonColor,
-                          ),
-                          Spacing.width(8),
-                          Padding(
-                            padding: EdgeInsets.only(top: 7.h),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                              decoration: BoxDecoration(
-                                color: AppColors.pinkMagenta,//Colors.green,
-                                borderRadius: BorderRadius.circular(6.r),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  getSvgImage("carbon.svg"),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    controller.getIdByProductData.value?.carbonFootprint?.tag ?? "Low Carbon",
-                                    style: TextStyle(
-                                      color: AppColors.backGroundColor,
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          Spacer(),
-                          GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                controller.isFavorite.value = !controller.isFavorite.value;
-                              });
-                            },
-                            child: Icon(
-                              controller.isFavorite.value ? Icons.favorite : Icons.favorite_outline,
-                              color: controller.isFavorite.value ? AppColors.buttonColor : Colors.grey[600],
-                            ),
-                          ),
-                        ],
-                      ),
-                      Spacing.height(10),
-                      Row(
-                        children: [
-                          getSvgImage("carbon.svg", color: AppColors.pinkMagenta),
-                          Spacing.width(4),
-                          CommonText(
-                            text: 'Carbon footprint rating: ${controller.getIdByProductData.value?.carbonFootprint?.rating}% CO2 saved',
-                            fontWeight: AppFontWeights.semiBold,
-                            // text: 'Carbon Footprint: 3/5 leaves',
-                            fontSize: AppDimensions.fontSmall-2,
-                            color: AppColors.buttonColor,
-                          ),
-                        ],
-                      ),
-                      Spacing.height(8),
-                      Row(
-                        children: [
-                          CommonText(
-                            text: 'Source location:',
-                            fontSize: AppDimensions.fontSmall,
-                            fontWeight: AppFontWeights.medium,
-                            color: AppColors.buttonColor,
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(top: 2.h),
-                            child: CommonText(
-                              text:controller.getIdByProductData.value?.sourceLocation ??"",
-                              fontSize: AppDimensions.fontSmall,
-                              fontWeight: AppFontWeights.bold,
+                        Spacing.height(16),
+                        Row(
+                          children: [
+                            getSvgImage("carbon.svg", color: AppColors.pinkMagenta, height: 20.h, width: 20.w),
+                            Spacing.width(4),
+                            CommonText(
+                              text: '${AppTexts.carbonFootprintRating}: ${productsDetailController.getIdByProductData.value?.carbonFootprint?.rating}% ${AppTexts.cO2Saved}',
+                              fontWeight: AppFontWeights.semiBold,
+                              fontSize: AppDimensions.fontSmall + 1.sp,
                               color: AppColors.buttonColor,
                             ),
+                          ],
+                        ),
+                        Spacing.height(14),
+                        RichText(
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: "${AppTexts.sourceLocation}: ",
+                                style: TextStyle(
+                                  fontSize: AppDimensions.fontMedium,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.buttonColor,
+                                ),
+                              ),
+                              TextSpan(
+                                text: productsDetailController.getIdByProductData.value?.sourceLocation ?? "-",
+                                style: TextStyle(
+                                  fontSize: AppDimensions.fontMedium,
+                                  fontWeight: AppFontWeights.extraBold,
+                                  color: AppColors.buttonColor,
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                      Spacing.height(4),
-
-                      InkWell(
-                        onTap: () {
-                          Get.to(ProductReviewScreen(reviewType: "Product Review"));
-                        },
-                        child: Row(
+                        ),
+                        Spacing.height(8),
+                        InkWell(
+                          onTap: () {
+                            Get.to(ProductReviewScreen(reviewType: AppTexts.productReview));
+                          },
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: '${AppTexts.productReview}: ',
+                                fontSize: AppDimensions.fontSmall,
+                                fontWeight: AppFontWeights.semiBold,
+                                color: AppColors.buttonColor,
+                              ),
+                              Obx(
+                                () {
+                                  return Padding(
+                                    padding: EdgeInsets.only(top: 3.h),
+                                    child: CustomRatingBar(
+                                      currentRating: productsDetailController.getIdByProductData.value?.averageRating,
+                                      onRatingChanged: (rating) {
+                                        // productsDetailController.rating2.value = rating;
+                                      },
+                                      allowHalfRating: true,
+                                      isReadOnly: true,
+                                      size: 18.r,
+                                      activeColor: Colors.orange,
+                                    ),
+                                  );
+                                },
+                              ),
+                              Spacing.width(4),
+                              Padding(
+                                padding: EdgeInsets.only(top: 2.h),
+                                child: CommonText(
+                                  text: "${productsDetailController.getIdByProductData.value?.averageRating}",
+                                  fontSize: AppDimensions.fontSmall,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.buttonColor,
+                                ),
+                              ),
+                              Spacing.width(4),
+                              Container(
+                                height: Get.height * 0.02,
+                                width: Get.width * 0.004,
+                                margin: EdgeInsets.symmetric(horizontal: Get.width * 0.015),
+                                color: AppColors.darkGray.withOpacity(0.7),
+                              ),
+                              Spacing.width(4),
+                              Padding(
+                                padding: EdgeInsets.only(top: 2.h),
+                                child: CommonText(
+                                  text: '${productsDetailController.getIdByProductData.value?.soldKg} ${AppTexts.kgSold}',
+                                  fontSize: AppDimensions.fontSmall,
+                                  fontWeight: AppFontWeights.semiBold,
+                                  color: AppColors.buttonColor,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Spacing.height(18),
+                        Row(
                           children: [
                             CommonText(
-                              text: 'Product review: ',
+                              text: "₹${productsDetailController.getIdByProductData.value?.displayPrice?.toStringAsFixed(0)}",
                               fontSize: AppDimensions.fontSmall,
-                              fontWeight: AppFontWeights.medium,
+                              fontWeight: AppFontWeights.extraBold,
                               color: AppColors.buttonColor,
                             ),
+                            CommonText(
+                              text: " ${AppTexts.mRP} ₹${double.tryParse(productsDetailController.getIdByProductData.value?.mrp ?? '0')?.toStringAsFixed(0)}",
+                              fontSize: AppDimensions.fontSmall,
+                              fontWeight: AppFontWeights.semiBold,
+                              color: AppColors.blueLightGray,
+                            ),
+                            Spacing.width(5),
+                            Container(
+                              padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                              decoration: BoxDecoration(
+                                color: AppColors.blue,
+                                borderRadius: BorderRadius.circular(4.r),
+                              ),
+                              child: CommonText(
+                                text: "${productsDetailController.getIdByProductData.value?.offer}",
+                                fontSize: AppDimensions.fontSmall - 2.sp,
+                                fontWeight: AppFontWeights.extraBold,
+                                color: AppColors.backGroundColor,
+                              ),
+                            ),
+                            Spacer(),
                             Obx(
-                                  () {
-                                return Padding(
-                                  padding: EdgeInsets.only(top: 3.h),
-                                  child: CustomRatingBar(
-                                    currentRating: controller.getIdByProductData.value?.averageRating,
-                                    onRatingChanged: (rating) {
-                                      setState(() {
-                                        controller.rating2.value = rating;
-                                      });
+                              () {
+                                return SizedBox(
+                                  height: 36.h,
+                                  child: ElevatedButton(
+                                    onPressed: () {
+                                      final product = productsDetailController.getIdByProductData.value;
+                                      if (product?.notify == true) {
+                                        productsDetailController.customerNotifyMe();
+                                      } else {
+                                        if (product?.id != null) {
+                                          cartController.postCartData(productId: product!.id!);
+                                        }
+                                      }
                                     },
-                                    allowHalfRating: true,
-                                    size: 14.sp,
-                                    activeColor: Colors.orange,
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: (productsDetailController.getIdByProductData.value?.notify == true && productsDetailController.isNotifyLoading.value) || cartController.isAddToCartLoading.value ? AppColors.blueGrey : AppColors.pinkMagenta,
+                                      padding: EdgeInsets.symmetric(horizontal: 16.h),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(18.r),
+                                      ),
+                                    ),
+                                    child: (productsDetailController.getIdByProductData.value?.notify == true && productsDetailController.isNotifyLoading.value) || cartController.isAddToCartLoading.value
+                                        ? CommonLoader(color: AppColors.backGroundColor, size: 15.sp, strokeWidth: 1.2.w)
+                                        : CommonText(
+                                            text: productsDetailController.getIdByProductData.value?.status == AppTexts.available ? (productsDetailController.getIdByProductData.value?.notify == true ? AppTexts.notifyMe : AppTexts.addToBag) : AppTexts.soldOut,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.backGroundColor,
+                                            fontSize: AppDimensions.fontMedium,
+                                          ),
                                   ),
                                 );
                               },
-                            ),
-                            SizedBox(width: 4),
-                            Padding(
-                              padding: EdgeInsets.only(top: 2.h),
-                              child: CommonText(
-                                text: "${controller.getIdByProductData.value?.averageRating}",
-                                fontSize: AppDimensions.fontSmall,
-                                fontWeight: AppFontWeights.medium,
-                                color: AppColors.buttonColor,
-                              ),
-                            ),
-                            SizedBox(width: 8),
-                            Padding(
-                              padding: EdgeInsets.only(top: 2.h),
-                              child: CommonText(
-                                text: '${controller.getIdByProductData.value?.soldKg} kg sold',
-                                fontSize: AppDimensions.fontSmall,
-                                fontWeight: AppFontWeights.medium,
-                                color: AppColors.buttonColor,
-                              ),
-                            ),
+                            )
                           ],
                         ),
-                      ),
-                      Spacing.height(10),
-                      Row(
-                        children: [
-                          CommonText(
-                            text: "₹${controller.getIdByProductData.value?.displayPrice}",
-                            fontSize: AppDimensions.fontSmall,
-                            fontWeight: AppFontWeights.medium,
-                            color: AppColors.buttonColor,
-                          ),
-                          CommonText(
-                            text: " MRP ₹${controller.getIdByProductData.value?.mrp}",
-                            fontSize: AppDimensions.fontSmall,
-                            fontWeight: AppFontWeights.semiBold,
-                            color: AppColors.blueLightGray,
-                          ),
-                          Spacing.width(5),
-                          Container(
-                            padding: EdgeInsets.symmetric(horizontal:4.w ,vertical:  2.h),
-                            decoration: BoxDecoration(
-                              color: AppColors.blue,
-                              borderRadius: BorderRadius.circular(4.r),
-                            ),
-                            child: CommonText(
-                              text: "${controller.getIdByProductData.value?.offer}",
-                              fontSize:AppDimensions.fontSmall-6 ,
-                              fontWeight: AppFontWeights.extraBold,
-                              color: AppColors.backGroundColor,
-                            ),
-                          ),
-                          Spacer(),
-                          SizedBox(
-                            height: 36,
-                            child: ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: controller.getIdByProductData.value?.status == "Available" ?AppColors.pinkMagenta  :AppColors.grayColorWild,
-                                padding: EdgeInsets.symmetric(horizontal: 16),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18))
-                              ),
-                              child:  CommonText(
-                                text: controller.getIdByProductData.value?.status == "Available" ?"Add to Bag" : "Sold out",
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.backGroundColor,
-                                fontSize:AppDimensions.fontMedium,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                      Divider(
-                        color: AppColors.lightGray,
-                      ),
-                      // Description
-                      CommonText(
-                        text:"${controller.getIdByProductData.value?.description}",
-                        color: AppColors.buttonColor,
-                        fontSize: AppDimensions.fontMedium,
-                      ),
-                      // Divider(
-                      //   color: AppColors.lightGray,
-                      // ),
-                      // // Description
-                      // CommonText(
-                      //   text:
-                      //   'White onions tend to be more pungent than brown onions and have white papery skin. They can be used in place of other onions in savoury dishes or finely chopped and served raw in salads and salsas.',
-                      //   color: AppColors.buttonColor,
-                      //   fontSize: AppDimensions.fontMedium,
-                      // ),
-                    ],
+                        Spacing.height(10),
+                        CommonText(
+                          text: "- ${productsDetailController.getIdByProductData.value?.description}",
+                          color: AppColors.buttonColor,
+                          fontSize: AppDimensions.fontSmall,
+                          fontWeight: AppFontWeights.medium,
+                        ),
+                        Spacing.height(10),
+                        Divider(color: AppColors.blueGrey),
+                      ],
+                    ),
                   ),
-                ),
-                Spacing.height(100),
-              ],
+                  Spacing.height(100),
+                ],
+              ),
             ),
-          ),
-          // SizedBox(height: MediaQuery.of(context).size.height),
-          // Positioned(
-          //   bottom: 0,
-          //   left: 0,
-          //   right: 0,
-          //   child: Container(
-          //     color: AppColors.backGroundColor,
-          //     padding: EdgeInsets.all(12),
-          //     child: Row(
-          //       children: [
-          //         GestureDetector(
-          //           onTap: () {
-          //             setState(() {
-          //               controller.isStar.value = !controller.isStar.value;
-          //             });
-          //           },
-          //           child: Container(
-          //             padding: EdgeInsets.all(12.r),
-          //             decoration: BoxDecoration(
-          //                 color: AppColors.backGroundColor,
-          //                 border: Border.all(color: AppColors.buttonColor),
-          //                 // borderRadius: BorderRadius.circular(12),
-          //                 shape: BoxShape.circle),
-          //             child: Icon(
-          //               controller.isStar.value ? Icons.star : Icons.star_border,
-          //               color: AppColors.buttonColor,
-          //               size: 30,
-          //             ),
-          //           ),
-          //         ),
-          //         SizedBox(width: 16),
-          //         Expanded(
-          //           child: CommonButton(text: 'Add to Bag', onPressed: () {}),
-          //         ),
-          //       ],
-          //     ),
-          //   ),
-          // ),
-        ],
-      );
-        }),
+            // SizedBox(height: MediaQuery.of(context).size.height),
+            // Positioned(
+            //   bottom: 0,
+            //   left: 0,
+            //   right: 0,
+            //   child: Container(
+            //     color: AppColors.backGroundColor,
+            //     padding: EdgeInsets.all(12),
+            //     child: Row(
+            //       children: [
+            //         GestureDetector(
+            //           onTap: () {
+            //             setState(() {
+            //               controller.isStar.value = !controller.isStar.value;
+            //             });
+            //           },
+            //           child: Container(
+            //             padding: EdgeInsets.all(12.r),
+            //             decoration: BoxDecoration(
+            //                 color: AppColors.backGroundColor,
+            //                 border: Border.all(color: AppColors.buttonColor),
+            //                 // borderRadius: BorderRadius.circular(12),
+            //                 shape: BoxShape.circle),
+            //             child: Icon(
+            //               controller.isStar.value ? Icons.star : Icons.star_border,
+            //               color: AppColors.buttonColor,
+            //               size: 30,
+            //             ),
+            //           ),
+            //         ),
+            //         SizedBox(width: 16),
+            //         Expanded(
+            //           child: CommonButton(text: 'Add to Bag', onPressed: () {}),
+            //         ),
+            //       ],
+            //     ),
+            //   ),
+            // ),
+          ],
+        );
+      }),
     );
   }
 }

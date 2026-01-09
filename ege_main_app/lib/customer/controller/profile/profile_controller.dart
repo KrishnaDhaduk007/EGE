@@ -4,7 +4,7 @@ import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/carbon_Impact_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -106,21 +106,21 @@ class ProfileController extends GetxController {
 
   /// Carbon Impact Section
   final List<Map<String, dynamic>> items = [
-    {
-      'icon': "ticket-discount.svg",
-      'title': 'Get Discount',
-      'subtitle': 'Discounts up to 80% on eligible products',
-    },
+    // {
+    //   'icon': "ticket-discount.svg",
+    //   'title': 'Get Discount',
+    //   'subtitle': 'Discounts up to 80% on eligible products',
+    // },
     {
       'icon': "tag.svg",
       'title': 'Special Voucher',
       'subtitle': 'Get a special voucher from the store',
     },
-    {
-      'icon': "medal-star.svg",
-      'title': 'Subscription Benefits',
-      'subtitle': 'Benefits on subscribed item',
-    },
+    // {
+    //   'icon': "medal-star.svg",
+    //   'title': 'Subscription Benefits',
+    //   'subtitle': 'Benefits on subscribed item',
+    // },
   ];
 
   /// web profile

@@ -136,4 +136,7 @@ class ApiConstant {
 
   /// Restock Requests
   static const String restockRequestsUrl = "${baseUrl}restock-request";
+
+  /// Payment History
+  static const String paymentHistoryUrl = "${baseUrl}payments/history";
 }
