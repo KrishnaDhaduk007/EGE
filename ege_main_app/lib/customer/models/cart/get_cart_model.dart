@@ -1,8 +1,10 @@
 class GetCartModel {
   final bool success;
   final List<CartItemModel> cart;
+  final num originalSubtotal;
   final num subtotal;
   final num discount;
+  final AppliedCoupon? appliedCoupon;
   final num carbonImpactPoints;
   final num carbonDiscountAmount;
   final num deliveryFee;
@@ -11,8 +13,10 @@ class GetCartModel {
   GetCartModel({
     required this.success,
     required this.cart,
+    required this.originalSubtotal,
     required this.subtotal,
     required this.discount,
+    this.appliedCoupon,
     required this.carbonImpactPoints,
     required this.carbonDiscountAmount,
     required this.deliveryFee,
@@ -22,11 +26,17 @@ class GetCartModel {
   factory GetCartModel.fromJson(Map<String, dynamic> json) {
     return GetCartModel(
       success: json['success'] ?? false,
-      cart: (json['cart'] as List)
-          .map((e) => CartItemModel.fromJson(e))
-          .toList(),
+      cart: json['cart'] != null 
+          ? (json['cart'] as List)
+              .map((e) => CartItemModel.fromJson(e ?? {}))
+              .toList()
+          : [],
+      originalSubtotal: json['originalSubtotal'] ?? 0,
       subtotal: json['subtotal'] ?? 0,
       discount: json['discount'] ?? 0,
+      appliedCoupon: json['appliedCoupon'] != null 
+    ? AppliedCoupon.fromJson(json['appliedCoupon']) 
+    : null,
       carbonImpactPoints: json['carbonImpactPoints'] ?? 0,
       carbonDiscountAmount: json['carbonDiscountAmount'] ?? 0,
       deliveryFee: json['deliveryFee'] ?? 0,
@@ -151,7 +161,7 @@ class ProductModel {
       sourceLocation: json['source_location'] ?? '',
       averageRating: (json['average_rating'] ?? 0.0).toDouble(),
       ratingCount: json['rating_count'] ?? 0,
-      ratings: json['ratings'] ?? [],
+      ratings: List<dynamic>.from(json['ratings'] ?? []),
       isMostSelling: json['isMostSelling'] ?? false,
       isLiked: json['isLiked'] ?? false,
       expiryDate: json['expiryDate'],
@@ -253,6 +263,29 @@ class BarcodeMetadata {
       generatedAt: json['generatedAt'] != null 
           ? DateTime.parse(json['generatedAt']) 
           : DateTime.now(),
+    );
+  }
+}
+
+class AppliedCoupon {
+  final String code;
+  final String description;
+  final int discountType;
+  final int discountValue;
+
+  AppliedCoupon({
+    required this.code,
+    required this.description,
+    required this.discountType,
+    required this.discountValue,
+  });
+
+  factory AppliedCoupon.fromJson(Map<String, dynamic> json) {
+    return AppliedCoupon(
+      code: json['code'] ?? '',
+      description: json['description'] ?? '',
+      discountType: json['discountType'] ?? 0,
+      discountValue: json['discountValue'] ?? 0,
     );
   }
 }

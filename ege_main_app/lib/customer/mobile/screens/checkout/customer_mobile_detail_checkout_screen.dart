@@ -227,7 +227,8 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   () {
                     return OrderSummaryRow(
                       label: AppTexts.subTotal,
-                      value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
+                      value: '₹${cartController.cartResponseData.value?.originalSubtotal.toStringAsFixed(2)}',
+                      // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
                       // value: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
                     );
                   },
@@ -256,22 +257,23 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),
-                OrderSummaryRow(
-                  label: AppTexts.carbonImpact,
-                  value: ((cartController.cartResponseData.value?.carbonImpactPoints ?? 0) > 0)
-                      ? '-₹${cartController.cartResponseData.value?.carbonImpactPoints}'
-                      : '₹0',
-                  // value: '-₹5.00',
-                  image: ImagePath.carbon,
-                  valueColor: AppColors.pinkMagenta,
-                  labelColor: AppColors.pinkMagenta,
-                ),
-                Spacing.height(10),
+                // OrderSummaryRow(
+                //   label: AppTexts.carbonImpact,
+                //   value: ((cartController.cartResponseData.value?.carbonImpactPoints ?? 0) > 0)
+                //       ? '-₹${cartController.cartResponseData.value?.carbonImpactPoints}'
+                //       : '₹0',
+                //   // value: '-₹5.00',
+                //   image: ImagePath.carbon,
+                //   valueColor: AppColors.pinkMagenta,
+                //   labelColor: AppColors.pinkMagenta,
+                // ),
+                // Spacing.height(10),
                 Obx(
                   () {
                     return OrderSummaryRow(
-                      label: AppTexts.total,
-                      value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
+                      label: AppTexts.grandTotal,
+                      value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
+                      // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
                       // value: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
                       valueColor: AppColors.buttonColor,
                       labelColor: AppColors.buttonColor,

@@ -31,6 +31,12 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   @override
+  void initState() {
+    super.initState();
+    }
+
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
@@ -163,14 +169,7 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                             videoScreenCheck: false,
                             onPressed: () async {
                               if (_formKey.currentState!.validate()) {
-                                Position? position = await Constant().handleLocationPermission(
-                                  permissionDeniedMessage: AppTexts.locationPermissionIsRequiredForLoginToProvideBetterService,
-                                  locationDisabledMessage: AppTexts.pleasEnableLocationServicesToContinueWithLogin,
-                                );
-                                
-                                if (position != null && mounted && context.mounted) {
-                                  loginController.login(context);
-                                }
+                                loginController.login(context);
                               }
                             }),
                       ),

@@ -180,7 +180,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                       );
                     }
                     
-                    if (couponsData == null || couponsData.coupons.isEmpty) {
+                    if (couponsData == null || couponsData.coupons!.isEmpty) {
                       return Center(
                         child: Text(
                           "No Coupon Code",
@@ -195,9 +195,9 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                     return ListView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
-                      itemCount: couponsData.coupons.length,
+                      itemCount: couponsData.coupons?.length,
                       itemBuilder: (context, index) {
-                        final promo = couponsData.coupons[index];
+                        final promo = couponsData.coupons?[index];
 
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 12),
@@ -208,10 +208,10 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                              },
                             index: index,
                             icon:  "money.svg",
-                            title: promo.discountType,
-                            discount: promo.code ,
-                            validity: promo.description,
-                            isSelected: selectedCoupon.value?.code == promo.code,
+                            // title: "${promo?.discountType}",
+                            discount: "${promo?.code}" ,
+                            validity: "${promo?.description}",
+                            isSelected: selectedCoupon.value?.code == promo?.code,
                           ),
                         );
                       },
@@ -261,7 +261,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
                       isLoading: checkOutController.isCouponValidateLoading.value,
                       onPressed: () {
                         if (selectedCoupon.value != null) {
-                          checkOutController.postCouponValidate(code: selectedCoupon.value!.code, orderAmount:widget.orderAmount);
+                          checkOutController.postCouponValidate(code: "${selectedCoupon.value!.code}", orderAmount:widget.orderAmount);
                           ever(checkOutController.validatedCouponData, (data) {
                             if (data != null && data['success'] == true) {
                               Navigator.pop(context, data);
@@ -284,13 +284,14 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
 
   double _calculateDiscount(Coupon coupon) {
     if (coupon.discountType == 'percentage') {
-      double discount = (widget.orderAmount * coupon.discountValue / 100);
-      if (coupon.maxDiscountAmount > 0 && discount > coupon.maxDiscountAmount) {
-        discount = coupon.maxDiscountAmount.toDouble();
+      if (coupon.discountValue == null) return 0.0;
+      double discount = (widget.orderAmount * coupon.discountValue! / 100);
+      if (coupon.maxDiscountAmount != null && coupon.maxDiscountAmount! > 0 && discount > coupon.maxDiscountAmount!) {
+        discount = coupon.maxDiscountAmount!.toDouble();
       }
       return discount;
     } else {
-      return coupon.discountValue.toDouble();
+      return coupon.discountValue?.toDouble() ?? 0.0;
     }
   }
 
@@ -298,7 +299,7 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
     required int index,
     required String icon,
     // required IconData icon,
-    required String title,
+    // required String title,
     required String discount,
     required String validity,
     required bool isSelected,
@@ -344,11 +345,11 @@ class _PromoCodeSelectScreenState extends State<PromoCodeSelectScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CommonText(
-                    text: title,
-                    fontSize: 10,
-                    fontWeight: AppFontWeights.bold,
-                  ),
+                  // CommonText(
+                  //   text: title,
+                  //   fontSize: 10,
+                  //   fontWeight: AppFontWeights.bold,
+                  // ),
                   Spacing.height(4),
                   CommonText(
                     text: discount,

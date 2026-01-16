@@ -68,20 +68,24 @@ class CartController extends GetxController {
     print("Current Total Amount: ${totalAmount.value}");
     print("Min Order Amount Required: ${coupon.minOrderAmount}");
     
-    if (totalAmount.value >= coupon.minOrderAmount) {
+    if (totalAmount.value >= (coupon.minOrderAmount ?? 0)) {
       selectedCoupon.value = coupon;
       
       if (coupon.discountType == 'percentage') {
-        discountAmount.value = (totalAmount.value * coupon.discountValue / 100);
-        print("Percentage Discount Calculated: ${discountAmount.value}");
-        // Apply max discount limit if specified
-        if (coupon.maxDiscountAmount > 0 && discountAmount.value > coupon.maxDiscountAmount) {
-          discountAmount.value = coupon.maxDiscountAmount.toDouble();
-          print("Discount capped at max amount: ${discountAmount.value}");
+        if (coupon.discountValue == null) {
+          discountAmount.value = 0.0;
+        } else {
+          discountAmount.value = (totalAmount.value * coupon.discountValue! / 100);
+          print("Percentage Discount Calculated: ${discountAmount.value}");
+          // Apply max discount limit if specified
+          if (coupon.maxDiscountAmount != null && coupon.maxDiscountAmount! > 0 && discountAmount.value > coupon.maxDiscountAmount!) {
+            discountAmount.value = coupon.maxDiscountAmount!.toDouble();
+            print("Discount capped at max amount: ${discountAmount.value}");
+          }
         }
       } else {
         // Fixed amount discount
-        discountAmount.value = coupon.discountValue.toDouble();
+        discountAmount.value = coupon.discountValue?.toDouble() ?? 0.0;
         print("Fixed Discount Applied: ${discountAmount.value}");
       }
       
@@ -90,7 +94,7 @@ class CartController extends GetxController {
       Constant().showCommonSnackBar(message: "Coupon applied successfully! Discount: ₹${discountAmount.value.toStringAsFixed(0)}", isError: false);
     } else {
       print("Coupon application failed: Minimum order amount not met");
-      Constant().showCommonSnackBar(message: "Minimum order amount ₹${coupon.minOrderAmount} required", isError: true);
+      Constant().showCommonSnackBar(message: "Minimum order amount ₹${coupon.minOrderAmount ?? 0} required", isError: true);
     }
     print("=== END COUPON APPLICATION ===");
   }

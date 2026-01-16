@@ -151,12 +151,49 @@ class DHomeController extends GetxController {
   }
 
   getCurrentLocation() async {
-    Position position = await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-      timeLimit: Duration(seconds: 10),
-    );
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        currentLocation = LatLng(28.6139, 77.2090); // New Delhi as default
+        return;
+      }
 
-    currentLocation = LatLng(position.latitude, position.longitude);
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          currentLocation = LatLng(28.6139, 77.2090); // New Delhi as default
+          return;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        currentLocation = LatLng(28.6139, 77.2090); // New Delhi as default
+        return;
+      }
+
+      try {
+        Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.medium, // Changed from high to medium
+          timeLimit: Duration(seconds: 5), // Reduced from 10 to 5 seconds
+        );
+        currentLocation = LatLng(position.latitude, position.longitude);
+      } catch (e) {
+        // If timeout occurs, try with lower accuracy and no timeout
+        try {
+          Position position = await Geolocator.getCurrentPosition(
+            desiredAccuracy: LocationAccuracy.low,
+          );
+          currentLocation = LatLng(position.latitude, position.longitude);
+        } catch (e2) {
+          // Final fallback to default location
+          currentLocation = LatLng(28.6139, 77.2090); // New Delhi as default
+        }
+      }
+    } catch (e) {
+      // Handle any other exceptions with default location
+      currentLocation = LatLng(28.6139, 77.2090); // New Delhi as default
+    }
   }
 
   void getDailyCapacity() {
@@ -453,7 +490,7 @@ class DHomeController extends GetxController {
           order.customerLongitude == null) {
         // Initialize with default distance
         order.deliveryDistance = 0.0;
-        
+
         getCustomerLocationFromAddress(order.deliveryAddress!, order.id).then((_) {
           calculateDistanceForOrder(order);
         });

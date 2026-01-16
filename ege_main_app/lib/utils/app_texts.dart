@@ -705,6 +705,7 @@ class AppTexts {
   static const String myOrder = "My Order";
   static const String orderTotal = "Order Total";
   static const String total = "Total";
+  static const String grandTotal = "Grand Total";
   static const String detailCheckout = "Detail Checkout";
   static const String createYourEGEId = "Create your EGE ID";
   static const String gettingLocation = "Getting location...";

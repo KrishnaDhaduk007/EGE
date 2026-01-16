@@ -32,35 +32,51 @@ class Constant {
       duration: Duration(seconds: 2),
     );
   }
+    Future<Position?> getCurrentLocation1() async {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        debugPrint('Location services are disabled.');
+        return null;
+      }
 
-  /// ✅ Location Permission Handler
-  /// Handles location permission requests and returns current position
-  /// Returns [Position] if permission granted and location available
-  /// Returns [null] if permission denied or location unavailable
+      LocationPermission permission = await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          debugPrint('Location permission denied.');
+          return null;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        debugPrint('Location permission permanently denied.');
+        return null;
+      }
+
+      try {
+        return await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+          timeLimit: const Duration(seconds: 10),
+        );
+      } catch (e) {
+        debugPrint('Location error: $e');
+        return null;
+      }
+    }
+
   Future<Position?> handleLocationPermission({
     bool showSettingsDialog = true,
     String permissionDeniedMessage = AppTexts.locationPermissionIsRequiredToUseThisFeature,
     String locationDisabledMessage = AppTexts.pleaseEnableLocationServicesToContinue,
   }) async {
     try {
-      // Check if location services are enabled
-      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        if (showSettingsDialog) {
-          _showLocationSettingsDialog(locationDisabledMessage);
-        } else {
-          showCommonSnackBar(message: locationDisabledMessage, isError: true);
-        }
-        return null;
-      }
 
-      // Check location permissions
       LocationPermission permission = await Geolocator.checkPermission();
-      
+
       if (permission == LocationPermission.denied) {
-        // Request permission
         permission = await Geolocator.requestPermission();
-        
+
         if (permission == LocationPermission.denied) {
           showCommonSnackBar(message: permissionDeniedMessage, isError: true);
           return null;
@@ -68,26 +84,25 @@ class Constant {
       }
 
       if (permission == LocationPermission.deniedForever) {
-        if (showSettingsDialog) {
-          _showPermissionSettingsDialog(permissionDeniedMessage);
-        } else {
-          showCommonSnackBar(message: AppTexts.locationPermissionPermanentlyDeniedPleaseEnable, isError: true);
-        }
+        showCommonSnackBar(message: AppTexts.locationPermissionPermanentlyDeniedPleaseEnable, isError: true);
         return null;
       }
 
-      if (permission == LocationPermission.whileInUse || 
+      if (permission == LocationPermission.whileInUse ||
           permission == LocationPermission.always) {
-        // Get current position
-        return await Geolocator.getCurrentPosition(
+        print("Getting current position...");
+
+        var pos = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 10),
+          timeLimit: const Duration(seconds: 5),
         );
+
+
+        return pos;
       }
 
       return null;
     } catch (e) {
-      showCommonSnackBar(message: "Error getting location: ${e.toString()}", isError: true);
       return null;
     }
   }

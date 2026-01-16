@@ -133,6 +133,8 @@ class CheckOutController extends GetxController {
 
     String bestSellersUrl = "${ApiConstant.couponsUrl}?orderAmount=$orderAmount";
 
+    print("bestSellersUrl====${bestSellersUrl}");
+
     ApiClient().getRequest(
       url: bestSellersUrl,
       listener: CommonApiResponseListener(
