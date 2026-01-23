@@ -71,4 +71,5 @@ class ApiParams {
   static const String eGECustomer = "EGE Customer";
   static const String eGEFarmer = "EGE Farmer";
   static const String eGEDeliveryPartner = "EGE Delivery Partner";
+  static const String approvedCap = "Approved";
 }

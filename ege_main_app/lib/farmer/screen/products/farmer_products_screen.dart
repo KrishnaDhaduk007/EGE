@@ -1,6 +1,7 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -277,6 +278,7 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
   final FProductsController productsController = Get.put(FProductsController());
   
   final HomeController homeController = Get.put(HomeController());
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {
@@ -286,6 +288,7 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
 
   void initData() {
     productsController.getFarmerProducts();
+    profileController.getProfileData();
   }
 
   @override
@@ -431,20 +434,35 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
                     ],
                   ),
                   Spacing.height(30),
-                  CommonButton(
+                  SizedBox(
                     width: double.infinity,
-                    text: "Add products",
-                    fontSize: AppDimensions.fontMedium-1,
-                    backgroundColor: AppColors.pinkMagenta,
-                    icon: Icon(
-                      Icons.add,
-                      color: AppColors.backGroundColor,
-                    ),
-                    onPressed: () {
-                      Get.to(() => FarmerProductsAddNewScreen());
-                    },
+                    child: Obx(() {
+                      final profile = profileController.profileData.value;
+                      final isApproved = profile?.status == ApiParams.approvedCap;
+
+                      if (isApproved) {
+                        return Padding(
+                          padding: EdgeInsets.only(bottom: 30.0.h),
+                          child: CommonButton(
+                            width: double.infinity,
+                            text: "Add products",
+                            fontSize: AppDimensions.fontMedium-1,
+                            backgroundColor: AppColors.pinkMagenta,
+                            icon: Icon(
+                              Icons.add,
+                              color: AppColors.backGroundColor,
+                            ),
+                            onPressed: () {
+                              Get.to(() => FarmerProductsAddNewScreen());
+                            },
+                          ),
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    }),
                   ),
-                  Spacing.height(30),
+                  // Spacing.height(30),
                   Container(
                     decoration: BoxDecoration(
                       color: AppColors.backGroundColor,
@@ -454,20 +472,23 @@ class _FarmerProductsScreenState extends State<FarmerProductsScreen> {
                       padding: EdgeInsets.all(16.r),
                       child: Column(
                         children: [
-                          FCustomTextField(
-                            controller: productsController.searchController,
-                            hintText: AppTexts.searchByNameVariantDot,
-                            fillColor: AppColors.gray,
-                            prefixIcon: Icons.search,
-                            fillColorCheck: true,
-                            focusedPrefixIconColor: AppColors.buttonColor,
-                            focusedBorderColor: Colors.transparent,
-                            keyboardType: TextInputType.name,
-                            onChanged: (value) => productsController.onFarmerSearchChanged(value),
-                            suffixIconWidget: productsController.searchController.text.isNotEmpty
-                                ? IconButton(icon: Icon(Icons.clear), onPressed: () {productsController.searchController.clear();productsController.onFarmerSearchChanged('');},)
-                                : null,
-                          ),
+                       FCustomTextField(
+                              controller: productsController.searchController,
+                              hintText: AppTexts.searchByNameVariantDot,
+                              fillColor: AppColors.gray,
+                              prefixIcon: Icons.search,
+                              fillColorCheck: true,
+                              focusedPrefixIconColor: AppColors.buttonColor,
+                              focusedBorderColor: Colors.transparent,
+                              keyboardType: TextInputType.name,
+                              onChanged: (value) => productsController.onFarmerSearchChanged(value),
+                              suffixIconWidget: productsController.searchController.text.isNotEmpty
+                                  ? IconButton(icon: Icon(Icons.clear), onPressed: () {
+                                      productsController.searchController.clear();
+                                      productsController.onFarmerSearchChanged('');
+                                    },)
+                                  : null,
+                            ),
                           Spacing.height(30),
                           Obx(() {
                             if (productsController.isFarmerProductLoading.value) {

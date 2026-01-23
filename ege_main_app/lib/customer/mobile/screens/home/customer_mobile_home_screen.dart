@@ -417,7 +417,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() : SubscriptionPackSection(subscriptionController: cSubscriptionController),
+                child: Obx(() {
+                  return cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() : SubscriptionPackSection(subscriptionController: cSubscriptionController);
+                })
               ),
               Spacing.height(30),
             ]),

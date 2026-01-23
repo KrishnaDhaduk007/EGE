@@ -1368,6 +1368,18 @@ class _FarmerProductsAddNewScreenState extends State<FarmerProductsAddNewScreen>
                                   return;
                                 }
 
+                                final totalStock = double.tryParse(productsController.kgCtrl.text) ?? 0;
+                                final seasonalCapacity = double.tryParse(productsController.seasonalCapacityCtrl.text) ?? 0;
+                                
+                                if (totalStock > seasonalCapacity) {
+                                  print("Available stock ($totalStock kg) cannot exceed seasonal capacity ($seasonalCapacity kg)");
+                                  Constant().showCommonSnackBar(
+                                    message: "Available stock ($totalStock kg) cannot exceed seasonal capacity ($seasonalCapacity kg)",
+                                    isError: true
+                                  );
+                                  return;
+                                }
+
                                 if (_selectedImage != null) {
                                   productsController.addProductData(
                                     imagePath: _selectedImage!.path,

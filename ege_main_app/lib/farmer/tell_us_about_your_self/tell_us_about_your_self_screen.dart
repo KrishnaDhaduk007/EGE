@@ -1385,7 +1385,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
           return items.map((String item) {
             return CommonText(
               text: item,
-              fontSize: AppDimensions.fontXMedium,
+              fontSize: AppDimensions.fontSmall,
               color: AppColors.blueColor,
             );
           }).toList();

@@ -54,6 +54,7 @@ class AppTexts {
   static const String getYourOrderByTomorrowOrSameDay = "Get your order by tomorrow or same day";
   static const String standard = "Standard";
   static const String express = "Express";
+  static const String noSubscriptionPlansAvailable = "No subscription plans available";
   static const String apple = "Apple";
   static const String guestUser = "Guest User";
   static const String user = "User";
