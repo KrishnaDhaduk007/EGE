@@ -474,9 +474,24 @@ class _EgeOnboardingFlowState extends State<EgeOnboardingFlow>
                       hintText: 'Postal Code',
                       focusedPrefixIconColor: AppColors.buttonColor,
                       keyboardType: TextInputType.number,
+                      maxLength: 6,
+                      onChanged: (value) {
+                        if (value.length == 6) {
+                          final locationUpdated = controller.validateAndUpdateLocation(value);
+                          if (locationUpdated) {
+                            Constant().showCommonSnackBar(
+                              message: "Location auto-updated: ${controller.selectedProvince.value}, ${controller.selectedCity.value}",
+                              isError: false
+                            );
+                          }
+                        }
+                      },
                       validator: (value) {
                         if (value == null || value.isEmpty) {
                           return 'Please enter postal code';
+                        }
+                        if (value.length != 6) {
+                          return 'Please enter a valid 6-digit postal code';
                         }
                         return null;
                       },

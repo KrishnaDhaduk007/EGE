@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/mobile/screens/splash/splash_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
+import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -120,6 +121,7 @@ class MyApp extends StatelessWidget {
             // home: kIsWeb ? const WebUpdatedHomeScreen() : PromoCodeSelectScreen(),
             // home: kIsWeb ? LoginResponsive() : CustomerMobileHomeScreen(),
             home: kIsWeb ? LoginResponsive() : home,
+            // home: kIsWeb ? LoginResponsive() : FEgeOnboardingFlow(),
             // home: kIsWeb ? const CWebSubscriptionScreen() : home,
             // home: kIsWeb ?  WebCustomerHomeScreen() : home,
             // home: kIsWeb ? const LoginResponsive() : home,

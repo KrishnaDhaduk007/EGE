@@ -527,7 +527,7 @@ class ProductsController1 extends GetxController {
     isProductLoading(true);
 
     final multipartFile = await ApiClient().createMultipartFile(imagePath);
-
+// print("sfgdhfgnh");
     ApiClient().postMultipartRequest(
       url: ApiConstant.productsUrl,
       fields: fields,
@@ -860,7 +860,7 @@ class FProductsController extends GetxController {
     required Map<String, dynamic> fields,
   }) async {
     addNewProLoading(true);
-
+    print("sfgdhfgnh $fields");
     final multipartFile = await ApiClient().createMultipartFile(imagePath);
 
     ApiClient().postMultipartRequest(

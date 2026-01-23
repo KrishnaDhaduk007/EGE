@@ -1015,7 +1015,7 @@ class _FarmerProductDetailsScreenState extends State<FarmerProductDetailsScreen>
     //   );
     // }
 
-    final firstProduct = fProductsController.adminOrdersList.first.products.first.product;
+    final firstProduct = fProductsController.adminOrdersList[0].products.first.product;
 
     return Container(
       padding: EdgeInsets.all(16.r),

@@ -2255,6 +2255,7 @@ import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
 import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/farmer/screen/orders/farmer_orders_screen.dart';
+import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -2262,6 +2263,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -2310,8 +2312,11 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
   @override
   void initState() {
     /// N. 30/06
-    initData();
     super.initState();
+    // Delay API calls until after build phase to prevent setState during build error
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      initData();
+    });
   }
 
   initData() {

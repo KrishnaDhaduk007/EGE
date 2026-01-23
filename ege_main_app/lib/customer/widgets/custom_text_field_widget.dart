@@ -30,6 +30,7 @@ class CustomTextField extends StatefulWidget {
   final TextStyle? hintStyle;
   final List<TextInputFormatter>? inputFormatters;
   final TextCapitalization textCapitalization;
+  final int? maxLength;
   // final Color? suffixIconColor;
   // final Color? focusedSuffixIconColor;
 
@@ -59,6 +60,7 @@ class CustomTextField extends StatefulWidget {
     this.inputFormatters,
     this.readOnly = false,
     this.textCapitalization = TextCapitalization.none,
+    this.maxLength
     // this.suffixIconColor,
     // this.focusedSuffixIconColor,
   });
@@ -112,6 +114,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         fontSize: AppDimensions.fontXMedium.sp,
         color: widget.videoScreen == true ? AppColors.backGroundColor : AppColors.buttonColor,
       ),
+      maxLength: widget.maxLength,
       decoration: InputDecoration(
         filled: true,
         fillColor: kIsWeb

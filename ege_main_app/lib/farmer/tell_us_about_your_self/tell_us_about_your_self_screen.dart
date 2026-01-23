@@ -759,6 +759,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../customer/controller/profile/profile_controller.dart';
+import '../../customer/models/profile/get_profile_model.dart';
+
 class FEgeOnboardingFlow extends StatefulWidget {
   const FEgeOnboardingFlow({super.key});
 
@@ -769,11 +772,43 @@ class FEgeOnboardingFlow extends StatefulWidget {
 class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTickerProviderStateMixin {
   final TellUsAboutYourSelfController controller = TellUsAboutYourSelfController();
   final FSignUpController signUpController = FSignUpController();
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {
     super.initState();
     controller.tabController = TabController(length: 2, vsync: this);
+    profileController.getProfileData();
+    
+    // Fill controller fields with profile data after API call completes
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fillControllersWithProfileData();
+    });
+  }
+
+  void _fillControllersWithProfileData() {
+    // Wait for profile data to be loaded
+    ever(profileController.profileData, (GetProfileModel? profile) {
+      if (profile != null) {
+        // Fill all controller fields with profile data
+        controller.firstNameController.text = profile.firstName.isNotEmpty ? profile.firstName : '';
+        controller.lastNameController.text = profile.lastName.isNotEmpty ? profile.lastName : '';
+        controller.addressController.text = profile.address?.isNotEmpty == true ? profile.address! : '';
+        controller.cityController.text = profile.city.isNotEmpty ? profile.city : '';
+        controller.numberController.text = profile.mobile.isNotEmpty ? profile.mobile : '';
+        controller.postalCodeController.text = profile.postalCode.isNotEmpty ? profile.postalCode : '';
+        
+        if (profile.province.isNotEmpty) {
+          controller.selectedProvince.value = profile.province;
+          controller.updateCitiesForProvince(profile.province);
+        }
+        if (profile.city.isNotEmpty) {
+          controller.selectedCity.value = profile.city;
+        }
+        
+        print('Controllers filled with profile data');
+      }
+    });
   }
 
   @override
@@ -1056,7 +1091,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
                     child: CountryCodePicker(
                       onChanged: (country) {
                         setState(() {
-                          countryName = country.name ?? 'Unknown';
+                          controller.selectedCountry = country.name ?? 'Unknown';
                         });
                       },
                       initialSelection: 'IN',
@@ -1456,7 +1491,7 @@ class _FEgeOnboardingFlowState extends State<FEgeOnboardingFlow> with SingleTick
     );
   }
 
-  String countryName = 'India';
+  // String countryName = 'India';
   // final TextEditingController _phoneController = TextEditingController();
   // Widget _buildCountryDropdown(String value, List<String> items) {
   //   return Container(

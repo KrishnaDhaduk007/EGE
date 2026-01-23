@@ -3,6 +3,7 @@ import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/models/dashboard/dashboard_model.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:get/get.dart';
 // final List<Map<String, dynamic>> statsData = const [
 //   {
@@ -62,7 +63,13 @@ class FHomeController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getDashboardData();
+    // Delay API call until after build phase to prevent setState during build error
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      // Only call getDashboardData if data is not already loaded
+      if (dashboardData.value == null) {
+        getDashboardData();
+      }
+    });
   }
 
   /// N. 30/06
