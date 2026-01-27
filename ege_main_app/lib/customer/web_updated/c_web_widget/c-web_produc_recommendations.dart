@@ -87,7 +87,7 @@ class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
   final WishListController? wishlistController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite});
+  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite, this.searchQuery,  this.isShowAddToBag});
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
@@ -96,12 +96,28 @@ class ProductRecommendationsView extends StatelessWidget {
   final bool? showFavoriteAsFilled;
   final void Function(Map<String, String>)? onAddToBag;
   final void Function(Map<String, String>)? onFavorite;
+  final String? searchQuery;
+  final bool? isShowAddToBag;
 
   @override
   Widget build(BuildContext context) {
     final isMobile = Get.width <= 600;
     final isTablet = Get.width > 600 && Get.width <= 1024;
     final isDesktop = Get.width > 1024;
+
+    List<Map<String, String>> allProducts = productsOverride ?? cWebHomeController?.products ?? [];
+    List<Map<String, String>> filteredProducts = allProducts;
+    
+    if (searchQuery != null && searchQuery!.isNotEmpty) {
+      filteredProducts = allProducts.where((product) {
+        final productName = product['name'] ?? '';
+        return productName.toLowerCase().contains(searchQuery!.toLowerCase());
+      }).toList();
+    }
+
+    if (filteredProducts.isEmpty && searchQuery != null && searchQuery!.isNotEmpty) {
+      return SizedBox.shrink();
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,8 +126,8 @@ class ProductRecommendationsView extends StatelessWidget {
         _recommendationsHeaderBar(isMobile),
         Spacing.height(isMobile ? 16.h : 32.h),
         isMobile
-            ? _mobileGridView()
-            : _recommendationsListView(isTablet, isDesktop,showLastWidget??false),
+            ? _mobileGridView(filteredProducts,isShowAddToBag: isShowAddToBag??true)
+            : _recommendationsListView(isTablet, isDesktop, showLastWidget??false, filteredProducts),
       ],
     );
   }
@@ -142,8 +158,7 @@ class ProductRecommendationsView extends StatelessWidget {
     );
   }
 
-  Widget _recommendationsListView(bool isTablet, bool isDesktop,bool showLastWidget) {
-    final products   = productsOverride ?? cWebHomeController?.products ?? [];
+  Widget _recommendationsListView(bool isTablet, bool isDesktop, bool showLastWidget, List<Map<String, String>> filteredProducts) {
     final listHeight = Get.height * 0.30;
     final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12;
 
@@ -154,9 +169,9 @@ class ProductRecommendationsView extends StatelessWidget {
             Expanded(
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: products.length,
+                itemCount: filteredProducts.length,
                 itemBuilder: (context, index) {
-                  final product = products[index];
+                  final product = filteredProducts[index];
                   return Padding(
                     padding: EdgeInsets.only(left:  12.w,right: 12.w,bottom: 15),
                     child: SizedBox(
@@ -208,13 +223,14 @@ class ProductRecommendationsView extends StatelessWidget {
 
   }
 
-  Widget _mobileGridView() {
+  Widget _mobileGridView(List<Map<String, String>> filteredProducts,
+      {required bool isShowAddToBag}) {
     // return Obx(() {
       final products = productsOverride ?? cWebHomeController?.products ?? [];
       return isLoading == true ? CommonLoader() : GridView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemCount: products.length,
+        itemCount: filteredProducts.length,
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 3,
           mainAxisSpacing: 8.w,
@@ -222,7 +238,7 @@ class ProductRecommendationsView extends StatelessWidget {
           childAspectRatio: 0.65,
         ),
         itemBuilder: (context, index) {
-          final product = products[index];
+          final product = filteredProducts[index];
           return ProductCard(
             onTap: (){
               print("product['id'] ${product['id'].toString()}");
@@ -236,6 +252,7 @@ class ProductRecommendationsView extends StatelessWidget {
             isAddToBagLoading: isAddToBagLoading,
             cartController: cartController,
             wishlistController: wishlistController,
+            isShowAddToBag: isShowAddToBag,
             onAddToBag: () {
               if(onAddToBag != null ){
                 onAddToBag!(product);

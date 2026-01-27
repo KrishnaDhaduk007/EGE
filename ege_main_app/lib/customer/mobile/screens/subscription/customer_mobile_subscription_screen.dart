@@ -362,7 +362,11 @@ class CustomerMobileSubscriptionScreen extends StatefulWidget {
 class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscriptionScreen> {
   final SubscriptionController controller = Get.put(SubscriptionController());
   final RxList<DateTimeRange?> selectedDateRanges = <DateTimeRange?>[].obs;
-
+  @override
+  void initState() {
+    controller.getSubscriptionPlans();
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -424,26 +428,30 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
         itemCount: subscriptionPlans.length,
         itemBuilder: (context, index) {
           final plan = subscriptionPlans[index];
-
           return Padding(
             padding: AppDimensions.paddingBottomLarge,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
-                  width: 82.w,
-                  height: 88.h,
-                  decoration: BoxDecoration(
-                    color: _getPlanColor(index),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Center(
-                    child: CommonText(
-                      text: _getPlanLetter(index),
-                      fontSize: 35.sp,
-                      fontWeight: AppFontWeights.bold,
-                      color: _getPlanTextColor(index),
+                GestureDetector(
+                  onTap: (){
+                    Get.to(() => SubscriptionListScreen(titleText: plan.name??"",));
+                  },
+                  child: Container(
+                    width: 82.w,
+                    height: 88.h,
+                    decoration: BoxDecoration(
+                      color: _getPlanColor(index),
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                    child: Center(
+                      child: CommonText(
+                        text: _getPlanLetter(index),
+                        fontSize: 35.sp,
+                        fontWeight: AppFontWeights.bold,
+                        color: _getPlanTextColor(index),
+                      ),
                     ),
                   ),
                 ),
@@ -521,7 +529,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                                   if (picked != null) {
                                     // Store the selected date range for this plan
                                     selectedDateRanges[index] = picked;
-                                    
+
                                     showDialog(
                                       context: context,
                                       builder: (context) => AlertDialog(
@@ -604,7 +612,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
   // Method to determine the text based on date range selection
   String _getDateRangeText(DateTimeRange? dateRange) {
     if (dateRange == null) return 'Select Date Range';
-    
+
     int daysDifference = dateRange.duration.inDays;
     
     if (daysDifference >= 1 && daysDifference <= 2) {

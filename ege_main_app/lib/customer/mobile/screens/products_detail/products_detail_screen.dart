@@ -300,7 +300,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                         Spacing.height(8),
                         InkWell(
                           onTap: () {
-                            Get.to(ProductReviewScreen(reviewType: AppTexts.productReview));
+                            Get.to(ProductReviewScreen(reviewType: AppTexts.productReview,productId: widget.productId,averageRating: productsDetailController.getIdByProductData.value?.averageRating,));
                           },
                           child: Row(
                             children: [

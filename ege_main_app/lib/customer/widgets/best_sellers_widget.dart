@@ -19,6 +19,7 @@ class BestSellersWidget extends StatelessWidget {
   final VoidCallback? onTapSeeAll;
   final List<GetAllProductModel> bestSellersList;
   final int? maxItems;
+  final String? searchQuery;
 
   const BestSellersWidget({
     super.key,
@@ -27,10 +28,25 @@ class BestSellersWidget extends StatelessWidget {
     this.onTapSeeAll,
     this.maxItems = 9,
     required this.bestSellersList,
+    this.searchQuery,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Filter best sellers based on search query
+    List<GetAllProductModel> filteredBestSellers = bestSellersList;
+    if (searchQuery != null && searchQuery!.isNotEmpty) {
+      filteredBestSellers = bestSellersList.where((product) {
+        final productName = product.name ?? '';
+        return productName.toLowerCase().contains(searchQuery!.toLowerCase());
+      }).toList();
+    }
+
+    // If no results and search is active, return empty SizedBox
+    if (filteredBestSellers.isEmpty && searchQuery != null && searchQuery!.isNotEmpty) {
+      return SizedBox.shrink();
+    }
+
     return Column(
       children: [
         if (isLoading)
@@ -47,7 +63,7 @@ class BestSellersWidget extends StatelessWidget {
                     fontWeight: AppFontWeights.semiBold,
                     color: AppColors.buttonColor,
                   ),
-                  if (bestSellersList.length > (maxItems ?? 9))
+                  if (filteredBestSellers.length > (maxItems ?? 9))
                     GestureDetector(
                       onTap: onTapSeeAll,
                       child: CommonText(
@@ -65,7 +81,7 @@ class BestSellersWidget extends StatelessWidget {
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                itemCount: showAll ? bestSellersList.length : (bestSellersList.length > (maxItems ?? 9) ? (maxItems ?? 9) : bestSellersList.length),
+                itemCount: showAll ? filteredBestSellers.length : (filteredBestSellers.length > (maxItems ?? 9) ? (maxItems ?? 9) : filteredBestSellers.length),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
                   crossAxisSpacing: 8.w,
@@ -73,10 +89,10 @@ class BestSellersWidget extends StatelessWidget {
                   childAspectRatio: 0.83,
                 ),
                 itemBuilder: (context, index) {
-                  final bestSellers = bestSellersList[index];
+                  final bestSellers = filteredBestSellers[index];
                   return GestureDetector(
                     onTap: () {
-                      Get.to(()=> ProductDetailScreen(productId: bestSellersList[index].id.toString(),));
+                      Get.to(()=> ProductDetailScreen(productId: bestSellers.id.toString(),));
                     },
                     child: Container(
                       decoration: BoxDecoration(

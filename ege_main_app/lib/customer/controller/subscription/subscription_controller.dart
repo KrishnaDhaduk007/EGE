@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../models/subscription/subscription_plans_model.dart';
 import '../../widgets/common_product_card_static.dart';
 import '../../../api_service/api_client.dart';
 import '../../../api_service/api_const.dart';
@@ -20,6 +21,8 @@ class SubscriptionController extends GetxController {
 
   /// API related variables
   var subscriptionPlansData = Rx<SubscriptionPlansModel?>(null);
+  var subscriptionProductModel = Rx<SubscriptionProductModel?>(null);
+  var allSubscriptionProducts = <SubscriptionProductModel>[].obs;
   var isSubscriptionPlansLoading = false.obs;
   var isSubscribeLoading = false.obs;
   var mySubscriptionsData = Rx<MySubscriptionsResponseModel?>(null);
@@ -30,7 +33,7 @@ class SubscriptionController extends GetxController {
 
 @override
   void onInit() {
-  getSubscriptionPlans();
+    getSubscriptionPlans();
     super.onInit();
   }
 
@@ -174,21 +177,24 @@ class SubscriptionController extends GetxController {
 
   /// Get Subscription Plans API
   void getSubscriptionPlans() {
+    allSubscriptionProducts.value=[];
     isSubscriptionPlansLoading(true);
     ApiClient().getRequest<Map<String, dynamic>>(
       url: ApiConstant.subscriptionPlansUrl,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isSubscriptionPlansLoading(false);
-          print("API Response data ==> $data");
-          print("subscriptionPlansData ==> ${subscriptionPlansData.value}");
-
           try {
             final parsedData = SubscriptionPlansModel.fromJson(data);
-            print("Parsed data: $parsedData");
-            print("Parsed plans count: ${parsedData.subscriptionPlans?.length}");
             subscriptionPlansData.value = parsedData;
-            print("After assignment: ${subscriptionPlansData.value}");
+            subscriptionPlansData.value?.subscriptionPlans?.forEach((element) {
+              if (element.products != null && element.products!.isNotEmpty) {
+                allSubscriptionProducts.addAll(element.products!);
+              }
+            });
+            if (allSubscriptionProducts.isNotEmpty) {
+              subscriptionProductModel.value = allSubscriptionProducts.first;
+            }
           } catch (e) {
             print("Error during parsing: $e");
             print("Stack trace: ${StackTrace.current}");

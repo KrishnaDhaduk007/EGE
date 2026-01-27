@@ -206,8 +206,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../widgets/common_loader/common_loader.dart';
+import '../../../controller/cart/cart_controller.dart';
+import '../../../controller/wishlist/wishlist_controller.dart';
+
 class SubscriptionListScreen extends StatefulWidget {
-  const SubscriptionListScreen({super.key});
+  final String titleText;
+  const SubscriptionListScreen({super.key, required this.titleText});
 
   @override
   State<SubscriptionListScreen> createState() => _SubscriptionListScreenState();
@@ -216,6 +221,9 @@ class SubscriptionListScreen extends StatefulWidget {
 class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
   final SubscriptionController controller = Get.put(SubscriptionController());
   final HomeController homeController = Get.put(HomeController());
+  final CartController cartController = Get.put(CartController());
+  final WishListController wishlistController = Get.put(WishListController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -226,7 +234,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
           splashColor: Colors.transparent,
           onTap: () {
             Get.back();
-            // controller.subscriptionListCheck.value = false;
+            controller.planCheck.value=false;
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
@@ -234,19 +242,22 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
       ),
       body: Stack(
         children: [
-          Padding(
-            padding: AppDimensions.paddingHorizontalXMedium,
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Spacing.height(14),
-                  InkWell(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                Spacing.height(14),
+                Padding(
+                  padding: AppDimensions.paddingHorizontalXMedium,
+                  child: InkWell(
                       onTap: () {
                         Get.to(()=> ProductDetailScreen(productId: "",));
                       },
                       child: Text("Details of Product")),
-                  Spacing.height(14),
-                  Container(
+                ),
+                Spacing.height(14),
+                Padding(
+                  padding: AppDimensions.paddingHorizontalXMedium,
+                  child: Container(
                     padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium , vertical: AppDimensions.paddingMedium),
                     decoration: BoxDecoration(
                       color: AppColors.buttonColor,
@@ -334,12 +345,15 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                       ],
                     ),
                   ),
-                  Spacing.height(25),
-                  Row(
+                ),
+                Spacing.height(25),
+                Padding(
+                  padding: AppDimensions.paddingHorizontalMedium,
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: "4 Products",
+                        text: !controller.planCheck.value ? "${widget.titleText}":"${controller.allSubscriptionProducts.length} Products",
                         fontSize: 14.sp,
                         fontWeight: AppFontWeights.extraBold,
                         color: AppColors.buttonColor,
@@ -347,12 +361,59 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                       getSvgImage("more.svg")
                     ],
                   ),
-                  Spacing.height(15),
-                  TrendingNowSection(titleText: "Vitamin A Deficiency"),
-                  // TrendingNowSection(titleText: "Vitamin A Deficiency",child:getSvgImage("more.svg") ),
-                  Spacing.height(100),
-                ],
-              ),
+                ),
+                Spacing.height(15),
+                Obx(() {
+                  final List<Map<String, String>> subscriptionProductData = controller.allSubscriptionProducts.isNotEmpty
+                      ? controller.allSubscriptionProducts.map((product) => {
+                          'id': product.product?.id ?? '',
+                          'name': product.product?.name ?? '',
+                          'image': (product.product?.images != null && product.product!.images!.isNotEmpty)
+                              ? product.product!.images!.first
+                              : '',
+                          'weight': '${product.quantity ?? 1} kg',
+                          'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0)
+                              ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}'
+                              : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}',
+                          'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00',
+                          'discount': '00',
+                          'offer': '00',
+                          'rating': product.product?.averageRating?.toString() ?? '0.0',
+                          'isLiked': 'false'
+                        }).toList()
+                      : <Map<String, String>>[];
+                  return controller.isSubscriptionPlansLoading.value ? CommonLoader() : TrendingNowSection(
+                    cartController: cartController,
+                    wishlistController: wishlistController,
+                    titleText: widget.titleText,isHeader: false,
+                    isDurationWidget: false,fontSize: 12,
+                    isGradient: false,
+                    isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    showAll: false,
+                    searchQuery: '',
+                    productsOverride: subscriptionProductData,isShowAddToBag: false,
+                    onAddToBag: (product) {
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        cartController.postCartData(productId: (product['id'] ?? ""));
+                      }
+                    },
+                    onFavorite: (product) {
+                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        final productId = product['id']!;
+                        if(product['isLiked'] == 'false') {
+                          wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                          });
+                        } else {
+                          wishlistController.removeFromWishList(productId: productId ?? '');
+                        }
+                      }
+                    },
+                    onSeeAll: () {
+                    },
+                  );
+                },),
+                Spacing.height(100),
+              ],
             ),
           ),
           Obx(
@@ -368,6 +429,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                     text: 'Subscribe Vitamin A Pack',
                     onPressed: () {
                       controller.planCheck.value = true;
+                      setState(() {});
                     }),
               );
             },

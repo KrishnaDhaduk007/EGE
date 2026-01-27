@@ -36,10 +36,29 @@ class HomeController extends GetxController {
 
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
+  RxString searchQuery = ''.obs;
 
   void updateTime() {
     final now = DateTime.now();
     currentTime.value = DateFormat('HH:mm:ss').format(now);
+  }
+
+  void onSearchChanged(String query) {
+    searchQuery.value = query.toLowerCase().trim();
+  }
+
+  bool matchesSearch(String? itemName) {
+    if (searchQuery.value.isEmpty) return true;
+    if (itemName == null || itemName.isEmpty) return false;
+    return itemName.toLowerCase().contains(searchQuery.value);
+  }
+
+  List<GetAllProductModel> getFilteredBestSellers() {
+    return bestSellersList.where((product) => matchesSearch(product.name)).toList();
+  }
+
+  List<GetAllProductModel> getFilteredFlashSale() {
+    return flashSaleList.where((product) => matchesSearch(product.name)).toList();
   }
 
   @override
