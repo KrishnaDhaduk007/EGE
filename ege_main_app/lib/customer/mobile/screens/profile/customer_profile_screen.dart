@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_tra
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -10,6 +11,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -96,13 +98,13 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 }),
                 Spacing.height(8),
                 CommonButton(
-                  text: 'Premium Member',
+                  text: AppTexts.premiumMember,
                   fontSize: AppDimensions.fontSmall - 4,
                   backgroundColor: AppColors.darkOrange,
                   textColor: AppColors.backGroundColor,
                   height: 24.h,
                   width: 130.w,
-                  icon: getSvgImage("diamond.svg", color: AppColors.backGroundColor, height: 13.h, width: 13.w),
+                  icon: getSvgImage(ImagePath.diamondSvg, color: AppColors.backGroundColor, height: 13.h, width: 13.w),
                   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: AppDimensions.paddingSmall - 4),
                   onPressed: () {},
                 ),
@@ -122,7 +124,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                   children: [
                     Spacing.height(24),
                     CommonText(
-                      text: 'Quick View',
+                      text: AppTexts.quickView,
                       color: AppColors.buttonColor,
                       fontSize: AppDimensions.fontXMedium,
                       fontWeight: FontWeight.w700,
@@ -131,10 +133,10 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        _buildQuickAction("wallet.svg", 'Payment'),
-                        _buildQuickAction("box.svg", 'Last Order'),
-                        _buildQuickAction("truck-delivery.svg", 'Track Order'),
-                        _buildQuickAction("star.svg", 'Review'),
+                        _buildQuickAction(ImagePath.wallet, AppTexts.payment),
+                        _buildQuickAction(ImagePath.boxSvg, AppTexts.lastOrder),
+                        _buildQuickAction(ImagePath.truckDeliverySvg,AppTexts.trackOrder),
+                        _buildQuickAction(ImagePath.star, AppTexts.review),
                       ],
                     ),
                     Spacing.height(32),
@@ -143,29 +145,29 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         child: Column(
                           children: [
                             _buildMenuItem(
-                              image: "wallet_gray.svg",
-                              title: 'Transaction',
+                              image: ImagePath.walletGray,
+                              title: AppTexts.transaction,
                               onTap: () {
                                 Get.to(CustomerMobileTransactionScreen());
                               },
                             ),
                             _buildMenuItem(
-                              image: "low_carbon.svg",
-                              title: 'Carbon Impact',
+                              image: ImagePath.lowCarbonSvg,
+                              title: AppTexts.carbonImpactTitle,
                               onTap: () {
                                 Get.to(CustomerMobileCarbonImpactScreen());
                               },
                             ),
                             _buildMenuItem(
-                              image: "setting.svg",
-                              title: 'Settings',
+                              image: ImagePath.setting,
+                              title: AppTexts.settings,
                               onTap: () {
                                 Get.to(CustomerMobileSettingsScreen());
                               },
                             ),
                             _buildMenuItem(
-                              image: "question-circle-outlined.svg",
-                              title: 'Get Help',
+                              image: ImagePath.questionCircleOutlined,
+                              title: AppTexts.getHelp,
                               isLast: true,
                               onTap: () {
                                 Get.to(FarmerGetHelpScreen());

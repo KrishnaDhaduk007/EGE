@@ -154,12 +154,17 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                                 color: AppColors.backGroundColor,
                                 size: 16.sp,
                               ),
-                              CommonText(
-                                text: AppTexts.nikolAhmedabad,
-                                fontSize: AppDimensions.fontSmall - 2.sp,
-                                fontWeight: AppFontWeights.medium,
-                                color: AppColors.backGroundColor,
-                              ),
+                              Obx(() {
+                                final profile = profileController.profileData.value;
+                                final address = profile?.address ?? '-';
+                                
+                                return CommonText(
+                                  text: address,
+                                  fontSize: AppDimensions.fontSmall - 2.sp,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.backGroundColor,
+                                );
+                              }),
                               Icon(Icons.keyboard_arrow_down_outlined, color: AppColors.backGroundColor, size: 16.sp),
                             ],
                           ),
@@ -281,10 +286,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(11),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: InkWell(onTap: () {
-                  Get.to(MyOrderScreen());
-                },
-                    child: RewardVoucherCard()),
+                child: RewardVoucherCard(),
               ),
               Spacing.height(24),
               Padding(

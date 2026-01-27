@@ -601,9 +601,8 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
     return letters[index % letters.length];
   }
   
-  // Method to determine the text based on date range selection
   String _getDateRangeText(DateTimeRange? dateRange) {
-    if (dateRange == null) return 'Select Date Range';
+    if (dateRange == null) return '-';
     
     int daysDifference = dateRange.duration.inDays;
     

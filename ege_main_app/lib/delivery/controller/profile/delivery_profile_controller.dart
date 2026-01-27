@@ -67,7 +67,7 @@ class DeliveryProfileController extends GetxController {
         await uploadProfileImage();
       }
     } catch (e) {
-      Constant().showCommonSnackBar(message: "Failed to pick image. Please try again.", isError: true);
+      // Constant().showCommonSnackBar(message: "Failed to pick image. Please try again.", isError: true);
       debugPrint("pickProfileImage error: $e");
     }
   }

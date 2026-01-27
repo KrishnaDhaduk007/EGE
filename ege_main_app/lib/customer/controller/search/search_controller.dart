@@ -216,6 +216,7 @@ class ProductSearchController extends GetxController {
     getRecentSearches();
     searchFocusNode.requestFocus();
     updateClearButtonVisibility();
+    searchFocusNode.unfocus();
   }
 
   void removeRecentSearch(int index) {
@@ -260,6 +261,19 @@ class ProductSearchController extends GetxController {
   // Wishlist variables
   RxBool isWishlistLoading = false.obs;
   RxSet<String> wishlistProductIds = <String>{}.obs;
+
+  RxString selectedSortOption = 'Highest Price'.obs;
+  final List<String> sortOptions = [
+    // 'Eco-Friendly',
+    // 'Organic',
+    'Highest Price',
+    'Lowest price',
+    // 'Most Purchases',
+  ];
+
+  void updateSortOption(String option) {
+    selectedSortOption.value = option;
+  }
 
   void getRecentSearches() {
     isRecentSearchesLoading(true);

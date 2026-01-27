@@ -128,5 +128,9 @@ class ImagePath {
   static const String noResultsSvg = "no_results.svg";
   static const String lowCarbonGreenSvg = "low_carbon_green.svg";
   static const String deleteIconSvg = "delete_icon.svg";
+  static const String boxSvg = "box.svg";
+  static const String lowCarbonSvg = "low_carbon.svg";
+  static const String diamondSvg = "diamond.svg";
+  static const String truckDeliverySvg = "truck-delivery.svg";
 
 }

@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
+import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -9,6 +10,7 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,45 +24,19 @@ class CustomerMobileSearchScreen extends StatefulWidget {
 }
 
 class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen> {
-  final ProductSearchController searchController = Get.put(ProductSearchController());
+  final ProductSearchController productSearchController = Get.put(ProductSearchController());
   final WishListController wishlistController = Get.put(WishListController());
 
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   WidgetsBinding.instance.addPostFrameCallback((_) {
-  //     searchController.searchFocusNode.requestFocus();
-  //   });
-  //
-  //   searchController.searchValueController.addListener(() {
-  //     searchController.updateClearButtonVisibility();
-  //   });
-  //
-  //   searchController.searchFocusNode.addListener(() {
-  //     searchController.isSearchFocused.value = searchController.searchFocusNode.hasFocus;
-  //
-  //     searchController.updateClearButtonVisibility();
-  //   });
-  // }
-  //
-  // @override
-  // void dispose() {
-  //   searchController.searchValueController.dispose();
-  //   searchController.searchFocusNode.dispose();
-  //
-  //   searchController.dispose();
-  //   super.dispose();
-  // }
   void _onSearchValueChanged() {
     if (mounted) {
-      searchController.updateClearButtonVisibility();
+      productSearchController.updateClearButtonVisibility();
     }
   }
 
   void _onFocusChanged() {
     if (mounted) {
-      searchController.isSearchFocused.value = searchController.searchFocusNode.hasFocus;
-      searchController.updateClearButtonVisibility();
+      productSearchController.isSearchFocused.value = productSearchController.searchFocusNode.hasFocus;
+      productSearchController.updateClearButtonVisibility();
     }
   }
 
@@ -69,20 +45,20 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && searchController.searchFocusNode.canRequestFocus) {
-        searchController.searchFocusNode.requestFocus();
-      }
-      searchController.getRecentSearches();
+      // if (mounted && searchController.searchFocusNode.canRequestFocus) {
+      //   searchController.searchFocusNode.requestFocus();
+      // }
+      productSearchController.getRecentSearches();
     });
 
-    searchController.searchValueController.addListener(_onSearchValueChanged);
-    searchController.searchFocusNode.addListener(_onFocusChanged);
+    productSearchController.searchValueController.addListener(_onSearchValueChanged);
+    productSearchController.searchFocusNode.addListener(_onFocusChanged);
   }
 
   @override
   void dispose() {
-    searchController.searchValueController.removeListener(_onSearchValueChanged);
-    searchController.searchFocusNode.removeListener(_onFocusChanged);
+    productSearchController.searchValueController.removeListener(_onSearchValueChanged);
+    productSearchController.searchFocusNode.removeListener(_onFocusChanged);
 
     super.dispose();
   }
@@ -98,13 +74,10 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
         actions: [
           IconButton(
             icon: Container(
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.pinkMagenta
-              ),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.pinkMagenta),
               child: Padding(
-                padding: EdgeInsets.all(8.0),
-                child: getSvgImage("filter_image.svg", color: AppColors.backGroundColor),
+                padding: EdgeInsets.all(8.0.r),
+                child: getSvgImage(ImagePath.filterImageSvg, color: AppColors.backGroundColor),
               ),
             ),
             onPressed: _showSortBottomSheet,
@@ -116,180 +89,160 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
         () {
           return Column(
             children: [
-              Spacing.height(14),
-              InkWell(
-                  onTap: () {
-                    Get.to(()=> CustomerMobileSubscriptionScreen());
-                  },
-                  child: Text("Subscription")),
-              Spacing.height(14),
               Padding(
                 padding: EdgeInsets.all(16.0.r),
                 child: Container(
                   decoration: BoxDecoration(
-                    // color: Colors.grey[100],
                     border: Border.all(color: AppColors.lightGray),
                     borderRadius: BorderRadius.circular(30.r),
                   ),
                   child: TextField(
-                    controller: searchController.searchValueController,
-                    focusNode: searchController.searchFocusNode,
+                    controller: productSearchController.searchValueController,
+                    focusNode: productSearchController.searchFocusNode,
                     decoration: InputDecoration(
                       hintText: AppTexts.search,
-                      hintStyle: TextStyle(
-                        color: Colors.grey[500],
-                        fontSize: 16,
-                      ),
-                      prefixIcon: Icon(
-                        Icons.search,
-                        color: Colors.grey[600],
-                      ),
-                      suffixIcon: searchController.showClearButton.value
+                      hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
+                      prefixIcon: Icon(Icons.search, color: AppColors.lightXGray1),
+                      suffixIcon: productSearchController.showClearButton.value
                           ? IconButton(
-                              icon: Icon(
-                                Icons.close,
-                                color: Colors.grey[600],
-                                size: 20,
-                              ),
-                              onPressed: searchController.clearSearch,
+                              icon: Icon(Icons.close, color: AppColors.lightXGray1, size: 20.sp),
+                              onPressed: productSearchController.clearSearch,
                             )
                           : SizedBox(),
                       border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
+                      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     ),
-                    onSubmitted: searchController.onSearchSubmitted,
+                    onSubmitted: productSearchController.onSearchSubmitted,
                     textInputAction: TextInputAction.search,
                   ),
                 ),
               ),
-
-              if (searchController.hasSearched.value) ...[
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.0.w),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CommonText(
-                        text: AppTexts.products,
-                        fontSize: AppDimensions.fontXMedium,
-                        fontWeight: AppFontWeights.bold,
-                        color: AppColors.blueLightGray,
-                      ),
-                      Spacer(),
-                      InkWell(
-                        onTap: searchController.clearSearchResults,
-                        child: const Icon(Icons.close, color: AppColors.blueLightGray),
-                      )
-                    ],
+              if (productSearchController.hasSearched.value) ...[
+                if (productSearchController.searchList.isNotEmpty) ...[
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16.0.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CommonText(
+                          text: AppTexts.products,
+                          fontSize: AppDimensions.fontXMedium,
+                          fontWeight: AppFontWeights.bold,
+                          color: AppColors.blueLightGray,
+                        ),
+                        Spacer(),
+                        InkWell(
+                          onTap: productSearchController.clearSearchResults,
+                          child: Icon(Icons.close, color: AppColors.blueLightGray),
+                        )
+                      ],
+                    ),
                   ),
-                ),
-                if (searchController.isSearchLoading.value)
-                  SizedBox(height:100,child: CommonLoader())
-                else if (searchController.searchList.isNotEmpty)
-                  Expanded(
-                    child: ListView.builder(
-                      padding: EdgeInsets.symmetric(vertical: 8.h),
-                      itemCount: searchController.searchList.length,
-                      itemBuilder: (context, index) {
-                        final product = searchController.searchList[index];
-                        return Padding(
-                          padding: EdgeInsets.all(12.r),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(8.r),
-                                child: Image.network(
-                                  product.images?.isNotEmpty == true ? product.images!.first : 'https://via.placeholder.com/60', width: 70.w, height: 70.h, fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(width: 70.w, height: 70.h, color: AppColors.blueGrey, child: Icon(Icons.image_not_supported, color: Colors.grey[600]),);
-                                  },
+                  if (productSearchController.isSearchLoading.value)
+                    SizedBox(height: 100, child: CommonLoader())
+                  else
+                    Expanded(
+                      child: ListView.builder(
+                        padding: EdgeInsets.symmetric(vertical: 8.h),
+                        itemCount: productSearchController.searchList.length,
+                        itemBuilder: (context, index) {
+                          final product = productSearchController.searchList[index];
+                          return Padding(
+                            padding: EdgeInsets.all(12.r),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8.r),
+                                  child: Image.network(
+                                    product.images?.isNotEmpty == true ? product.images!.first : 'https://via.placeholder.com/60',
+                                    width: 70.w,
+                                    height: 70.h,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        width: 70.w,
+                                        height: 70.h,
+                                        color: AppColors.blueGrey,
+                                        child: Icon(Icons.image_not_supported, color: Colors.grey[600]),
+                                      );
+                                    },
+                                  ),
                                 ),
-                              ),
-                              Spacing.width(12),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CommonText(
-                                      text: product.name ?? '-',
-                                      fontSize: AppDimensions.fontMedium,
-                                      fontWeight: AppFontWeights.medium,color: AppColors.buttonColor,
-                                    ),
-                                    Spacing.height(8),
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        CommonText(
-                                          text: '₹${product.displayPrice ?? 0} per kg',
-                                          fontSize: AppDimensions.fontMedium,
-                                          fontWeight: AppFontWeights.bold,
-                                        ),
-                                        InkWell(
-                                          child: Icon(
-                                            product.isLiked == true ? Icons.favorite : Icons.favorite_border,
-                                            size: 23.sp,
-                                            color: product.isLiked == true ? AppColors.pinkMagenta : AppColors.blueGrey,
+                                Spacing.width(12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      CommonText(
+                                        text: product.name ?? '-',
+                                        fontSize: AppDimensions.fontMedium,
+                                        fontWeight: AppFontWeights.medium,
+                                        color: AppColors.buttonColor,
+                                      ),
+                                      Spacing.height(8),
+                                      Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          CommonText(
+                                            text: '₹${product.displayPrice ?? 0} per kg',
+                                            fontSize: AppDimensions.fontMedium,
+                                            fontWeight: AppFontWeights.bold,
                                           ),
-                                          onTap: () {
-                                            print("product.name----${product.name}");
-                                            print("product.id----${product.id}");
-                                            print("product.isLiked----${product.isLiked}");
-                                            if (product.isLiked == true) {
-                                              wishlistController.removeFromWishList(productId: product.id);
-                                              product.isLiked = false;
-                                              searchController.searchList.refresh();
-                                            } else {
-                                              wishlistController.addToWishlist(product.id ?? '', onSuccess: (wishlistItemId) {
-                                                product.isLiked = true;
-                                                searchController.searchList.refresh();
-                                              });
-                                            }
-                                          },
-                                        )
-                                      ],
-                                    ),
-                                  ],
+                                          InkWell(
+                                            child: Icon(
+                                              product.isLiked == true ? Icons.favorite : Icons.favorite_border,
+                                              size: 23.sp,
+                                              color: product.isLiked == true ? AppColors.pinkMagenta : AppColors.blueGrey,
+                                            ),
+                                            onTap: () {
+                                              if (product.isLiked == true) {
+                                                wishlistController.removeFromWishList(productId: product.id);
+                                                product.isLiked = false;
+                                                productSearchController.searchList.refresh();
+                                              } else {
+                                                wishlistController.addToWishlist(product.id ?? '', onSuccess: (wishlistItemId) {
+                                                  product.isLiked = true;
+                                                  productSearchController.searchList.refresh();
+                                                });
+                                              }
+                                            },
+                                          )
+                                        ],
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        );
+                              ],
+                            ),
+                          );
                         },
-                    ),
-                  )
-                else
-                  // No results found
-                  Expanded(
-                    child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(Icons.search_off, size: 64.sp, color: AppColors.blueGrey),
-                          Spacing.height(16),
-                          CommonText(text: AppTexts.noResults, fontSize: AppDimensions.fontXMedium, color: AppColors.blueLightGray),
-                          Spacing.height(8),
-                          CommonText(text: AppTexts.trySearchingWithDifferentKeywords, fontSize: AppDimensions.fontSmall, color: AppColors.blueLightGray),
-                        ],
                       ),
+                    )
+                ] else
+                  Padding(
+                    padding: EdgeInsets.only(top: 35.0.h),
+                    child: NoResultsWidget(
+                      searchText: productSearchController.searchValueController.text,
+                      onTryAnotherKeyword: () {
+                        productSearchController.clearSearch();
+                        productSearchController.searchFocusNode.unfocus();
+                      },
                     ),
                   ),
-              ] else if (searchController.isSearchLoading.value) ...[
+              ] else if (productSearchController.isSearchLoading.value) ...[
                 Expanded(
                   child: Center(
                     child: CommonLoader(),
                   ),
                 ),
-              ] else if (searchController.isRecentSearchesLoading.value) ...[
+              ] else if (productSearchController.isRecentSearchesLoading.value) ...[
                 Expanded(
                   child: Center(
                     child: CommonLoader(),
                   ),
                 ),
-              ] else if (searchController.recentSearchesList.isNotEmpty) ...[
+              ] else if (productSearchController.recentSearchesList.isNotEmpty) ...[
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.0.w),
                   child: Row(
@@ -298,7 +251,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                       Spacer(),
                       InkWell(
                         onTap: () {
-                          searchController.deleteAllRecentSearches();
+                          productSearchController.deleteAllRecentSearches();
                         },
                         child: CommonText(text: AppTexts.delete, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium, color: AppColors.blueLightGray),
                       ),
@@ -308,11 +261,11 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                 Spacing.height(15),
                 Expanded(
                   child: ListView.builder(
-                    itemCount: searchController.recentSearchesList.length,
+                    itemCount: productSearchController.recentSearchesList.length,
                     itemBuilder: (context, index) {
-                      final recentTerm = searchController.recentSearchesList[index];
+                      final recentTerm = productSearchController.recentSearchesList[index];
                       return InkWell(
-                        onTap: () => searchController.onRecentSearchTap(recentTerm.term ?? ''),
+                        onTap: () => productSearchController.onRecentSearchTap(recentTerm.term ?? ''),
                         child: Padding(
                           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
                           child: Row(
@@ -326,13 +279,13 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                                 ),
                               ),
                               Spacing.width(8),
-                              Expanded(child: CommonText(text: recentTerm.term ?? '-', fontSize: AppDimensions.fontMedium),),
+                              Expanded(
+                                child: CommonText(text: recentTerm.term ?? '-', fontSize: AppDimensions.fontMedium),
+                              ),
                               Obx(() => InkWell(
-                                child: searchController.deletingRecentSearchId.value == recentTerm.id && searchController.isDeleteRecentSearchLoading.value 
-                                    ? CommonLoader() 
-                                    : Icon(Icons.close, color: AppColors.blueLightGray, size: 20.sp),
-                                onTap: () => searchController.removeRecentSearch(index),
-                              )),
+                                    child: productSearchController.deletingRecentSearchId.value == recentTerm.id && productSearchController.isDeleteRecentSearchLoading.value ? CommonLoader() : Icon(Icons.close, color: AppColors.blueLightGray, size: 20.sp),
+                                    onTap: () => productSearchController.removeRecentSearch(index),
+                                  )),
                             ],
                           ),
                         ),
@@ -371,16 +324,6 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
     );
   }
 
-  String selectedSortOption = AppTexts.ecoFriendly;
-
-  final List<String> sortOptions = [
-    'Eco-Friendly',
-    'Organic',
-    'Highest Price',
-    'Lowest price',
-    'Most Purchases',
-  ];
-
   void _showSortBottomSheet() {
     showModalBottomSheet(
       context: context,
@@ -394,7 +337,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                 maxHeight: MediaQuery.of(context).size.height * 0.8,
               ),
               decoration: BoxDecoration(
-                color:AppColors.backGroundColor,
+                color: AppColors.backGroundColor,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(20.r),
                   topRight: Radius.circular(20.r),
@@ -429,10 +372,9 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                     ),
                     Column(
                       children: [
-                        for (int i = 0; i < sortOptions.length; i++) ...[
-                          _buildSortOption(sortOptions[i], setModalState),
-                          if (i < sortOptions.length - 1)
-                            Divider(color: AppColors.lightXGray),
+                        for (int i = 0; i < productSearchController.sortOptions.length; i++) ...[
+                          _buildSortOption(productSearchController.sortOptions[i], setModalState),
+                          if (i < productSearchController.sortOptions.length - 1) Divider(color: AppColors.lightXGray),
                         ]
                       ],
                     ),
@@ -443,6 +385,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                           text: AppTexts.save,
                           onPressed: () {
                             Get.back();
+                            productSearchController.searchFocusNode.unfocus();
                           }),
                     ),
                     SizedBox(height: MediaQuery.of(context).padding.bottom + 20),
@@ -457,50 +400,48 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
   }
 
   Widget _buildSortOption(String title, StateSetter setModalState) {
-    bool isSelected = selectedSortOption == title;
+    return Obx(() {
+      bool isSelected = productSearchController.selectedSortOption.value == title;
 
-    return GestureDetector(
-      onTap: () {
-        setModalState(() {
-          selectedSortOption = title;
-        });
-        setState(() {
-          selectedSortOption = title;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            CommonText(
-              text: title,
-              fontSize: AppDimensions.fontMedium,
-              fontWeight: AppFontWeights.medium,
-              color: AppColors.buttonColor,
-            ),
-            Container(
-              width: 20.w,
-              height: 20.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray,
-                  width: 1,
-                ),
-                // color: isSelected ? Color(0xFF1A2B47) : Colors.transparent,
+      return GestureDetector(
+        onTap: () {
+          setModalState(() {
+            productSearchController.updateSortOption(title);
+          });
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CommonText(
+                text: title,
+                fontSize: AppDimensions.fontMedium,
+                fontWeight: AppFontWeights.medium,
+                color: AppColors.buttonColor,
               ),
-              child: isSelected
-                  ? Icon(
-                      Icons.circle,
-                      size: 12,
-                      color: AppColors.buttonColor,
-                    )
-                  : null,
-            ),
-          ],
+              Container(
+                width: 20.w,
+                height: 20.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray,
+                    width: 1,
+                  ),
+                ),
+                child: isSelected
+                    ? Icon(
+                        Icons.circle,
+                        size: 12,
+                        color: AppColors.buttonColor,
+                      )
+                    : null,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }

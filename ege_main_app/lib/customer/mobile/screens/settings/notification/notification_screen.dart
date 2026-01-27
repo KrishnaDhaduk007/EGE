@@ -1,4 +1,7 @@
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -6,6 +9,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/custom_tab_indicator.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,6 +25,7 @@ class NotificationScreen extends StatefulWidget {
 
 class _NotificationScreenState extends State<NotificationScreen> with SingleTickerProviderStateMixin {
   final SettingsController controller = Get.put(SettingsController());
+  final CartController cartController = Get.put(CartController());
 
   TabController? _tabController;
   int selectedIndex = 0;
@@ -28,10 +33,14 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
   @override
   void initState() {
     super.initState();
+    initData();
     _tabController = TabController(length: 2, vsync: this);
     _tabController?.addListener(_handleTabChange);
   }
 
+  initData() {
+    cartController.getCartData();
+  }
   void _handleTabChange() {
     if (_tabController?.indexIsChanging ?? false) {
       setState(() {
@@ -56,7 +65,7 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        title: "Notification",
+        title: AppTexts.notification,
         leading: InkWell(
           onTap: () => Get.back(),
           child: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
@@ -65,9 +74,42 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
           Row(
             children: [
               InkWell(
-                onTap: () {},
-                child: getSvgImage("bag_image.svg", color: AppColors.buttonColor, height: 24.h, width: 24.w),
+                onTap: () {
+                  Get.to(() => CartChecklistScreen());
+                },
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    getSvgImage(ImagePath.bagImageSvg, color: AppColors.buttonColor, height: 22.h),
+                    Positioned(
+                      top: -12.h,
+                      right: -6.h,
+                      child: Obx(() {
+                        final count = cartController.getCartList.length;
+                        if (count == 0) return SizedBox.shrink();
+                        return Container(
+                          padding: EdgeInsets.all(4.r),
+                          constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                          decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '$count',
+                            style: TextStyle(
+                              color: AppColors.backGroundColor,
+                              fontSize: AppDimensions.fontSmall - 2.sp,
+                              fontWeight: AppFontWeights.bold,
+                            ),
+                          ),
+                        );
+                      }),
+                    ),
+                  ],
+                ),
               ),
+              // InkWell(
+              //   onTap: () {},
+              //   child: getSvgImage("bag_image.svg", color: AppColors.buttonColor, height: 24.h, width: 24.w),
+              // ),
               Spacing.width(24),
             ],
           ),

@@ -118,11 +118,14 @@ class AppTexts {
   static const String subscribeYourOwnList = "Subscribe your \nown list";
   static const String wishlistProducts = "Wishlist Products";
   static const String noCategoriesFound = "No Categories Found";
+  static const String review = "Review";
   static const String reviews = "Reviews";
+  static const String premiumMember = "Premium Member";
   static const String rating = "Rating";
   static const String writeReview = "Write a Review";
   static const String reviewSubmitted = "Review Submitted";
   static const String payment = "Payment";
+  static const String lastOrder = "Last Order";
   static const String payNow = "Pay Now";
   static const String paymentMethod = "Payment Method";
   static const String totalPayment = "Total Payment";
@@ -195,6 +198,7 @@ class AppTexts {
   static const String pleaseEnterValidMobileNumber = "Please enter valid mobile number";
   static const String enterTheEmailAddressAssociatedWithYour = "Enter the email address associated with your account and we\'ll send you a link to reset your password.";
   static const String commodoGravidaEgetUltriciesSedIn = "Commodo gravida eget ultricies sed in lacus.\nCommodo, tellus duis eros pellentesque.";
+  static const String notification = "Notification";
   static const String notifications = "Notifications";
   static const String others = "Others";
   static const String getHelp = "Get Help";
@@ -432,6 +436,7 @@ class AppTexts {
   static const String referralCode = "Referral Code";
   static const String subscriptionPlan = "Subscription Plan";
   static const String carrots = "Carrots";
+  static const String quickView = "Quick View";
   static const String oneBestAppForAllYourNeeds = "One best app for all your needs";
   static const String getRealTimeUpdatesForAllDeliveries = "Get real-time updates for all deliveries";
   static const String weCareAboutPlantAndForEnvironment = "We care about plant and for environment";

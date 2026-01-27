@@ -111,7 +111,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
               child: Row(
-                children: favoriteController.filters.asMap().entries.map((entry) {
+                children: favoriteController.filters.asMap().entries.where((entry) => entry.key != 3).map((entry) {
                   int index = entry.key;
                   var filter = entry.value;
                   return Padding(

@@ -29,18 +29,18 @@ class NoResultsWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            getSvgImage(ImagePath.noResultsSvg, height: 150.h, width: 150.w),
-            Spacing.height(25),
-            CommonText(text: AppTexts.noResultFound, color: AppColors.buttonColor, fontSize: AppDimensions.fontXLarge, fontWeight: FontWeight.w700),
+            getSvgImage(ImagePath.noResultsSvg, height: 130.h, width: 130.w),
+            // Spacing.height(10),
+            CommonText(text: AppTexts.noResultFound, color: AppColors.buttonColor, fontSize: AppDimensions.fontLarge, fontWeight: FontWeight.w700),
             Spacing.height(8),
             Text.rich(
               TextSpan(
                 text: AppTexts.couldNotFindResultsFor,
-                style: TextStyle(color: AppColors.blueLightGray, fontSize: AppDimensions.fontMedium, fontWeight: FontWeight.w400),
+                style: TextStyle(color: AppColors.blueLightGray, fontSize: AppDimensions.fontSmall, fontWeight: FontWeight.w400),
                 children: [
                   TextSpan(
                     text: searchText,
-                    style: TextStyle(color: backgroundColor ?? AppColors.buttonColor, fontSize: AppDimensions.fontMedium, fontWeight: FontWeight.w400),
+                    style: TextStyle(color: backgroundColor ?? AppColors.buttonColor, fontSize: AppDimensions.fontSmall, fontWeight: FontWeight.w400),
                   ),
                   TextSpan(
                     text: AppTexts.pleaseTryDifferentOrMoreGeneralKeyword,
@@ -49,14 +49,14 @@ class NoResultsWidget extends StatelessWidget {
               ),
               textAlign: TextAlign.center,
             ),
-            Spacing.height(32),
+            Spacing.height(25),
             CommonButton(
               text: AppTexts.tryAnotherKeyword,
-              fontSize: AppDimensions.fontMedium,
+              fontSize: AppDimensions.fontSmall,
               backgroundColor: AppColors.buttonColor,
               textColor: AppColors.backGroundColor,
               // height: 48.h,
-              width: 200.w,
+              // width: 200.w,
               onPressed: onTryAnotherKeyword ?? () {},
             ),
           ],
