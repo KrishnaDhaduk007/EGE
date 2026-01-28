@@ -26,6 +26,7 @@ class TrendingNowSection extends StatelessWidget {
   final bool? isDurationWidget;
   final bool isGradient;
   final bool? lastRow;
+  final bool? isShowAddToBag;
   final List<Map<String, String>>? productsOverride;
   final bool? isAddToBagLoading;
   final Function(Map<String, String> product)? onFavorite;
@@ -34,8 +35,10 @@ class TrendingNowSection extends StatelessWidget {
   final bool showAll;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final String? searchQuery;
+  final double? fontSize;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, });
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag,  this.fontSize});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -46,21 +49,35 @@ class TrendingNowSection extends StatelessWidget {
         final isMobile = constraints.maxWidth <= 600;
         final isDesktop = constraints.maxWidth > 1024;
 
+        List<Map<String, String>> allProducts = productsOverride ?? cWebHomeController.products.value;
+        List<Map<String, String>> filteredProducts = allProducts;
+        
+        if (searchQuery != null && searchQuery!.isNotEmpty) {
+          filteredProducts = allProducts.where((product) {
+            final productName = product['name'] ?? '';
+            return productName.toLowerCase().contains(searchQuery!.toLowerCase());
+          }).toList();
+        }
+
+        if (filteredProducts.isEmpty && searchQuery != null && searchQuery!.isNotEmpty) {
+          return SizedBox.shrink();
+        }
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
            if(isHeader!)
-            _buildHeader(isMobile, titleText),
-            SizedBox(height: isMobile ? 10.h : 15.h),
+            _buildHeader(isMobile, titleText,fontSize??14.sp),
+            // SizedBox(height: isMobile ? 10.h : 15.h),
             Builder(
               builder: (context) {
-                final products = productsOverride ?? cWebHomeController.products.value;
+                final products = filteredProducts;
 
                 if (isGridView) {
                   final showPromoAtEnd = true;
                   final maxItems = 5;
                   final totalCount = isMobile ? (showAll ? products.length : (products.length >= maxItems ? maxItems : products.length)) : (showPromoAtEnd ? products.length + 1 : products.length);
-                  final itemHeight = isMobile ? 170.0.h : (isDesktop ? 260.0 : 300.0);
+                  final itemHeight = isMobile ? 200.0.h : (isDesktop ? 260.0 : 300.0);
 
                   return Container(
                     padding:EdgeInsets.only(left: AppDimensions.paddingMedium.w,right:AppDimensions.paddingMedium.w,top: AppDimensions.paddingMedium.h ),
@@ -108,7 +125,7 @@ class TrendingNowSection extends StatelessWidget {
                           product: products[index],
                           isShowCarbonProduct: isCarbonView,
                           isMobile: isMobile,
-                          isRatingShow: false,
+                          isRatingShow: false,isShowAddToBag: isShowAddToBag,
                           onFavorite: () => onFavorite?.call(products[index]),
                           onAddToBag: () => onAddToBag?.call(products[index]),
                           cartController: cartController,
@@ -155,7 +172,7 @@ class TrendingNowSection extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(bool isMobile, String? titleText) {
+  Widget _buildHeader(bool isMobile, String? titleText,double fontSize) {
     return isMobile
         ? Padding(
       padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
@@ -163,7 +180,7 @@ class TrendingNowSection extends StatelessWidget {
                 children: [
           CommonText(
             text: titleText ?? "",
-            fontSize: 14.sp,
+            fontSize: fontSize ??14.sp,
             fontWeight: AppFontWeights.extraBold,
             color: AppColors.buttonColor,
           ),
@@ -207,6 +224,7 @@ class TrendingNowSection extends StatelessWidget {
 class ProductCard extends StatelessWidget {
   final Map<String, String> product;
   final bool? isShowCarbonProduct;
+  final bool? isShowAddToBag;
   final bool? isMobile;
   final bool? isFavorite;
   final bool isRatingShow;
@@ -217,7 +235,7 @@ class ProductCard extends StatelessWidget {
   final void Function()? onFavorite;
   final void Function()? onTap;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag=true});
 
   @override
   Widget build(BuildContext context) {
@@ -294,7 +312,8 @@ class ProductCard extends StatelessWidget {
                       right: 20.w,
                       child: _lowCarbonBadge(),
                     ),
-                  Positioned(
+                  if (isShowAddToBag??false && !isMobile!)
+                    Positioned(
                     bottom: 12.h,
                     left: 12.w,
                     right: 12.w,

@@ -34,6 +34,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../subscription/subscription_list_screen.dart';
+
 class CustomerMobileHomeScreen extends StatefulWidget {
   const CustomerMobileHomeScreen({super.key});
 
@@ -278,7 +280,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         vertical: 12.h,
                       ),
                     ),
-                    // onSubmitted: favoriteController.onSearchSubmitted,
+                    onChanged: (value) => homeController.onSearchChanged(value),
                     textInputAction: TextInputAction.search,
                   ),
                 ),
@@ -305,6 +307,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                       bestSellersList: homeController.bestSellersList,
                       isLoading: homeController.isBestSellersLoading.value,
                       showAll: homeController.showAllBestSellers.value,
+                      searchQuery: homeController.searchQuery.value,
                       onTapSeeAll: () {
                         homeController.showAllBestSellers.value = !homeController.showAllBestSellers.value;
                       },
@@ -334,6 +337,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     isGradient: true,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
                     showAll: homeController.showAllFlashSale.value,
+                    searchQuery: homeController.searchQuery.value,
                     productsOverride: flashSaleProductData,
                     onAddToBag: (product) {
                       if (product['id'] != null && product['id'].toString().isNotEmpty) {
@@ -377,18 +381,16 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             'price': (p.displayPrice != null && p.displayPrice != 0) ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
                             'mrp': p.mrp ?? '00',
                             'discount': p.offer ?? '00',
-                            //  'discount': p.offer ?? (p.displayPrice != null && p.pricePerKg != null && p.pricePerKg != 0 ?
-                            // '${((p.pricePerKg - p.displayPrice) / p.pricePerKg * 100).toStringAsFixed(0)}% OFF' : ''),
                             'offer': p.offer ?? '00',
                             'rating': p.averageRating?.toString() ?? '0.0',
                             'isLiked': p.isLiked?.toString() ?? 'false'
                   }).toList();
-
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
                     cartController: cartController,
                     wishlistController: wishlistController,
                     showHeader: true,
+                    searchQuery: homeController.searchQuery.value,
                     productsOverride: products,
                     isLoading: cWebHomeController.isProductTypeLoading.value,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
@@ -420,7 +422,14 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
-                  return cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() : SubscriptionPackSection(subscriptionController: cSubscriptionController);
+                  return cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
+                  SubscriptionPackSection(
+                    subscriptionController: cSubscriptionController,
+                    searchQuery: homeController.searchQuery.value,
+                    onTap: (name){
+                      Get.to(() => SubscriptionListScreen(titleText:name));
+                    },
+                  );
                 })
               ),
               Spacing.height(30),

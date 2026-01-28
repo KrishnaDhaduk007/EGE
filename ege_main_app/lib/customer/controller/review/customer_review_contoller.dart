@@ -19,15 +19,13 @@ class CustomerReviewController extends GetxController {
 
   void getCO2ReviewsByProduct({required String productId}) {
     isGetCO2ReviewsLoading(true);
-
+    co2ReviewsList.value.clear();
     ApiClient().getRequest<Map<String, dynamic>>(
       url: ApiConstant.getCO2ReviewsByProductUrl(productId),
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           co2ReviewsData.value = CO2ReviewResponseModel.fromJson(data);
           co2ReviewsList.value = co2ReviewsData.value?.data ?? [];
-          
-          // print("CO2 Reviews API Success: ${co2ReviewsList.length} reviews found");
           isGetCO2ReviewsLoading(false);
         },
         onErrorCallback: (error, code) {

@@ -130,15 +130,22 @@ class SubscriptionPackSection extends StatelessWidget {
   final bool? showLastWidget;
   final String? cardTitle;
   final String? buttonName;
+  final String? searchQuery;
+  final void Function(String title)? onTap;
 
   const SubscriptionPackSection(
-      {super.key, required this.subscriptionController, this.title,   this.showLastWidget, this.cardTitle, this.buttonName});
+      {super.key, required this.subscriptionController, this.title,   this.showLastWidget, this.cardTitle, this.buttonName, this.searchQuery, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 600;
-    final plans = subscriptionController.subscriptionPlans;
+    List<SubscriptionPlanModel>? filteredPlans = subscriptionController.subscriptionPlansData.value?.subscriptionPlans;
+    if (searchQuery != null && searchQuery!.isNotEmpty && filteredPlans != null) {
+      filteredPlans = filteredPlans.where((plan) {
+        return plan.name?.toLowerCase().contains(searchQuery!.toLowerCase()) ?? false;
+      }).toList();
+    }
 
     final listHeight = 300.h; // section height
     final cardWidth = showLastWidget??false ?  MediaQuery.of(context).size.width * 0.135 :MediaQuery.of(context).size.width * 0.128;
@@ -148,6 +155,7 @@ class SubscriptionPackSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+       if(filteredPlans?.isNotEmpty ??false)
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -178,9 +186,9 @@ class SubscriptionPackSection extends StatelessWidget {
                 height: MediaQuery.of(context).size.height * 0.28,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.length,
+                  itemCount: filteredPlans?.length ?? 0,
                   itemBuilder: (context, index) {
-                    final plan = subscriptionController.subscriptionPlansData.value?.subscriptionPlans?[index];
+                    final plan = filteredPlans?[index];
 
                     final isSelected = subscriptionController.selectedPlans
                         .contains(plan?.id);
@@ -190,11 +198,14 @@ class SubscriptionPackSection extends StatelessWidget {
                       child: SizedBox(
                         width: MediaQuery.of(context).size.width * 0.45,
                         child: _buildSubscriptionCard(
-                          subscriptionPlanModel: subscriptionController.subscriptionPlansData.value?.subscriptionPlans?[index],
+                          subscriptionPlanModel: plan,
                           index: index,
                           plan: plan,
                           isSelected: isSelected,
                           isMobile: true,
+                          onTap: () {
+                            onTap!(plan?.name??"");
+;                          },
                         ),
                       ),
                     );
@@ -213,18 +224,18 @@ class SubscriptionPackSection extends StatelessWidget {
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
                         padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        itemCount: plans.length,
+                        itemCount: filteredPlans?.length ?? 0,
                         itemBuilder: (context, index) {
-                          final plan = plans[index];
+                          final plan = filteredPlans?[index];
                           final isSelected = subscriptionController
                               .selectedPlans
-                              .contains(plan['id']);
+                              .contains(plan?.id);
                           return Padding(
                             padding: EdgeInsets.symmetric(horizontal: 6.w),
                             child: SizedBox(
                               width: cardWidth,
                               child: _buildSubscriptionCard(
-                                subscriptionPlanModel: subscriptionController.subscriptionPlansData.value!.subscriptionPlans?[index],
+                                subscriptionPlanModel: plan,
                                 index: index,
                                 plan: plan,
                                 isSelected: isSelected,
@@ -265,7 +276,8 @@ class SubscriptionPackSection extends StatelessWidget {
     required bool isSelected,
     required bool isMobile,
     required int index,
-    SubscriptionPlanModel? subscriptionPlanModel
+    SubscriptionPlanModel? subscriptionPlanModel,
+    void Function()? onTap,
   }) {
 
     double containerHeight = isMobile ? 160.h : 220.h;
@@ -279,25 +291,27 @@ class SubscriptionPackSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Container(
-          height: containerHeight,
-          padding: EdgeInsets.all(
-              isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
-          decoration: BoxDecoration(
-            color: _getPlanColor(index),
-            borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
-          ),
-          child: Center(
-            child: CommonText(
-              text:_getPlanLetter(index),
-              fontSize: letterFontSize,
-              fontWeight: AppFontWeights.bold,
-              color: _getPlanTextColor(index),
-              // color: AppColors.blueLightGray,
+        GestureDetector(onTap: onTap,
+          child: Container(
+            height: containerHeight,
+            padding: EdgeInsets.all(
+                isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
+            decoration: BoxDecoration(
+              color: _getPlanColor(index),
+              borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
+            ),
+            child: Center(
+              child: CommonText(
+                text:_getPlanLetter(index),
+                fontSize: letterFontSize,
+                fontWeight: AppFontWeights.bold,
+                color: _getPlanTextColor(index),
+                // color: AppColors.blueLightGray,
+              ),
             ),
           ),
         ),
-        Spacing.height(isMobile ? 8.h : 12.h),
+        Spacing.height(isMobile ? 1.h : 12.h),
         CommonText(
           text: subscriptionPlanModel?.name??"",
           fontSize:11,
