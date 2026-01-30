@@ -1,4 +1,5 @@
 import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -91,14 +92,17 @@ class ProductSearchController extends GetxController {
   }
 
   void searchProductsData({
-    required String query, String? category, num? minPrice, num? maxPrice, int page = 1, int limit = 20,
+    required String query, String? category, num? minPrice, num? maxPrice, int page = 1, int limit = 20, String? sortBy,
   }) {
     isSearchLoading(true);
     searchList.clear();
     
     Map<String, dynamic> queryParams = {};
     
-    queryParams['q'] = query;
+    // Only add query parameter if it's not empty
+    if (query.trim().isNotEmpty) {
+      queryParams['q'] = query.trim();
+    }
     if (category != null && category.isNotEmpty) {
       queryParams['category'] = category;
     }
@@ -107,6 +111,9 @@ class ProductSearchController extends GetxController {
     }
     if (maxPrice != null) {
       queryParams['maxPrice'] = maxPrice.toString();
+    }
+    if (sortBy != null && sortBy.isNotEmpty) {
+      queryParams['sortBy'] = sortBy;
     }
     queryParams['page'] = page.toString();
     queryParams['limit'] = limit.toString();
@@ -121,10 +128,8 @@ class ProductSearchController extends GetxController {
           pagination = searchResponse?.pagination;
           hasSearched(true);
           isSearchLoading(false);
-          print("Search Success: Found ${searchList.length} products");
         },
         onErrorCallback: (message, statusCode) {
-          print("Search Error: $message ($statusCode)");
           hasSearched(true);
           isSearchLoading(false);
         },
@@ -173,22 +178,17 @@ class ProductSearchController extends GetxController {
 
   void onTextChanged(String value) {
     searchText.value = value;
-    
-    // Cancel previous timer
     timer?.cancel();
     
     if (value.isEmpty) {
-      // Clear search when text is empty
       showDropdown.value = false;
       hasSearched.value = false;
       searchList.clear();
       return;
     }
     
-    // Show dropdown while typing
     showDropdown.value = true;
     
-    // Start new timer for debounced search
     if (value.length >= 3) {
       timer = Timer(Duration(milliseconds: debounceDelay), () {
         performDebouncedSearch(value.trim());
@@ -227,7 +227,7 @@ class ProductSearchController extends GetxController {
 
   void onSearchSubmitted(String query) {
     if (query.trim().isNotEmpty) {
-      searchProductsData(query: query.trim());
+      searchWithSort(query.trim());
       searchFocusNode.unfocus();
     }
   }
@@ -258,21 +258,40 @@ class ProductSearchController extends GetxController {
   RxString deletingRecentSearchId = ''.obs;
   RxBool isDeleteAllRecentSearchesLoading = false.obs;
   
-  // Wishlist variables
   RxBool isWishlistLoading = false.obs;
   RxSet<String> wishlistProductIds = <String>{}.obs;
+  RxString selectedSortOption = AppTexts.highestPrice.obs;
 
-  RxString selectedSortOption = 'Highest Price'.obs;
-  final List<String> sortOptions = [
+  final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
+
+  // final List<String> sortOptions = [
     // 'Eco-Friendly',
     // 'Organic',
-    'Highest Price',
-    'Lowest price',
+    // 'Highest Price',
+    // 'Lowest price',
     // 'Most Purchases',
-  ];
+  // ];
 
   void updateSortOption(String option) {
     selectedSortOption.value = option;
+  }
+
+  void searchWithSort(String query) {
+    String? sortBy;
+    
+    switch (selectedSortOption.value) {
+      case AppTexts.highestPrice:
+        sortBy = ApiParams.priceHigh;
+        break;
+      case AppTexts.lowestPrice:
+        sortBy = ApiParams.priceLow;
+        break;
+      default:
+        sortBy = null;
+    }
+    
+    // Allow API call even with empty query when sortBy is selected
+    searchProductsData(query: query, sortBy: sortBy);
   }
 
   void getRecentSearches() {
@@ -302,7 +321,7 @@ class ProductSearchController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           getRecentSearches();
-          Constant().showCommonSnackBar(message: data['message'] ?? "Recent search deleted successfully");
+          Constant().showCommonSnackBar(message: data['message'] ?? AppTexts.recentSearchDeletedSuccessfully);
           isDeleteRecentSearchLoading(false);
           deletingRecentSearchId.value = '';
         },
@@ -322,7 +341,7 @@ class ProductSearchController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           getRecentSearches();
-          Constant().showCommonSnackBar(message: data['message'] ?? "All recent searches cleared successfully");
+          Constant().showCommonSnackBar(message: data['message'] ?? AppTexts.allRecentSearchesClearedSuccessfully);
           isDeleteAllRecentSearchesLoading(false);
         },
         onErrorCallback: (message, statusCode) {

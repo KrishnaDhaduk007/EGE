@@ -63,6 +63,9 @@ class ApiParams {
   static const String customer = "Customer";
   static const String customerType = "customerType";
   static const String farmer = "Farmer";
+  static const String listening = "listening";
+  static const String priceHigh = "price_high";
+  static const String priceLow = "price_low";
   static const String accept = "accept";
   static const String delivery = "Delivery";
   static const String profile = "profile";

@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
+import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -26,6 +26,29 @@ class CustomerMobileSearchScreen extends StatefulWidget {
 class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen> {
   final ProductSearchController productSearchController = Get.put(ProductSearchController());
   final WishListController wishlistController = Get.put(WishListController());
+  final SpeechController speechController = Get.put(SpeechController());
+
+  @override
+  void initState() {
+    super.initState();
+
+    speechController.setCallbacks(
+      onFinalResult: (result) {
+        productSearchController.searchValueController.text = result;
+        productSearchController.onSearchSubmitted(result);
+      },
+    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // if (mounted && searchController.searchFocusNode.canRequestFocus) {
+      //   searchController.searchFocusNode.requestFocus();
+      // }
+      productSearchController.getRecentSearches();
+    });
+
+    productSearchController.searchValueController.addListener(_onSearchValueChanged);
+    productSearchController.searchFocusNode.addListener(_onFocusChanged);
+  }
 
   void _onSearchValueChanged() {
     if (mounted) {
@@ -38,21 +61,6 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
       productSearchController.isSearchFocused.value = productSearchController.searchFocusNode.hasFocus;
       productSearchController.updateClearButtonVisibility();
     }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // if (mounted && searchController.searchFocusNode.canRequestFocus) {
-      //   searchController.searchFocusNode.requestFocus();
-      // }
-      productSearchController.getRecentSearches();
-    });
-
-    productSearchController.searchValueController.addListener(_onSearchValueChanged);
-    productSearchController.searchFocusNode.addListener(_onFocusChanged);
   }
 
   @override
@@ -70,7 +78,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
       appBar: CommonAppBar(
         showGradient: true,
         leading: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
-        title: "Search",
+        title: AppTexts.search,
         actions: [
           IconButton(
             icon: Container(
@@ -85,8 +93,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
           Spacing.width(10),
         ],
       ),
-      body: Obx(
-        () {
+      body: Obx(() {
           return Column(
             children: [
               Padding(
@@ -103,12 +110,24 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                       hintText: AppTexts.search,
                       hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
                       prefixIcon: Icon(Icons.search, color: AppColors.lightXGray1),
-                      suffixIcon: productSearchController.showClearButton.value
-                          ? IconButton(
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (productSearchController.showClearButton.value)
+                            IconButton(
                               icon: Icon(Icons.close, color: AppColors.lightXGray1, size: 20.sp),
                               onPressed: productSearchController.clearSearch,
-                            )
-                          : SizedBox(),
+                            ),
+                          Obx(() => IconButton(
+                                icon: Icon(
+                                  speechController.isListening.value ? Icons.mic : Icons.mic,
+                                  color: speechController.isListening.value ? AppColors.pinkMagenta : AppColors.buttonColor,
+                                  size: 22.sp,
+                                ),
+                                onPressed: speechController.startVoiceSearch,
+                              )),
+                        ],
+                      ),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
                     ),
@@ -138,10 +157,8 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                       ],
                     ),
                   ),
-                  if (productSearchController.isSearchLoading.value)
-                    SizedBox(height: 100, child: CommonLoader())
-                  else
-                    Expanded(
+                  if (productSearchController.isSearchLoading.value) Expanded(child: CommonLoader())
+                  else Expanded(
                       child: ListView.builder(
                         padding: EdgeInsets.symmetric(vertical: 8.h),
                         itemCount: productSearchController.searchList.length,
@@ -219,8 +236,8 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                         },
                       ),
                     )
-                ] else
-                  Padding(
+                ] else if (productSearchController.isSearchLoading.value) Expanded(child: Center(child: CommonLoader()))
+                else Padding(
                     padding: EdgeInsets.only(top: 35.0.h),
                     child: NoResultsWidget(
                       searchText: productSearchController.searchValueController.text,
@@ -231,17 +248,9 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                     ),
                   ),
               ] else if (productSearchController.isSearchLoading.value) ...[
-                Expanded(
-                  child: Center(
-                    child: CommonLoader(),
-                  ),
-                ),
+                Expanded(child: Center(child: CommonLoader())),
               ] else if (productSearchController.isRecentSearchesLoading.value) ...[
-                Expanded(
-                  child: Center(
-                    child: CommonLoader(),
-                  ),
-                ),
+                Expanded(child: Center(child: CommonLoader())),
               ] else if (productSearchController.recentSearchesList.isNotEmpty) ...[
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.0.w),
@@ -272,20 +281,15 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                             children: [
                               Padding(
                                 padding: EdgeInsets.only(top: 4.h),
-                                child: Icon(
-                                  Icons.access_time,
-                                  color: Colors.grey[400],
-                                  size: 20,
-                                ),
+                                child: Icon(Icons.access_time, color: AppColors.blueLightGray, size: 20.sp),
                               ),
                               Spacing.width(8),
-                              Expanded(
-                                child: CommonText(text: recentTerm.term ?? '-', fontSize: AppDimensions.fontMedium),
-                              ),
+                              Expanded(child: CommonText(text: recentTerm.term ?? '-', fontSize: AppDimensions.fontMedium)),
                               Obx(() => InkWell(
                                     child: productSearchController.deletingRecentSearchId.value == recentTerm.id && productSearchController.isDeleteRecentSearchLoading.value ? CommonLoader() : Icon(Icons.close, color: AppColors.blueLightGray, size: 20.sp),
                                     onTap: () => productSearchController.removeRecentSearch(index),
-                                  )),
+                                  ),
+                              ),
                             ],
                           ),
                         ),
@@ -299,18 +303,11 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.search,
-                          size: 64.sp,
-                          color: Colors.grey[300],
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          AppTexts.startTypingToSearch,
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: AppColors.blueGrey,
-                          ),
+                        Icon(Icons.search, size: 64.sp, color: AppColors.blueLightGray),
+                        Spacing.height(16),
+                        CommonText(
+                          text: AppTexts.startTypingToSearch,
+                          fontSize: AppDimensions.fontXMedium + 2.sp,color: AppColors.blueGrey
                         ),
                       ],
                     ),
@@ -333,15 +330,10 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
         return StatefulBuilder(
           builder: (context, setModalState) {
             return Container(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(context).size.height * 0.8,
-              ),
+              constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
               decoration: BoxDecoration(
                 color: AppColors.backGroundColor,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(20.r),
-                  topRight: Radius.circular(20.r),
-                ),
+                borderRadius: BorderRadius.only(topLeft: Radius.circular(20.r), topRight: Radius.circular(20.r)),
               ),
               child: SingleChildScrollView(
                 child: Column(
@@ -354,18 +346,10 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                         children: [
                           GestureDetector(
                             onTap: () => Navigator.pop(context),
-                            child: Icon(
-                              Icons.close,
-                              color: AppColors.blueLightGray,
-                              size: 24,
-                            ),
+                            child: Icon(Icons.close, color: AppColors.blueLightGray, size: 24.sp),
                           ),
                           Spacer(),
-                          CommonText(
-                            text: AppTexts.sortBy,
-                            fontSize: AppDimensions.fontMedium,
-                            fontWeight: AppFontWeights.bold,
-                          ),
+                          CommonText(text: AppTexts.sortBy, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold),
                           Spacer(),
                         ],
                       ),
@@ -384,6 +368,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                           width: double.infinity,
                           text: AppTexts.save,
                           onPressed: () {
+                            productSearchController.searchWithSort(productSearchController.searchValueController.text);
                             Get.back();
                             productSearchController.searchFocusNode.unfocus();
                           }),
@@ -414,29 +399,15 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CommonText(
-                text: title,
-                fontSize: AppDimensions.fontMedium,
-                fontWeight: AppFontWeights.medium,
-                color: AppColors.buttonColor,
-              ),
+              CommonText(text: title, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.buttonColor),
               Container(
                 width: 20.w,
                 height: 20.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray,
-                    width: 1,
-                  ),
+                  border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
                 ),
-                child: isSelected
-                    ? Icon(
-                        Icons.circle,
-                        size: 12,
-                        color: AppColors.buttonColor,
-                      )
-                    : null,
+                child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null,
               ),
             ],
           ),

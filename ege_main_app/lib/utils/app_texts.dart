@@ -187,6 +187,10 @@ class AppTexts {
   static const String getStarted = "Get Started";
   static const String loginToYourAccount = "Login to your account";
   static const String ege = "EGE";
+  static const String allRecentSearchesClearedSuccessfully = "All recent searches cleared successfully";
+  static const String recentSearchDeletedSuccessfully = "Recent search deleted successfully";
+  static const String failedToStartSpeechRecognition = "Failed to start speech recognition";
+  static const String speechRecognitionInitializationFailed = "Speech recognition initialization failed";
   static const String mobileNumber = "Mobile number";
   static const String general = "General";
   static const String pleaseSelectAReasonForCancellingTheOrder = "⚠️ Please select a reason for cancelling the order.";
