@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/controller/transaction/customer_transaction_contoller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
+import 'package:ege_main_app/customer/widgets/common_pagination_widget.dart';
 import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -130,171 +131,82 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                                           fontWeight: AppFontWeights.extraBold,
                                         ),
                                       ),
-                                      ...transactionsForDate.map((order) => Padding(
-                                            padding: EdgeInsets.only(bottom: 16.h),
-                                            child: Row(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                              children: [
-                                                Container(
-                                                  padding: EdgeInsets.all(13.r),
-                                                  decoration: BoxDecoration(color: AppColors.blueLightGray.withOpacity(0.14), shape: BoxShape.circle),
-                                                  child: getSvgImage(order.paymentStatus != AppTexts.succeeded ? "arrow-bar-down.svg" : "arrow-bar-up.svg", width: 20.w, height: 20.h),
-                                                ),
-                                                Spacing.width(16),
-                                                Expanded(
-                                                  child: Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      CommonText(
-                                                        text: "${AppTexts.order} #${order.orderId?.sId ?? '-'}",
-                                                        color: AppColors.buttonColor,
-                                                        fontSize: AppDimensions.fontMedium,
-                                                        fontWeight: AppFontWeights.extraBold,
-                                                        overflow: TextOverflow.ellipsis,
-                                                      ),
-                                                      Spacing.height(6),
-                                                      CommonText(
-                                                        text: "${order.paymentMethod}",
-                                                        color: AppColors.blueLightGray,
-                                                        fontSize: AppDimensions.fontMedium,
-                                                        fontWeight: AppFontWeights.medium,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Column(
-                                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                      ...transactionsForDate.map(
+                                        (order) => Padding(
+                                          padding: EdgeInsets.only(bottom: 16.h),
+                                          child: Row(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Container(
+                                                padding: EdgeInsets.all(13.r),
+                                                decoration: BoxDecoration(color: AppColors.blueLightGray.withOpacity(0.14), shape: BoxShape.circle),
+                                                child: getSvgImage(order.paymentStatus != AppTexts.succeeded ? ImagePath.arrowBarDown : ImagePath.arrowBarUp, width: 20.w, height: 20.h),
+                                              ),
+                                              Spacing.width(16),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     CommonText(
-                                                      text: order.paymentStatus == AppTexts.succeeded ? "₹${order.amount}" : "-₹${order.amount}",
+                                                      text: "${AppTexts.order} #${order.orderId?.sId ?? '-'}",
                                                       color: AppColors.buttonColor,
                                                       fontSize: AppDimensions.fontMedium,
-                                                      fontWeight: AppFontWeights.bold,
+                                                      fontWeight: AppFontWeights.extraBold,
+                                                      overflow: TextOverflow.ellipsis,
                                                     ),
                                                     Spacing.height(6),
                                                     CommonText(
-                                                      text: "${order.paymentStatus}",
-                                                      color: order.paymentStatus == AppTexts.succeeded ? AppColors.successGreen : AppColors.errorOrangeRed,
-                                                      fontSize: AppDimensions.fontSmall,
-                                                      fontWeight: AppFontWeights.bold,
+                                                      text: "${order.paymentMethod}",
+                                                      color: AppColors.blueLightGray,
+                                                      fontSize: AppDimensions.fontMedium,
+                                                      fontWeight: AppFontWeights.medium,
                                                     ),
                                                   ],
                                                 ),
-                                              ],
-                                            ),
-                                          )),
+                                              ),
+                                              Column(
+                                                crossAxisAlignment: CrossAxisAlignment.end,
+                                                children: [
+                                                  CommonText(
+                                                    text: order.paymentStatus == AppTexts.succeeded ? "₹${order.amount}" : "-₹${order.amount}",
+                                                    color: AppColors.buttonColor,
+                                                    fontSize: AppDimensions.fontMedium,
+                                                    fontWeight: AppFontWeights.bold,
+                                                  ),
+                                                  Spacing.height(6),
+                                                  CommonText(
+                                                    text: "${order.paymentStatus}",
+                                                    color: order.paymentStatus == AppTexts.succeeded ? AppColors.successGreen : AppColors.errorOrangeRed,
+                                                    fontSize: AppDimensions.fontSmall,
+                                                    fontWeight: AppFontWeights.bold,
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
                                     ],
                                   );
                                 },
                               ),
                             ),
-                            if (customerTransactionController.totalPages.value > 1 && customerTransactionController.getFilteredTransactionCount() > 0) ...[
-                              Spacing.height(20),
-                              Container(
-                                padding: EdgeInsets.all(16.r),
-                                decoration: BoxDecoration(
-                                  color: AppColors.backGroundColor,
-                                  borderRadius: BorderRadius.circular(12.r),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withOpacity(0.05),
-                                      blurRadius: 10,
-                                      offset: Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Column(
-                                  children: [
-                                    // Page info
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        CommonText(
-                                          text: "Page ${customerTransactionController.currentPage.value} of ${customerTransactionController.totalPages.value}",
-                                          color: AppColors.blueLightGray,
-                                          fontSize: AppDimensions.fontSmall,
-                                          fontWeight: AppFontWeights.medium,
-                                        ),
-                                        CommonText(
-                                          text: "${customerTransactionController.getFilteredTransactionCount()} transactions",
-                                          color: AppColors.blueLightGray,
-                                          fontSize: AppDimensions.fontSmall,
-                                          fontWeight: AppFontWeights.medium,
-                                        ),
-                                      ],
-                                    ),
-                                    Spacing.height(12),
-
-                                    // Pagination buttons
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        // Previous button
-                                        InkWell(
-                                          onTap: customerTransactionController.hasPrevPage.value ? () => customerTransactionController.getPaymentHistory(page: customerTransactionController.currentPage.value - 1) : null,
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                                            decoration: BoxDecoration(
-                                              color: customerTransactionController.hasPrevPage.value ? AppColors.buttonColor : AppColors.lightXXGray,
-                                              borderRadius: BorderRadius.circular(8.r),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  Icons.arrow_back_ios,
-                                                  size: 16.sp,
-                                                  color: customerTransactionController.hasPrevPage.value ? AppColors.backGroundColor : AppColors.blueLightGray,
-                                                ),
-                                                Spacing.width(4),
-                                                CommonText(
-                                                  text: "Previous",
-                                                  color: customerTransactionController.hasPrevPage.value ? AppColors.backGroundColor : AppColors.blueLightGray,
-                                                  fontSize: AppDimensions.fontSmall,
-                                                  fontWeight: AppFontWeights.medium,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-
-                                        Spacing.width(16),
-
-                                        // Next button
-                                        InkWell(
-                                          onTap: customerTransactionController.hasNextPage.value ? () => customerTransactionController.getPaymentHistory(page: customerTransactionController.currentPage.value + 1) : null,
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-                                            decoration: BoxDecoration(
-                                              color: customerTransactionController.hasNextPage.value ? AppColors.buttonColor : AppColors.lightXXGray,
-                                              borderRadius: BorderRadius.circular(8.r),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                CommonText(
-                                                  text: "Next",
-                                                  color: customerTransactionController.hasNextPage.value ? AppColors.backGroundColor : AppColors.blueLightGray,
-                                                  fontSize: AppDimensions.fontSmall,
-                                                  fontWeight: AppFontWeights.medium,
-                                                ),
-                                                Spacing.width(4),
-                                                Icon(
-                                                  Icons.arrow_forward_ios,
-                                                  size: 16.sp,
-                                                  color: customerTransactionController.hasNextPage.value ? AppColors.backGroundColor : AppColors.blueLightGray,
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
+                            if (customerTransactionController.totalPages.value > 1 && customerTransactionController.getFilteredTransactionCount() > 0)
+                              CommonPaginationWidget(
+                                currentPage: customerTransactionController.currentPage.value,
+                                totalPages: customerTransactionController.totalPages.value,
+                                totalCount: customerTransactionController.getFilteredTransactionCount(),
+                                hasPrevPage: customerTransactionController.hasPrevPage.value,
+                                hasNextPage: customerTransactionController.hasNextPage.value,
+                                itemCountLabel: 'transactions',
+                                onPreviousPage: customerTransactionController.hasPrevPage.value 
+                                    ? () => customerTransactionController.getPaymentHistory(page: customerTransactionController.currentPage.value - 1)
+                                    : null,
+                                onNextPage: customerTransactionController.hasNextPage.value
+                                    ? () => customerTransactionController.getPaymentHistory(page: customerTransactionController.currentPage.value + 1)
+                                    : null,
                               ),
-                            ],
                           ],
                         );
                       }),

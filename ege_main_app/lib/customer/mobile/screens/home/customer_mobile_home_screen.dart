@@ -123,56 +123,77 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         );
                       }),
                     ),
-                    Column(
-                      children: [
-                        Obx(() {
-                          final profile = profileController.profileData.value;
-                          final fName = profile?.firstName ?? '';
-                          final lName = profile?.lastName ?? '';
-                          final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
-                          final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
+                    Spacing.width(8),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Obx(() {
+                            final profile = profileController.profileData.value;
+                            final fName = profile?.firstName ?? '';
+                            final lName = profile?.lastName ?? '';
+                            final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
+                            final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
+                      
+                            final displayName = firstName.isNotEmpty && lastName.isNotEmpty
+                                ? '$firstName $lastName'
+                                : firstName.isNotEmpty ? firstName : AppTexts.user;
+                      
+                            return CommonText(
+                              text: "Hi, $displayName",
+                              fontSize: AppDimensions.fontMedium,
+                              fontWeight: AppFontWeights.bold,
+                              color: AppColors.backGroundColor,
+                            );
+                          }),
+                          FutureBuilder<String>(
+                            future: Constant().getCurrentLocationAddress(),
+                            builder: (context, snapshot) {
+                              String userAddress = 'Current Location';
+                      
+                              if (snapshot.connectionState == ConnectionState.waiting) {
+                                return CommonLoader(color: AppColors.backGroundColor,size: 15.h,strokeWidth: 1.5.w);
+                              } else if (snapshot.hasData && snapshot.data!.isNotEmpty) {
+                                userAddress = snapshot.data!;
+                              }
+                      
+                              return Obx(() {
+                                final isExpanded = profileController.isAddressExpanded.value;
 
-                          final displayName = firstName.isNotEmpty && lastName.isNotEmpty
-                              ? '$firstName $lastName'
-                              : firstName.isNotEmpty
-                                  ? firstName
-                                  : AppTexts.user;
-
-                          return CommonText(
-                            text: "Hi, $displayName",
-                            fontSize: AppDimensions.fontMedium,
-                            fontWeight: AppFontWeights.bold,
-                            color: AppColors.backGroundColor,
-                          );
-                        }),
-                        InkWell(
-                          onTap: () {
-                            Get.to(() => CustomerAddressScreen());
-                          },
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.location_on,
-                                color: AppColors.backGroundColor,
-                                size: 16.sp,
-                              ),
-                              Obx(() {
-                                final profile = profileController.profileData.value;
-                                final address = profile?.address ?? '-';
-                                
-                                return CommonText(
-                                  text: address,
-                                  fontSize: AppDimensions.fontSmall - 2.sp,
-                                  fontWeight: AppFontWeights.medium,
-                                  color: AppColors.backGroundColor,
+                                return InkWell(
+                                  onTap: () {
+                                    profileController.isAddressExpanded.toggle();
+                                  },
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.location_on, color: AppColors.backGroundColor, size: 18.sp),
+                                      Spacing.width(4),
+                                      Expanded(
+                                        child: CommonText(
+                                          text: userAddress,
+                                          fontSize: AppDimensions.fontSmall - 2.sp,
+                                          fontWeight: AppFontWeights.medium,
+                                          color: AppColors.backGroundColor,
+                                          maxLines: isExpanded ? 3 : 1,
+                                          overflow: isExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      Icon(
+                                        isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down_outlined,
+                                        color: AppColors.backGroundColor,
+                                        size: 22.sp,
+                                      ),
+                                    ],
+                                  ),
                                 );
-                              }),
-                              Icon(Icons.keyboard_arrow_down_outlined, color: AppColors.backGroundColor, size: 16.sp),
-                            ],
+                              });
+                            },
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
+                    Spacing.width(8),
                     Row(
                       children: [
                         InkWell(
@@ -288,7 +309,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(11),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: RewardVoucherCard(),
+                child: CustomerRewardVoucherCard(),
               ),
               Spacing.height(24),
               Padding(

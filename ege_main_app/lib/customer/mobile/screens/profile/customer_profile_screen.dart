@@ -56,7 +56,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
             },
             child: Icon(Icons.arrow_back, color: AppColors.backGroundColor)),
       ),
-      body:Column(
+      body: Column(
         children: [
           SizedBox(
             width: double.infinity,
@@ -66,23 +66,23 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                 Obx(() {
                   final profileImage = controller.profileImageUrl.value;
 
-                  return  controller.isProfileLoading.value
+                  return controller.isProfileLoading.value
                       ? Center(child: CommonLoader())
-                      :  Container(
-                    height: 80.h,
-                    width: 80.w,
-                    decoration: BoxDecoration(
-                      color: AppColors.backGroundColor,
-                      shape: BoxShape.circle,
-                      image: profileImage.isNotEmpty
-                          ? DecorationImage(
-                        image: NetworkImage(profileImage),
-                        fit: BoxFit.cover,
-                        onError: (exception, stackTrace) {},
-                      )
-                          : DecorationImage(image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"), fit: BoxFit.cover),
-                    ),
-                  );
+                      : Container(
+                          height: 80.h,
+                          width: 80.w,
+                          decoration: BoxDecoration(
+                            color: AppColors.backGroundColor,
+                            shape: BoxShape.circle,
+                            image: profileImage.isNotEmpty
+                                ? DecorationImage(
+                                    image: NetworkImage(profileImage),
+                                    fit: BoxFit.cover,
+                                    onError: (exception, stackTrace) {},
+                                  )
+                                : DecorationImage(image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"), fit: BoxFit.cover),
+                          ),
+                        );
                 }),
                 Spacing.height(16),
                 Obx(() {
@@ -91,23 +91,34 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                   final lName = profile?.lastName ?? '';
                   final firstName = fName.isNotEmpty ? fName[0].toUpperCase() + fName.substring(1).toLowerCase() : '';
                   final lastName = lName.isNotEmpty ? lName[0].toUpperCase() + lName.substring(1).toLowerCase() : '';
-                  
-                  final profileName = firstName.isNotEmpty && lastName.isNotEmpty ? '$firstName $lastName' : lastName.isNotEmpty ? firstName : 'Loading...';
 
-                  return CommonText(text: profileName, color: AppColors.backGroundColor, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700);
+                  final profileName = firstName.isNotEmpty && lastName.isNotEmpty
+                      ? '$firstName $lastName' : lastName.isNotEmpty ? firstName : AppTexts.loading;
+
+                  return Column(
+                    children: [
+                      CommonText(text: profileName, color: AppColors.backGroundColor, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
+                      CommonText(
+                        text: profile?.role != null && profile!.role.isNotEmpty ? profile.role[0].toUpperCase() + profile.role.substring(1).toLowerCase() : '',
+                        color: AppColors.backGroundColor,
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.bold,
+                      ),
+                    ],
+                  );
                 }),
-                Spacing.height(8),
-                CommonButton(
-                  text: AppTexts.premiumMember,
-                  fontSize: AppDimensions.fontSmall - 4,
-                  backgroundColor: AppColors.darkOrange,
-                  textColor: AppColors.backGroundColor,
-                  height: 24.h,
-                  width: 130.w,
-                  icon: getSvgImage(ImagePath.diamondSvg, color: AppColors.backGroundColor, height: 13.h, width: 13.w),
-                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: AppDimensions.paddingSmall - 4),
-                  onPressed: () {},
-                ),
+                // Spacing.height(8),
+                // CommonButton(
+                //   text: AppTexts.premiumMember,
+                //   fontSize: AppDimensions.fontSmall - 4,
+                //   backgroundColor: AppColors.darkOrange,
+                //   textColor: AppColors.backGroundColor,
+                //   height: 24.h,
+                //   width: 130.w,
+                //   icon: getSvgImage(ImagePath.diamondSvg, color: AppColors.backGroundColor, height: 13.h, width: 13.w),
+                //   padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: AppDimensions.paddingSmall - 4),
+                //   onPressed: () {},
+                // ),
                 Spacing.height(32),
               ],
             ),
@@ -135,7 +146,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       children: [
                         _buildQuickAction(ImagePath.wallet, AppTexts.payment),
                         _buildQuickAction(ImagePath.boxSvg, AppTexts.lastOrder),
-                        _buildQuickAction(ImagePath.truckDeliverySvg,AppTexts.trackOrder),
+                        _buildQuickAction(ImagePath.truckDeliverySvg, AppTexts.trackOrder),
                         _buildQuickAction(ImagePath.star, AppTexts.review),
                       ],
                     ),

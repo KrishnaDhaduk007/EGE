@@ -204,6 +204,7 @@ class AppTexts {
   static const String commodoGravidaEgetUltriciesSedIn = "Commodo gravida eget ultricies sed in lacus.\nCommodo, tellus duis eros pellentesque.";
   static const String notification = "Notification";
   static const String notifications = "Notifications";
+  static const String notificationsCap = "notifications";
   static const String others = "Others";
   static const String getHelp = "Get Help";
   static const String privacyAndPolicy = "Privacy & Policy";
@@ -739,6 +740,8 @@ class AppTexts {
   static const String donTWorrySelectContact = "Don't worry! it happens. Please select your email or phone number so we can send you a code.";
   static const String redirectingToSignIn = "Redirecting sign in page in ";
   static const String sec = "sec";
+  static const String page = "Page";
+  static const String noNotificationsYet = "No notifications yet";
   static const String backToSignIn = "Back to Sign In";
   static const String nikolAhmedabad = "Nikol, Ahmedabad,";
   static const String saveCO2 = "Save CO₂";

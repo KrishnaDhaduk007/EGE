@@ -215,6 +215,7 @@ class ProfileController extends GetxController {
   var isFavorite = false.obs;
   final selectedReviewTab = 'product'.obs;
   RxString profileImageUrl = ''.obs;
+  RxBool isAddressExpanded = false.obs;
 
   void toggleStar() {
     isStarred.value = !isStarred.value;

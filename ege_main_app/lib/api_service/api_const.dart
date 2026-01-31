@@ -121,6 +121,7 @@ class ApiConstant {
   /// Subscription Plans
   static const String subscriptionPlansUrl = "${baseUrl}subscriptions/plans/all";
   static const String couponsUrl = "${baseUrl}coupons/available";
+  static const String couponsCountUrl = "${baseUrl}coupons/available/count";
   static const String couponsValidateUrl = "${baseUrl}coupons/validate";
   static String subscribePlanUrl(String planId) => "${baseUrl}subscriptions/subscribe/$planId";
   static const String mySubscriptionsUrl = "${baseUrl}subscriptions/my-subscriptions";

@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/controller/check_out/check_out_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -5,9 +6,25 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
-class RewardVoucherCard extends StatelessWidget {
-  const RewardVoucherCard({super.key});
+class CustomerRewardVoucherCard extends StatefulWidget {
+  const CustomerRewardVoucherCard({super.key});
+
+  @override
+  State<CustomerRewardVoucherCard> createState() => _CustomerRewardVoucherCardState();
+}
+
+class _CustomerRewardVoucherCardState extends State<CustomerRewardVoucherCard> {
+  final CheckOutController checkOutController = Get.put(CheckOutController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      checkOutController.getAvailableCouponCount();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,10 +32,7 @@ class RewardVoucherCard extends StatelessWidget {
     final isMobile = screenWidth < 600;
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        vertical: isMobile ? 8.h : 12.h,
-        horizontal: isMobile ? 10.w : 16.w,
-      ),
+      padding: EdgeInsets.symmetric(vertical: isMobile ? 8.h : 12.h, horizontal: isMobile ? 10.w : 16.w),
       decoration: BoxDecoration(
         color: AppColors.backGroundColor,
         borderRadius: BorderRadius.circular(isMobile ? 70.r : 40.r),
@@ -34,28 +48,28 @@ class RewardVoucherCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Expanded(
-            child: _buildItem(
+            child: carbonRewardVouchersCard(
               icon: Icons.wallet,
               title: AppTexts.carbonReward,
-              value:AppTexts.carbonReward,
+              value: AppTexts.carbonReward,
               isMobile: isMobile,
             ),
           ),
           Container(height: isMobile ? 20.h : 30.h, width: 1.w, color: AppColors.buttonColor),
           Expanded(
-            child: _buildItem(
-              icon: Icons.confirmation_num,
-              title: AppTexts.vouchers,
-              value: "234",
-              isMobile: isMobile,
-            ),
+            child: Obx(() => carbonRewardVouchersCard(
+                  icon: Icons.confirmation_num,
+                  title: AppTexts.vouchers,
+                  value: checkOutController.isCouponCountLoading.value ? AppTexts.loading : checkOutController.couponCountData.value?.count?.toString() ?? "0",
+                  isMobile: isMobile,
+                )),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildItem({
+  Widget carbonRewardVouchersCard({
     required IconData icon,
     required String title,
     required String value,
@@ -68,11 +82,7 @@ class RewardVoucherCard extends StatelessWidget {
           CircleAvatar(
             radius: isMobile ? 16.r : 20.r,
             backgroundColor: AppColors.grayDarkColor,
-            child: Icon(
-              icon,
-              size: isMobile ? 18.sp : 22.sp,
-              color: AppColors.backGroundColor,
-            ),
+            child: Icon(icon, size: isMobile ? 18.sp : 22.sp, color: AppColors.backGroundColor),
           ),
           Spacing.width(isMobile ? 6 : 10),
           Column(

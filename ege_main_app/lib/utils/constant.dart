@@ -7,6 +7,7 @@ import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -200,6 +201,67 @@ class Constant {
       return DateFormat('h:mm a').format(dateTime);
     } catch (e) {
       return "";
+    }
+  }
+
+  Future<String> getCurrentLocationAddress() async {
+    try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        return 'Location services disabled';
+      }
+
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          return 'Location permission denied';
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        return 'Location permission permanently denied';
+      }
+
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 10),
+      );
+
+      List<Placemark> placeMarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placeMarks.isNotEmpty) {
+        Placemark place = placeMarks.first;
+
+        List<String> addressParts = [];
+
+        if (place.street?.isNotEmpty == true) {
+          addressParts.add(place.street!);
+        }
+        if (place.subLocality?.isNotEmpty == true) {
+          addressParts.add(place.subLocality!);
+        }
+        if (place.locality?.isNotEmpty == true) {
+          addressParts.add(place.locality!);
+        }
+        if (place.administrativeArea?.isNotEmpty == true) {
+          addressParts.add(place.administrativeArea!);
+        }
+
+        if (addressParts.isEmpty) {
+          return 'Current Location';
+        }
+
+        return addressParts.join(', ');
+      } else {
+        return 'Current Location';
+      }
+    } catch (e) {
+      print('Error getting location address: $e');
+      return 'Unable to get location';
     }
   }
 }
@@ -542,6 +604,27 @@ String? validateEmailOrMobile(String? value) {
 
   return null;
 }
+
+String formatTimestamp(String timestamp) {
+  try {
+    final dateTime = DateTime.parse(timestamp);
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+
+    if (difference.inMinutes < 1) {
+      return 'Just now';
+    } else if (difference.inHours < 1) {
+      return '${difference.inMinutes}m ago';
+    } else if (difference.inDays < 1) {
+      return '${difference.inHours}h ago';
+    } else {
+      return '${difference.inDays}d ago';
+    }
+  } catch (e) {
+    return timestamp;
+  }
+}
+
 
 /// Common function to share via apps
 /// Enum for share type

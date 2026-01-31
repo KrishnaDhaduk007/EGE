@@ -15,24 +15,62 @@ class NotificationController extends GetxController {
   var approvingRestockId = ''.obs;
   var rejectingRestockId = ''.obs;
   var unreadCount = 0.obs;
+  
+  var currentPage = 1.obs;
+  var totalPages = 1.obs;
+  var totalCount = 0.obs;
+  var hasNextPage = false.obs;
+  var hasPrevPage = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    // getNotifications();
+    getNotifications();
   }
 
-  void getNotifications() async {
+  void getNotifications({int page = 1}) async {
     isLoading(true);
+    // Map<String, dynamic> queryParams = {
+    //   ApiParams.page: page,
+    //   ApiParams.limit: 10,
+    // };
 
     ApiClient().getRequest(
       url: ApiConstant.notificationsUrl,
+      // queryParams: queryParams,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           try {
             final response = NotificationResponseModel.fromJson(data as Map<String, dynamic>);
             notifications.value = response.notifications;
             unreadCount.value = response.unreadCount;
+            // if (page == 1) {
+            //   notifications.clear();
+            // }
+            //
+            // if (page > 1) {
+            //   notifications.addAll(response.notifications);
+            // } else {
+            //   notifications.value = response.notifications;
+            // }
+            //
+            // unreadCount.value = response.unreadCount;
+            //
+            // if (data['pagination'] != null) {
+            //   Map<String, dynamic> paginationData = data['pagination'] as Map<String, dynamic>;
+            //   currentPage.value = paginationData['currentPage'] ?? page;
+            //   totalPages.value = paginationData['totalPages'] ?? 1;
+            //   totalCount.value = paginationData['totalCount'] ?? response.notifications.length;
+            //   hasNextPage.value = paginationData['hasNextPage'] ?? false;
+            //   hasPrevPage.value = paginationData['hasPrevPage'] ?? false;
+            // } else {
+            //   currentPage.value = page;
+            //   totalCount.value = response.notifications.length;
+            //   hasNextPage.value = response.notifications.length >= 10;
+            //   hasPrevPage.value = page > 1;
+            //   totalPages.value = hasNextPage.value ? page + 1 : page;
+            // }
+            //
           } catch (e) {
             isLoading(false);
             Constant().showCommonSnackBar(message: "Parsing error: $e", isError: true,

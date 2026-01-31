@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 import '../../../api_service/api_client.dart';
 import '../../../api_service/api_const.dart';
 import '../../../api_service/api_listener.dart';
 import '../../../api_service/api_params.dart';
 import '../../../utils/constant.dart';
 import '../../models/coupon/get_coupon.dart';
+import '../../models/coupon/coupon_count_model.dart';
 
 class CheckOutController extends GetxController {
   final selectedPaymentMethod = ''.obs;
@@ -96,6 +96,8 @@ class CheckOutController extends GetxController {
   RxBool verifyUPICheck = false.obs;
   RxBool upiCheck = false.obs;
   var getCouponsData = Rx<GetCoupons?>(null);
+  var couponCountData = Rx<CouponCount?>(null);
+  final RxBool isCouponCountLoading = false.obs;
 
   final TextEditingController promoCodeController = TextEditingController();
 
@@ -185,5 +187,21 @@ class CheckOutController extends GetxController {
     );
   }
 
+  void getAvailableCouponCount() {
+    isCouponCountLoading(true);
 
+    ApiClient().getRequest(
+      url: ApiConstant.couponsCountUrl,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          couponCountData.value = CouponCount.fromJson(data as Map<String, dynamic>);
+          isCouponCountLoading(false);
+        },
+        onErrorCallback: (message, statusCode) {
+          isCouponCountLoading(false);
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
 }
