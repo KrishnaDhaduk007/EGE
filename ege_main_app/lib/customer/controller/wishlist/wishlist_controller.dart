@@ -16,18 +16,18 @@ class WishListController extends GetxController {
 
   RxBool isLoadingWishlist = false.obs;
   RxList<WishlistItemModel> wishlistItems = <WishlistItemModel>[].obs;
+  RxList<WishlistItemModel> filteredWishlistItems = <WishlistItemModel>[].obs;
   RxString searchQuery = ''.obs;
   RxString loadingProductId = ''.obs;
 
   RxInt selectedSortIndex = 0.obs;
-
-  final List<String> sortOptions = [
-    AppTexts.ecoFriendly,
-    AppTexts.organic,
-    AppTexts.highestPrice,
-    AppTexts.lowestPrice,
-    AppTexts.mostPurchases
-  ];
+  // final List<String> sortOptions = [
+  //   AppTexts.ecoFriendly,
+  //   AppTexts.organic,
+  //   AppTexts.highestPrice,
+  //   AppTexts.lowestPrice,
+  //   AppTexts.mostPurchases
+  // ];
 
   void updateSelectedSortIndex(int index) {
     selectedSortIndex.value = index;
@@ -40,7 +40,14 @@ class WishListController extends GetxController {
 
   RxInt selectedIndex = 0.obs;
   RxBool isSortMenuVisible = false.obs;
-  RxString selectedSortOption = ApiParams.latestSaved.obs;
+
+  RxString selectedSortOption = AppTexts.highestPrice.obs;
+  final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
+
+  void updateSortOption(String option) {
+    selectedSortOption.value = option;
+  }
+
   RxInt selectedWishListOption = 0.obs;
 
   RxList<Map<String, String>> products = <Map<String, String>>[
@@ -69,22 +76,6 @@ class WishListController extends GetxController {
   var isCheckoutTapped = false.obs;
 
   final TextEditingController promoCodeController = TextEditingController();
-
-
-  final List<String> filters = [
-    "All Wishlist",
-    "Sort by",
-    "Categories",
-    "Discount",
-  ];
-
-  RxList<String> filterOptions = [
-    "Latest Saved",
-    "Most Reviews",
-    "Highest Price",
-    "Lowest Price",
-    "Most Purchases",
-  ].obs;
 
   RxList<int> quantities = <int>[1, 1, 1].obs;
 
@@ -139,15 +130,23 @@ class WishListController extends GetxController {
     ),
   ];
 
-  void getWishlist() {
+  void getWishlist({String? sortBy}) {
     isLoadingWishlist.value = true;
+    
+    Map<String, dynamic> queryParams = {};
+    if (sortBy != null && sortBy.isNotEmpty) {
+      queryParams['sortBy'] = sortBy;
+    }
+    
     ApiClient().getRequest(
       url: ApiConstant.wishlistUrl,
+      queryParams: queryParams.isNotEmpty ? queryParams : null,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isLoadingWishlist.value = false;
           final response = WishlistResponse.fromJson(data);
           wishlistItems.value = response.wishlist;
+          _updateFilteredItems();
         },
         onErrorCallback: (message, statusCode) {
           isLoadingWishlist.value = false;
@@ -213,34 +212,53 @@ class WishListController extends GetxController {
     );
   }
 
-  List<WishlistItemModel> get filteredWishlistItems {
+  void _updateFilteredItems() {
     if (searchQuery.value.isEmpty) {
-      return wishlistItems;
+      filteredWishlistItems.value = wishlistItems;
+    } else {
+      filteredWishlistItems.value = wishlistItems.where((item) {
+        final product = item.product;
+        if (product == null) return false;
+        
+        final query = searchQuery.value.toLowerCase();
+        final name = product.name.toLowerCase();
+        final category = product.category.toLowerCase();
+        final description = product.description.toLowerCase();
+        
+        return name.contains(query) || category.contains(query) || description.contains(query);
+      }).toList();
     }
-    
-    return wishlistItems.where((item) {
-      final product = item.product;
-      if (product == null) return false;
-      
-      final query = searchQuery.value.toLowerCase();
-      final name = product.name.toLowerCase();
-      final category = product.category.toLowerCase();
-      final description = product.description.toLowerCase();
-      
-      return name.contains(query) || category.contains(query) || description.contains(query);
-    }).toList();
   }
 
   void updateSearchQuery(String query) {
     searchQuery.value = query;
+    _updateFilteredItems();
   }
 
   bool isProductInWishlist(String productId) {
     return wishlistItems.any((item) => item.product?.id == productId);
   }
 
+  void getWishlistWithSort() {
+    String? sortBy;
+    
+    switch (selectedSortOption.value) {
+      case AppTexts.highestPrice:
+        sortBy = ApiParams.priceHigh;
+        break;
+      case AppTexts.lowestPrice:
+        sortBy = ApiParams.priceLow;
+        break;
+      default:
+        sortBy = null;
+    }
+    
+    getWishlist(sortBy: sortBy);
+  }
+
   void clearSearch() {
     searchController.clear();
     searchQuery.value = '';
+    _updateFilteredItems();
   }
 }

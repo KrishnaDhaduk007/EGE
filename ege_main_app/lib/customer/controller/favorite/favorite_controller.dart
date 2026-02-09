@@ -20,16 +20,16 @@ class FavoriteController extends GetxController {
       'icon': Icons.keyboard_arrow_down,
       'isHighlighted': false,
     },
-    {
-      'label': 'Categories',
-      'icon': Icons.keyboard_arrow_down,
-      'isHighlighted': false,
-    },
-    {
-      'label': 'Discount',
-      'icon': Icons.keyboard_arrow_down,
-      'isHighlighted': false,
-    },
+    // {
+    //   'label': 'Categories',
+    //   'icon': Icons.keyboard_arrow_down,
+    //   'isHighlighted': false,
+    // },
+    // {
+    //   'label': 'Discount',
+    //   'icon': Icons.keyboard_arrow_down,
+    //   'isHighlighted': false,
+    // },
   ];
 
   String selectedSortOption = AppTexts.ecoFriendly;

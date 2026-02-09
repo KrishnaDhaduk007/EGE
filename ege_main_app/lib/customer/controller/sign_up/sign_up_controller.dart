@@ -133,7 +133,7 @@ class DSignUpController extends GetxController {
       ApiParams.firstName: fullNameController.text,
       ApiParams.lastName: kIsWeb ? lastNameController.text : "demo",
       ApiParams.password: passwordController.text,
-      if (AppConfig.appFlavor == AppFlavor.delivery) ApiParams.pincode: pinCodeController.text,
+      if (AppConfig.appFlavor == AppFlavor.delivery) ApiParams.pinCode: pinCodeController.text,
       ApiParams.role: AppConfig.appFlavor == AppFlavor.delivery ? ApiParams.roleDeliveryPartner : ApiParams.roleCustomer,
       // ApiParams.role: ApiParams.roleDeliveryPartner,
     };

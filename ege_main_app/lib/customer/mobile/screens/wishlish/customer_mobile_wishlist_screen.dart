@@ -61,7 +61,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
         child: Column(
           children: [
             Padding(
-              padding: AppDimensions.paddingAllMedium,
+              padding: AppDimensions.paddingAllSmall,
               child: Container(
                 decoration: BoxDecoration(
                   border: Border.all(color: AppColors.lightGray),
@@ -92,6 +92,19 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                 ),
               ),
             ),
+            // Spacing.height(10),
+            // InkWell(
+            //     onTap: () {
+            //       Get.to(() => CartChecklistScreen());
+            //     },
+            //     child: Text("Checklist Screen")),
+            // Spacing.height(10),
+            // InkWell(
+            //     onTap: () {
+            //       Get.to(() => CustomerMobileCarbonImpactScreen());
+            //     },
+            //     child: Text("CManage Subscription Screen")),
+            // Spacing.height(10),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -106,7 +119,9 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                           icon: filter['icon'],
                           isHighlighted: favoriteController.selectedFilterIndex.value == index,
                           onTap: () {
-                            if (index == 1) {
+                            if (index == 0) {
+                              wishListController.getWishlist();
+                            } else if (index == 1) {
                               _showSortBottomSheet();
                             } else if (index == 3) {
                               _showFilterBottomSheet(context);
@@ -367,16 +382,10 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                     // ),
                     Column(
                       children: [
-                        for (int i = 0; i < wishListController.filterOptions.length; i++) ...[
-                          _buildSortOption(wishListController.filterOptions[i], setModalState),
-                          if (i < wishListController.filterOptions.length - 1)
-                            Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: AppColors.blueLightGray,
-                              indent: 20,
-                              endIndent: 20,
-                            ),
+                        for (int i = 0; i < wishListController.sortOptions.length; i++) ...[
+                          _buildSortOption(wishListController.sortOptions[i], setModalState),
+                          if (i < wishListController.sortOptions.length - 1)
+                            Divider(height: 1, thickness: 1, color: AppColors.blueLightGray, indent: 20, endIndent: 20),
                         ]
                       ],
                     ),
@@ -384,8 +393,9 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                       padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0.h),
                       child: CommonButton(
                           width: double.infinity,
-                          text: 'Save',
+                          text: AppTexts.save,
                           onPressed: () {
+                            wishListController.getWishlistWithSort();
                             Get.back();
                           }),
                     ),
@@ -415,36 +425,40 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
   }
 
   Widget _buildSortOption(String title, StateSetter setModalState) {
-    bool isSelected = favoriteController.selectedSortOption == title;
+    return Obx(() {
+      bool isSelected = wishListController.selectedSortOption.value == title;
 
-    return GestureDetector(
-      onTap: () {
-        setModalState(() {
-          favoriteController.selectedSortOption = title;
-        });
-        setState(() {
-          favoriteController.selectedSortOption = title;
-        });
-      },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            CommonText(text: title, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.buttonColor),
-            Container(
+      return GestureDetector(
+        onTap: () {
+          setModalState(() {
+            wishListController.updateSortOption(title);
+          });
+        },
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 15.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CommonText(
+                text: title,
+                fontSize: AppDimensions.fontMedium,
+                fontWeight: AppFontWeights.medium,
+                color: AppColors.buttonColor
+              ),
+              Container(
                 width: 20.w,
                 height: 20.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
-                  // color: isSelected ? Color(0xFF1A2B47) : Colors.transparent,
                 ),
-                child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null),
-          ],
+                child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
 

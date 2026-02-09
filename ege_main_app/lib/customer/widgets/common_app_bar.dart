@@ -133,6 +133,7 @@ import 'package:ege_main_app/customer/mobile/screens/settings/notification/notif
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -142,6 +143,7 @@ import 'package:get/get.dart';
 
 class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final CartController cartController = Get.put(CartController());
+  final NotificationController notificationController = Get.put(NotificationController());
 
   final String? title;
   final int? cartCount;
@@ -218,7 +220,7 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
                       '$count',
                       style: TextStyle(
                         color: AppColors.backGroundColor,
-                        fontSize: AppDimensions.fontSmall - 2.sp,
+                        fontSize: AppDimensions.fontSmall - 4.sp,
                         fontWeight: AppFontWeights.bold,
                       ),
                     ),
@@ -230,9 +232,39 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         Spacing.width(12),
         InkWell(
-          onTap: () {
+          onTap:(){
             Get.to(() => NotificationScreen());
-          }, child: getSvgImage(ImagePath.notificationSvg, color: iconColor ?? AppColors.buttonColor)),
+          }, child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+              getSvgImage(ImagePath.notificationSvg, color: iconColor ?? AppColors.buttonColor),
+              Positioned(
+                top: -6,
+                right: -4,
+                child: Obx(() {
+                  final count = notificationController.unreadCount.value;
+                  if (count == 0) return SizedBox.shrink();
+                  return Container(
+                    padding: EdgeInsets.all(4.r),
+                    constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                    decoration: BoxDecoration(
+                        color: AppColors.alertRed,
+                        shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.2.w)
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      '$count',
+                      style: TextStyle(
+                        color: AppColors.backGroundColor,
+                        fontSize: AppDimensions.fontSmall - 4.sp,
+                        fontWeight: AppFontWeights.bold,
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ],
+          )),
         Spacing.width(16),
       ],
     );

@@ -1,4 +1,6 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
+import 'package:ege_main_app/delivery/controller/history/delivery_history_controller.dart';
+import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -9,11 +11,14 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 final MyOrderController myOrderController = Get.put(MyOrderController());
+final HistoryController historyController = Get.put(HistoryController());
 
 class MyOrderScreen extends StatefulWidget {
   const MyOrderScreen({super.key});
@@ -69,15 +74,26 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
                 }).toList(),
               ),
             ),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.all(20),
-              itemCount: myOrderController.orders.length,
-              itemBuilder: (context, index) {
-                return OrderCard(order: myOrderController.orders[index]);
-              },
-            ),
+            Obx(() {
+
+              if (historyController.isHistoryLoading.value) {
+                return Padding(padding: EdgeInsets.all(20), child: Center(child: CommonLoader()));
+              }
+
+              if (historyController.deliveryHistory.isEmpty) {
+                return Padding(padding: EdgeInsets.all(20), child: Center(child:NoDataFound(message: AppTexts.noOrdersFound)));
+              }
+
+              return  ListView.builder(
+                shrinkWrap: true,
+                physics: AlwaysScrollableScrollPhysics(),
+                padding: EdgeInsets.all(20.r),
+                itemCount: myOrderController.orders.length,
+                itemBuilder: (context, index) {
+                  return OrderCard(order: myOrderController.orders[index], deliveryHistory: historyController.deliveryHistory[index]);
+                },
+              );
+            }),
           ],
         ),
       ),
@@ -87,8 +103,9 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
 
 class OrderCard extends StatelessWidget {
   final OrderItem order;
+  final DeliveryHistoryModel deliveryHistory;
 
-  const OrderCard({super.key, required this.order});
+  const OrderCard({super.key, required this.order, required this.deliveryHistory});
 
   @override
   Widget build(BuildContext context) {
@@ -96,12 +113,10 @@ class OrderCard extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-          // color: Colors.white,
           border: Border.all(color: AppColors.lightGray),
           borderRadius: BorderRadius.circular(16.r)),
       child: Column(
         children: [
-          // Store Header
           Row(
             children: [
               Icon(
@@ -156,7 +171,6 @@ class OrderCard extends StatelessWidget {
           Spacing.height(10),
           Divider(color: AppColors.lightGray),
           Spacing.height(5),
-          // Product Details
           Row(
             children: [
               Container(
@@ -211,13 +225,14 @@ class OrderCard extends StatelessWidget {
                             ? SizedBox()
                             : Row(
                                 children: [
-                                  CommonText(
-                                    text: AppTexts.moreItemDynamic(2),
-                                    // text: '2 more item',
-                                    fontSize: 10,
-                                    fontWeight: AppFontWeights.medium,
+                                  Expanded(
+                                    child: CommonText(
+                                      text: AppTexts.moreItemDynamic(2),
+                                      // text: '2 more item',
+                                      fontSize: 10,
+                                      fontWeight: AppFontWeights.medium,
+                                    ),
                                   ),
-                                  Spacer(),
                                   Icon(
                                     Icons.arrow_forward_ios,
                                     size: 10.sp,
@@ -232,66 +247,69 @@ class OrderCard extends StatelessWidget {
             },
           ),
           Spacing.height(15),
-
-          // Order Total and Pay Button
           Obx(
             () {
               return myOrderController.selectedFilterIndex.value == 3
                   ? Row(
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CommonText(
-                              text: AppTexts.canceledDate,
-                              fontSize: AppDimensions.fontSmall,
-                              color: AppColors.blueLightGray,
-                            ),
-                            const SizedBox(height: 4),
-                            CommonText(
-                              text: 'July 23, 2025',
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: AppFontWeights.bold,
-                            ),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CommonText(
+                                text: AppTexts.canceledDate,
+                                fontSize: AppDimensions.fontSmall,
+                                color: AppColors.blueLightGray,
+                              ),
+                              const SizedBox(height: 4),
+                              CommonText(
+                                text: 'July 23, 2025',
+                                fontSize: AppDimensions.fontMedium,
+                                fontWeight: AppFontWeights.bold,
+                              ),
+                            ],
+                          ),
                         ),
-                        Spacer(),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            CommonText(
-                              text: AppTexts.orderTotal,
-                              fontSize: AppDimensions.fontSmall,
-                              color: AppColors.blueLightGray,
-                            ),
-                            const SizedBox(height: 4),
-                            CommonText(
-                              text: '₹${order.price.toStringAsFixed(2)}',
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: AppFontWeights.bold,
-                            ),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              CommonText(
+                                text: AppTexts.orderTotal,
+                                fontSize: AppDimensions.fontSmall,
+                                color: AppColors.blueLightGray,
+                              ),
+                              const SizedBox(height: 4),
+                              CommonText(
+                                text: '₹${order.price.toStringAsFixed(2)}',
+                                fontSize: AppDimensions.fontMedium,
+                                fontWeight: AppFontWeights.bold,
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     )
                   : Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CommonText(
-                              text: AppTexts.orderTotal,
-                              fontSize: AppDimensions.fontSmall,
-                              color: AppColors.blueLightGray,
-                            ),
-                            const SizedBox(height: 4),
-                            CommonText(
-                              text: '₹${order.price.toStringAsFixed(2)}',
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: AppFontWeights.bold,
-                            ),
-                          ],
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CommonText(
+                                text: AppTexts.orderTotal,
+                                fontSize: AppDimensions.fontSmall,
+                                color: AppColors.blueLightGray,
+                              ),
+                              const SizedBox(height: 4),
+                              CommonText(
+                                text: '₹${order.price.toStringAsFixed(2)}',
+                                fontSize: AppDimensions.fontMedium,
+                                fontWeight: AppFontWeights.bold,
+                              ),
+                            ],
+                          ),
                         ),
                         Obx(
                           () {

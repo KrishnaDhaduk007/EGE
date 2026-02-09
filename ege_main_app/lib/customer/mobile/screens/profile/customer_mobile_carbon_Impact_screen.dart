@@ -17,6 +17,7 @@ import 'package:percent_indicator/flutter_percent_indicator.dart';
 /// add new N.
 class CustomerMobileCarbonImpactScreen extends StatelessWidget {
   CustomerMobileCarbonImpactScreen({super.key});
+
   final ProfileController controller = Get.put(ProfileController());
 
   @override
@@ -32,10 +33,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
           onTap: () {
             Get.back();
           },
-          child: const Icon(
-            Icons.arrow_back,
-            color: AppColors.backGroundColor,
-          ),
+          child: Icon(Icons.arrow_back, color: AppColors.backGroundColor),
         ),
         actions: [
           IconButton(
@@ -56,10 +54,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                 // height: 190.h,
                 width: 327.w,
                 padding: AppDimensions.marginAllMedium,
-                decoration: BoxDecoration(
-                  color: AppColors.backGroundColor,
-                  borderRadius: BorderRadius.circular(16.r),
-                ),
+                decoration: BoxDecoration(color: AppColors.backGroundColor, borderRadius: BorderRadius.circular(16.r)),
                 child: Column(
                   children: [
                     Row(
@@ -69,14 +64,14 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             CommonText(
-                              text: "Today CO2 saved",
+                              text: AppTexts.todayCO2Saved,
                               color: AppColors.buttonColor,
                               fontSize: AppDimensions.fontSmall - 2,
                               fontWeight: FontWeight.w700,
                             ),
                             Spacing.height(2),
                             CommonText(
-                              text: "1.25kg",
+                              text: "1.25${AppTexts.kg}",
                               color: AppColors.pinkMagenta,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: FontWeight.w700,
@@ -87,14 +82,14 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             CommonText(
-                              text: "Points earned",
+                              text: AppTexts.pointsEarned,
                               color: AppColors.buttonColor,
                               fontSize: AppDimensions.fontSmall - 2,
                               fontWeight: FontWeight.w700,
                             ),
                             Spacing.height(2),
                             CommonText(
-                              text: "834 points",
+                              text: "834 ${AppTexts.points}",
                               color: AppColors.darkOrange,
                               fontSize: AppDimensions.fontMedium,
                               fontWeight: FontWeight.w700,
@@ -210,10 +205,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                                     decoration: BoxDecoration(
                                       color: AppColors.backGroundColor,
                                       borderRadius: BorderRadius.circular(12.r),
-                                      border: Border.all(
-                                        color: AppColors.lightXGray,
-                                        width: 1.5.w,
-                                      ),
+                                      border: Border.all(color: AppColors.lightXGray, width: 1.5.w),
                                     ),
                                     child: Row(
                                       children: [
@@ -270,10 +262,7 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
               padding: EdgeInsets.all(16.r),
               decoration: BoxDecoration(
                 color: AppColors.backGroundColor,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(16.r),
-                  topRight: Radius.circular(16.r),
-                ),
+                borderRadius: BorderRadius.only(topLeft: Radius.circular(16.r), topRight: Radius.circular(16.r)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -282,13 +271,13 @@ class CustomerMobileCarbonImpactScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CommonText(
-                        text: "What\'s other saved",
+                        text: AppTexts.whatsOtherSaved,
                         color: AppColors.buttonColor,
                         fontSize: AppDimensions.fontMedium,
                         fontWeight: FontWeight.w700,
                       ),
                       CommonText(
-                        text: "100mg CO2 Average",
+                        text: "100mg ${AppTexts.cO2Average}",
                         color: AppColors.buttonColor,
                         fontSize: AppDimensions.fontSmall - 2,
                         fontWeight: FontWeight.w700,

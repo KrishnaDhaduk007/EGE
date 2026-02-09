@@ -46,6 +46,7 @@ class ImagePath {
   static const String walletImage = "wallet_image.svg";
   static const String car = "car.svg";
   static const String carImage = "car_image.svg";
+  static const String bagCrossSvg = "bag-cross.svg";
   static const String profile = "profile.svg";
   static const String profileImage = "profile_image.svg";
   static const String mail = "mail.svg";
@@ -113,6 +114,7 @@ class ImagePath {
   static const String hamburgerSvg = "hamburger.svg";
   static const String drawerSvg = "drawer.svg";
   static const String fileSvg = "file.svg";
+  static const String calendarEditSvg = "calendar-edit.svg";
   static const String documentSvg = "document.svg";
   static const String pdfSvg = "pdf.svg";
   static const String imageSvg = "image.svg";

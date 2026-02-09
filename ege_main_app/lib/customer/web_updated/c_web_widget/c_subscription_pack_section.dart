@@ -152,6 +152,11 @@ class SubscriptionPackSection extends StatelessWidget {
 
     final rightWidth = MediaQuery.of(context).size.width * 0.10;
 
+    // If no results and search is active, return empty SizedBox
+    if ((filteredPlans == null || filteredPlans.isEmpty) && searchQuery != null && searchQuery!.isNotEmpty) {
+      return SizedBox.shrink();
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

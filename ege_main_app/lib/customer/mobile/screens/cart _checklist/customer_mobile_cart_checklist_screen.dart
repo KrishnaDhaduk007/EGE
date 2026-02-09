@@ -2,6 +2,7 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/models/coupon/get_coupon.dart';
 import 'package:ege_main_app/customer/widgets/delivery_type_bottom_sheet.dart';
@@ -21,6 +22,8 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import '../order_waiting_payment/promo_select_promo_available_screen.dart';
+import '../../../../customer/models/coupon/get_coupon.dart';
+import '../settings/notification/notification_screen.dart';
 
 class CartChecklistScreen extends StatefulWidget {
   const CartChecklistScreen({super.key});
@@ -35,6 +38,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
   final CartController  cartController = Get.put(CartController());
   final WishListController wishListController = Get.put(WishListController());
   final ProfileController profileController = Get.put(ProfileController());
+  final NotificationController notificationController = Get.put(NotificationController());
   RxBool rxValue = false.obs;
   RxInt discount = 0.obs;
 
@@ -42,7 +46,8 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
   void initState() {
     super.initState();
     cartController.getCartData();
-    
+    notificationController.getNotifications();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (profileController.profileData.value == null) {
         profileController.getProfileData();
@@ -76,7 +81,44 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
         actions: [
-          IconButton(icon: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor), onPressed: () {}),
+          InkWell(
+            onTap: () {
+              Get.to(() => NotificationScreen());
+            },
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                CircleAvatar(
+                  radius: 16.r,
+                  backgroundColor: AppColors.backGroundColor,
+                  child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20.h),
+                ),
+                Positioned(
+                  top: -8.h,
+                  right: -4.h,
+                  child: Obx(() {
+                    final count = notificationController.unreadCount.value;
+                    if (count == 0) return SizedBox.shrink();
+                    return Container(
+                      padding: EdgeInsets.all(4.r),
+                      constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                      decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '$count',
+                        style: TextStyle(
+                          color: AppColors.backGroundColor,
+                          fontSize: AppDimensions.fontSmall - 2.sp,
+                          fontWeight: AppFontWeights.bold,
+                        ),
+                      ),
+                    );
+                  }),
+                ),
+              ],
+            ),
+          ),
+          Spacing.width(15)
         ],
         title: AppTexts.bag,
       ),

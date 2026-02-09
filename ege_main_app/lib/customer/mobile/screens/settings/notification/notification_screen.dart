@@ -96,6 +96,7 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
             ? NoDataFound(message: AppTexts.noNotificationsYet)
             : Column(
                 children: [
+                  Spacing.height(10),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: AlwaysScrollableScrollPhysics(),
@@ -132,8 +133,8 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
                                             CommonText(
                                               text: notification.message,
                                               color: AppColors.buttonColor,
-                                              fontSize: AppDimensions.fontSmall,
-                                              fontWeight: AppFontWeights.medium,
+                                              fontSize: AppDimensions.fontMedium,
+                                              fontWeight: AppFontWeights.semiBold,
                                               // overflow: TextOverflow.ellipsis,
                                               // maxLines: 2,
                                             ),
@@ -142,7 +143,7 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
                                               text: formatTimestamp(notification.timestamp),
                                               color: AppColors.blueLightGray,
                                               fontSize: AppDimensions.fontSmall,
-                                              fontWeight: AppFontWeights.bold,
+                                              fontWeight: AppFontWeights.extraBold
                                             ),
                                           ],
                                         ),
@@ -158,17 +159,18 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
                       ),
                     ),
                   ),
-                  // Pagination widget
-                  // Obx(() => CommonPaginationWidget(
-                  //       currentPage: notificationController.currentPage.value,
-                  //       totalPages: notificationController.totalPages.value,
-                  //       totalCount: notificationController.totalCount.value,
-                  //       hasPrevPage: notificationController.hasPrevPage.value,
-                  //       hasNextPage: notificationController.hasNextPage.value,
-                  //       itemCountLabel: AppTexts.notificationsCap,
-                  //       onPreviousPage: notificationController.hasPrevPage.value ? () => notificationController.getNotifications(page: notificationController.currentPage.value - 1) : null,
-                  //       onNextPage: notificationController.hasNextPage.value ? () => notificationController.getNotifications(page: notificationController.currentPage.value + 1) : null,
-                  //     )),
+                  Obx(() {
+                     return CommonPaginationWidget(
+                        currentPage: notificationController.currentPage.value,
+                        totalPages: notificationController.totalPages.value,
+                        totalCount: notificationController.totalCount.value,
+                        hasPrevPage: notificationController.hasPrevPage.value,
+                        hasNextPage: notificationController.hasNextPage.value,
+                        itemCountLabel: AppTexts.notificationsCap,
+                        onPreviousPage: notificationController.hasPrevPage.value ? () => notificationController.getNotifications(page: notificationController.currentPage.value - 1) : null,
+                        onNextPage: notificationController.hasNextPage.value ? () => notificationController.getNotifications(page: notificationController.currentPage.value + 1) : null,
+                      );
+          }),
                 ],
               );
       }),

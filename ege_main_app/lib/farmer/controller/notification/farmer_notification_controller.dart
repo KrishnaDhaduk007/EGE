@@ -25,56 +25,51 @@ class NotificationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getNotifications();
+    // getNotifications();
   }
 
   void getNotifications({int page = 1}) async {
     isLoading(true);
-    // Map<String, dynamic> queryParams = {
-    //   ApiParams.page: page,
-    //   ApiParams.limit: 10,
-    // };
+    Map<String, dynamic> queryParams = {
+      ApiParams.page: page,
+      ApiParams.limit: 10,
+    };
 
     ApiClient().getRequest(
       url: ApiConstant.notificationsUrl,
-      // queryParams: queryParams,
+      queryParams: queryParams,
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           try {
             final response = NotificationResponseModel.fromJson(data as Map<String, dynamic>);
+
+            notifications.clear();
             notifications.value = response.notifications;
+
             unreadCount.value = response.unreadCount;
-            // if (page == 1) {
-            //   notifications.clear();
-            // }
-            //
-            // if (page > 1) {
-            //   notifications.addAll(response.notifications);
-            // } else {
-            //   notifications.value = response.notifications;
-            // }
-            //
-            // unreadCount.value = response.unreadCount;
-            //
-            // if (data['pagination'] != null) {
-            //   Map<String, dynamic> paginationData = data['pagination'] as Map<String, dynamic>;
-            //   currentPage.value = paginationData['currentPage'] ?? page;
-            //   totalPages.value = paginationData['totalPages'] ?? 1;
-            //   totalCount.value = paginationData['totalCount'] ?? response.notifications.length;
-            //   hasNextPage.value = paginationData['hasNextPage'] ?? false;
-            //   hasPrevPage.value = paginationData['hasPrevPage'] ?? false;
-            // } else {
-            //   currentPage.value = page;
-            //   totalCount.value = response.notifications.length;
-            //   hasNextPage.value = response.notifications.length >= 10;
-            //   hasPrevPage.value = page > 1;
-            //   totalPages.value = hasNextPage.value ? page + 1 : page;
-            // }
-            //
+
+            if (data['pagination'] != null) {
+              Map<String, dynamic> paginationData = data['pagination'] as Map<String, dynamic>;
+              currentPage.value = paginationData['current'] ?? page;
+              totalPages.value = paginationData['pages'] ?? 1;
+              totalCount.value = paginationData['total'] ?? response.unreadCount;
+              
+              hasNextPage.value = currentPage.value < totalPages.value;
+              hasPrevPage.value = currentPage.value > 1;
+            } else {
+              currentPage.value = page;
+              totalCount.value = response.unreadCount;
+              int itemsPerPage = 10;
+              totalPages.value = (totalCount.value / itemsPerPage).ceil();
+              if (totalPages.value == 0) totalPages.value = 1;
+              
+              hasNextPage.value = currentPage.value < totalPages.value;
+              hasPrevPage.value = currentPage.value > 1;
+            }
+
           } catch (e) {
             isLoading(false);
-            Constant().showCommonSnackBar(message: "Parsing error: $e", isError: true,
-            );
+            Constant().showCommonSnackBar(message: "$e", isError: true);
           }
           isLoading(false);
         },
@@ -88,8 +83,6 @@ class NotificationController extends GetxController {
       ),
     );
   }
-
-  // void createNotification({
 
   void acceptOrder(String orderId) async {
     isAcceptingOrder(true);

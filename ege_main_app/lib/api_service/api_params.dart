@@ -26,6 +26,9 @@ class ApiParams {
   static const String product = "product";
   static const String products = "products";
   static const String quantity = "quantity";
+  static const String received = "received";
+  static const String green = "green";
+  static const String orange = "orange";
   static const String productId = "productId";
   static const String code = "code";
   static const String orderAmount = "orderAmount";
@@ -41,7 +44,7 @@ class ApiParams {
   static const String status = "status";
   static const String paymentStatus = "paymentStatus";
   static const String paymentType = "paymentType";
-  static const String pincode = "pincode";
+  static const String pinCode = "pincode";
   static const String heardFrom = "heardFrom";
   static const String incomeRange = "incomeRange";
   static const String province = "province";

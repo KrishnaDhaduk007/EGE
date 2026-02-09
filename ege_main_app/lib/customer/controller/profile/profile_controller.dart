@@ -7,6 +7,7 @@ import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
+import 'package:ege_main_app/customer/models/profile/co2_summary_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -21,88 +22,6 @@ class ProfileController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
 
-  /// Transactions section
-  final List<Map<String, dynamic>> transactions = [
-    {
-      'date': 'Today, Jul 20, 2025',
-      'orders': [
-        {
-          'id': '#220615V6EDR4FS',
-          'method': 'Credit Card',
-          'amount': '+₹79.97',
-          'status': 'Completed',
-        },
-        {
-          'id': '#220615V5E8758F',
-          'method': 'UPI',
-          'amount': '-₹164.00',
-          'status': 'Canceled',
-        },
-      ]
-    },
-    {
-      'date': 'Jul 15, 2025',
-      'orders': [
-        {
-          'id': '#220615V5D96D7',
-          'method': 'UPI',
-          'amount': '+₹150.00',
-          'status': 'Completed',
-        },
-        {
-          'id': '#220615V5D88DA',
-          'method': 'UPI',
-          'amount': '+₹90.00',
-          'status': 'Completed',
-        },{
-          'id': '#220615V5UTVXJ',
-          'method': 'Debit Card',
-          'amount': '+₹50.00',
-          'status': 'Completed',
-        },
-      ]
-    },
-    {
-      'date': 'Jul 10, 2025',
-      'orders': [
-        {
-          'id': '#220615V5XZ123',
-          'method': 'Credit Card',
-          'amount': '-₹45.00',
-          'status': 'Refunded',
-        },
-        {
-          'id': '#220615V5XZ124',
-          'method': 'Wallet',
-          'amount': '+₹20.00',
-          'status': 'Completed',
-        },
-      ]
-    },
-    {
-      'date': 'Jun 25, 2025',
-      'orders': [
-        {
-          'id': '#220615V5YT567',
-          'method': 'UPI',
-          'amount': '-₹100.00',
-          'status': 'Canceled',
-        },
-        {
-          'id': '#220615V5YT568',
-          'method': 'Debit Card',
-          'amount': '+₹200.00',
-          'status': 'Completed',
-        },
-        {
-          'id': '#220615V5YT569',
-          'method': 'Credit Card',
-          'amount': '+₹75.00',
-          'status': 'Completed',
-        },
-      ]
-    },
-  ];
 
   /// Carbon Impact Section
   final List<Map<String, dynamic>> items = [
@@ -252,6 +171,11 @@ class ProfileController extends GetxController {
 
   Rx<GetProfileModel?> profileData = Rx<GetProfileModel?>(null);
   RxBool isProfileLoading = false.obs;
+  
+  /// CO2 Summary Section
+  Rx<CO2SummaryModel?> co2SummaryData = Rx<CO2SummaryModel?>(null);
+  RxBool isCO2SummaryLoading = false.obs;
+  
   /// Government ID upload state
   Rx<File?> governmentIdImage = Rx<File?>(null);
   RxBool isGovIdUploading = false.obs;
@@ -581,6 +505,24 @@ class ProfileController extends GetxController {
         onErrorCallback: (error, code) {
           Constant().showCommonSnackBar(message: error, isError: true);
           isProfileLoading(false);
+        },
+      ),
+    );
+  }
+
+  void getCO2Summary() {
+    isCO2SummaryLoading(true);
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.co2SummaryUrl,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          co2SummaryData.value = CO2SummaryModel.fromJson(data);
+          isCO2SummaryLoading(false);
+        },
+        onErrorCallback: (message, code) {
+          isCO2SummaryLoading(false);
+          Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),
     );

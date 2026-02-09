@@ -140,4 +140,7 @@ class ApiConstant {
 
   /// Payment History
   static const String paymentHistoryUrl = "${baseUrl}payments/history";
+
+  /// CO2 Summary
+  static const String co2SummaryUrl = "${baseUrl}co2/summary";
 }

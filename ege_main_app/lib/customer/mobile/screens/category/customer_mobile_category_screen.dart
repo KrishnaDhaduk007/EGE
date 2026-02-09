@@ -47,7 +47,8 @@ class CustomerMobileCategoryScreenState extends State<CustomerMobileCategoryScre
           child: Icon(Icons.close, color: AppColors.buttonColor),
         ),
         title: AppTexts.category,
-        actions: [getSvgImage(ImagePath.filterImageSvg), Spacing.width(10)],
+        actions: [],
+        // actions: [getSvgImage(ImagePath.filterImageSvg), Spacing.width(10)],
       ),
       body: Padding(
         padding: AppDimensions.paddingAllMedium,
@@ -56,12 +57,13 @@ class CustomerMobileCategoryScreenState extends State<CustomerMobileCategoryScre
             children: [
               CustomTextField(
                 controller: customerCategoryController.searchController,
-                hintText: AppTexts.searchForArticle,
+                hintText: AppTexts.search,
                 fillColor: AppColors.backGroundColor,
                 prefixIcon: Icons.search_sharp,
                 focusedPrefixIconColor: AppColors.buttonColor,
                 focusedBorderColor: AppColors.pinkMagenta,
                 keyboardType: TextInputType.name,
+                prefixIconColor: AppColors.iconGrayColor,
                 onChanged: (value) {
                   customerCategoryController.updateSearch(value);
                 },

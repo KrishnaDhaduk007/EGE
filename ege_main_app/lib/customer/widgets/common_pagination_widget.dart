@@ -30,7 +30,9 @@ class CommonPaginationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (totalPages <= 1) return const SizedBox.shrink();
+    // Temporarily remove condition for testing - show pagination even with 1 page
+    // if (totalPages <= 1) return const SizedBox.shrink();
+
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -47,21 +49,20 @@ class CommonPaginationWidget extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Page info
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CommonText(
                 text: "${AppTexts.page} $currentPage of $totalPages",
-                color: AppColors.blueLightGray,
+                color: AppColors.grayDarkColor,
                 fontSize: AppDimensions.fontSmall,
-                fontWeight: AppFontWeights.medium,
+                fontWeight: AppFontWeights.black,
               ),
               CommonText(
                 text: "$totalCount $itemCountLabel",
-                color: AppColors.blueLightGray,
+                color: AppColors.grayDarkColor,
                 fontSize: AppDimensions.fontSmall,
-                fontWeight: AppFontWeights.medium,
+                fontWeight: AppFontWeights.semiBold,
               ),
             ],
           ),
@@ -98,7 +99,7 @@ class CommonPaginationWidget extends StatelessWidget {
               ),
               Spacing.width(16),
               InkWell(
-                onTap: hasNextPage ? onNextPage : null,
+                onTap: hasNextPage ? onNextPage : null, // Restore null check
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                   decoration: BoxDecoration(

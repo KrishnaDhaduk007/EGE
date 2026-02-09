@@ -438,6 +438,9 @@ class AppTexts {
   static const String customerPhone = "Customer Phone";
   static const String customerEmail = "Customer Email";
   static const String loyaltyPoints = "Loyalty Points";
+  static const String points = "points";
+  static const String whatsOtherSaved = "What\'s other saved";
+  static const String cO2Average = "CO2 Average";
   static const String membershipType = "Membership Type";
   static const String referralCode = "Referral Code";
   static const String subscriptionPlan = "Subscription Plan";
@@ -655,6 +658,8 @@ class AppTexts {
   static const String industry = "Industry";
   static const String storeCurrency = "Store currency";
   static const String timezone = "Timezone";
+  static const String todayCO2Saved = "Today CO2 saved";
+  static const String noDeliveryHistoryFound = "No delivery history found";
   static const String weightUnit = "Weight unit";
   static const String storeAddress = "Store Address";
   static const String addressOnInvoices = "This address will appear on your invoices.";

@@ -142,7 +142,7 @@ class CartCheckListController extends GetxController {
         ApiParams.status:status,
         ApiParams.paymentStatus: paymentStatus,
         ApiParams.paymentType: paymentType,
-        ApiParams.pincode: pinCode,
+        ApiParams.pinCode: pinCode,
       },
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {

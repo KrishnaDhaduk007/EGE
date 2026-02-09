@@ -5,6 +5,7 @@ import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_product_card_static.dart';
 import 'package:ege_main_app/customer/widgets/recommended_product_card.dart';
+import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -37,6 +38,9 @@ class HomeController extends GetxController {
   final TextEditingController searchController = TextEditingController();
   final FocusNode searchFocusNode = FocusNode();
   RxString searchQuery = ''.obs;
+  RxString searchText = ''.obs;
+
+  final SpeechController speechController = Get.put(SpeechController());
 
   void updateTime() {
     final now = DateTime.now();
@@ -45,6 +49,32 @@ class HomeController extends GetxController {
 
   void onSearchChanged(String query) {
     searchQuery.value = query.toLowerCase().trim();
+    searchText.value = query;
+  }
+
+  void clearSearch() {
+    searchController.clear();
+    searchText.value = '';
+    onSearchChanged('');
+    searchFocusNode.unfocus();
+  }
+
+  void startVoiceSearch() {
+    speechController.setCallbacks(
+      onFinalResult: (result) {
+        searchController.text = result;
+        searchText.value = result;
+        onSearchChanged(result);
+      },
+    );
+    
+    searchFocusNode.unfocus();
+    
+    if (speechController.isListening.value) {
+      speechController.stopVoiceSearch();
+    } else {
+      speechController.startVoiceSearch();
+    }
   }
 
   bool matchesSearch(String? itemName) {

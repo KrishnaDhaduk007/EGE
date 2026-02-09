@@ -1,9 +1,12 @@
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/delivery/controller/history/delivery_history_controller.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
@@ -41,7 +44,7 @@ class DeliveryHistoryScreen extends StatelessWidget {
         }
 
         if (controller.deliveryHistory.isEmpty) {
-          return NoDataFound(message: "No delivery history found");
+          return NoDataFound(message: AppTexts.noDeliveryHistoryFound);
 
         }
 
@@ -54,12 +57,12 @@ class DeliveryHistoryScreen extends StatelessWidget {
             separatorBuilder: (_, __) => Spacing.height(16),
             itemBuilder: (context, index) {
               final order = controller.deliveryHistory[index];
-              final isReceived = order.status.toLowerCase() == "received";
+              final isReceived = order.status.toLowerCase() == ApiParams.received;
 
               Color statusColor;
-              if (order.statusColor.toLowerCase() == "green") {
+              if (order.statusColor.toLowerCase() == ApiParams.green) {
                 statusColor = AppColors.primaryGreen;
-              } else if (order.statusColor.toLowerCase() == "orange") {
+              } else if (order.statusColor.toLowerCase() == ApiParams.orange) {
                 statusColor = AppColors.darkOrange;
               } else {
                 statusColor = AppColors.pinkMagenta;
@@ -72,7 +75,7 @@ class DeliveryHistoryScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                           color: AppColors.lightXXGray, shape: BoxShape.circle),
                       child: getSvgImage(
-                          isReceived ? "bag.svg" : "bag-cross.svg",
+                          isReceived ? ImagePath.bag : ImagePath.bagCrossSvg,
                           color: statusColor,
                           height: 26.h,
                           width: 26.w)),
