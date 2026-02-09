@@ -770,7 +770,6 @@ class _FCommonAppBarState extends State<FCommonAppBar> {
                         child: StreamBuilder(
                           stream: notificationController.notifications.stream,
                           builder: (context, snapshot) {
-                            final count = notificationController.unreadCount.value;
                             return Container(
                               padding: EdgeInsets.all(4.r),
                               constraints: BoxConstraints(minWidth: 12.w, minHeight: 12.h),

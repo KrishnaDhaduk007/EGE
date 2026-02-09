@@ -4,7 +4,6 @@ import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/search/product_search_model.dart';
 import 'package:get/get.dart';
-import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 
 class CWebHomeController extends GetxController {
   var isDropdownOpen = false.obs;

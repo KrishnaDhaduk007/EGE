@@ -1,13 +1,12 @@
-import 'dart:convert';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/customer/models/cart/get_cart_model.dart';
+import 'package:ege_main_app/customer/models/coupon/get_coupon.dart';
+import 'package:ege_main_app/model/rating/rating_model.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
-import '../../../model/rating/rating_model.dart';
-import '../../../utils/constant.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
-import '../../models/cart/get_cart_model.dart';
-import '../../models/coupon/get_coupon.dart';
 
 class CartController extends GetxController {
   var getCartList = <CartItemModel>[].obs;
@@ -102,21 +101,14 @@ class CartController extends GetxController {
   void applyValidatedCoupon(Coupon coupon, double validatedDiscount, double originalAmount, double finalAmountValue) {
     print("=== APPLYING VALIDATED COUPON ===");
     print("Coupon: $coupon");
-    print("Coupon Code: ${coupon?.code}");
+    print("Coupon Code: ${coupon.code}");
     print("Validated Discount: $validatedDiscount");
     print("Original Amount: $originalAmount");
     print("Final Amount: $finalAmountValue");
     
     try {
-      if (coupon == null) {
-        print("Error: Coupon is null");
-        Constant().showCommonSnackBar(message: "Invalid coupon data", isError: true);
-        return;
-      }
-      
       selectedCoupon.value = coupon;
       discountAmount.value = validatedDiscount;
-      // Update amounts with validated values
       totalAmount.value = originalAmount;
       finalAmount.value = finalAmountValue;
       

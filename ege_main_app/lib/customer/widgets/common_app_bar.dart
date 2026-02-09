@@ -129,11 +129,13 @@
 // }
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -227,13 +229,15 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
         ),
         Spacing.width(12),
-        getSvgImage('notification.svg', color: iconColor ?? AppColors.buttonColor),
+        InkWell(
+          onTap: () {
+            Get.to(() => NotificationScreen());
+          }, child: getSvgImage(ImagePath.notificationSvg, color: iconColor ?? AppColors.buttonColor)),
         Spacing.width(16),
       ],
     );
 
-    return showGradient
-        ? PreferredSize(
+    return showGradient ? PreferredSize(
       preferredSize:  Size.fromHeight(kToolbarHeight),
       child: Container(
         decoration: BoxDecoration(

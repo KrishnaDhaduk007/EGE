@@ -2,8 +2,6 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/favorite/favorite_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
@@ -94,19 +92,6 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                 ),
               ),
             ),
-            Spacing.height(10),
-            InkWell(
-                onTap: () {
-                  Get.to(() => CartChecklistScreen());
-                },
-                child: Text("Checklist Screen")),
-            Spacing.height(10),
-            InkWell(
-                onTap: () {
-                  Get.to(() => CustomerMobileCarbonImpactScreen());
-                },
-                child: Text("CManage Subscription Screen")),
-            Spacing.height(10),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
@@ -133,16 +118,14 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                 }).toList(),
               ),
             ),
-            Spacing.height(10),
+            Spacing.height(15),
             Padding(
               padding: AppDimensions.paddingHorizontalMedium,
               child: Row(
                 children: [
-                  Obx(() => CommonText(
-                        text: '${wishListController.filteredWishlistItems.length} ${AppTexts.products}',
-                        fontSize: AppDimensions.fontXMedium,
-                        fontWeight: FontWeight.bold
-                      )),
+                  Obx(
+                    () => CommonText(text: '${wishListController.filteredWishlistItems.length} ${AppTexts.products}', fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.bold),
+                  ),
                   Spacer(),
                   Obx(
                     () {
@@ -195,7 +178,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                           final product = item.product;
 
                           final productName = product?.name ?? '-';
-                          final productPrice = product != null ? '₹${product.pricePerKg.toStringAsFixed(2)} per kg' : '₹0.00 per kg';
+                          final productPrice = product != null ? '₹${product.pricePerKg.toStringAsFixed(2)} ${AppTexts.perKg}' : '₹0.00 ${AppTexts.perKg}';
                           final productImage = (product?.images.isNotEmpty ?? false) ? product!.images.first : 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop';
 
                           return Padding(
@@ -241,17 +224,9 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        CommonText(
-                                          text: productName,
-                                          fontSize: AppDimensions.fontXMedium,
-                                          fontWeight: AppFontWeights.medium
-                                        ),
+                                        CommonText(text: productName, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium),
                                         Spacing.height(5),
-                                        CommonText(
-                                          text: productPrice,
-                                          fontSize: AppDimensions.fontXMedium,
-                                          fontWeight: AppFontWeights.bold
-                                        ),
+                                        CommonText(text: productPrice, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
                                         Spacing.height(5),
                                       ],
                                     ),
@@ -309,12 +284,12 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                               if (product['id'] != null && product['id'].toString().isNotEmpty) {
                                 final productId = product['id']!;
 
-                                if(product['isLiked'] == 'false') {
+                                if (product['isLiked'] == 'false') {
                                   wishListController.addToWishlist(productId, onSuccess: (wishlistItemId) {
                                     customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
                                   });
                                 } else {
-                                  wishListController.removeFromWishList(productId : productId ?? '');
+                                  wishListController.removeFromWishList(productId: productId ?? '');
                                   // wishListController.removeFromWishList(productId : product["wishlistItemId"] ?? '');
                                   customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
                                 }
@@ -456,22 +431,16 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            CommonText(
-              text: title,
-              fontSize: AppDimensions.fontMedium,
-              fontWeight: AppFontWeights.medium,
-              color: AppColors.buttonColor
-            ),
+            CommonText(text: title, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.buttonColor),
             Container(
-              width: 20.w,
-              height: 20.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
-                // color: isSelected ? Color(0xFF1A2B47) : Colors.transparent,
-              ),
-              child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null
-            ),
+                width: 20.w,
+                height: 20.h,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
+                  // color: isSelected ? Color(0xFF1A2B47) : Colors.transparent,
+                ),
+                child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null),
           ],
         ),
       ),

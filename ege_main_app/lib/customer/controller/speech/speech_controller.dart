@@ -37,12 +37,12 @@ class SpeechController extends GetxController {
         },
         onError: (error) {
           isListening.value = false;
-          Constant().showCommonSnackBar(message: error.errorMsg);
+          Constant().showCommonSnackBar(message: error.errorMsg,isError: true);
         },
       );
     } catch (e) {
       isAvailable.value = false;
-      Constant().showCommonSnackBar(message: AppTexts.speechRecognitionInitializationFailed);
+      Constant().showCommonSnackBar(message: AppTexts.speechRecognitionInitializationFailed,isError: true);
     }
   }
   
@@ -70,7 +70,7 @@ class SpeechController extends GetxController {
           localeId: 'en_US',
         );
       } catch (e) {
-        Constant().showCommonSnackBar(message: AppTexts.failedToStartSpeechRecognition);
+        Constant().showCommonSnackBar(message: AppTexts.failedToStartSpeechRecognition,isError: true);
       }
     } else {
       stopVoiceSearch();

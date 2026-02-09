@@ -147,7 +147,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                         _buildQuickAction(ImagePath.wallet, AppTexts.payment),
                         _buildQuickAction(ImagePath.boxSvg, AppTexts.lastOrder),
                         _buildQuickAction(ImagePath.truckDeliverySvg, AppTexts.trackOrder),
-                        _buildQuickAction(ImagePath.star, AppTexts.review),
+                        // _buildQuickAction(ImagePath.star, AppTexts.review),
                       ],
                     ),
                     Spacing.height(32),

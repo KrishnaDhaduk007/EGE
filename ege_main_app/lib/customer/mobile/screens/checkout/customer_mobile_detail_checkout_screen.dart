@@ -1,9 +1,7 @@
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
-import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/models/settings/address/address_model.dart';
 import 'package:ege_main_app/farmer/controller/payment/farmer_payment_controller.dart';
 import 'package:ege_main_app/utils/app_texts.dart';

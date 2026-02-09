@@ -13,7 +13,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 class Constant {
   static String assetImagePath = "assets/images/";
@@ -110,53 +109,53 @@ class Constant {
 
   /// ✅ Show Location Settings Dialog
   /// Shows dialog to open device location settings
-  void _showLocationSettingsDialog(String message) {
-    Get.dialog(
-      AlertDialog(
-        title: Text("Location Services Disabled"),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () {
-              Get.back();
-              Geolocator.openLocationSettings();
-            },
-            child: Text("Settings"),
-          ),
-        ],
-      ),
-      barrierDismissible: false,
-    );
-  }
+  // void _showLocationSettingsDialog(String message) {
+  //   Get.dialog(
+  //     AlertDialog(
+  //       title: Text("Location Services Disabled"),
+  //       content: Text(message),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Get.back(),
+  //           child: Text("Cancel"),
+  //         ),
+  //         TextButton(
+  //           onPressed: () {
+  //             Get.back();
+  //             Geolocator.openLocationSettings();
+  //           },
+  //           child: Text("Settings"),
+  //         ),
+  //       ],
+  //     ),
+  //     barrierDismissible: false,
+  //   );
+  // }
 
   /// ✅ Show Permission Settings Dialog
   /// Shows dialog to open app settings for permission
-  void _showPermissionSettingsDialog(String message) {
-    Get.dialog(
-      AlertDialog(
-        title: Text("Permission Required"),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () => Get.back(),
-            child: Text("Cancel"),
-          ),
-          TextButton(
-            onPressed: () {
-              Get.back();
-              openAppSettings();
-            },
-            child: Text("Settings"),
-          ),
-        ],
-      ),
-      barrierDismissible: false,
-    );
-  }
+  // void _showPermissionSettingsDialog(String message) {
+  //   Get.dialog(
+  //     AlertDialog(
+  //       title: Text("Permission Required"),
+  //       content: Text(message),
+  //       actions: [
+  //         TextButton(
+  //           onPressed: () => Get.back(),
+  //           child: Text("Cancel"),
+  //         ),
+  //         TextButton(
+  //           onPressed: () {
+  //             Get.back();
+  //             openAppSettings();
+  //           },
+  //           child: Text("Settings"),
+  //         ),
+  //       ],
+  //     ),
+  //     barrierDismissible: false,
+  //   );
+  // }
 
   /// ✅ Check Location Permission Status
   /// Returns current permission status without requesting

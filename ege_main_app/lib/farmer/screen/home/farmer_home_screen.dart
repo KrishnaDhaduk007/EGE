@@ -2255,7 +2255,6 @@ import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/home/farmer_home_controller.dart';
 import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/farmer/screen/orders/farmer_orders_screen.dart';
-import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/utils/colors.dart';

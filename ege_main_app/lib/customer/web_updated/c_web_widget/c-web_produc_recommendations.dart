@@ -68,6 +68,7 @@
 //     });
 //   }
 // }
+import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
@@ -80,8 +81,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
-import '../../../farmer/controller/payment/farmer_payment_controller.dart';
-import '../../mobile/screens/products_detail/products_detail_screen.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;

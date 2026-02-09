@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
@@ -49,6 +50,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
+  final SpeechController speechController = Get.put(SpeechController());
   late final ProfileController profileController;
 
   @override
@@ -78,6 +80,13 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     homeController.initData();
     homeController.updateTime();
     homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
+
+    speechController.setCallbacks(
+      onFinalResult: (result) {
+        homeController.searchController.text = result;
+        homeController.onSearchChanged(result);
+      },
+    );
   }
 
   @override
@@ -295,6 +304,14 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         Icons.search,
                         color: Colors.grey[600],
                       ),
+                      suffixIcon: Obx(() => IconButton(
+                        icon: Icon(
+                          speechController.isListening.value ? Icons.mic : Icons.mic,
+                          color: speechController.isListening.value ? AppColors.pinkMagenta : AppColors.buttonColor,
+                          size: 22.sp,
+                        ),
+                        onPressed: () => speechController.startVoiceSearch(),
+                      )),
                       border: InputBorder.none,
                       contentPadding: EdgeInsets.symmetric(
                         horizontal: 16.w,

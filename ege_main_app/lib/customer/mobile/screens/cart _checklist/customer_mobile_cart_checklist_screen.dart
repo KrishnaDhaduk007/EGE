@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
+import 'package:ege_main_app/customer/models/coupon/get_coupon.dart';
 import 'package:ege_main_app/customer/widgets/delivery_type_bottom_sheet.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_details_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -14,17 +15,12 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
-import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
-
-import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
-import '../../../../utils/storage.dart';
 import '../order_waiting_payment/promo_select_promo_available_screen.dart';
-import '../../../../customer/models/coupon/get_coupon.dart';
 
 class CartChecklistScreen extends StatefulWidget {
   const CartChecklistScreen({super.key});
@@ -495,7 +491,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
         mobile: profile.mobile,
         address: profile.address ?? '',
         city: profile.city,
-        province: profile.province ?? '',
+        province: profile.province,
         postalCode: profile.postalCode,
         country: profile.country,
         industry: profile.industry ?? '',

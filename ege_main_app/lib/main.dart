@@ -4,7 +4,6 @@ import 'package:ege_main_app/customer/mobile/screens/splash/splash_screen.dart';
 import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
 import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
-import 'package:ege_main_app/farmer/tell_us_about_your_self/tell_us_about_your_self_screen.dart';
 import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/storage.dart';
 import 'package:flutter/material.dart';
@@ -197,13 +196,11 @@ class _SignInPageState extends State<SignInPage> {
       final user = await GoogleSignIn.instance.authenticate(
         scopeHint: ['email'],
       );
-      if (user != null) {
-        setState(() {
-          _currentUser = user;
-          _emailController.text = user.email;
-        });
-      }
-    } on GoogleSignInException catch (e) {
+      setState(() {
+        _currentUser = user;
+        _emailController.text = user.email;
+      });
+        } on GoogleSignInException catch (e) {
       print("Sign in error: ${e.code} ${e.description}");
     } catch (e) {
       print("Other error: $e");

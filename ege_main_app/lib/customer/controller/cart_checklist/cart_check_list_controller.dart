@@ -1,12 +1,12 @@
 import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:get/get.dart';
-import 'package:flutter/material.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import '../../../customer/controller/cart/cart_controller.dart';
-import '../../../customer/mobile/screens/checkout/checkout_success_screen.dart';
+
 
 class CartCheckListController extends GetxController {
   RxMap<String, int> itemQuantities = <String, int>{}.obs;

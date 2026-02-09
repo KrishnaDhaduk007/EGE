@@ -657,8 +657,8 @@ class _FarmerReferEarnScreenState extends State<FarmerReferEarnScreen> {
                final firstName = parts.isNotEmpty ? parts.first : "";
                final lastName = parts.length > 1 ? parts.sublist(1).join(" ") : "";
 
-               final referralCode = profileController.profileData.value?.referralCode?.isNotEmpty == true
-                   ? profileController.profileData.value!.referralCode!
+               final referralCode = profileController.profileData.value?.referralCode.isNotEmpty == true
+                   ? profileController.profileData.value!.referralCode
                    : fReferralController.referralInfo.value?.data.user.referralCode ?? "";
 
 

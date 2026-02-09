@@ -1,10 +1,5 @@
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
-import 'package:ege_main_app/customer/states/cancel_order_screen.dart';
-import 'package:ege_main_app/customer/states/error_404_widget.dart';
-import 'package:ege_main_app/customer/states/no_connection_widget.dart';
-import 'package:ege_main_app/customer/states/no_results_widget.dart';
-import 'package:ege_main_app/customer/states/server_down_widget.dart';
 import 'package:ege_main_app/delivery/controller/profile/delivery_edit_profile_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';

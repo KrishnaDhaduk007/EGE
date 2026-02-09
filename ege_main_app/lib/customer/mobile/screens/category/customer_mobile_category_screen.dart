@@ -1,6 +1,5 @@
 import 'package:ege_main_app/customer/controller/category/customer_category_contoller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/category/customer_mobile_sub_category_screen.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/widgets/custom_text_field_widget.dart';
@@ -123,7 +122,7 @@ class CustomerMobileCategoryScreenState extends State<CustomerMobileCategoryScre
                   isShowLeftBanner: true,
                   categories: displayCategories,
                   onTap: () {
-                    Get.to(() => CustomerMobileSubCategoryDetailsScreen());
+                    // Get.to(() => CustomerMobileSubCategoryDetailsScreen());
                   },
                 );
               }),

@@ -422,6 +422,7 @@
 // }
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
+import 'package:ege_main_app/farmer/controller/login/farmer_login_controller%20.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/farmer_sign_up_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
@@ -436,8 +437,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import '../../controller/login/farmer_login_controller .dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});

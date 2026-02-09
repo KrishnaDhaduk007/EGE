@@ -6,14 +6,15 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/farmer/background_container_screen.dart';
 import 'package:ege_main_app/farmer/controller/products/farmer_products_controller.dart';
 import 'package:ege_main_app/farmer/models/products/farmer_product_model.dart';
+import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/farmer/screen/products/farmer_product_all_details_screen.dart';
 import 'package:ege_main_app/farmer/screen/products/farmer_products_add_new_screen.dart';
 import 'package:ege_main_app/farmer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/farmer/widgets/common_drawer.dart';
 import 'package:ege_main_app/farmer/widgets/custom_text_field_widget.dart';
-import 'package:ege_main_app/services/firebase_service.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -21,9 +22,6 @@ import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
-import '../../background_container_screen.dart';
-import '../product_details/farmer_product_order_details_dialog.dart';
 // leading: IconButton(
 //   icon: Icon(
 //     Icons.menu,

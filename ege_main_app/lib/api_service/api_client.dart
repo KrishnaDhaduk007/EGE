@@ -319,53 +319,53 @@ class ApiClient {
       _handleError(e, listener);
     }
 
-    Future<void> patchMultipartRequest<T>({
-      required String url,
-      required Map<String, dynamic> fields,
-      List<MultipartFile>? files,
-      Map<String, String>? headers,
-      required ApiResponseListener<T> listener,
-    }) async {
-      try {
-        String? token = GetStorageData().getStorage(GetStorageData.authToken);
-
-        final formData = FormData();
-
-        fields.forEach((key, value) {
-          formData.fields.add(MapEntry(key, value.toString()));
-        });
-
-        if (files != null && files.isNotEmpty) {
-          for (var file in files) {
-            formData.files.add(MapEntry('photo', file));
-          }
-        }
-
-        final response = await _dio.patch(
-          url,
-          data: formData,
-          options: Options(
-            headers: {
-              "Content-Type": "multipart/form-data",
-              "Authorization": "Bearer $token",
-              if (headers != null) ...headers,
-            },
-          ),
-        );
-
-        if (response.statusCode == 200 || response.statusCode == 201) {
-          final data = response.data;
-          listener.onSuccess(data);
-        } else {
-          listener.onError("Unexpected status code: ${response.statusCode}",
-              response.statusCode);
-        }
-      } on DioException catch (e) {
-        _handleError(e, listener);
-      } catch (e) {
-        listener.onError("Unexpected error: $e", null);
-      }
-    }
+    // Future<void> patchMultipartRequest<T>({
+    //   required String url,
+    //   required Map<String, dynamic> fields,
+    //   List<MultipartFile>? files,
+    //   Map<String, String>? headers,
+    //   required ApiResponseListener<T> listener,
+    // }) async {
+    //   try {
+    //     String? token = GetStorageData().getStorage(GetStorageData.authToken);
+    //
+    //     final formData = FormData();
+    //
+    //     fields.forEach((key, value) {
+    //       formData.fields.add(MapEntry(key, value.toString()));
+    //     });
+    //
+    //     if (files != null && files.isNotEmpty) {
+    //       for (var file in files) {
+    //         formData.files.add(MapEntry('photo', file));
+    //       }
+    //     }
+    //
+    //     final response = await _dio.patch(
+    //       url,
+    //       data: formData,
+    //       options: Options(
+    //         headers: {
+    //           "Content-Type": "multipart/form-data",
+    //           "Authorization": "Bearer $token",
+    //           if (headers != null) ...headers,
+    //         },
+    //       ),
+    //     );
+    //
+    //     if (response.statusCode == 200 || response.statusCode == 201) {
+    //       final data = response.data;
+    //       listener.onSuccess(data);
+    //     } else {
+    //       listener.onError("Unexpected status code: ${response.statusCode}",
+    //           response.statusCode);
+    //     }
+    //   } on DioException catch (e) {
+    //     _handleError(e, listener);
+    //   } catch (e) {
+    //     listener.onError("Unexpected error: $e", null);
+    //   }
+    // }
   }
 
   Future<void> patchMultipartRequest<T>({

@@ -6,7 +6,6 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
 
 class WishListProductListCard extends StatelessWidget {
   final List<Map<String, String>> products;
