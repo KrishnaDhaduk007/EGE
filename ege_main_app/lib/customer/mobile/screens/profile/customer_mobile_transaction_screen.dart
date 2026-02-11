@@ -45,7 +45,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
           IconButton(
             icon: getSvgImage(ImagePath.questionCircleOutlined, color: AppColors.backGroundColor),
             onPressed: () {
-              Get.to(FarmerGetHelpScreen());
+              Get.to(GetHelpScreen());
             },
           ),
           IconButton(

@@ -2,7 +2,8 @@ class ApiConstant {
 
   /// Base Url :-
   // static const String baseUrl = "https://ege-platform.onrender.com/api/";
-  static const String baseUrl = "https://ege-be-l758.onrender.com/api/";
+  // static const String baseUrl = "https://ege-be-l758.onrender.com/api/";
+  static const String baseUrl = "https://ege-be.onrender.com/api/";
 
   /// Google Places API Key :-
   static const String googlePlacesApiKey = "AIzaSyBTcQjIVmyk841A7L1irT50FWaNyBWdBQw";
@@ -13,7 +14,8 @@ class ApiConstant {
 
   /// Privacy Policy :-
   // static const String privacyUrl = "https://www.egeorganic.com/privacy";
-  static const String privacyUrl = "https://ege-be-l758.onrender.com/api/privacy";
+  // static const String privacyUrl = "https://ege-be-l758.onrender.com/api/privacy";
+  static const String privacyUrl = "${baseUrl}privacy";
 
   /// Terms of Service :-
   // static const String termsOfServiceUrl = "https://www.egeorganic.com/terms";

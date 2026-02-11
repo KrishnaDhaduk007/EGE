@@ -30,6 +30,7 @@ class CO2SummaryModel {
 class Summary {
   final int totalCO2SavedGrams;
   final int totalDistanceKm;
+  final int totalRewardPoints;
   final int orderCount;
   final String formatted;
   final String sustainabilityRating;
@@ -40,6 +41,7 @@ class Summary {
   Summary({
     required this.totalCO2SavedGrams,
     required this.totalDistanceKm,
+    required this.totalRewardPoints,
     required this.orderCount,
     required this.formatted,
     required this.sustainabilityRating,
@@ -52,6 +54,7 @@ class Summary {
     return Summary(
       totalCO2SavedGrams: json['totalCO2SavedGrams'] ?? 0,
       totalDistanceKm: json['totalDistanceKm'] ?? 0,
+      totalRewardPoints: json['totalRewardPoints'] ?? 0,
       orderCount: json['orderCount'] ?? 0,
       formatted: json['formatted'] ?? '',
       sustainabilityRating: json['sustainabilityRating'] ?? '',
@@ -88,12 +91,14 @@ class EnvironmentalImpact {
 class MonthlyBreakdown {
   final String month;
   final int co2SavedGrams;
+  final int rewardPoints;
   final int orderCount;
   final String formatted;
 
   MonthlyBreakdown({
     required this.month,
     required this.co2SavedGrams,
+    required this.rewardPoints,
     required this.orderCount,
     required this.formatted,
   });
@@ -102,6 +107,7 @@ class MonthlyBreakdown {
     return MonthlyBreakdown(
       month: json['month'] ?? '',
       co2SavedGrams: json['co2SavedGrams'] ?? 0,
+      rewardPoints: json['rewardPoints'] ?? 0,
       orderCount: json['orderCount'] ?? 0,
       formatted: json['formatted'] ?? '',
     );

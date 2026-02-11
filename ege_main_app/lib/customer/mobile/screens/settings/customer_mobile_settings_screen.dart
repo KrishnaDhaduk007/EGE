@@ -1,6 +1,9 @@
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_transaction_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/delivery/controller/profile/delivery_edit_profile_screen.dart';
+import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -56,10 +59,12 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
                 ImagePath.location,
                 AppTexts.addressList,
                 onTap: () {
-                  Get.to(CustomerAddressScreen());
+                  Get.to(() => CustomerAddressScreen());
                 },
               ),
-              ..._buildSettingItem(ImagePath.paymentCardSvg, AppTexts.managePayment, onTap: () {}, isLastItem: true),
+              ..._buildSettingItem(ImagePath.paymentCardSvg, AppTexts.managePayment, onTap: () {
+                Get.to(() => CustomerMobileTransactionScreen());
+              }, isLastItem: true),
               Spacing.height(20),
               CommonText(
                 text: AppTexts.setting,
@@ -93,8 +98,12 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
                 fontWeight: AppFontWeights.originalBold,
               ),
               Spacing.height(20),
-              ..._buildSettingItem(ImagePath.questionCircleOutlined, AppTexts.getHelp, onTap: () {}),
-              ..._buildSettingItem(ImagePath.lockSvg, AppTexts.privacyAndPolicy, onTap: () {}),
+              ..._buildSettingItem(ImagePath.questionCircleOutlined, AppTexts.getHelp, onTap: () {
+                Get.to(() => GetHelpScreen());
+              }),
+              ..._buildSettingItem(ImagePath.lockSvg, AppTexts.privacyAndPolicy, onTap: () {
+                launchURL(ApiConstant.privacyUrl);
+              }),
               ..._buildSettingItem(ImagePath.star, AppTexts.rateUs, onTap: () {}, isLastItem: true),
               // ..._buildSettingItem("star.svg", 'No Connection Widget', onTap: () {
               //   Get.to(NoConnectionWidget());

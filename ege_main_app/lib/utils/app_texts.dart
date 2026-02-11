@@ -67,6 +67,8 @@ class AppTexts {
   static const String searchProducts = "Search Products";
   static const String searchForArticle = "Search for article...";
   static const String searchResults = "Search Results";
+  static const String gettingStarted = "Getting started";
+  static const String sellingOnEGE = "Selling on EGE";
   static const String noResults = "No Results Found";
   static const String recentSearches = "Recent Searches";
   static const String popularSearches = "Popular Searches";
@@ -187,6 +189,7 @@ class AppTexts {
   static const String getStarted = "Get Started";
   static const String loginToYourAccount = "Login to your account";
   static const String ege = "EGE";
+  static const String hiHowCanWeHelp = "Hi! How can we help?";
   static const String allRecentSearchesClearedSuccessfully = "All recent searches cleared successfully";
   static const String recentSearchDeletedSuccessfully = "Recent search deleted successfully";
   static const String failedToStartSpeechRecognition = "Failed to start speech recognition";
@@ -313,6 +316,8 @@ class AppTexts {
   static const String phoneNumber = "Phone Number";
   static const String pleaseEnterYourPhoneNumber = "Please enter your phone number";
   static const String email = "Email";
+  static const String manage = "Manage";
+  static const String articles = "Articles";
   static const String termsAndConditions = "Terms and Conditions";
   static const String byProceedingYouAgreeToThe  = "By proceeding, you agree to the ";
   static const String generalSans = "GeneralSans";

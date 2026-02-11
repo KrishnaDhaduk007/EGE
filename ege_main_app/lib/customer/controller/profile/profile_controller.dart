@@ -164,7 +164,7 @@ class ProfileController extends GetxController {
         'rating': 5.0,
       },
     ];
-
+    getCO2Summary();
     getProfileData();
 
   }

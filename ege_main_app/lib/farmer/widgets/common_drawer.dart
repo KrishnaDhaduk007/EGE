@@ -46,7 +46,7 @@ class CommonDrawer1 extends StatelessWidget {
           ),
           ListTile(
             onTap: () {
-              Get.to(FarmerGetHelpScreen());
+              Get.to(GetHelpScreen());
             },
             title: CommonText(
               text: "Get Help",
@@ -142,7 +142,7 @@ class CommonDrawer extends StatelessWidget {
           ListTile(
             leading: Icon(Icons.help_outline),
             onTap: () {
-              Get.to(FarmerGetHelpScreen());
+              Get.to(GetHelpScreen());
             },
             title: CommonText(
                 text: "Get Help",

@@ -216,7 +216,7 @@ class DeliveryProfileScreenState extends State<DeliveryProfileScreen> {
                 title: "Get Help",
                 isLast: false,
                 onTap: () {
-                  Get.to(() => FarmerGetHelpScreen());
+                  Get.to(() => GetHelpScreen());
                 },
               ),
               Obx(() => CommonMenuItemBar(

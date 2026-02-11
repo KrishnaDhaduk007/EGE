@@ -181,7 +181,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               title: AppTexts.getHelp,
                               isLast: true,
                               onTap: () {
-                                Get.to(FarmerGetHelpScreen());
+                                Get.to(GetHelpScreen());
                               },
                             ),
                             Spacing.height(32),
