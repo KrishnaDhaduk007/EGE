@@ -247,6 +247,9 @@ class AppTexts {
   static const String inProgress = "In Progress";
   static const String waitingPayment = "Waiting Payment";
   static const String pending = "Pending";
+  static const String assigned = "Assigned";
+  static const String confirmed = "Confirmed";
+  static const String received = "Received";
   static const String cancelled = "Cancelled";
   static const String failed = "Failed";
   static const String fieldRequired = "This field is required";

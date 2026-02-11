@@ -244,7 +244,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         ),
                         Spacing.width(8),
                         InkWell(onTap: () {
-                          Get.to(() => NotificationScreen());
+                          // Get.to(() => NotificationScreen());
+                          Get.to(() => MyOrderScreen());
                         },
                             child: CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20))),
                       ],

@@ -6,6 +6,7 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -18,14 +19,14 @@ class OrderDetailTrackingScreen extends StatefulWidget {
 }
 
 class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
-  List imageList = ["receipt_text.svg", "box.svg", "truck-delivery.svg", "box-tick.svg"];
+  List imageList = [ImagePath.receiptTextSvg, ImagePath.boxSvg, ImagePath.truckDeliverySvg, ImagePath.boxTickSvg];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.lightXXGray,
       appBar: CommonAppBar(
         showGradient: true,
-        // leading: getSvgImage("app_bar_logo.svg"),
         backgroundColor: AppColors.lightXXGray,
         leading: InkWell(
           splashColor: Colors.transparent,
@@ -53,8 +54,6 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                   ],
                 ),
                 Spacing.height(15),
-
-                // Progress Line with Dots
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: Row(
@@ -70,29 +69,18 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                   ),
                 ),
                 Spacing.height(30),
-
-                // Track Order Section
                 Expanded(
                   child: Container(
-                    decoration: BoxDecoration(
-                      color: AppColors.backGroundColor,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+                    decoration: BoxDecoration(color: AppColors.backGroundColor, borderRadius: BorderRadius.circular(16.r)),
                     child: Padding(
-                      padding: EdgeInsets.all(20),
+                      padding: EdgeInsets.all(20.r),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Header
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              CommonText(
-                                text: AppTexts.trackOrder,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black,
-                              ),
+                              CommonText(text: AppTexts.trackOrder, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w600, color: AppColors.buttonColor),
                               CommonText(
                                 text: '${AppTexts.orderId} #2509226632',
                                 fontSize: 14,
@@ -100,28 +88,25 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                               ),
                             ],
                           ),
-
-                          SizedBox(height: 32.h),
-
-                          // Timeline
+                          Spacing.height(32),
                           Expanded(
                             child: SingleChildScrollView(
                               child: Column(
                                 children: [
                                   _buildTimelineItem(
-                                    AppTexts.packagesPackedAndSorting ,
+                                    AppTexts.packagesPackedAndSorting,
                                     '09:00 PM, 20 July 2025',
                                     true,
                                     false,
                                   ),
                                   _buildTimelineItem(
-                                    AppTexts.packageHandedToCourier ,
+                                    AppTexts.packageHandedToCourier,
                                     '09:15 PM, 20 July 2025',
                                     false,
                                     false,
                                   ),
                                   _buildTimelineItem(
-                                    AppTexts.orderOnWayToDeliver ,
+                                    AppTexts.orderOnWayToDeliver,
                                     '09:18 PM, 20 July 2025',
                                     false,
                                     false,
@@ -175,38 +160,27 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
       width: 64.w,
       height: 64.h,
       decoration: BoxDecoration(
-        color: isCompleted ? Color(0xFFFFF3E6) : Color(0xFFF5F5F5),
+        color: isCompleted ? Color(0xFFFFF3E6) : AppColors.lightPick,
         shape: BoxShape.circle,
       ),
-      child: Icon(
-        icon,
-        color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFBDBDBD),
-        size: 28.sp,
-      ),
+      child: Icon(icon, color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFBDBDBD), size: 28.sp),
     );
   }
 
   Widget _buildProgressDot(bool isCompleted, {bool isActive = false}) {
     return Container(
-      width: 16,
-      height: 16,
+      width: 16.w,
+      height: 16.h,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isCompleted
             ? Color(0xFFFF8C42)
             : isActive
-                ?AppColors.backGroundColor
+                ? AppColors.backGroundColor
                 : Color(0xFFE0E0E0),
-        border: isActive && !isCompleted ? Border.all(color: Color(0xFFFF8C42), width: 3) : null,
+        border: isActive && !isCompleted ? Border.all(color: Color(0xFFFF8C42), width: 3.w) : null,
       ),
-      child: !isCompleted
-          ? SizedBox()
-          : Center(
-              child: Icon(
-              Icons.check,
-              size: 12.sp,
-              color: AppColors.backGroundColor,
-            )),
+      child: !isCompleted ? SizedBox.shrink() : Center(child: Icon(Icons.check, size: 12.sp, color: AppColors.backGroundColor)),
     );
   }
 
@@ -215,7 +189,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
       height: 3,
       decoration: BoxDecoration(
         color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFE0E0E0),
-        borderRadius: BorderRadius.circular(1.5),
+        borderRadius: BorderRadius.circular(1.5.r),
       ),
     );
   }
@@ -224,12 +198,11 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Timeline dot and line
         Column(
           children: [
             Container(
-              width: 12,
-              height: 12,
+              width: 12.w,
+              height: 12.h,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: isActive ? Colors.black : Colors.grey[300],
@@ -244,10 +217,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
               ),
           ],
         ),
-
-        SizedBox(width: 20.w),
-
-        // Content
+        Spacing.width(20),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -258,23 +228,15 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                 fontWeight: FontWeight.w500,
                 color: isActive ? AppColors.buttonColor : AppColors.blueLightGray,
               ),
-              SizedBox(height: 8.h),
+              Spacing.width(8),
               Row(
                 children: [
-                  Icon(
-                    Icons.access_time,
-                    size: 16.sp,
-                    color: AppColors.blueLightGray,
-                  ),
-                  SizedBox(width: 6),
-                  CommonText(
-                    text: time,
-                    fontSize: 14,
-                    color: AppColors.blueLightGray,
-                  ),
+                  Icon(Icons.access_time, size: 16.sp, color: AppColors.blueLightGray),
+                  Spacing.width(6),
+                  CommonText(text: time, fontSize: AppDimensions.fontMedium, color: AppColors.blueLightGray),
                 ],
               ),
-              if (!isLast) SizedBox(height: 24),
+              if (!isLast) Spacing.height(24),
             ],
           ),
         ),

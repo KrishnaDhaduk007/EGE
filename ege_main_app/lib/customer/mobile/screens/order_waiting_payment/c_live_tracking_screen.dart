@@ -13,7 +13,6 @@ import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
 class CLiveTrackingScreen extends StatelessWidget {
-
   CLiveTrackingScreen({super.key});
   final pickup = LatLng(48.8584, 2.2945);
 
@@ -36,7 +35,7 @@ class CLiveTrackingScreen extends StatelessWidget {
     return MapPreviewCard(
       latitude: pickup.latitude,
       longitude: pickup.longitude,
-      markerLabel:AppTexts.pickup,
+      markerLabel: AppTexts.pickup,
       height: MediaQuery.of(context).size.height,
       borderRadius: 0,
     );
@@ -79,32 +78,28 @@ class CLiveTrackingScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Container(
-                padding: EdgeInsets.all(14.r),
-                decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle),
-                child: getSvgImage("delivery-boy.svg")),
+            Container(padding: EdgeInsets.all(14.r), decoration: BoxDecoration(color: AppColors.lightXXGray, shape: BoxShape.circle), child: getSvgImage("delivery-boy.svg")),
             Spacing.width(12),
             CommonText(
               text: AppTexts.arrivedInMinutes(10),
               // text: 'Arrived in 10 minutes',
-              fontSize: AppDimensions.fontSmall-2,
+              fontSize: AppDimensions.fontSmall - 2,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
             ),
             Spacer(),
             Container(
                 padding: EdgeInsets.all(10.r),
-                decoration: BoxDecoration(color: AppColors.buttonColor,borderRadius: BorderRadius.circular(10.r)),
-                child: CommonText(text: AppTexts.orderStatus,color: AppColors.backGroundColor,
-                 fontSize: AppDimensions.fontSmall - 4,fontWeight: AppFontWeights.extraBold,
-                )
-                // getSvgImage("call.svg",color: AppColors.backGroundColor,height: 20.h)
-    ),
+                decoration: BoxDecoration(color: AppColors.buttonColor, borderRadius: BorderRadius.circular(10.r)),
+                child: CommonText(
+                  text: AppTexts.orderStatus,
+                  color: AppColors.backGroundColor,
+                  fontSize: AppDimensions.fontSmall - 4,
+                  fontWeight: AppFontWeights.extraBold,
+                )),
           ],
         ),
       ),
     );
   }
 }
-
-

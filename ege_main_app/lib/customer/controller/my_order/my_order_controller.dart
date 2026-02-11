@@ -1,30 +1,121 @@
 import 'package:ege_main_app/customer/models/tep/web_my_order_item_model.dart';
+import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class MyOrderController extends GetxController {
   RxInt selectedFilterIndex = 0.obs;
+  bool filterStatus = false;
+
+
   final List<Map<String, dynamic>> filters = [
-    {
-      'label': 'Waiting Payment',
-      'isHighlighted': true,
-    },
-    {
-      'label': 'In Progress',
-      'isHighlighted': false,
-    },
-    {
-      'label': 'Completed',
-      'isHighlighted': false,
-    },
-    {
-      'label': 'Canceled',
-      'isHighlighted': false,
-    },
-    {
-      'label': 'Return',
-      'isHighlighted': false,
-    },
+    {'label': 'Assigned ', 'isHighlighted': true},
+    {'label': 'Pending', 'isHighlighted': false},
+    {'label': 'Completed', 'isHighlighted': false},
+    {'label': 'Received', 'isHighlighted': false},
+    {'label': 'Confirmed', 'isHighlighted': false},
+    {'label': 'Cancelled', 'isHighlighted': false},
   ];
+
+  List<DeliveryHistoryModel> filterOrdersByStatus(List<DeliveryHistoryModel> allOrders) {
+    List<DeliveryHistoryModel> filteredOrders = [];
+
+    for (var deliveryHistory in allOrders) {
+      String selectedStatus = '';
+
+      switch (selectedFilterIndex.value) {
+        case 0:
+          selectedStatus = AppTexts.assigned;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          break;
+        case 1:
+          selectedStatus = AppTexts.pending;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          break;
+        case 2:
+          selectedStatus = AppTexts.completed;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          break;
+        case 3:
+          selectedStatus = AppTexts.received;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          break;
+        case 4:
+          selectedStatus = AppTexts.confirmed;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          break;
+        case 5:
+          selectedStatus = AppTexts.cancelled;
+          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase() || deliveryHistory.status.toLowerCase() == 'Canceled';
+          break;
+      }
+
+      if (filterStatus) {
+        filteredOrders.add(deliveryHistory);
+      }
+    }
+
+    return filteredOrders;
+  }
+
+  String getStatusText() {
+    switch (selectedFilterIndex.value) {
+      case 0:
+        return AppTexts.assigned;
+      case 1:
+        return AppTexts.pending;
+      case 2:
+        return AppTexts.completed;
+      case 3:
+        return AppTexts.received;
+      case 4:
+        return AppTexts.confirmed;
+      case 5:
+        return AppTexts.canceled;
+      default:
+        return AppTexts.assigned;
+    }
+  }
+
+  Color getStatusBgColor() {
+    switch (selectedFilterIndex.value) {
+      case 0:
+        return AppColors.buttonColor.withOpacity(0.09);
+      case 1:
+        return const Color(0xffFFF5EA);
+      case 2:
+        return const Color(0xFFF2FDF6);
+      case 3:
+        return AppColors.pinkMagenta.withOpacity(0.09);
+      case 4:
+        return AppColors.alertRed.withOpacity(0.09);
+      case 5:
+        return AppColors.blue.withOpacity(0.09);
+      default:
+        return AppColors.lightXXGray;
+    }
+  }
+
+  Color getStatusTextColor() {
+    switch (selectedFilterIndex.value) {
+      case 0:
+        return AppColors.buttonColor;
+      case 1:
+        return AppColors.darkOrange;
+      case 2:
+        return AppColors.successGreen;
+      case 3:
+        return AppColors.pinkMagenta;
+      case 4:
+        return AppColors.alertRed;
+      case 5:
+        return AppColors.blue;
+      default:
+        return Colors.green;
+    }
+  }
 
   final List<OrderItem> orders = [
     OrderItem(
@@ -81,7 +172,6 @@ class MyOrderController extends GetxController {
       imageUrl: 'assets/corn.jpg',
       status: 'Buy Again',
     ),
-
   ];
 
   final List<WebMyOrderItemModel> webMyOrdersList = [
@@ -172,10 +262,6 @@ class MyOrderController extends GetxController {
       orderName: 'Green Basket',
     ),
   ];
-
-
-  RxInt selectedIndex = 0.obs;
-  RxInt selectedWishListOption = 0.obs;
 }
 
 class OrderItem {
