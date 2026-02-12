@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/models/tep/web_my_order_item_model.dart';
+import 'package:ege_main_app/customer/models/order_tracking_model.dart';
 import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -9,6 +10,9 @@ class MyOrderController extends GetxController {
   RxInt selectedFilterIndex = 0.obs;
   bool filterStatus = false;
 
+  Rx<OrderTrackingModel?> orderTrackingData = Rx<OrderTrackingModel?>(null);
+  RxBool isTrackingLoading = false.obs;
+  RxString trackingError = ''.obs;
 
   final List<Map<String, dynamic>> filters = [
     {'label': 'Assigned ', 'isHighlighted': true},

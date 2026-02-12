@@ -347,6 +347,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -367,6 +368,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
     controller.getSubscriptionPlans();
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -397,10 +399,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
     return Obx(() {
       if (controller.isSubscriptionPlansLoading.value) {
         return Center(
-          child: Padding(
-            padding: EdgeInsets.all(50.h),
-            child: CircularProgressIndicator(color: AppColors.buttonColor),
-          ),
+          child: Padding(padding: EdgeInsets.all(50.h), child: CommonLoader()),
         );
       }
 
@@ -415,9 +414,6 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
         );
       }
 
-      List<int> weekCounts = List.filled(subscriptionPlans.length, 1);
-      
-      // Initialize selectedDateRanges if needed
       if (selectedDateRanges.length != subscriptionPlans.length) {
         selectedDateRanges.assignAll(List.filled(subscriptionPlans.length, null));
       }
@@ -435,8 +431,8 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 GestureDetector(
-                  onTap: (){
-                    Get.to(() => SubscriptionListScreen(titleText: plan.name??"",));
+                  onTap: () {
+                    Get.to(() => SubscriptionListScreen(titleText: plan.name ?? ""));
                   },
                   child: Container(
                     width: 82.w,
@@ -554,11 +550,11 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                               ),
                               Spacing.width(5),
                               Obx(() => CommonText(
-                                text: _getDateRangeText(selectedDateRanges[index]),
-                                fontSize: AppDimensions.fontMedium,
-                                fontWeight: AppFontWeights.originalBold,
-                                color: AppColors.buttonColor,
-                              )),
+                                    text: _getDateRangeText(selectedDateRanges[index]),
+                                    fontSize: AppDimensions.fontMedium,
+                                    fontWeight: AppFontWeights.originalBold,
+                                    color: AppColors.buttonColor,
+                                  )),
                             ],
                           ),
                           CommonText(
@@ -615,7 +611,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
     if (dateRange == null) return '-';
 
     int daysDifference = dateRange.duration.inDays;
-    
+
     if (daysDifference >= 1 && daysDifference <= 2) {
       return 'Daily';
     } else if (daysDifference == 7) {
@@ -623,7 +619,6 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
     } else if (daysDifference == 14) {
       return 'Week 2';
     } else {
-      // For other day ranges, show the actual date range
       return "${dateRange.start.toLocal().toString().split(' ')[0]} - ${dateRange.end.toLocal().toString().split(' ')[0]}";
     }
   }

@@ -13,24 +13,46 @@ class CustomerReviewController extends GetxController {
   RxBool isGetCO2ReviewsLoading = false.obs;
   RxBool isDeleteCO2ReviewLoading = false.obs;
   RxBool isUpdateCO2ReviewLoading = false.obs;
+  RxBool isGetProductReviewsLoading = false.obs;
   
   Rx<CO2ReviewResponseModel?> co2ReviewsData = Rx<CO2ReviewResponseModel?>(null);
+  Rx<CO2ReviewResponseModel?> productReviewsData = Rx<CO2ReviewResponseModel?>(null);
   RxList<CO2ReviewModel> co2ReviewsList = <CO2ReviewModel>[].obs;
+  RxList<CO2ReviewModel> productReviewsList = <CO2ReviewModel>[].obs;
 
-  void getCO2ReviewsByProduct({required String productId}) {
-    isGetCO2ReviewsLoading(true);
-    co2ReviewsList.value.clear();
+  void getCO2ReviewsByProduct({required String productId, String type = ApiParams.co2Review}) {
+    if (type == ApiParams.co2Review) {
+      isGetCO2ReviewsLoading(true);
+      co2ReviewsList.value.clear();
+    } else {
+      isGetProductReviewsLoading(true);
+      productReviewsList.value.clear();
+    }
+    
     ApiClient().getRequest<Map<String, dynamic>>(
-      url: ApiConstant.getCO2ReviewsByProductUrl(productId),
+      url: ApiConstant.getCO2ReviewsByProductUrl(productId, type),
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
-          co2ReviewsData.value = CO2ReviewResponseModel.fromJson(data);
-          co2ReviewsList.value = co2ReviewsData.value?.data ?? [];
-          isGetCO2ReviewsLoading(false);
+          final responseModel = CO2ReviewResponseModel.fromJson(data);
+          final allReviews = responseModel.data ?? [];
+          
+          if (type == ApiParams.co2Review) {
+            co2ReviewsList.value = allReviews.where((review) => review.type == ApiParams.co2Review).toList();
+            co2ReviewsData.value = responseModel;
+            isGetCO2ReviewsLoading(false);
+          } else {
+            productReviewsList.value = allReviews.where((review) => review.type == ApiParams.review).toList();
+            productReviewsData.value = responseModel;
+            isGetProductReviewsLoading(false);
+          }
         },
         onErrorCallback: (error, code) {
           Constant().showCommonSnackBar(message: error, isError: true);
-          isGetCO2ReviewsLoading(false);
+          if (type == ApiParams.co2Review) {
+            isGetCO2ReviewsLoading(false);
+          } else {
+            isGetProductReviewsLoading(false);
+          }
         },
       ),
     );

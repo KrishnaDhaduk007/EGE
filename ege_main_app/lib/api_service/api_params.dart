@@ -8,6 +8,7 @@ class ApiParams {
   static const String mobile = "mobile";
   static const String email = "email";
   static const String approved = "approved";
+  static const String co2Review = "co2-review";
   static const String deliveryAddressId = "deliveryAddressId";
   static const String deliverySpeed = "deliverySpeed";
   static const String paymentMethod = "paymentMethod";

@@ -73,6 +73,8 @@ class AppTexts {
   static const String recentSearches = "Recent Searches";
   static const String popularSearches = "Popular Searches";
   static const String home = "Home";
+  static const String star = "star";
+  static const String subscribeVitaminAPack = "Subscribe Vitamin A Pack";
   static const String profile = "Profile";
   static const String setting = "Setting";
   static const String settings = "Settings";
@@ -122,6 +124,7 @@ class AppTexts {
   static const String noCategoriesFound = "No Categories Found";
   static const String review = "Review";
   static const String reviews = "Reviews";
+  static const String items = "Items";
   static const String premiumMember = "Premium Member";
   static const String rating = "Rating";
   static const String writeReview = "Write a Review";
@@ -499,6 +502,7 @@ class AppTexts {
   static const String dailyEarnings = "Daily Earnings";
   static const String commission = "Commission";
   static const String taxes = "Taxes";
+  static const String noReview = "No review";
   static const String netAmount = "Net Amount";
   static const String grossAmount = "Gross Amount";
   static const String deductions = "Deductions";
@@ -691,6 +695,7 @@ class AppTexts {
   static const String fourProducts = "4 Products";
   static const String vitaminADeficiency = "Vitamin A Deficiency";
   static const String weeklyPlan = "Weekly plan";
+  static const String managePlan = "Manage Plan";
   static const String subscription = "Subscription";
   static const String manageSubscription = "Manage Subscription";
   static const String carbonImpactTitle = "Carbon Impact";

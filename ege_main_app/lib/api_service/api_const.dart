@@ -96,6 +96,9 @@ class ApiConstant {
   static String getLocationUrl(String orderId) {
     return "${baseUrl}live-tracking/orders/$orderId/location";
   }
+  static String orderTrackingUrl(String orderId) {
+    return "${baseUrl}orders/$orderId/tracking";
+  }
   static const String referralShareUrls = "${baseUrl}referral/share-urls";
   static const String referralInfoUrl = "${baseUrl}referral/info";
   static const String referralRequestPayoutUrl = "${baseUrl}referral/request-payout";
@@ -116,7 +119,7 @@ class ApiConstant {
 
   /// CO2 Review
   static const String co2ReviewUrl = "${baseUrl}co2review";
-  static String getCO2ReviewsByProductUrl(String productId) => "${baseUrl}co2review/product/$productId";
+  static String getCO2ReviewsByProductUrl(String productId, [String? type]) => type != null ? "${baseUrl}co2review/product/$productId?type=$type" : "${baseUrl}co2review/product/$productId";
   static String deleteCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
   static String updateCO2ReviewUrl(String reviewId) => "${baseUrl}co2review/$reviewId";
 

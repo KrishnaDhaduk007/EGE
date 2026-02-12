@@ -196,12 +196,14 @@ import 'package:ege_main_app/customer/controller/subscription/subscription_contr
 import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -234,11 +236,11 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
           splashColor: Colors.transparent,
           onTap: () {
             Get.back();
-            controller.planCheck.value=false;
+            controller.planCheck.value = false;
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
-        title: "Subscription",
+        title: AppTexts.subscription,
       ),
       body: Stack(
         children: [
@@ -248,35 +250,15 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                 Spacing.height(14),
                 Padding(
                   padding: AppDimensions.paddingHorizontalXMedium,
-                  child: InkWell(
-                      onTap: () {
-                        Get.to(()=> ProductDetailScreen(productId: "",));
-                      },
-                      child: Text("Details of Product")),
-                ),
-                Spacing.height(14),
-                Padding(
-                  padding: AppDimensions.paddingHorizontalXMedium,
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium , vertical: AppDimensions.paddingMedium),
-                    decoration: BoxDecoration(
-                      color: AppColors.buttonColor,
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
+                    padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium, vertical: AppDimensions.paddingMedium),
+                    decoration: BoxDecoration(color: AppColors.buttonColor, borderRadius: BorderRadius.circular(16.r)),
                     child: Row(
                       children: [
                         Container(
                           padding: EdgeInsets.all(AppDimensions.paddingSmall),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1),
-                            shape: BoxShape.circle,
-                          ),
-                          child: getSvgImage(
-                            "plan_card.svg",
-                            height: 30.h,
-                            width: 30.w,
-                            color: AppColors.backGroundColor,
-                          ),
+                          decoration: BoxDecoration(color: Colors.white.withOpacity(0.1), shape: BoxShape.circle),
+                          child: getSvgImage(ImagePath.planCardSvg, height: 30.h, width: 30.w, color: AppColors.backGroundColor),
                         ),
                         Spacing.width(16),
                         Expanded(
@@ -284,31 +266,18 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              CommonText(
-                                text: "Weekly plan",
-                                color: AppColors.blueLightGray,
-                                fontSize: AppDimensions.fontSmall - 3,
-                                fontWeight: AppFontWeights.medium,
-                              ),
+                              CommonText(text: AppTexts.weeklyPlan, color: AppColors.blueLightGray, fontSize: AppDimensions.fontSmall - 3.sp, fontWeight: AppFontWeights.medium),
                               Spacing.height(4),
                               RichText(
                                 text: TextSpan(
                                   children: [
                                     TextSpan(
                                       text: '₹29.00',
-                                      style: TextStyle(
-                                        color: AppColors.backGroundColor,
-                                        fontSize: AppDimensions.fontMedium,
-                                        fontWeight: AppFontWeights.medium,
-                                      ),
+                                      style: TextStyle(color: AppColors.backGroundColor, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium),
                                     ),
                                     TextSpan(
-                                      text: " per week",
-                                      style: TextStyle(
-                                        color: AppColors.backGroundColor,
-                                        fontSize: AppDimensions.fontMedium,
-                                        fontWeight: AppFontWeights.medium,
-                                      ),
+                                      text: AppTexts.perWeek,
+                                      style: TextStyle(color: AppColors.backGroundColor, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium),
                                     ),
                                   ],
                                 ),
@@ -334,12 +303,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                                 end: Alignment.bottomRight,
                               ),
                             ),
-                            child: CommonText(
-                              text: 'Manage Plan',
-                              fontSize: AppDimensions.fontMedium,
-                              fontWeight: AppFontWeights.bold,
-                              color: AppColors.buttonColor,
-                            ),
+                            child: CommonText(text: AppTexts.managePlan, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
                           ),
                         ),
                       ],
@@ -351,87 +315,67 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                   padding: AppDimensions.paddingHorizontalMedium,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      CommonText(
-                        text: !controller.planCheck.value ? "${widget.titleText}":"${controller.allSubscriptionProducts.length} Products",
-                        fontSize: 14.sp,
-                        fontWeight: AppFontWeights.extraBold,
-                        color: AppColors.buttonColor,
-                      ),
-                      getSvgImage("more.svg")
-                    ],
+                    children: [CommonText(text: !controller.planCheck.value ? widget.titleText : "${controller.allSubscriptionProducts.length} Products", fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor), getSvgImage("more.svg")],
                   ),
                 ),
                 Spacing.height(15),
-                Obx(() {
-                  final List<Map<String, String>> subscriptionProductData = controller.allSubscriptionProducts.isNotEmpty
-                      ? controller.allSubscriptionProducts.map((product) => {
-                          'id': product.product?.id ?? '',
-                          'name': product.product?.name ?? '',
-                          'image': (product.product?.images != null && product.product!.images!.isNotEmpty)
-                              ? product.product!.images!.first
-                              : '',
-                          'weight': '${product.quantity ?? 1} kg',
-                          'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0)
-                              ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}'
-                              : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}',
-                          'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00',
-                          'discount': '00',
-                          'offer': '00',
-                          'rating': product.product?.averageRating?.toString() ?? '0.0',
-                          'isLiked': 'false'
-                        }).toList()
-                      : <Map<String, String>>[];
-                  return controller.isSubscriptionPlansLoading.value ? CommonLoader() : TrendingNowSection(
-                    cartController: cartController,
-                    wishlistController: wishlistController,
-                    titleText: widget.titleText,isHeader: false,
-                    isDurationWidget: false,fontSize: 12,
-                    isGradient: false,
-                    isAddToBagLoading: cartController.isAddToCartLoading.value,
-                    showAll: false,
-                    searchQuery: '',
-                    productsOverride: subscriptionProductData,isShowAddToBag: false,
-                    onAddToBag: (product) {
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        cartController.postCartData(productId: (product['id'] ?? ""));
-                      }
-                    },
-                    onFavorite: (product) {
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        final productId = product['id']!;
-                        if(product['isLiked'] == 'false') {
-                          wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                          });
-                        } else {
-                          wishlistController.removeFromWishList(productId: productId ?? '');
-                        }
-                      }
-                    },
-                    onSeeAll: () {
-                    },
-                  );
-                },),
+                Obx(
+                  () {
+                    final List<Map<String, String>> subscriptionProductData = controller.allSubscriptionProducts.isNotEmpty ? controller.allSubscriptionProducts.map((product) => {'id': product.product?.id ?? '', 'name': product.product?.name ?? '', 'image': (product.product?.images != null && product.product!.images!.isNotEmpty) ? product.product!.images!.first : '', 'weight': '${product.quantity ?? 1} kg', 'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0) ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}' : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}', 'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00', 'discount': '00', 'offer': '00', 'rating': product.product?.averageRating?.toString() ?? '0.0', 'isLiked': 'false'}).toList() : <Map<String, String>>[];
+                    return controller.isSubscriptionPlansLoading.value
+                        ? CommonLoader()
+                        : TrendingNowSection(
+                            cartController: cartController,
+                            wishlistController: wishlistController,
+                            titleText: widget.titleText,
+                            isHeader: false,
+                            isDurationWidget: false,
+                            fontSize: AppDimensions.fontSmall,
+                            isGradient: false,
+                            isAddToBagLoading: cartController.isAddToCartLoading.value,
+                            showAll: false,
+                            searchQuery: '',
+                            productsOverride: subscriptionProductData,
+                            isShowAddToBag: false,
+                            onAddToBag: (product) {
+                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                                cartController.postCartData(productId: (product['id'] ?? ""));
+                              }
+                            },
+                            onFavorite: (product) {
+                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                                final productId = product['id']!;
+                                if (product['isLiked'] == 'false') {
+                                  wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {});
+                                } else {
+                                  wishlistController.removeFromWishList(productId: productId ?? '');
+                                }
+                              }
+                            },
+                            onSeeAll: () {},
+                          );
+                  },
+                ),
                 Spacing.height(100),
               ],
             ),
           ),
           Obx(
-                () {
+            () {
               return controller.planCheck.value == true
                   ? SizedBox()
                   : Positioned(
-                bottom: 15.h,
-                left: 16.w,
-                right: 16.w,
-                child: CommonButton(
-                    width: double.infinity,
-                    text: 'Subscribe Vitamin A Pack',
-                    onPressed: () {
-                      controller.planCheck.value = true;
-                      setState(() {});
-                    }),
-              );
+                      bottom: 15.h,
+                      left: 16.w,
+                      right: 16.w,
+                      child: CommonButton(
+                          width: double.infinity,
+                          text: AppTexts.subscribeVitaminAPack,
+                          onPressed: () {
+                            controller.planCheck.value = true;
+                            setState(() {});
+                          }),
+                    );
             },
           ),
         ],

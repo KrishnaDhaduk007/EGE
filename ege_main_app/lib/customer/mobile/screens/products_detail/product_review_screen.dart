@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/models/review/co2_review_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -5,7 +6,10 @@ import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -35,14 +39,36 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
       Get.put(CustomerReviewController());
     }
     customerReviewController = Get.find<CustomerReviewController>();
-    customerReviewController.getCO2ReviewsByProduct(productId: widget.productId);
     _tabController = TabController(length: 2, vsync: this);
+    
+    initData();
+    
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging) return;
+
+      if (_tabController.index == 0) {
+        if (customerReviewController.productReviewsList.isEmpty) {
+          customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.review);
+        }
+      } else {
+        if (customerReviewController.co2ReviewsList.isEmpty) {
+          customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.co2Review);
+        }
+      }
+    });
   }
+
+  initData() {
+    customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.review);
+    customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.co2Review);
+  }
+
   @override
   void dispose() {
     _tabController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -61,43 +87,41 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
       body: Column(
         children: [
           Container(
-            margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+            margin: EdgeInsets.symmetric(horizontal: AppDimensions.paddingXMedium, vertical: AppDimensions.paddingSmall),
             padding: EdgeInsets.all(5.r),
-            decoration: BoxDecoration(
-              color: Color(0xffF8FAFC),
-              borderRadius: BorderRadius.circular(25),
-            ),
+            decoration: BoxDecoration(color: AppColors.lightXXGray, borderRadius: BorderRadius.circular(25.r)),
             child: TabBar(
               controller: _tabController,
               labelColor: AppColors.buttonColor,
               unselectedLabelColor: Colors.grey[600],
               indicator: BoxDecoration(
-                borderRadius: BorderRadius.circular(25),
-                color: widget.reviewType.contains('CO2') ? AppColors.pinkMagenta: AppColors.backGroundColor,
-                // color: widget.reviewType.contains('CO2') ? Colors.green : AppColors.backGroundColor,
+                borderRadius: BorderRadius.circular(25.r),
+                color: widget.reviewType.contains('CO2') ? AppColors.pinkMagenta : AppColors.backGroundColor,
               ),
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
-              labelStyle: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-              ),
-              unselectedLabelStyle: TextStyle(
-                fontWeight: FontWeight.w500,
-                fontSize: 14,
-              ),
+              labelStyle: TextStyle(fontWeight: FontWeight.w600, fontSize: AppDimensions.fontMedium),
+              unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: AppDimensions.fontMedium),
               tabs: [
                 Tab(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    child: Text(AppTexts.productReview),
-                  ),
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium, vertical: 8.h),
+                      child: CommonText(
+                        text: AppTexts.productReview,
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.bold,
+                        color: AppColors.buttonColor,
+                      )),
                 ),
                 Tab(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    child: Text(AppTexts.cO2Review),
-                  ),
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium, vertical: 8.h),
+                      child: CommonText(
+                        text: AppTexts.cO2Review,
+                        fontSize: AppDimensions.fontSmall,
+                        fontWeight: AppFontWeights.bold,
+                        color: AppColors.buttonColor,
+                      )),
                 ),
               ],
             ),
@@ -122,50 +146,35 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
       padding: AppDimensions.paddingHorizontalXMedium,
       child: Column(
         children: [
-          // Rating Overview
           Container(
             padding: EdgeInsets.all(20.r),
-            decoration: BoxDecoration(
-              // color: Colors.grey[50],
-              border: Border.all(color: AppColors.borderColor),
-              borderRadius: BorderRadius.circular(12.r),
-            ),
+            decoration: BoxDecoration(border: Border.all(color: AppColors.borderColor), borderRadius: BorderRadius.circular(12.r)),
             child: Row(
               children: [
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      // crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        CommonText(
-                          text:"${widget.averageRating}",
-                          fontSize: 32,
-                          fontWeight: AppFontWeights.bold,
-                        ),
+                        CommonText(text: "${widget.averageRating}", fontSize: 32, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
                         Padding(
                           padding: EdgeInsets.only(top: 12.0.h),
-                          child: CommonText(
-                            text: '/5',
-                            fontSize: AppDimensions.fontXMedium,
-                          ),
+                          child: CommonText(text: '/5', fontSize: AppDimensions.fontXMedium, color: AppColors.buttonColor),
                         ),
                       ],
                     ),
                     Spacing.height(4),
-                    Obx(() => CommonText(
-                      text: '0 Items • ${customerReviewController.co2ReviewsList.length} Reviews',
-                      color: AppColors.blueLightGray,
-                      fontSize: 12,
-                    ),),
+                    Obx(
+                      () => CommonText(
+                        text: '0 ${AppTexts.items} • ${customerReviewController.productReviewsList.length} ${AppTexts.reviews}',
+                        color: AppColors.blueLightGray,
+                        fontSize: AppDimensions.fontSmall,
+                      ),
+                    ),
                     Spacing.height(8),
                     Row(
                       children: List.generate(widget.averageRating.toInt(), (index) {
-                        return Icon(
-                          index < 5 ? Icons.star : Icons.star_border,
-                          color: Colors.orange,
-                          size: 20,
-                        );
+                        return Icon(index < 5 ? Icons.star : Icons.star_border, color: AppColors.darkOrange, size: 20.sp);
                       }),
                     ),
                   ],
@@ -175,14 +184,14 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
                   child: Column(
                     children: [
                       Obx(() {
-                        final percentages = _calculateRatingPercentages();
+                        final percentages = _calculateRatingPercentages(customerReviewController.productReviewsList);
                         return Column(
                           children: [
-                            _buildRatingBar('5 star', percentages[5] ?? 0.0, AppColors.darkOrange),
-                            _buildRatingBar('4 star', percentages[4] ?? 0.0, AppColors.darkOrange),
-                            _buildRatingBar('3 star', percentages[3] ?? 0.0, AppColors.darkOrange),
-                            _buildRatingBar('2 star', percentages[2] ?? 0.0, AppColors.darkOrange),
-                            _buildRatingBar('1 star', percentages[1] ?? 0.0, AppColors.darkOrange),
+                            _ratingSection('5 ${AppTexts.star}', percentages[5] ?? 0.0, AppColors.darkOrange),
+                            _ratingSection('4 ${AppTexts.star}', percentages[4] ?? 0.0, AppColors.darkOrange),
+                            _ratingSection('3 ${AppTexts.star}', percentages[3] ?? 0.0, AppColors.darkOrange),
+                            _ratingSection('2 ${AppTexts.star}', percentages[2] ?? 0.0, AppColors.darkOrange),
+                            _ratingSection('1 ${AppTexts.star}', percentages[1] ?? 0.0, AppColors.darkOrange),
                           ],
                         );
                       }),
@@ -192,44 +201,36 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
               ],
             ),
           ),
-
           Spacing.height(20),
-
-          // User Reviews Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CommonText(
-                text: AppTexts.userReviews,
-                fontSize: AppDimensions.fontXMedium,
-                fontWeight: AppFontWeights.semiBold,
-              ),
-              getSvgImage("arrows_sort.svg"),
+              CommonText(text: AppTexts.userReviews, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.semiBold),
+              getSvgImage(ImagePath.arrowsSortSvg),
             ],
           ),
-
-          SizedBox(height: 20),
-
+          Spacing.height(20),
           Obx(() {
-            if (customerReviewController.isGetCO2ReviewsLoading.value) {
-              return Center(child: CircularProgressIndicator());
+            if (customerReviewController.isGetProductReviewsLoading.value) {
+              return Center(child: CommonLoader());
             }
-            if (customerReviewController.co2ReviewsList.isEmpty) {
-              return Text("No review");
+
+            if (customerReviewController.productReviewsList.isEmpty) {
+              return NoDataFound(message: AppTexts.noReview);
             }
 
             return Column(
-              children: customerReviewController.co2ReviewsList.toSet().toList().map((review) {
-                return _buildReviewItem(
+              children: customerReviewController.productReviewsList.toSet().toList().map((review) {
+                return _reviewItem(
                   review.userId ?? AppTexts.emilyCarter,
                   _formatTimeAgo(review.createdAt.toString()),
                   review.review ?? '',
                   review.rating ?? 0.0,
-                  Colors.orange,ratingLength:  review.rating.toInt()
+                  Colors.orange,
+                  ratingLength: review.rating.toInt(),
                 );
               }).toList(),
             );
-            
           }),
         ],
       ),
@@ -238,14 +239,12 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
 
   Widget _buildCO2ReviewTab() {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Column(
         children: [
-          // CO2 Rating Overview
           Container(
             padding: EdgeInsets.all(20.r),
             decoration: BoxDecoration(
-              // color: Colors.grey[50],
               border: Border.all(color: AppColors.borderColor),
               borderRadius: BorderRadius.circular(12.r),
             ),
@@ -278,33 +277,33 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
                       fontSize: 12,
                     ),
                     Spacing.height(8),
-                    RatingBar.builder(itemSize: 18,
+                    RatingBar.builder(
+                      itemSize: 18,
                       initialRating: widget.averageRating,
                       minRating: 0.5,
                       direction: Axis.horizontal,
                       allowHalfRating: true,
-                      itemCount: 5,unratedColor: AppColors.backGroundColor,
-                      itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
-                      itemBuilder: (context, _) => Icon(
-                        Icons.star,size: 10,
-                        color: AppColors.pinkMagenta,
-                      ), onRatingUpdate: (double value) {  },
+                      itemCount: 5,
+                      unratedColor: AppColors.backGroundColor,
+                      itemPadding: EdgeInsets.symmetric(horizontal: 4.0.w),
+                      itemBuilder: (context, _) => Icon(Icons.star, size: 10.sp, color: AppColors.pinkMagenta),
+                      onRatingUpdate: (double value) {},
                     ),
                   ],
                 ),
-                SizedBox(width: 40),
+                Spacing.width(40),
                 Expanded(
                   child: Column(
                     children: [
                       Obx(() {
-                        final percentages = _calculateRatingPercentages();
+                        final percentages = _calculateRatingPercentages(customerReviewController.co2ReviewsList);
                         return Column(
                           children: [
-                            _buildRatingBar('5 star', percentages[5] ?? 0.0, AppColors.pinkMagenta),
-                            _buildRatingBar('4 star', percentages[4] ?? 0.0, AppColors.pinkMagenta),
-                            _buildRatingBar('3 star', percentages[3] ?? 0.0, AppColors.pinkMagenta),
-                            _buildRatingBar('2 star', percentages[2] ?? 0.0, AppColors.pinkMagenta),
-                            _buildRatingBar('1 star', percentages[1] ?? 0.0, AppColors.pinkMagenta),
+                            _ratingSection('5 ${AppTexts.star}', percentages[5] ?? 0.0, AppColors.pinkMagenta),
+                            _ratingSection('4 ${AppTexts.star}', percentages[4] ?? 0.0, AppColors.pinkMagenta),
+                            _ratingSection('3 ${AppTexts.star}', percentages[3] ?? 0.0, AppColors.pinkMagenta),
+                            _ratingSection('2 ${AppTexts.star}', percentages[2] ?? 0.0, AppColors.pinkMagenta),
+                            _ratingSection('1 ${AppTexts.star}', percentages[1] ?? 0.0, AppColors.pinkMagenta),
                           ],
                         );
                       }),
@@ -315,8 +314,6 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
             ),
           ),
           Spacing.height(20),
-
-          // User Reviews Header
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -329,14 +326,13 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
             ],
           ),
           Spacing.height(20),
-
           Obx(() {
             if (customerReviewController.isGetCO2ReviewsLoading.value) {
               return Center(child: CommonLoader());
             }
 
             if (customerReviewController.co2ReviewsList.isEmpty) {
-              return  CommonText(
+              return CommonText(
                 text: "No review",
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontSmall,
@@ -345,13 +341,7 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
 
             return Column(
               children: customerReviewController.co2ReviewsList.map((review) {
-                return _buildReviewItem(
-                   AppTexts.emilyCarter,
-                  _formatTimeAgo(review.createdAt.toString()),
-                  review.review ?? '',
-                  review.rating ?? 0.0,
-                  AppColors.pinkMagenta,ratingLength:  review.rating.toInt()
-                );
+                return _reviewItem(AppTexts.emilyCarter, _formatTimeAgo(review.createdAt.toString()), review.review ?? '', review.rating ?? 0.0, AppColors.pinkMagenta, ratingLength: review.rating.toInt());
               }).toList(),
             );
           }),
@@ -368,7 +358,7 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
       final dateTime = DateTime.parse(dateString);
       final now = DateTime.now();
       final difference = now.difference(dateTime);
-      
+
       if (difference.inDays > 0) {
         return '${difference.inDays} ${difference.inDays == 1 ? 'day' : 'days'} ago';
       } else if (difference.inHours > 0) {
@@ -383,28 +373,25 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
     }
   }
 
-  // Calculate rating percentages dynamically
-  Map<int, double> _calculateRatingPercentages() {
-    if (customerReviewController.co2ReviewsList.isEmpty) {
+  Map<int, double> _calculateRatingPercentages(List<CO2ReviewModel> reviewList) {
+    if (reviewList.isEmpty) {
       return {5: 0.0, 4: 0.0, 3: 0.0, 2: 0.0, 1: 0.0};
     }
 
-    final totalReviews = customerReviewController.co2ReviewsList.length;
+    final totalReviews = reviewList.length;
     final ratingCounts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
 
-    for (final review in customerReviewController.co2ReviewsList) {
-      final rating = review.rating?.round() ?? 0;
+    for (final review in reviewList) {
+      final rating = review.rating.round() ?? 0;
       if (rating >= 1 && rating <= 5) {
         ratingCounts[rating] = (ratingCounts[rating] ?? 0) + 1;
       }
     }
 
-    return ratingCounts.map((rating, count) =>
-      MapEntry(rating, totalReviews > 0 ? (count / totalReviews) * 100 : 0.0)
-    );
+    return ratingCounts.map((rating, count) => MapEntry(rating, totalReviews > 0 ? (count / totalReviews) * 100 : 0.0));
   }
 
-  Widget _buildRatingBar(String label, double percentage, Color color) {
+  Widget _ratingSection(String label, double percentage, Color color) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 2),
       child: Row(
@@ -432,13 +419,9 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
     );
   }
 
-  Widget _buildReviewItem(String name, String time, String review, double rating, Color color,
-      {
-    int? ratingLength,
-  }) {
-    return  Container(
+  Widget _reviewItem(String name, String time, String review, double rating, Color color, {int? ratingLength}) {
+    return Container(
       margin: EdgeInsets.only(bottom: 16.h),
-      // padding: EdgeInsets.all(16.r),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -450,19 +433,22 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
                 fontWeight: AppFontWeights.semiBold,
                 fontSize: AppDimensions.fontMedium,
               ),
-              RatingBar.builder(itemSize: 20,
+              RatingBar.builder(
+                itemSize: 20,
                 initialRating: rating,
                 minRating: 0.5,
                 direction: Axis.horizontal,
-                allowHalfRating: true,
-                itemCount: 5,unratedColor: AppColors.whiteShadowColor,
+                allowHalfRating: true,tapOnlyMode: true,
+                ignoreGestures: true,
+                itemCount: 5,
+                unratedColor: AppColors.whiteShadowColor,
                 itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
                 itemBuilder: (context, _) => Icon(
-                  Icons.star,size: 10,
-                  color:color,
+                  Icons.star,
+                  size: 10,
+                  color: color,
                 ),
-                onRatingUpdate: (value) {
-                },
+                onRatingUpdate: (value) {},
               ),
             ],
           ),
@@ -479,11 +465,11 @@ class ProductReviewScreenState extends State<ProductReviewScreen> with SingleTic
             fontSize: AppDimensions.fontMedium,
           ),
           Spacing.height(10),
-            Divider(
-              color: AppColors.borderColor,
-              thickness: 1,
-              height: 20,
-            ),
+          Divider(
+            color: AppColors.borderColor,
+            thickness: 1,
+            height: 20,
+          ),
         ],
       ),
     );
