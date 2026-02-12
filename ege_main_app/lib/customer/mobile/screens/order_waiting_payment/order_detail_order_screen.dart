@@ -315,8 +315,7 @@ class _OrderDetailOrderScreenState extends State<OrderDetailOrderScreen> {
                 text: AppTexts.trackOrder,
                 fontSize: 13,
                 onPressed: () {
-                  // Get.to(OrderDetailInvoiceScreen());
-                  Get.to(OrderDetailTrackingScreen());
+                  Get.to(OrderDetailTrackingScreen(orderId: "",));
                 },
               ),
             ),

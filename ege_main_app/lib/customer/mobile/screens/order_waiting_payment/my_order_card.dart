@@ -31,7 +31,7 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
 
   void onButtonTap() {
     if (filter == 0 || filter == 1) {
-      Get.to(OrderDetailTrackingScreen());
+      Get.to(OrderDetailTrackingScreen(orderId: deliveryHistory.id));
     } else {
       Get.to(OrderDetailOrderScreen());
     }

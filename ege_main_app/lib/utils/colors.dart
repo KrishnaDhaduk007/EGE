@@ -11,6 +11,7 @@ class AppColors {
   static const lightGray = Color(0xFFE2E8F0);
   static const darkGray = Color(0xFF9FA2AA);
   static const blueGrey = Color(0xFFCBD5E1);
+  static const lightColor = Color(0xFFE0E0E0);
   static const lightOrange = Color(0xFFFFB254);
   static const lightXGray = Color(0xFFF1F5F9);
   static const lightXGray1 = Color(0xFF64748B);
