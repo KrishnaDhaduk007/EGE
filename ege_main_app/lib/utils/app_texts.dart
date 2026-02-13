@@ -85,6 +85,7 @@ class AppTexts {
   static const String carbonFootprintRating = "Carbon footprint rating";
   static const String productNotFound = "Product not found";
   static const String dashboard = "Dashboard";
+  static const String checkNow = "Check Now";
   static const String order = "Order";
   static const String orders = "Orders";
   static const String orderHistory = "Order History";
@@ -889,6 +890,7 @@ class AppTexts {
   static const String uPIVerified = "UPI Verified";
   static const String verifyUPI = "Verify UPI";
   static const String verify = "Verify";
+  static const String moreThanYouExpect = "More than you \nexpect...";
   static const String tryAnotherKeyword = "Try Another keyword";
   static const String noResultFound = "No result found";
   static const String couldNotFindResultsFor = "Could not find results for '";

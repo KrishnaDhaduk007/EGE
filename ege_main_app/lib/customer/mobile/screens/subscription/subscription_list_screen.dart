@@ -193,6 +193,7 @@
 // }
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
+import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -221,7 +222,7 @@ class SubscriptionListScreen extends StatefulWidget {
 }
 
 class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
-  final SubscriptionController controller = Get.put(SubscriptionController());
+  final SubscriptionController subscriptionController = Get.put(SubscriptionController());
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
@@ -236,7 +237,7 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
           splashColor: Colors.transparent,
           onTap: () {
             Get.back();
-            controller.planCheck.value = false;
+            subscriptionController.planCheck.value = false;
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
@@ -315,14 +316,27 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                   padding: AppDimensions.paddingHorizontalMedium,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [CommonText(text: !controller.planCheck.value ? widget.titleText : "${controller.allSubscriptionProducts.length} Products", fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor), getSvgImage("more.svg")],
+                    children: [
+                      CommonText(
+                        text: !subscriptionController.planCheck.value ? widget.titleText : "${subscriptionController.allSubscriptionProducts.length} Products",
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.extraBold,
+                        color: AppColors.buttonColor,
+                      ),
+                      GestureDetector(
+                        onTap: () {
+                          subscriptionController.isGridView.value = !subscriptionController.isGridView.value;
+                        },
+                        child: getSvgImage(ImagePath.more),
+                      ),
+                    ],
                   ),
                 ),
                 Spacing.height(15),
                 Obx(
                   () {
-                    final List<Map<String, String>> subscriptionProductData = controller.allSubscriptionProducts.isNotEmpty ? controller.allSubscriptionProducts.map((product) => {'id': product.product?.id ?? '', 'name': product.product?.name ?? '', 'image': (product.product?.images != null && product.product!.images!.isNotEmpty) ? product.product!.images!.first : '', 'weight': '${product.quantity ?? 1} kg', 'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0) ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}' : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}', 'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00', 'discount': '00', 'offer': '00', 'rating': product.product?.averageRating?.toString() ?? '0.0', 'isLiked': 'false'}).toList() : <Map<String, String>>[];
-                    return controller.isSubscriptionPlansLoading.value
+                    final List<Map<String, String>> subscriptionProductData = subscriptionController.allSubscriptionProducts.isNotEmpty ? subscriptionController.allSubscriptionProducts.map((product) => {'id': product.product?.id ?? '', 'name': product.product?.name ?? '', 'image': (product.product?.images != null && product.product!.images!.isNotEmpty) ? product.product!.images!.first : '', 'weight': '${product.quantity ?? 1} kg', 'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0) ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}' : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}', 'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00', 'discount': '00', 'offer': '00', 'rating': product.product?.averageRating?.toString() ?? '0.0', 'isLiked': 'false'}).toList() : <Map<String, String>>[];
+                    return subscriptionController.isSubscriptionPlansLoading.value
                         ? CommonLoader()
                         : TrendingNowSection(
                             cartController: cartController,
@@ -334,6 +348,8 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                             isGradient: false,
                             isAddToBagLoading: cartController.isAddToCartLoading.value,
                             showAll: false,
+                            isGridView: subscriptionController.isGridView.value,
+                            isVerticalList: true,
                             searchQuery: '',
                             productsOverride: subscriptionProductData,
                             isShowAddToBag: false,
@@ -362,19 +378,39 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
           ),
           Obx(
             () {
-              return controller.planCheck.value == true
+              return subscriptionController.planCheck.value == true
                   ? SizedBox()
                   : Positioned(
                       bottom: 15.h,
                       left: 16.w,
                       right: 16.w,
-                      child: CommonButton(
+                      child: Obx(
+                        () => CommonButton(
                           width: double.infinity,
                           text: AppTexts.subscribeVitaminAPack,
+                          isLoading: subscriptionController.isSubscribeLoading.value,
                           onPressed: () {
-                            controller.planCheck.value = true;
-                            setState(() {});
-                          }),
+                            // if (subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.isNotEmpty == true) {
+                            //   final firstPlan = subscriptionController.subscriptionPlansData.value!.subscriptionPlans!.first;
+                            //
+                            //   final subscriptionRequest = SubscribePlanRequestModel(
+                            //     startDate: "2024-03-01",
+                            //     deliveryAddress: "123 Main St, City",
+                            //     pincode: "123456",
+                            //     customerContactNumber: "9876543210",
+                            //     paymentMethod: "cash_on_delivery",
+                            //   );
+                            //
+                            //   subscriptionController.subscribePlan(
+                            //     requestData: subscriptionRequest,
+                            //     subscriptionsId: firstPlan.id!,
+                            //   );
+                            // } else {
+                            //   Constant().showCommonSnackBar(message: "No subscription plans available", isError: true);
+                            // }
+                          },
+                        ),
+                      ),
                     );
             },
           ),

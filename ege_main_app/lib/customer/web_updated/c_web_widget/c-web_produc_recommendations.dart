@@ -69,6 +69,7 @@
 //   }
 // }
 import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
@@ -212,7 +213,7 @@ class ProductRecommendationsView extends StatelessWidget {
                 height: listHeight,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(16.r),
-                  child: LastShopCardView(),
+                  child: ExploreMoreCardView(),
                 ),
               ),
             ),

@@ -1,5 +1,5 @@
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
-import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
@@ -263,7 +263,7 @@ class SubscriptionPackSection extends StatelessWidget {
                         height: listHeight,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16.r),
-                          child: LastShopCardView(title: cardTitle,buttonName: buttonName,),
+                          child: ExploreMoreCardView(title: cardTitle,buttonName: buttonName,),
                         ),
                       ),
                     ),

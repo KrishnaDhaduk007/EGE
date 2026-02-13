@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
@@ -37,21 +38,22 @@ class TrendingNowSection extends StatelessWidget {
   final WishListController? wishlistController;
   final String? searchQuery;
   final double? fontSize;
+  final bool isVerticalList;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader=true, this.isDurationWidget=false,this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag,  this.fontSize});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
-        builder: (ctx, constraints) {
+      builder: (ctx, constraints) {
         final isMobile = constraints.maxWidth <= 600;
         final isDesktop = constraints.maxWidth > 1024;
 
         List<Map<String, String>> allProducts = productsOverride ?? cWebHomeController.products.value;
         List<Map<String, String>> filteredProducts = allProducts;
-        
+
         if (searchQuery != null && searchQuery!.isNotEmpty) {
           filteredProducts = allProducts.where((product) {
             final productName = product['name'] ?? '';
@@ -66,8 +68,7 @@ class TrendingNowSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-           if(isHeader!)
-            _buildHeader(isMobile, titleText,fontSize??14.sp),
+            if (isHeader!) _buildHeader(isMobile, titleText, fontSize ?? 14.sp),
             // SizedBox(height: isMobile ? 10.h : 15.h),
             Builder(
               builder: (context) {
@@ -80,30 +81,31 @@ class TrendingNowSection extends StatelessWidget {
                   final itemHeight = isMobile ? 200.0.h : (isDesktop ? 260.0 : 300.0);
 
                   return Container(
-                    padding:EdgeInsets.only(left: AppDimensions.paddingMedium.w,right:AppDimensions.paddingMedium.w,top: AppDimensions.paddingMedium.h ),
+                    padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w, right: AppDimensions.paddingMedium.w, top: AppDimensions.paddingMedium.h),
                     decoration: BoxDecoration(
                       gradient: isGradient
                           ? LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Color(0xffFF815A),
-                          Color(0xffFF815A),
-                          Color(0xffFF916E),
-                          Color(0xffFF916E),
-                          Color(0xffFF916E),
-                          Color(0xffFFC4B1),
-                          Color(0xffFFD4C7),
-                          Color(0xffFFD4C7),
-                          Color(0xffFFE4DC),
-                          Color(0xffFFFEFE),
-                          Color(0xffFFFEFE),
-                        ],
-                      ) : null,
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                Color(0xffFF815A),
+                                Color(0xffFF815A),
+                                Color(0xffFF916E),
+                                Color(0xffFF916E),
+                                Color(0xffFF916E),
+                                Color(0xffFFC4B1),
+                                Color(0xffFFD4C7),
+                                Color(0xffFFD4C7),
+                                Color(0xffFFE4DC),
+                                Color(0xffFFFEFE),
+                                Color(0xffFFFEFE),
+                              ],
+                            )
+                          : null,
                     ),
                     child: GridView.builder(
                       shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
+                      physics: NeverScrollableScrollPhysics(),
                       itemCount: totalCount,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
@@ -114,18 +116,23 @@ class TrendingNowSection extends StatelessWidget {
                       itemBuilder: (context, index) {
                         if (!isMobile && showPromoAtEnd && index == products.length) {
                           return Padding(
-                          padding: const EdgeInsets.only(bottom: 0),
-                          child: LastShopCardView( lastRow: lastRow,),
-                        );
+                            padding: const EdgeInsets.only(bottom: 0),
+                            child: ExploreMoreCardView(
+                              lastRow: lastRow,
+                            ),
+                          );
                         }
                         return ProductCard(
-                          onTap: (){
-                            Get.to(()=> ProductDetailScreen(productId: products[index]['id'].toString(),));
+                          onTap: () {
+                            Get.to(() => ProductDetailScreen(
+                                  productId: products[index]['id'].toString(),
+                                ));
                           },
                           product: products[index],
                           isShowCarbonProduct: isCarbonView,
                           isMobile: isMobile,
-                          isRatingShow: false,isShowAddToBag: isShowAddToBag,
+                          isRatingShow: false,
+                          isShowAddToBag: isShowAddToBag,
                           onFavorite: () => onFavorite?.call(products[index]),
                           onAddToBag: () => onAddToBag?.call(products[index]),
                           cartController: cartController,
@@ -136,33 +143,62 @@ class TrendingNowSection extends StatelessWidget {
                     ),
                   );
                 } else {
-                  // Horizontal List View
-                  return SizedBox(
-                    height: isMobile ? Get.width * 0.45 : Get.height * 0.35, // Adjust height as needed
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: products.length,
-                      separatorBuilder: (context, index) => SizedBox(width: 12.w),
-                      itemBuilder: (context, index) {
-                        return SizedBox(
-                          width: isMobile ? Get.width * 0.35 : Get.width * 0.1, // width of each card
-                          child: ProductCard(
-                            onTap: (){
-                              print("ddf");
-                            },
-                            product: products[index],
-                            isShowCarbonProduct: isCarbonView,
-                            isMobile: isMobile,
-                            isRatingShow: false,
-                            onFavorite: () => onFavorite?.call(products[index]),
-                            onAddToBag: () => onAddToBag?.call(products[index]),
-                            cartController: cartController,
-                            wishlistController: wishlistController,
-                          ),
-                        );
-                      },
-                    ),
-                  );
+                  if (isVerticalList) {
+                    return Container(
+                      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.w),
+                      child: ListView.separated(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: products.length,
+                        separatorBuilder: (context, index) => SizedBox(height: 12.h),
+                        itemBuilder: (context, index) {
+                          return SizedBox(
+                            height: isMobile ? Get.width * 0.58 : 120.h,
+                            child: VerticalProductCard(
+                              onTap: () {
+                                Get.to(() => ProductDetailScreen(productId: products[index]['id'].toString()));
+                              },
+                              product: products[index],
+                              isShowCarbonProduct: isCarbonView,
+                              isMobile: isMobile,
+                              isRatingShow: false,
+                              isShowAddToBag: isShowAddToBag,
+                              onFavorite: () => onFavorite?.call(products[index]),
+                              onAddToBag: () => onAddToBag?.call(products[index]),
+                              cartController: cartController,
+                              isAddToBagLoading: isAddToBagLoading,
+                              wishlistController: wishlistController,
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  } else {
+                    return SizedBox(
+                      height: isMobile ? Get.width * 0.45 : Get.height * 0.35,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: products.length,
+                        separatorBuilder: (context, index) => SizedBox(width: 12.w),
+                        itemBuilder: (context, index) {
+                          return SizedBox(
+                            width: isMobile ? Get.width * 0.35 : Get.width * 0.1,
+                            child: ProductCard(
+                              onTap: () {},
+                              product: products[index],
+                              isShowCarbonProduct: isCarbonView,
+                              isMobile: isMobile,
+                              isRatingShow: false,
+                              onFavorite: () => onFavorite?.call(products[index]),
+                              onAddToBag: () => onAddToBag?.call(products[index]),
+                              cartController: cartController,
+                              wishlistController: wishlistController,
+                            ),
+                          );
+                        },
+                      ),
+                    );
+                  }
                 }
               },
             ),
@@ -172,52 +208,52 @@ class TrendingNowSection extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(bool isMobile, String? titleText,double fontSize) {
+  Widget _buildHeader(bool isMobile, String? titleText, double fontSize) {
     return isMobile
         ? Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-          child: Row(
-                children: [
-          CommonText(
-            text: titleText ?? "",
-            fontSize: fontSize ??14.sp,
-            fontWeight: AppFontWeights.extraBold,
-            color: AppColors.buttonColor,
-          ),
-          Spacing.width(8),
-          isDurationWidget == true ? DurationWidget() : SizedBox.shrink(),
-          Spacer(),
-          GestureDetector(
-            onTap: onSeeAll,
-            child: CommonText(
-              text: showAll ? "Show Less" : "See All",
-              fontSize: 12.sp,
-              fontWeight: AppFontWeights.semiBold,
-              color: AppColors.blueLightGray,
-              decoration: TextDecoration.underline,
+            padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+            child: Row(
+              children: [
+                CommonText(
+                  text: titleText ?? "",
+                  fontSize: fontSize ?? 14.sp,
+                  fontWeight: AppFontWeights.extraBold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacing.width(8),
+                isDurationWidget == true ? DurationWidget() : SizedBox.shrink(),
+                Spacer(),
+                GestureDetector(
+                  onTap: onSeeAll,
+                  child: CommonText(
+                    text: showAll ? "Show Less" : "See All",
+                    fontSize: 12.sp,
+                    fontWeight: AppFontWeights.semiBold,
+                    color: AppColors.blueLightGray,
+                    decoration: TextDecoration.underline,
+                  ),
+                ),
+              ],
             ),
-          ),
-                ],
-              ),
-        )
+          )
         : Row(
-      children: [
-        CommonText(
-          text: titleText ??"",
-          fontSize: AppDimensions.fontXLarge,
-          fontWeight: AppFontWeights.semiBold,
-          color: AppColors.buttonColor,
-        ),
-        SizedBox(width: Get.width * 0.05),
-        Expanded(
-          child: Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-        ),
-        Spacing.width(10),
-        ArrowButton(icon: Icons.arrow_back_ios_new, color: AppColors.darkGray),
-        Spacing.width(10),
-        ArrowButton(icon: Icons.arrow_forward_ios, color: AppColors.buttonColor),
-      ],
-    );
+            children: [
+              CommonText(
+                text: titleText ?? "",
+                fontSize: AppDimensions.fontXLarge,
+                fontWeight: AppFontWeights.semiBold,
+                color: AppColors.buttonColor,
+              ),
+              SizedBox(width: Get.width * 0.05),
+              Expanded(
+                child: Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
+              ),
+              Spacing.width(10),
+              ArrowButton(icon: Icons.arrow_back_ios_new, color: AppColors.darkGray),
+              Spacing.width(10),
+              ArrowButton(icon: Icons.arrow_forward_ios, color: AppColors.buttonColor),
+            ],
+          );
   }
 }
 
@@ -235,14 +271,15 @@ class ProductCard extends StatelessWidget {
   final void Function()? onFavorite;
   final void Function()? onTap;
 
-  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag=true});
+  const ProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<CWebHomeController>();
     final imageHeight = isMobile! ? Get.width * 0.3 : Get.height * 0.18;
 
-    return GestureDetector(onTap: onTap,
+    return GestureDetector(
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
@@ -258,9 +295,7 @@ class ProductCard extends StatelessWidget {
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
                     child: Image.network(
-                      (product['image']?.isNotEmpty == true)
-                          ? product['image']!
-                          : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                      (product['image']?.isNotEmpty == true) ? product['image']! : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                       height: imageHeight,
                       // height: imageHeight,
                       width: double.infinity,
@@ -275,8 +310,7 @@ class ProductCard extends StatelessWidget {
                       },
                     ),
                   ),
-                  if ((product['offer']?.isNotEmpty ?? false))
-                    Positioned(top: 0, left: 0, child: _offerTag()),
+                  if ((product['offer']?.isNotEmpty ?? false)) Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 8.h,
                     right: 8.w,
@@ -292,12 +326,8 @@ class ProductCard extends StatelessWidget {
                         alignment: Alignment.center,
                         children: [
                           Icon(
-                            (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? ""))
-                                ? AppColors.pinkMagenta
-                                : AppColors.darkGray,
+                            (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) ? Icons.favorite : Icons.favorite_border,
+                            color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) ? AppColors.pinkMagenta : AppColors.darkGray,
                             size: isMobile! ? 16.sp : 20.sp,
                           ),
                         ],
@@ -305,30 +335,30 @@ class ProductCard extends StatelessWidget {
                     ),
                   ),
                   // if(isCarbonView??false)
-                  if (isShowCarbonProduct??false && !isMobile!)
+                  if (isShowCarbonProduct ?? false && !isMobile!)
                     Positioned(
                       bottom: isMobile! ? 50.h : 45.h,
                       left: 20.w,
                       right: 20.w,
                       child: _lowCarbonBadge(),
                     ),
-                  if (isShowAddToBag??false && !isMobile!)
+                  if (isShowAddToBag ?? false && !isMobile!)
                     Positioned(
-                    bottom: 12.h,
-                    left: 12.w,
-                    right: 12.w,
-                    child: InkWell(
-                      onTap: isAddToBagLoading == true
-                          ? null
-                          : () {
-                              print("Product: ${product['name']}");
-                              if (onAddToBag != null) {
-                                onAddToBag!();
-                              }
-                            },
-                      child: _addToBagButton(),
+                      bottom: 12.h,
+                      left: 12.w,
+                      right: 12.w,
+                      child: InkWell(
+                        onTap: isAddToBagLoading == true
+                            ? null
+                            : () {
+                                print("Product: ${product['name']}");
+                                if (onAddToBag != null) {
+                                  onAddToBag!();
+                                }
+                              },
+                        child: _addToBagButton(),
+                      ),
                     ),
-                  ),
                 ],
               ),
               Padding(
@@ -342,14 +372,15 @@ class ProductCard extends StatelessWidget {
                         Expanded(
                           child: CommonText(
                             text: product['name'] ?? "",
-                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-3.sp: AppDimensions.fontMedium,
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 3.sp : AppDimensions.fontMedium,
                             fontWeight: AppFontWeights.extraBold,
                             color: AppColors.buttonColor,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         Spacing.width(4),
-                        getSvgImage("carbon.svg", color: AppColors.darkGreen,height: 8.h,width: 8.w),
+                        getSvgImage("carbon.svg", color: AppColors.darkGreen, height: 8.h, width: 8.w),
+
                         /// temp: hide this section
                         // Spacer(),
                         // CommonText(
@@ -362,41 +393,39 @@ class ProductCard extends StatelessWidget {
                         // ),
                       ],
                     ),
-                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                    SizedBox(height: (isMobile ?? false) ? 0.w : 4.h),
                     CommonText(
                       text: product['weight'] ?? "",
-                      fontSize: (isMobile ?? false)
-                          ? AppDimensions.fontSmall - 4.sp
-                          : AppDimensions.fontMedium,
+                      fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 4.sp : AppDimensions.fontMedium,
                       fontWeight: AppFontWeights.extraBold,
                       color: AppColors.buttonColor,
                     ),
-                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                    SizedBox(height: (isMobile ?? false) ? 0.w : 4.h),
                     if (isRatingShow)
-                    Row(
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: 3.h),
-                          child: CustomRatingBar(
-                            currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
-                            onRatingChanged: (rating) {},
-                            allowHalfRating: true,
-                            size: 8.sp,
-                            activeColor: AppColors.darkOrange,
-                            isReadOnly: true,
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(top: 3.h),
+                            child: CustomRatingBar(
+                              currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
+                              onRatingChanged: (rating) {},
+                              allowHalfRating: true,
+                              size: 8.sp,
+                              activeColor: AppColors.darkOrange,
+                              isReadOnly: true,
+                            ),
                           ),
-                        ),
-                        Spacing.width(2),
-                        CommonText(
-                          text: product['rating'] ?? "0",
-                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 5 : AppDimensions.fontMedium,
-                          fontWeight: AppFontWeights.semiBold,
-                          color: AppColors.buttonColor,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: (isMobile ?? false)? 0.w :4.h),
+                          Spacing.width(2),
+                          CommonText(
+                            text: product['rating'] ?? "0",
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 5 : AppDimensions.fontMedium,
+                            fontWeight: AppFontWeights.semiBold,
+                            color: AppColors.buttonColor,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    SizedBox(height: (isMobile ?? false) ? 0.w : 4.h),
                     Row(
                       children: [
                         Expanded(
@@ -404,7 +433,7 @@ class ProductCard extends StatelessWidget {
                             children: [
                               CommonText(
                                 text: product['price'] ?? "",
-                                fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall,
+                                fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6 : AppDimensions.fontSmall,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.buttonColor,
                               ),
@@ -412,7 +441,7 @@ class ProductCard extends StatelessWidget {
                               Flexible(
                                 child: CommonText(
                                   text: "MRP ${product['mrp'] ?? ""}",
-                                  fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-8 : AppDimensions.fontSmall,
+                                  fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 8 : AppDimensions.fontSmall,
                                   fontWeight: AppFontWeights.medium,
                                   color: AppColors.buttonColor,
                                   overflow: TextOverflow.ellipsis,
@@ -422,14 +451,14 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h :4.h),
+                          padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
                           decoration: BoxDecoration(
                             color: AppColors.blue,
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: CommonText(
                             text: product['discount'] ?? "",
-                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall-6 : AppDimensions.fontSmall - 2,
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6 : AppDimensions.fontSmall - 2,
                             fontWeight: AppFontWeights.extraBold,
                             color: AppColors.backGroundColor,
                           ),
@@ -456,26 +485,27 @@ class ProductCard extends StatelessWidget {
       ),
       child: Center(
         child: isLoading
-            ? CommonLoader(color: AppColors.backGroundColor,size: 14.sp,strokeWidth: 2.w)
+            ? CommonLoader(color: AppColors.backGroundColor, size: 14.sp, strokeWidth: 2.w)
             : CommonText(
-          text: AppTexts.addToBag,
-          fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall-1.sp,
-          fontWeight: AppFontWeights.bold,
-          color: AppColors.backGroundColor,
-        ),
+                text: AppTexts.addToBag,
+                fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall - 1.sp,
+                fontWeight: AppFontWeights.bold,
+                color: AppColors.backGroundColor,
+              ),
       ),
     );
   }
 
   Widget _lowCarbonBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: isMobile! ? 2.h : 4.h ),
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: isMobile! ? 2.h : 4.h),
       decoration: BoxDecoration(
         color: AppColors.darkGreen,
         borderRadius: BorderRadius.circular(20.r),
         gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
       ),
-      child:  Row(mainAxisAlignment: MainAxisAlignment.center,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
           getSvgImage(ImagePath.carbon, color: AppColors.backGroundColor, height: isMobile! ? 14.h : 16.h, width: isMobile! ? 14.w : 16.w),
@@ -508,157 +538,271 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-class LastShopCardView extends StatefulWidget {
-  const LastShopCardView({super.key, this.title, this.buttonName, this.lastRow});
-  final String?  title;
-  final String?  buttonName;
-  final bool?  lastRow;
+class VerticalProductCard extends StatelessWidget {
+  final Map<String, String> product;
+  final bool? isShowCarbonProduct;
+  final bool? isShowAddToBag;
+  final bool? isMobile;
+  final bool? isFavorite;
+  final bool isRatingShow;
+  final void Function()? onAddToBag;
+  final bool? isAddToBagLoading;
+  final CartController? cartController;
+  final WishListController? wishlistController;
+  final void Function()? onFavorite;
+  final void Function()? onTap;
 
-  @override
-  State<LastShopCardView> createState() => _LastShopCardViewState();
-}
+  const VerticalProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true});
 
-class _LastShopCardViewState extends State<LastShopCardView> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
-        // border: Border.all(color: AppColors.lightGray),
-      ),
-      // padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 0),
-      child: Column(
-        children: [
-          Expanded(
-            flex: 2,
-            child: Row(
-              children: [
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-              ],
-            ),
-          ),
-          // SizedBox(height: 1.h),
-          Expanded(
-            flex: 2,
-            child: Row(
-              children: [
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-                )),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-              ],
-            ),
-          ),
-          if(widget.lastRow??true)
-          Expanded(
-            flex: 2,
-            child: Row(
-              children: [
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-              ],
-            ),
-          ),
-          SizedBox(height: 6.h),
-          CommonText(
-            text: widget.title ?? "More than you \nexpect...",
-            fontSize:  8.sp,
-            fontWeight: AppFontWeights.bold,
-            color: AppColors.buttonColor,
-            textAlign: TextAlign.center,
-            overflow:  TextOverflow.ellipsis,
-          ),
-          SizedBox(height: 4.h),
-          Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 20.r),
-            child: ElevatedButton.icon(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.blue,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30.r),
-                ),
-                padding: EdgeInsets.symmetric(
-                  horizontal:  12.w,
-                  vertical:  6.h,
-                ),
-              ),
-              label: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CommonText(
-                    text: widget.buttonName ?? "Check Now",
-                    fontSize:  7.sp,
-                    color: AppColors.backGroundColor,
-                    fontWeight: AppFontWeights.medium,
-                  ),
-                  SizedBox(width: 4.w),
-                  Icon(Icons.arrow_forward,
-                      size:  14.sp,
-                      color: AppColors.backGroundColor),
-                ],
-              ),
-            ),
-          ),
+    final controller = Get.find<CWebHomeController>();
+    final imageHeight = isMobile! ? Get.width * 0.4 : Get.height * 0.18;
 
-        ],
-      ),
-    );
-  }
-  Widget _imageBox(String url) {
-    return Padding(
-      padding:  EdgeInsets.all(4.r),
+    return GestureDetector(
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.r),
-          image: DecorationImage(
-            image: NetworkImage(url),
-            fit: BoxFit.cover,
+          borderRadius: BorderRadius.circular(12.r),
+          // color: AppColors.backGroundColor,
+        ),
+        child: SingleChildScrollView(
+          physics: NeverScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Stack(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: Image.network(
+                      (product['image']?.isNotEmpty == true) ? product['image']! : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                      height: imageHeight,
+                      // height: imageHeight,
+                      width: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Image.network(
+                          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                          height: imageHeight,
+                          width: double.infinity,
+                          fit: BoxFit.cover,
+                        );
+                      },
+                    ),
+                  ),
+                  if ((product['offer']?.isNotEmpty ?? false)) Positioned(top: 0, left: 0, child: _offerTag()),
+                  Positioned(
+                    top: 8.h,
+                    right: 8.w,
+                    child: InkWell(
+                      onTap: wishlistController?.loadingProductId.value == product['id']
+                          ? null
+                          : () {
+                              if (onFavorite != null) {
+                                onFavorite!();
+                              }
+                            },
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Icon(
+                            (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) ? Icons.favorite : Icons.favorite_border,
+                            color: (product['isLiked'] == 'true') || (isFavorite != null ? isFavorite! : controller.isFavorite(product['name'] ?? "")) ? AppColors.pinkMagenta : AppColors.darkGray,
+                            size: isMobile! ? 16.sp : 20.sp,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  // if(isCarbonView??false)
+                  if (isShowCarbonProduct ?? false && !isMobile!)
+                    Positioned(
+                      bottom: isMobile! ? 50.h : 45.h,
+                      left: 20.w,
+                      right: 20.w,
+                      child: _lowCarbonBadge(),
+                    ),
+                  if (isShowAddToBag ?? false && !isMobile!)
+                    Positioned(
+                      bottom: 12.h,
+                      left: 12.w,
+                      right: 12.w,
+                      child: InkWell(
+                        onTap: isAddToBagLoading == true
+                            ? null
+                            : () {
+                                print("Product: ${product['name']}");
+                                if (onAddToBag != null) {
+                                  onAddToBag!();
+                                }
+                              },
+                        child: _addToBagButton(),
+                      ),
+                    ),
+                ],
+              ),
+              Padding(
+                padding: EdgeInsets.all(isMobile! ? 4.w : 8.w),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CommonText(
+                          text: product['name'] ?? "",
+                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall : AppDimensions.fontMedium,
+                          fontWeight: AppFontWeights.extraBold,
+                          color: AppColors.buttonColor,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Spacing.width(4),
+                        getSvgImage(ImagePath.carbon, color: AppColors.darkGreen, height: 12.h, width: 12.w),
+                      ],
+                    ),
+                    Spacing.height((isMobile ?? false) ? 0.w : 4.h),
+                    Row(
+                      children: [
+                        CommonText(
+                          text: "${product['weight']} / " ?? "",
+                          fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontMedium,
+                          fontWeight: AppFontWeights.extraBold,
+                          color: AppColors.buttonColor,
+                        ),
+                        Spacing.width(4),
+                        Expanded(
+                          child: Row(
+                            children: [
+                              CommonText(
+                                text: product['price'] ?? "",
+                                fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall,
+                                fontWeight: AppFontWeights.bold,
+                                color: AppColors.buttonColor,
+                              ),
+                              Spacing.width((isMobile ?? false) ? 2 : 4),
+                              Flexible(
+                                child: CommonText(
+                                  text: "MRP ${product['mrp'] ?? ""}",
+                                  fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 4.sp : AppDimensions.fontSmall,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.buttonColor,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (product['discount'] != null && product['discount']!.isNotEmpty && product['discount'] != "00" && product['discount'] != "0")
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
+                            decoration: BoxDecoration(
+                              color: AppColors.blue,
+                              borderRadius: BorderRadius.circular(4.r),
+                            ),
+                            child: CommonText(
+                              text: "${product['discount']}% OFF",
+                              fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall - 2,
+                              fontWeight: AppFontWeights.extraBold,
+                              color: AppColors.backGroundColor,
+                            ),
+                          ),
+                      ],
+                    ),
+                    SizedBox(height: (isMobile ?? false) ? 0.w : 4.h),
+                    if (isRatingShow)
+                      Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.only(top: 3.h),
+                            child: CustomRatingBar(
+                              currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
+                              onRatingChanged: (rating) {},
+                              allowHalfRating: true,
+                              size: 15.sp,
+                              activeColor: AppColors.darkOrange,
+                              isReadOnly: true,
+                            ),
+                          ),
+                          Spacing.width(2),
+                          CommonText(
+                            text: product['rating'] ?? "0",
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 0.sp : AppDimensions.fontMedium,
+                            fontWeight: AppFontWeights.semiBold,
+                            color: AppColors.buttonColor,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    Spacing.height((isMobile ?? false) ? 0.w : 4.h),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
-}
 
-class ShopNowCard extends StatelessWidget {
-  final bool isMobile;
-  const ShopNowCard({super.key, this.isMobile = true});
-
-  @override
-  Widget build(BuildContext context) {
+  Widget _addToBagButton() {
+    final isLoading = isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'];
     return Container(
+      padding: EdgeInsets.symmetric(vertical: 2.h),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        color: AppColors.backGroundColor,
-        border: Border.all(color: Colors.grey.shade300),
+        color: AppColors.blue,
+        borderRadius: BorderRadius.circular(20.r),
       ),
-      child: Column(
+      child: Center(
+        child: isLoading
+            ? CommonLoader(color: AppColors.backGroundColor, size: 14.sp, strokeWidth: 2.w)
+            : CommonText(
+                text: AppTexts.addToBag,
+                fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall - 1.sp,
+                fontWeight: AppFontWeights.bold,
+                color: AppColors.backGroundColor,
+              ),
+      ),
+    );
+  }
+
+  Widget _lowCarbonBadge() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: isMobile! ? 2.h : 4.h),
+      decoration: BoxDecoration(
+        color: AppColors.darkGreen,
+        borderRadius: BorderRadius.circular(20.r),
+        gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
+      ),
+      child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.shopping_bag_outlined, size: isMobile ? Get.width * 0.12 : Get.width * 0.08, color: Colors.pinkAccent),
-          SizedBox(height: 12.h),
-          Text(
-            "More than you expect…",
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: isMobile ? 12.sp : 14.sp, fontWeight: FontWeight.w500),
-          ),
-          SizedBox(height: 16.h),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: isMobile ? 16.w : 20.w, vertical: isMobile ? 8.h : 10.h),
-            decoration: BoxDecoration(
-              color: Colors.green,
-              borderRadius: BorderRadius.circular(8.r),
-            ),
-            child: Text(
-              "Shop Now →",
-              style: TextStyle(color: AppColors.backGroundColor, fontSize: isMobile ? 10.sp : 14.sp),
-            ),
+          getSvgImage(ImagePath.carbon, color: AppColors.backGroundColor, height: isMobile! ? 14.h : 16.h, width: isMobile! ? 14.w : 16.w),
+          Spacing.width(2),
+          CommonText(
+            text: AppTexts.lowCarbonProduct,
+            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 4.sp,
+            fontWeight: AppFontWeights.semiBold,
+            color: AppColors.backGroundColor,
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _offerTag() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.only(bottomRight: Radius.circular(12.r), topLeft: Radius.circular(12.r)),
+        gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
+      ),
+      child: CommonText(
+        text: product['offer'] ?? "",
+        fontSize: isMobile! ? 8.sp : AppDimensions.fontSmall - 4.sp,
+        fontWeight: AppFontWeights.extraBold,
+        color: AppColors.backGroundColor,
       ),
     );
   }
@@ -685,9 +829,8 @@ class ArrowButton extends StatelessWidget {
   }
 }
 
-
 class DurationWidget extends StatefulWidget {
-  const DurationWidget({Key? key}) : super(key: key);
+  const DurationWidget({super.key});
 
   @override
   State<DurationWidget> createState() => _DurationWidgetState();
@@ -734,8 +877,7 @@ class _DurationWidgetState extends State<DurationWidget> {
         padding: EdgeInsets.symmetric(horizontal: 10.0.r, vertical: 8.r),
         child: Row(
           children: [
-            Icon(Icons.watch_later_outlined,
-                color: AppColors.darkOrange, size: 18.sp),
+            Icon(Icons.watch_later_outlined, color: AppColors.darkOrange, size: 18.sp),
             Spacing.width(4),
             CommonText(
               text: "$hours:$minutes:$seconds",
