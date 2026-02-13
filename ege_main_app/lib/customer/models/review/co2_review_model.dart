@@ -32,6 +32,7 @@ class CO2ReviewModel {
   final DateTime createdAt;
   final DateTime updatedAt;
   final int v;
+  final String userName;
 
   CO2ReviewModel({
     required this.id,
@@ -43,6 +44,7 @@ class CO2ReviewModel {
     required this.createdAt,
     required this.updatedAt,
     required this.v,
+    required this.userName,
   });
 
   factory CO2ReviewModel.fromJson(Map<String, dynamic> json) {
@@ -56,6 +58,7 @@ class CO2ReviewModel {
       createdAt: DateTime.parse(json["createdAt"] ?? DateTime.now().toIso8601String()),
       updatedAt: DateTime.parse(json["updatedAt"] ?? DateTime.now().toIso8601String()),
       v: json["__v"] ?? 0,
+      userName: json["userName"] ?? 'Anonymous User',
     );
   }
 
@@ -70,6 +73,7 @@ class CO2ReviewModel {
       "createdAt": createdAt.toIso8601String(),
       "updatedAt": updatedAt.toIso8601String(),
       "__v": v,
+      "userName": userName,
     };
   }
 }

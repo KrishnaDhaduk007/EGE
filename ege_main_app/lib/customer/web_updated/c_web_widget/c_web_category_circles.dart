@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/mobile/screens/category/customer_mobile_category_screen.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
@@ -45,23 +46,28 @@ class CategoryCircles extends StatelessWidget {
           if (isMobile) {
             return Padding(
               padding: EdgeInsets.all(8.0.r),
-              child: Column(
-                children: [
-                  Container(
-                    height: Get.height * 0.10,
-                    width: Get.width * 0.16,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first)
-                            : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
-                        fit: BoxFit.cover,
-                        onError: (exception, stackTrace) {},
+              child: InkWell(
+                onTap: isMobile ? () {
+                  Get.to(() => CustomerMobileCategoryScreen());
+                } : null,
+                child: Column(
+                  children: [
+                    Container(
+                      height: Get.height * 0.10,
+                      width: Get.width * 0.16,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        image: DecorationImage(
+                          image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first)
+                              : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
+                          fit: BoxFit.cover,
+                          onError: (exception, stackTrace) {},
+                        ),
                       ),
                     ),
-                  ),
-                  CommonText(text: category.name ?? "", fontSize: isMobile ? AppDimensions.fontNenoSmall : AppDimensions.fontNenoSmall + 6.sp, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
-                ],
+                    CommonText(text: category.name ?? "", fontSize: isMobile ? AppDimensions.fontNenoSmall : AppDimensions.fontNenoSmall + 6.sp, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
+                  ],
+                ),
               ),
             );
           } else {

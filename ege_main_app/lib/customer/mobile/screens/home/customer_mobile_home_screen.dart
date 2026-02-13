@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
@@ -11,6 +12,7 @@ import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_or
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
@@ -72,7 +74,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
 
     ever(profileController.profileData, (profile) {
       if (profile != null) {
-        final isBusiness = profile.customerType == "b2b";
+        final isBusiness = profile.customerType == ApiParams.b2b;
         homeController.rxValue.value = isBusiness;
       }
     });
@@ -158,7 +160,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                           FutureBuilder<String>(
                             future: Constant().getCurrentLocationAddress(),
                             builder: (context, snapshot) {
-                              String userAddress = 'Current Location';
+                              String userAddress = '';
                       
                               if (snapshot.connectionState == ConnectionState.waiting) {
                                 return CommonLoader(color: AppColors.backGroundColor,size: 15.h,strokeWidth: 1.5.w);
@@ -465,8 +467,11 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   SubscriptionPackSection(
                     subscriptionController: cSubscriptionController,
                     searchQuery: homeController.searchQuery.value,
-                    onTap: (name){
+                    onTap: (name) {
                       Get.to(() => SubscriptionListScreen(titleText:name));
+                    },
+                    seeAllOnTap: () {
+                      Get.to(() => CustomerMobileSubscriptionScreen());
                     },
                   );
                 })

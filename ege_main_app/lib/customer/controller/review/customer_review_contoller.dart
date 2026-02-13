@@ -14,6 +14,8 @@ class CustomerReviewController extends GetxController {
   RxBool isDeleteCO2ReviewLoading = false.obs;
   RxBool isUpdateCO2ReviewLoading = false.obs;
   RxBool isGetProductReviewsLoading = false.obs;
+  RxBool isProductReviewsAscending = false.obs;
+  RxBool isCO2ReviewsAscending = false.obs;
   
   Rx<CO2ReviewResponseModel?> co2ReviewsData = Rx<CO2ReviewResponseModel?>(null);
   Rx<CO2ReviewResponseModel?> productReviewsData = Rx<CO2ReviewResponseModel?>(null);
@@ -39,10 +41,12 @@ class CustomerReviewController extends GetxController {
           if (type == ApiParams.co2Review) {
             co2ReviewsList.value = allReviews.where((review) => review.type == ApiParams.co2Review).toList();
             co2ReviewsData.value = responseModel;
+            _sortCO2Reviews();
             isGetCO2ReviewsLoading(false);
           } else {
             productReviewsList.value = allReviews.where((review) => review.type == ApiParams.review).toList();
             productReviewsData.value = responseModel;
+            _sortProductReviews();
             isGetProductReviewsLoading(false);
           }
         },
@@ -155,5 +159,33 @@ class CustomerReviewController extends GetxController {
         },
       ),
     );
+  }
+
+  void productReviewsSort() {
+    isProductReviewsAscending.value = !isProductReviewsAscending.value;
+    _sortProductReviews();
+  }
+
+  void cO2ReviewsSort() {
+    isCO2ReviewsAscending.value = !isCO2ReviewsAscending.value;
+    _sortCO2Reviews();
+  }
+
+  void _sortProductReviews() {
+    if (isProductReviewsAscending.value) {
+      productReviewsList.sort((a, b) => a.rating.compareTo(b.rating));
+    } else {
+      productReviewsList.sort((a, b) => b.rating.compareTo(a.rating));
+    }
+    productReviewsList.refresh();
+  }
+
+  void _sortCO2Reviews() {
+    if (isCO2ReviewsAscending.value) {
+      co2ReviewsList.sort((a, b) => a.rating.compareTo(b.rating));
+    } else {
+      co2ReviewsList.sort((a, b) => b.rating.compareTo(a.rating));
+    }
+    co2ReviewsList.refresh();
   }
 }

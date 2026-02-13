@@ -84,7 +84,8 @@ class CustomerMainScreenState extends State<CustomerMainScreen> {
 
     if(_pages.isEmpty){
       _pages = [
-        HomeResponsive(),
+        // HomeResponsive(),
+        CustomerMobileHomeScreen(),
         CustomerMobileSearchScreen(),
         CustomerMobileCategoryScreen(),
         CustomerMobileSubscriptionScreen(),

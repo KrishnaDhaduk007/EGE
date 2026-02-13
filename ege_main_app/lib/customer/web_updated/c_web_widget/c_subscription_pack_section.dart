@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,122 +9,6 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
 
-// class SubscriptionPackSection extends StatelessWidget {
-//   final SubscriptionController subscriptionController;
-//
-//   const SubscriptionPackSection({
-//     super.key,
-//     required this.subscriptionController,
-//   });
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         CommonText(
-//           text: "Subscription pack",
-//           fontSize: AppDimensions.fontXLarge,
-//           fontWeight: AppFontWeights.semiBold,
-//           color: AppColors.buttonColor,
-//         ),
-//         Spacing.height(32),
-//
-//         // Plans Row
-//         Obx(() {
-//           final plans = subscriptionController.subscriptionPlans;
-//           return Row(
-//             children: List.generate(plans.length, (index) {
-//               final plan = plans[index];
-//               final isSelected =
-//               subscriptionController.selectedPlans.contains(plan['id']);
-//               return Expanded(
-//                 child: Padding(
-//                   padding: EdgeInsets.symmetric(horizontal: 6.w),
-//                   child: _buildSubscriptionCard(
-//                     context,
-//                     price: plan['price'],
-//                     letter: plan['letter'],
-//                     bgColor: plan['color'],
-//                     title: plan['title'],
-//                     textColor: plan['textColor'],
-//                     purchased: plan['purchased'],
-//                     isFavorite: isSelected,
-//                   ),
-//                 ),
-//               );
-//             }),
-//           );
-//         }),
-//       ],
-//     );
-//   }
-//
-//   Widget _buildSubscriptionCard(
-//       BuildContext context, {
-//         String? letter,
-//         Color? bgColor,
-//         String? title,
-//         String? price,
-//         String? purchased,
-//         Color? textColor,
-//         required bool isFavorite,
-//       }) {
-//     final screenHeight = MediaQuery.of(context).size.height;
-//     final screenWidth = MediaQuery.of(context).size.width;
-//     final isMobile = screenWidth < 600;
-//
-//     double containerHeight =
-//     isMobile ? screenHeight * 0.28 : screenHeight * 0.26;
-//
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         Container(
-//           height: containerHeight,
-//           padding: AppDimensions.paddingAllXMedium,
-//           decoration: BoxDecoration(
-//             color: bgColor,
-//             borderRadius: BorderRadius.circular(20.r),
-//           ),
-//           child: Center(
-//             child: CommonText(
-//               text: "$letter",
-//               fontSize: 80.sp,
-//               fontWeight: AppFontWeights.bold,
-//               color: textColor ?? AppColors.blueLightGray,
-//             ),
-//           ),
-//         ),
-//         Spacing.height(12),
-//         CommonText(
-//           text: "$title",
-//           fontSize: AppDimensions.fontMedium,
-//           fontWeight: AppFontWeights.bold,
-//           color: AppColors.buttonColor,
-//         ),
-//         Spacing.height(4),
-//         Row(
-//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//           children: [
-//             CommonText(
-//               text: "$price",
-//               fontSize: AppDimensions.fontMedium,
-//               fontWeight: AppFontWeights.bold,
-//               color: AppColors.buttonColor,
-//             ),
-//             CommonText(
-//               text: "$purchased",
-//               fontSize: AppDimensions.fontMedium,
-//               fontWeight: AppFontWeights.medium,
-//               color: AppColors.blueLightGray,
-//             ),
-//           ],
-//         ),
-//       ],
-//     );
-//   }
-// }
 class SubscriptionPackSection extends StatelessWidget {
   final String? title;
   final SubscriptionController subscriptionController;
@@ -132,9 +17,10 @@ class SubscriptionPackSection extends StatelessWidget {
   final String? buttonName;
   final String? searchQuery;
   final void Function(String title)? onTap;
+  final VoidCallback? seeAllOnTap;
 
   const SubscriptionPackSection(
-      {super.key, required this.subscriptionController, this.title,   this.showLastWidget, this.cardTitle, this.buttonName, this.searchQuery, this.onTap});
+      {super.key, required this.subscriptionController, this.title,   this.showLastWidget, this.cardTitle, this.buttonName, this.searchQuery, this.onTap, this.seeAllOnTap});
 
   @override
   Widget build(BuildContext context) {
@@ -147,12 +33,11 @@ class SubscriptionPackSection extends StatelessWidget {
       }).toList();
     }
 
-    final listHeight = 300.h; // section height
+    final listHeight = 300.h;
     final cardWidth = showLastWidget??false ?  MediaQuery.of(context).size.width * 0.135 :MediaQuery.of(context).size.width * 0.128;
 
     final rightWidth = MediaQuery.of(context).size.width * 0.10;
 
-    // If no results and search is active, return empty SizedBox
     if ((filteredPlans == null || filteredPlans.isEmpty) && searchQuery != null && searchQuery!.isNotEmpty) {
       return SizedBox.shrink();
     }
@@ -165,7 +50,7 @@ class SubscriptionPackSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CommonText(
-              text: title ?? "Subscription pack",
+              text: title ?? "-",
               fontSize: isMobile
                   ? AppDimensions.fontMedium
                   : AppDimensions.fontSmall,
@@ -173,19 +58,20 @@ class SubscriptionPackSection extends StatelessWidget {
               color: AppColors.buttonColor,
             ),
             isMobile
-                ? CommonText(
-                    text: "See All",
-                    fontSize: 12.sp,
-                    fontWeight: AppFontWeights.semiBold,
-                    color: AppColors.blueLightGray,
-                    decoration: TextDecoration.underline,
+                ? GestureDetector(
+                    onTap: seeAllOnTap,
+                    child: CommonText(
+                      text: AppTexts.seeAll,
+                      fontSize: AppDimensions.fontSmall,
+                      fontWeight: AppFontWeights.semiBold,
+                      color: AppColors.blueLightGray,
+                      decoration: TextDecoration.underline,
+                    ),
                   )
                 : SizedBox.shrink(),
           ],
         ),
         Spacing.height(isMobile ? 16.h : 32.h),
-        // Obx(() {
-
         isMobile
             ? SizedBox(
                 height: MediaQuery.of(context).size.height * 0.28,
@@ -224,7 +110,6 @@ class SubscriptionPackSection extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // LEFT: make it scrollable to avoid overflow
                     Expanded(
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
@@ -253,8 +138,7 @@ class SubscriptionPackSection extends StatelessWidget {
                     ),
 
                     if(showLastWidget??false)
-                      SizedBox(width: 4.w),
-
+                      Spacing.width(4),
                     if(showLastWidget??false)
                     Padding(
                       padding: EdgeInsets.only(left:  8.w,right: 8.w,bottom: 20),
@@ -287,10 +171,8 @@ class SubscriptionPackSection extends StatelessWidget {
 
     double containerHeight = isMobile ? 160.h : 220.h;
     double letterFontSize = isMobile ? 50.sp : 80.sp;
-    double titleFontSize =
-        isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
-    double priceFontSize =
-        isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
+    double titleFontSize = isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
+    double priceFontSize = isMobile ? AppDimensions.fontSmall : AppDimensions.fontSmall;
 
 
     return Column(
@@ -302,15 +184,15 @@ class SubscriptionPackSection extends StatelessWidget {
             padding: EdgeInsets.all(
                 isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
             decoration: BoxDecoration(
-              color: _getPlanColor(index),
+              color: subscriptionController.getPlanColor(index),
               borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
             ),
             child: Center(
               child: CommonText(
-                text:_getPlanLetter(index),
+                text:subscriptionController.getPlanLetter(index),
                 fontSize: letterFontSize,
                 fontWeight: AppFontWeights.bold,
-                color: _getPlanTextColor(index),
+                color: subscriptionController.getPlanTextColor(index),
                 // color: AppColors.blueLightGray,
               ),
             ),
@@ -345,31 +227,5 @@ class SubscriptionPackSection extends StatelessWidget {
       ],
     );
   }
-  Color _getPlanColor(int index) {
-    final colors = [
-      Color(0xFFFFE1E6),
-      Color(0xFFE1F3FF),
-      Color(0xFFFFE8D1),
-      Color(0xFFFFE1FF),
-      Color(0xFFFFF3E8),
-      Color(0xFFDDFFE7),
-    ];
-    return colors[index % colors.length];
-  }
-  Color _getPlanTextColor(int index) {
-    final textColors = [
-      Color(0xFFFF6B9D),
-      Color(0xFF4AC8FF),
-      Color(0xFFFF8C42),
-      Color(0xFFFF6BFF),
-      Color(0xFFE6B17C),
-      Color(0xFF7EEB9F),
-    ];
-    return textColors[index % textColors.length];
-  }
 
-  String _getPlanLetter(int index) {
-    final letters = ['A', 'B', 'C', 'E', 'P', 'Cl'];
-    return letters[index % letters.length];
-  }
 }
