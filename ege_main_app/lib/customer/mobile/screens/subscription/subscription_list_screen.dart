@@ -390,24 +390,24 @@ class _SubscriptionListScreenState extends State<SubscriptionListScreen> {
                           text: AppTexts.subscribeVitaminAPack,
                           isLoading: subscriptionController.isSubscribeLoading.value,
                           onPressed: () {
-                            // if (subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.isNotEmpty == true) {
-                            //   final firstPlan = subscriptionController.subscriptionPlansData.value!.subscriptionPlans!.first;
-                            //
-                            //   final subscriptionRequest = SubscribePlanRequestModel(
-                            //     startDate: "2024-03-01",
-                            //     deliveryAddress: "123 Main St, City",
-                            //     pincode: "123456",
-                            //     customerContactNumber: "9876543210",
-                            //     paymentMethod: "cash_on_delivery",
-                            //   );
-                            //
-                            //   subscriptionController.subscribePlan(
-                            //     requestData: subscriptionRequest,
-                            //     subscriptionsId: firstPlan.id!,
-                            //   );
-                            // } else {
-                            //   Constant().showCommonSnackBar(message: "No subscription plans available", isError: true);
-                            // }
+                            if (subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.isNotEmpty == true) {
+                              final firstPlan = subscriptionController.subscriptionPlansData.value!.subscriptionPlans!.first;
+
+                              final subscriptionRequest = SubscribePlanRequestModel(
+                                startDate: "2024-03-01",
+                                deliveryAddress: "123 Main St, City",
+                                pincode: "123456",
+                                customerContactNumber: "9876543210",
+                                paymentMethod: "cash_on_delivery",
+                              );
+
+                              subscriptionController.subscribePlan(
+                                requestData: subscriptionRequest,
+                                subscriptionsId: firstPlan.id!,
+                              );
+                            } else {
+                              Constant().showCommonSnackBar(message: "No subscription plans available", isError: true);
+                            }
                           },
                         ),
                       ),
