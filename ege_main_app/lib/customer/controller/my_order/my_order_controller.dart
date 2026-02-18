@@ -1,8 +1,12 @@
+import 'package:ege_main_app/api_service/api_client.dart';
+import 'package:ege_main_app/api_service/api_const.dart';
+import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/models/tep/web_my_order_item_model.dart';
-import 'package:ege_main_app/customer/models/order_tracking_model.dart';
+import 'package:ege_main_app/delivery/model/delivery_order/order_detail_model.dart';
 import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,16 +14,34 @@ class MyOrderController extends GetxController {
   RxInt selectedFilterIndex = 0.obs;
   bool filterStatus = false;
 
-  Rx<OrderTrackingModel?> orderTrackingData = Rx<OrderTrackingModel?>(null);
-  RxBool isTrackingLoading = false.obs;
-  RxString trackingError = ''.obs;
+  var orderDetailList = Rx<OrderDetailModel?>(null);
+  var isOrderDetailLoading = false.obs;
+
+  void getOrderByIdDetails({required String orderId}) {
+    isOrderDetailLoading(true);
+    orderDetailList.value = null;
+
+    ApiClient().getRequest<Map<String, dynamic>>(
+      url: ApiConstant.getOrderByIdUrl(orderId),
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isOrderDetailLoading(false);
+          orderDetailList.value = OrderDetailModel.fromJson(data);
+        },
+        onErrorCallback: (message, code) {
+          isOrderDetailLoading(false);
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
 
   final List<Map<String, dynamic>> filters = [
     {'label': 'Assigned ', 'isHighlighted': true},
     {'label': 'Pending', 'isHighlighted': false},
     {'label': 'Completed', 'isHighlighted': false},
-    {'label': 'Received', 'isHighlighted': false},
-    {'label': 'Confirmed', 'isHighlighted': false},
+    // {'label': 'Received', 'isHighlighted': false}, // Temporarily hidden
+    // {'label': 'Confirmed', 'isHighlighted': false}, // Temporarily hidden
     {'label': 'Cancelled', 'isHighlighted': false},
   ];
 
@@ -42,15 +64,15 @@ class MyOrderController extends GetxController {
           selectedStatus = AppTexts.completed;
           filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
           break;
+        // case 3:
+        //   selectedStatus = AppTexts.received;
+        //   filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+        //   break;
+        // case 4:
+        //   selectedStatus = AppTexts.confirmed;
+        //   filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+        //   break;
         case 3:
-          selectedStatus = AppTexts.received;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
-          break;
-        case 4:
-          selectedStatus = AppTexts.confirmed;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
-          break;
-        case 5:
           selectedStatus = AppTexts.cancelled;
           filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase() || deliveryHistory.status.toLowerCase() == 'Canceled';
           break;
@@ -72,11 +94,11 @@ class MyOrderController extends GetxController {
         return AppTexts.pending;
       case 2:
         return AppTexts.completed;
+      // case 3:
+      //   return AppTexts.received;
+      // case 4:
+      //   return AppTexts.confirmed;
       case 3:
-        return AppTexts.received;
-      case 4:
-        return AppTexts.confirmed;
-      case 5:
         return AppTexts.canceled;
       default:
         return AppTexts.assigned;
@@ -91,11 +113,11 @@ class MyOrderController extends GetxController {
         return const Color(0xffFFF5EA);
       case 2:
         return const Color(0xFFF2FDF6);
+      // case 3:
+      //   return AppColors.pinkMagenta.withOpacity(0.09);
+      // case 4:
+      //   return AppColors.alertRed.withOpacity(0.09);
       case 3:
-        return AppColors.pinkMagenta.withOpacity(0.09);
-      case 4:
-        return AppColors.alertRed.withOpacity(0.09);
-      case 5:
         return AppColors.blue.withOpacity(0.09);
       default:
         return AppColors.lightXXGray;
@@ -110,11 +132,11 @@ class MyOrderController extends GetxController {
         return AppColors.darkOrange;
       case 2:
         return AppColors.successGreen;
+      // case 3:
+      //   return AppColors.pinkMagenta;
+      // case 4:
+      //   return AppColors.alertRed;
       case 3:
-        return AppColors.pinkMagenta;
-      case 4:
-        return AppColors.alertRed;
-      case 5:
         return AppColors.blue;
       default:
         return Colors.green;

@@ -1,9 +1,9 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_card.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_tracking_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_order_status_screen.dart';
 import 'package:ege_main_app/delivery/controller/history/delivery_history_controller.dart';
 import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_detail_order_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';

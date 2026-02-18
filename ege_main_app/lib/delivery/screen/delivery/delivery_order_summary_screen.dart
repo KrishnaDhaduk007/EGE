@@ -31,7 +31,7 @@ class DOrderSummaryScreen extends StatefulWidget {
 }
 
 class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
-  late final DHomeController dHomeController;
+  late final DeliveryHomeController dHomeController;
   
   var customerLatitude = Rx<double?>(null);
   var customerLongitude = Rx<double?>(null);
@@ -41,10 +41,10 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
   void initState() {
     super.initState();
     try {
-      dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
+      dHomeController = Get.find<DeliveryHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
     } catch (e) {
       final tag = widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen;
-      dHomeController = Get.put(DHomeController(), tag: tag);
+      dHomeController = Get.put(DeliveryHomeController(), tag: tag);
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       dHomeController.getOrderDetails(orderId: widget.orderId);

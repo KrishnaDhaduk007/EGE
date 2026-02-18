@@ -24,7 +24,7 @@ class CancelOrderScreen extends StatefulWidget {
 }
 
 class _CancelOrderScreenState extends State<CancelOrderScreen> {
-  final DHomeController dHomeController = Get.put(DHomeController());
+  final DeliveryHomeController dHomeController = Get.put(DeliveryHomeController());
 
   String? selectedReason;
   final TextEditingController _otherReasonController = TextEditingController();

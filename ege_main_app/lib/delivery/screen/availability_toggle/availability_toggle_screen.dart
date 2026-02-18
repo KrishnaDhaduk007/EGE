@@ -20,7 +20,7 @@ class AvailabilityToggleScreen extends StatefulWidget {
 
 class _AvailabilityToggleScreenState extends State<AvailabilityToggleScreen> {
   RxBool rxValue = false.obs;
-  final DHomeController dHomeController = Get.put(DHomeController());
+  final DeliveryHomeController dHomeController = Get.put(DeliveryHomeController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(

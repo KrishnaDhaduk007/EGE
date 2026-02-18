@@ -1,4 +1,3 @@
-/// Added 22/09/2025
 import 'package:ege_main_app/customer/widgets/common_map_preview_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -12,8 +11,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
-class CLiveTrackingScreen extends StatelessWidget {
-  CLiveTrackingScreen({super.key});
+class CustomerMobileLiveTrackingScreen extends StatelessWidget {
+  CustomerMobileLiveTrackingScreen({super.key});
   final pickup = LatLng(48.8584, 2.2945);
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
@@ -87,16 +86,16 @@ class CLiveTrackingScreen extends StatelessWidget {
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
             ),
-            Spacer(),
-            Container(
-                padding: EdgeInsets.all(10.r),
-                decoration: BoxDecoration(color: AppColors.buttonColor, borderRadius: BorderRadius.circular(10.r)),
-                child: CommonText(
-                  text: AppTexts.orderStatus,
-                  color: AppColors.backGroundColor,
-                  fontSize: AppDimensions.fontSmall - 4,
-                  fontWeight: AppFontWeights.extraBold,
-                )),
+            // Spacer(),
+            // Container(
+            //     padding: EdgeInsets.all(10.r),
+            //     decoration: BoxDecoration(color: AppColors.buttonColor, borderRadius: BorderRadius.circular(10.r)),
+            //     child: CommonText(
+            //       text: AppTexts.orderStatus,
+            //       color: AppColors.backGroundColor,
+            //       fontSize: AppDimensions.fontSmall - 4,
+            //       fontWeight: AppFontWeights.extraBold,
+            //     )),
           ],
         ),
       ),

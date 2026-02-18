@@ -391,7 +391,7 @@ class DeliveryProfileController extends GetxController {
 
           // Update availability in home controller if it exists
           try {
-            final homeController = Get.find<DHomeController>();
+            final homeController = Get.find<DeliveryHomeController>();
             homeController.updateAvailabilityFromProfile();
           } catch (e) {
             // Home controller might not be initialized yet

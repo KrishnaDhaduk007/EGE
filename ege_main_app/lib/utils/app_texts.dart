@@ -273,6 +273,9 @@ class AppTexts {
   static const String purchasedItem = "Purchased Item";
   static const String shipment = "Shipment";
   static const String receipt = "Receipt";
+  static const String customer = "Customer";
+  static const String customerExampleCom = "customer@example.com";
+  static const String customerExampleNo = "0000000000";
   static const String shippingInformation = "Shipping Information";
   static const String customerAndOrderDetails = "Customer & Order details";
   static const String quantity = "Quantity";
@@ -746,6 +749,7 @@ class AppTexts {
   static const String enableFingerprint = "Enable Fingerprint";
   static const String useMyCurrentLocation = "Use my current location";
   static const String orderForwardedMessage = "The order will be forwarded to the seller. Please check the status of your order in the transaction list.";
+  static const String orderForwardedMessageWithSpace = "The order will be forwarded to the seller. Please check\nthe status of your order in the transaction list.";
   static const String hintFullAddress = "1234 Oakwood Drive, Springfield, IL 62701 - United States";
   static const String youMightAlsoLike = "You might also like";
   static const String enableFingerprintAuth = "Enable your fingerprint authentication\nas your security.";
@@ -776,6 +780,7 @@ class AppTexts {
   static const String purchaseNumber = "Purchase number";
   static const String hintText2509226632 = "2509226632";
   static const String ordersWillBeReceived  = "Orders will be received 24 July 2025";
+  static const String ordersWillBeReceivedIn2Days  = "Orders will be received in 2 days";
   static const String purchaseTime = "Purchase time";
   static const String canceledDate = "Canceled date";
   static const String getStartedAgreement = 'By tapping "Get Started" and using the EGE app, you’re agreeing to our ';
@@ -784,6 +789,7 @@ class AppTexts {
   static const String orderOnWayToDeliver  = "Order is on way to deliver";
   static const String packageArrivingSoon  = "Package has been arrive soon";
   static const String use  = "Use";
+  static const String free  = "Free";
   static const String useVoucher  = "Use Voucher";
   static const String userReviews  = "User Reviews";
   static const String details  = "Details";
@@ -865,6 +871,7 @@ class AppTexts {
   static const String noReferralsYet = "No referrals yet";
   static const String pleaseFillAllRequiredFields = "Please fill all required fields";
   static const String forRegistrationNeedToUpload = "For registration need to upload Bike or Heavy Duty vehicle photo and RC book.";
+  static const String profileRequiredPleaseComplete = "Profile Required, Please complete your profile before checkout";
   static const String bankDetail = "Bank Detail";
   static const String bankName = "Bank Name";
   static const String submittedSuccessfully = "1 submitted successfully";

@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -25,7 +26,6 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        // leading: getSvgImage("app_bar_logo.svg"),
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
@@ -77,16 +77,14 @@ class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
                   CommonButton(
                     width: double.infinity,
                     text: AppTexts.exploreMore,
-                    // text: AppTexts.buyAgain,
-                    // fontSize: 13,
+                    textColor: AppColors.backGroundColor,
                     onPressed: () {
-                      Get.to(MyOrderScreen());
+                      Get.offAll(() => CustomerMobileHomeScreen());
                     },
                   ),
                   Spacing.height(15),
                   CommonButton(
                     text: AppTexts.myOrder,
-                    // text: AppTexts.trackOrder,
                     width: double.infinity,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.pinkMagenta,

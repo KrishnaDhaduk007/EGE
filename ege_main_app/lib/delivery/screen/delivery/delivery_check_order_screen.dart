@@ -116,7 +116,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
   }
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
-  late final DHomeController dHomeController;
+  late final DeliveryHomeController dHomeController;
   final TextEditingController _writeReviewController = TextEditingController();
 
   @override
@@ -125,7 +125,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initializeLocationTracking();
     });
-    dHomeController = Get.find<DHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
+    dHomeController = Get.find<DeliveryHomeController>(tag: widget.sourceScreen == ApiParams.deliveryHomeScreen ? ApiParams.deliveryHomeScreen : ApiParams.deliverScreen);
     _animationController = AnimationController(
       duration: Duration(seconds: 1),
       vsync: this,

@@ -1,6 +1,6 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_tracking_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_detail_order_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_order_status_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
@@ -31,9 +31,9 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
 
   void onButtonTap() {
     if (filter == 0 || filter == 1) {
-      Get.to(OrderDetailTrackingScreen(orderId: deliveryHistory.id));
+      Get.to(CustomerMobileOrderStatusScreen(orderId: deliveryHistory.id));
     } else {
-      Get.to(OrderDetailOrderScreen());
+      Get.to(CustomerMobileDetailOrderScreen(orderId: deliveryHistory.id));
     }
   }
 
@@ -41,13 +41,19 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final product = deliveryHistory.products.isNotEmpty ? deliveryHistory.products.first : null;
 
-    return Container(
-      margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(20.r),
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.lightGray),
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+    return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      onTap: () {
+        Get.to(CustomerMobileDetailOrderScreen(orderId: deliveryHistory.id));
+      },
+      child: Container(
+        margin: EdgeInsets.only(bottom: 16.h),
+        padding: EdgeInsets.all(20.r),
+        decoration: BoxDecoration(
+          border: Border.all(color: AppColors.lightGray),
+          borderRadius: BorderRadius.circular(16.r),
+        ),
       child: Column(
         children: [
           Row(
@@ -183,6 +189,7 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
       ),
     );
   }

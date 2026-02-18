@@ -30,7 +30,7 @@ class DeliveryScreen extends StatefulWidget {
 
 class _DeliveryScreenState extends State<DeliveryScreen> {
   final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
-  late final DHomeController dHomeController;
+  late final DeliveryHomeController dHomeController;
   
   var customerLatitude = Rx<double?>(null);
   var customerLongitude = Rx<double?>(null);
@@ -39,7 +39,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
   @override
   void initState() {
     super.initState();
-    dHomeController = Get.put(DHomeController(), tag: ApiParams.deliverScreen);
+    dHomeController = Get.put(DeliveryHomeController(), tag: ApiParams.deliverScreen);
     
     // Show collected tab if coming from collectOrder, otherwise show all orders
     if (widget.showCollectedTab) {

@@ -1,5 +1,5 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_order_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_detail_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/favorite_screen.dart';
 import 'package:ege_main_app/customer/web/screen/profile/customer_web_profile_screen.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -336,7 +336,7 @@ class OrderCard extends StatelessWidget {
                             : "Pay Now",
                         fontSize: 10,
                         onPressed: () {
-                          Get.to(OrderDetailOrderScreen());
+                          Get.to(CustomerMobileDetailOrderScreen(orderId: "",));
                         },
                       );
                     },

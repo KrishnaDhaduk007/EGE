@@ -17,7 +17,7 @@ import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
 /// Added 01/09
-class DHomeController extends GetxController {
+class DeliveryHomeController extends GetxController {
   RxBool isAvailable = false.obs;
   RxInt dailyCapacity = 0.obs;
   var selectStatusIndex = 0.obs;
@@ -361,7 +361,7 @@ class DHomeController extends GetxController {
     orderDetail.value = null;
 
     ApiClient().getRequest<Map<String, dynamic>>(
-      url: "${ApiConstant.ordersUrl}/$orderId",
+      url: ApiConstant.getOrderByIdUrl(orderId),
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isOrderDetailLoading(false);

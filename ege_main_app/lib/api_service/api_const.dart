@@ -93,11 +93,21 @@ class ApiConstant {
   static String orderReviewUrl(String orderId) {
     return "${baseUrl}orders/$orderId/review";
   }
+
   static String getLocationUrl(String orderId) {
     return "${baseUrl}live-tracking/orders/$orderId/location";
   }
+
   static String orderTrackingUrl(String orderId) {
     return "${baseUrl}orders/$orderId/tracking";
+  }
+
+  static String invoiceUrl(String orderId) {
+    return "${baseUrl}orders/$orderId/invoice";
+  }
+
+  static String getOrderByIdUrl(String orderId) {
+    return "${baseUrl}orders/$orderId";
   }
   static const String referralShareUrls = "${baseUrl}referral/share-urls";
   static const String referralInfoUrl = "${baseUrl}referral/info";

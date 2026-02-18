@@ -203,6 +203,17 @@ class Constant {
     }
   }
 
+  String formatDateTime(String isoDate) {
+    try {
+      final dateTime = DateTime.parse(isoDate);
+      final dateStr = DateFormat('dd MMMM yyyy').format(dateTime);
+      final timeStr = DateFormat('h:mm a').format(dateTime);
+      return "$dateStr, $timeStr";
+    } catch (e) {
+      return "";
+    }
+  }
+
   Future<String> getCurrentLocationAddress() async {
     try {
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();

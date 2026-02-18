@@ -73,9 +73,12 @@ class ApiParams {
   static const String priceHigh = "price_high";
   static const String priceLow = "price_low";
   static const String accept = "accept";
+  static const String completed = "completed";
+  static const String invoice = "invoice";
   static const String delivery = "Delivery";
   static const String profile = "profile";
   static const String search = "search";
+  static const String b2b = "b2b";
   static const String userData = "userData";
   static const String eGECustomer = "EGE Customer";
   static const String eGEFarmer = "EGE Farmer";

@@ -1,9 +1,11 @@
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -20,10 +22,10 @@ class PaymentSuccessWidget extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              getSvgImage("payment_ success.svg", height: 180.h, width: 180.w),
+              getSvgImage(ImagePath.paymentSuccessSvg, height: 180.h, width: 180.w),
               Spacing.height(25),
               CommonText(
-                text: "Payment Success!",
+                text:AppTexts.paymentSuccess,
                 color: AppColors.buttonColor,
                 fontSize: AppDimensions.fontXLarge,
                 fontWeight: FontWeight.w700,
@@ -31,8 +33,7 @@ class PaymentSuccessWidget extends StatelessWidget {
               Spacing.height(8),
               CommonText(
                 textAlign: TextAlign.center,
-                text:
-                    "The order will be forwarded to the seller. Please check\nthe status of your order in the transaction list.",
+                text: AppTexts.orderForwardedMessageWithSpace,
                 color: AppColors.blueLightGray,
                 fontSize: AppDimensions.fontMedium,
                 fontWeight: FontWeight.w400,
@@ -40,7 +41,7 @@ class PaymentSuccessWidget extends StatelessWidget {
               Spacing.height(32),
               CommonButton(
                 width: double.infinity,
-                text: "Explore More",
+                text: AppTexts.exploreMore,
                 fontSize: AppDimensions.fontMedium,
                 backgroundColor: AppColors.pinkMagenta,
                 textColor: AppColors.backGroundColor,
@@ -49,7 +50,7 @@ class PaymentSuccessWidget extends StatelessWidget {
               Spacing.height(15),
               CommonButton(
                 width: double.infinity,
-                text: 'Track Order',
+                text: AppTexts.trackOrder,
                 backgroundColor: Colors.transparent,
                 textColor: AppColors.pinkMagenta,
                 borderColor: AppColors.pinkMagenta,

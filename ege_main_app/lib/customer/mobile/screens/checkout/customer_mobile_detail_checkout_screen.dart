@@ -291,7 +291,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
             left: 0,
             right: 0,
             child: Container(
-              // height: 50,
               padding: AppDimensions.paddingAllLarge,
               color: AppColors.transparent,
               width: double.infinity,
@@ -301,7 +300,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 isLoading: cartCheckListController.isCheckoutLoading.value,
                 fontSize: AppDimensions.fontSmall + 1.sp,
                 onPressed: () {
-                  // Store checkout data before payment
                   cartCheckListController.setCheckoutData(
                     deliveryAddressId: widget.selectAddressId ?? '',
                     deliverySpeed: widget.deliveryType,
@@ -328,7 +326,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     userEmail = profileData.email ?? '';
                   }
                   if (userName.isEmpty) {
-                    Constant().showCommonSnackBar(message: "Profile Required, Please complete your profile before checkout", isError: true);
+                    Constant().showCommonSnackBar(message: AppTexts.profileRequiredPleaseComplete, isError: true);
                     return;
                   }
 
@@ -338,9 +336,9 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   Future.delayed(const Duration(milliseconds: 100), () {
                     paymentController.openCheckout(
                       amount: totalAmount.toInt() * 100,
-                      name: userName.isNotEmpty ? userName : 'Customer',
-                      email: userEmail.isNotEmpty ? userEmail : 'customer@example.com',
-                      contact: userContact.isNotEmpty ? userContact : '0000000000',
+                      name: userName.isNotEmpty ? userName : AppTexts.customer,
+                      email: userEmail.isNotEmpty ? userEmail : AppTexts.customerExampleCom,
+                      contact: userContact.isNotEmpty ? userContact : AppTexts.customerExampleNo,
                     );
 
                     Future.delayed(const Duration(seconds: 2), () {

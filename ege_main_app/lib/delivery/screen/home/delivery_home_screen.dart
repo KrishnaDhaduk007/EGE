@@ -31,7 +31,7 @@ class DeliveryHomeScreen extends StatefulWidget {
 }
 
 class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
-  final DHomeController dHomeController = Get.put(DHomeController(), tag: ApiParams.deliveryHomeScreen);
+  final DeliveryHomeController dHomeController = Get.put(DeliveryHomeController(), tag: ApiParams.deliveryHomeScreen);
   final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
 
   var customerLatitude = Rx<double?>(null);

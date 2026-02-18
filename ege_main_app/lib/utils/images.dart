@@ -79,6 +79,7 @@ class ImagePath {
   static const String starFilled = "star-filled.svg";
   static const String share = "share.svg";
   static const String compare = "compare.svg";
+  static const String paymentSuccessSvg = "payment_ success.svg";
   static const String success = "success.svg";
   static const String error = "error.svg";
   static const String warning = "warning.svg";
@@ -136,6 +137,9 @@ class ImagePath {
   static const String shopSvg = "shop.svg";
   static const String planCardSvg = "plan_card.svg";
   static const String boxTickSvg = "box-tick.svg";
+  static const String copySvg = "copy.svg";
+  static const String menuIconSvg = "menu_icon.svg";
+  static const String downloadSvg = "download.svg";
   static const String arrowsSortSvg = "arrows_sort.svg";
   static const String receiptTextSvg = "receipt_text.svg";
   static const String transactionCompletedSvg = "transaction_completed.svg";

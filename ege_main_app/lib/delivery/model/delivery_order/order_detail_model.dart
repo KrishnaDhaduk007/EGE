@@ -21,7 +21,10 @@ class OrderDetail {
   final String? farmerStatus;
   final List<OrderProductDetail> products;
   final double totalAmount;
-  final dynamic coupon;
+  final String? purchaseNumber;
+  final String? receiptNumber;
+  final double subscriptionBenefit;
+  final String? coupon;
   final String? couponCode;
   final double discountAmount;
   final String status;
@@ -54,6 +57,10 @@ class OrderDetail {
   final List<dynamic>? updateHistory;
   final String createdAt;
   final String updatedAt;
+  final String? carbonImpact;
+  final String? shipmentLabel;
+  final double? originalSubtotal;
+  final double? subtotal;
 
   OrderDetail({
     this.currentLocation,
@@ -64,6 +71,9 @@ class OrderDetail {
     this.farmerStatus,
     required this.products,
     required this.totalAmount,
+    this.purchaseNumber,
+    this.receiptNumber,
+    required this.subscriptionBenefit,
     this.coupon,
     this.couponCode,
     required this.discountAmount,
@@ -97,6 +107,10 @@ class OrderDetail {
     this.updateHistory,
     required this.createdAt,
     required this.updatedAt,
+    this.carbonImpact,
+    this.shipmentLabel,
+    this.originalSubtotal,
+    this.subtotal,
   });
 
   factory OrderDetail.fromJson(Map<String, dynamic> json) {
@@ -115,6 +129,9 @@ class OrderDetail {
           .map((e) => OrderProductDetail.fromJson(e))
           .toList(),
       totalAmount: (json["totalAmount"] ?? 0).toDouble(),
+      purchaseNumber: json["purchaseNumber"],
+      receiptNumber: json["receiptNumber"],
+      subscriptionBenefit: (json["subscriptionBenefit"] ?? 0).toDouble(),
       coupon: json["coupon"],
       couponCode: json["couponCode"],
       discountAmount: (json["discountAmount"] ?? 0).toDouble(),
@@ -152,6 +169,10 @@ class OrderDetail {
       updateHistory: json["updateHistory"] as List<dynamic>?,
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
+      carbonImpact: json["carbonImpact"],
+      shipmentLabel: json["shipmentLabel"],
+      originalSubtotal: json["originalSubtotal"]?.toDouble(),
+      subtotal: json["subtotal"]?.toDouble(),
     );
   }
 }

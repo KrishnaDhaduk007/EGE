@@ -1,6 +1,7 @@
-import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/tracking_order/tracking_order_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_detail_invoice_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_live_tracking_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/order_invoice_screen.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -10,20 +11,21 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
-class OrderDetailTrackingScreen extends StatefulWidget {
+class CustomerMobileOrderStatusScreen extends StatefulWidget {
   final String orderId;
 
-  const OrderDetailTrackingScreen({super.key, required this.orderId});
+  const CustomerMobileOrderStatusScreen({super.key, required this.orderId});
 
   @override
-  State<OrderDetailTrackingScreen> createState() => _OrderDetailTrackingScreenState();
+  State<CustomerMobileOrderStatusScreen> createState() => _CustomerMobileOrderStatusScreenState();
 }
 
-class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
+class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderStatusScreen> {
   final TrackingOrderController trackingOrderController = Get.put(TrackingOrderController());
 
   @override
@@ -48,7 +50,35 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
-        actions: [],
+        actions: [
+          PopupMenuButton<String>(
+          color: AppColors.backGroundColor,
+          child: getSvgImage(ImagePath.menuIconSvg),
+          onSelected: (String value) {
+            if (value == ApiParams.invoice) {
+              Get.to(OrderInvoiceScreen(orderId: widget.orderId));
+            }
+          },
+          itemBuilder: (BuildContext context) => [
+            PopupMenuItem<String>(
+              value: ApiParams.invoice,
+              child: Row(
+                children: [
+                  getSvgImage(ImagePath.receiptTextSvg,color: AppColors.buttonColor),
+                  Spacing.width(10),
+                  CommonText(
+                    text: AppTexts.invoice,
+                    fontSize: AppDimensions.fontMedium,
+                    color: AppColors.buttonColor,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+          Spacing.width(25)
+        ],
         title: AppTexts.orderStatus,
       ),
       body: Stack(
@@ -69,7 +99,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                                 decoration: BoxDecoration(color: AppColors.lightPick, shape: BoxShape.circle),
                                 child: Padding(
                                   padding: EdgeInsets.all(14.0.r),
-                                  child: getSvgImage(trackingOrderController.orderStatusImages[index], color: Color(0xFFBDBDBD)),
+                                  child: getSvgImage(trackingOrderController.orderStatusImages[index], color: AppColors.darkGray),
                                 ),
                               )),
                     );
@@ -87,14 +117,13 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                           width: 64.w,
                           height: 64.h,
                           decoration: BoxDecoration(
-                            color: isCompleted ? Color(0xFFFFF3E6) : AppColors.lightPick,
+                            color: isCompleted ? AppColors.lightXPick : AppColors.lightPick,
                             shape: BoxShape.circle,
                           ),
                           child: Padding(
                             padding: EdgeInsets.all(14.0.r),
-                            child: getSvgImage(trackingOrderController.orderStatusImages[index], color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFBDBDBD)),
+                            child: getSvgImage(trackingOrderController.orderStatusImages[index], color: isCompleted ? AppColors.darkOrange : AppColors.darkGray),
                           ),
-                          // child: Icon(icon, color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFBDBDBD), size: 28.sp),
                         );
                       },
                     ),
@@ -151,7 +180,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
                           Expanded(
                             child: Obx(() {
                               if (trackingOrderController.isTrackingLoading.value) {
-                                return Center(child: CircularProgressIndicator());
+                                return Center(child: CommonLoader());
                               }
 
                               final timeline = trackingOrderController.orderTrackingData.value?.timeline ?? [];
@@ -175,23 +204,20 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
               ],
             ),
           ),
-          SizedBox(height: MediaQuery.of(context).size.height),
+          Spacing.height(MediaQuery.of(context).size.height),
           Positioned(
-            bottom: 0,
-            left: 0,
-            right: 0,
+            bottom: 0, left: 0, right: 0,
             child: Container(
-              // height: 50,
               padding: AppDimensions.paddingAllLarge,
               color: AppColors.lightXXGray,
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,
-                height: 50,
+                height: 50.h,
                 text: AppTexts.liveTrackOrder,
-                fontSize: 13,
+                fontSize: AppDimensions.fontMedium,
                 onPressed: () {
-                  Get.to(OrderDetailInvoiceScreen());
+                  Get.to(CustomerMobileLiveTrackingScreen());
                 },
               ),
             ),
@@ -208,10 +234,10 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isCompleted
-            ? Color(0xFFFF8C42)
+            ? AppColors.darkOrange
             : isActive
                 ? AppColors.backGroundColor
-                : Color(0xFFE0E0E0),
+                : AppColors.darkGray,
         border: isActive && !isCompleted ? Border.all(color: Color(0xFFFF8C42), width: 3.w) : null,
       ),
       child: !isCompleted ? SizedBox.shrink() : Center(child: Icon(Icons.check, size: 12.sp, color: AppColors.backGroundColor)),
@@ -220,9 +246,9 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
 
   Widget _buildProgressLine(bool isCompleted) {
     return Container(
-      height: 3,
+      height: 3.h,
       decoration: BoxDecoration(
-        color: isCompleted ? Color(0xFFFF8C42) : Color(0xFFE0E0E0),
+        color: isCompleted ? AppColors.darkOrange : AppColors.darkGray,
         borderRadius: BorderRadius.circular(1.5.r),
       ),
     );
@@ -237,11 +263,7 @@ class _OrderDetailTrackingScreenState extends State<OrderDetailTrackingScreen> {
             Container(
               width: 14.w,
               height: 14.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: isActive ? AppColors.buttonColor : AppColors.transparent,
-                border:isActive ? null :  Border.all(color:AppColors.blueGrey,width: 2.w)
-              ),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: isActive ? AppColors.buttonColor : AppColors.transparent, border: isActive ? null : Border.all(color: AppColors.blueGrey, width: 2.w)),
             ),
             if (!isLast)
               Container(
