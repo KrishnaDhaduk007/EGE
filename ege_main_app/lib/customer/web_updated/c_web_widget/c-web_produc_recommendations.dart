@@ -69,6 +69,7 @@
 //   }
 // }
 import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_custom_product_card.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
@@ -176,7 +177,7 @@ class ProductRecommendationsView extends StatelessWidget {
                     padding: EdgeInsets.only(left:  12.w,right: 12.w,bottom: 15),
                     child: SizedBox(
                       width: cardWidth,
-                      child: ProductCard(
+                      child: CustomProductCard(
                         onTap: (){
                           print("product['id'].toString()v  ${product['id'].toString()}");
                           // Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
@@ -239,7 +240,7 @@ class ProductRecommendationsView extends StatelessWidget {
         ),
         itemBuilder: (context, index) {
           final product = filteredProducts[index];
-          return ProductCard(
+          return CustomProductCard(
             onTap: (){
               print("product['id'] ${product['id'].toString()}");
               Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
