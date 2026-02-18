@@ -260,9 +260,10 @@ class ProductSearchController extends GetxController {
   
   RxBool isWishlistLoading = false.obs;
   RxSet<String> wishlistProductIds = <String>{}.obs;
-  RxString selectedSortOption = AppTexts.highestPrice.obs;
+  RxString selectedSortOption = AppTexts.highToLowPrice.obs;
 
-  final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
+  // final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
+  final List<String> sortOptions = [AppTexts.highToLowPrice, AppTexts.lowToHighPrice];
 
   // final List<String> sortOptions = [
     // 'Eco-Friendly',

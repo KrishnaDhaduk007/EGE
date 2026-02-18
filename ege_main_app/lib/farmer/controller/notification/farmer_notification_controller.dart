@@ -25,7 +25,7 @@ class NotificationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    // getNotifications();
+    getNotifications();
   }
 
   void getNotifications({int page = 1}) async {

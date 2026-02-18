@@ -310,7 +310,7 @@ class ProductCard extends StatelessWidget {
                       },
                     ),
                   ),
-                  if ((product['offer']?.isNotEmpty ?? false)) Positioned(top: 0, left: 0, child: _offerTag()),
+                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 8.h,
                     right: 8.w,
@@ -334,6 +334,26 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // Positioned(
+                  //   top: 8.h,
+                  //   right: 25.w,
+                  //   child: InkWell(
+                  //     onTap:() {},
+                  //     child: Stack(
+                  //       alignment: Alignment.center,
+                  //       children: [
+                  //         Container(
+                  //           decoration: BoxDecoration(
+                  //               shape: BoxShape.circle,
+                  //               color: AppColors.buttonColor,
+                  //               border: Border.all(color: AppColors.buttonColor,width: 1.5.w),
+                  //           ),
+                  //           child: Icon(Icons.check,size: 14.sp,color: AppColors.backGroundColor),
+                  //         )
+                  //       ],
+                  //     ),
+                  //   ),
+                  // ),
                   // if(isCarbonView??false)
                   if (isShowCarbonProduct ?? false && !isMobile!)
                     Positioned(
@@ -450,6 +470,7 @@ class ProductCard extends StatelessWidget {
                             ],
                           ),
                         ),
+                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
                         Container(
                           padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
                           decoration: BoxDecoration(
@@ -457,8 +478,9 @@ class ProductCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: CommonText(
-                            text: product['discount'] ?? "",
-                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6 : AppDimensions.fontSmall - 2,
+                            text: product['offer'] ?? "",
+                            // text: product['discount'] ?? "",
+                            fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6.sp : AppDimensions.fontSmall - 2.sp,
                             fontWeight: AppFontWeights.extraBold,
                             color: AppColors.backGroundColor,
                           ),
@@ -591,7 +613,7 @@ class VerticalProductCard extends StatelessWidget {
                       },
                     ),
                   ),
-                  if ((product['offer']?.isNotEmpty ?? false)) Positioned(top: 0, left: 0, child: _offerTag()),
+                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 8.h,
                     right: 8.w,
@@ -693,7 +715,7 @@ class VerticalProductCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if (product['discount'] != null && product['discount']!.isNotEmpty && product['discount'] != "00" && product['discount'] != "0")
+                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
                             decoration: BoxDecoration(
@@ -701,12 +723,26 @@ class VerticalProductCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4.r),
                             ),
                             child: CommonText(
-                              text: "${product['discount']}% OFF",
+                              text: "${product['offer']}",
                               fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall - 2,
                               fontWeight: AppFontWeights.extraBold,
                               color: AppColors.backGroundColor,
                             ),
                           ),
+                        // if (product['discount'] != null && product['discount']!.isNotEmpty && product['discount'] != "00" && product['discount'] != "0")
+                        //   Container(
+                        //     padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
+                        //     decoration: BoxDecoration(
+                        //       color: AppColors.blue,
+                        //       borderRadius: BorderRadius.circular(4.r),
+                        //     ),
+                        //     child: CommonText(
+                        //       text: "${product['discount']}% OFF",
+                        //       fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 2.sp : AppDimensions.fontSmall - 2,
+                        //       fontWeight: AppFontWeights.extraBold,
+                        //       color: AppColors.backGroundColor,
+                        //     ),
+                        //   ),
                       ],
                     ),
                     SizedBox(height: (isMobile ?? false) ? 0.w : 4.h),

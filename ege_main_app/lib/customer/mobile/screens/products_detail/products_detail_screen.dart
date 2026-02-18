@@ -367,25 +367,33 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                               color: AppColors.buttonColor,
                             ),
                             CommonText(
-                              text: " ${AppTexts.mRP} ₹${double.tryParse(productsDetailController.getIdByProductData.value?.mrp ?? '0')?.toStringAsFixed(0)}",
+                              text: " ${AppTexts.mRP} ",
                               fontSize: AppDimensions.fontSmall,
                               fontWeight: AppFontWeights.semiBold,
                               color: AppColors.blueLightGray,
                             ),
-                            Spacing.width(5),
-                            Container(
-                              padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
-                              decoration: BoxDecoration(
-                                color: AppColors.blue,
-                                borderRadius: BorderRadius.circular(4.r),
-                              ),
-                              child: CommonText(
-                                text: "${productsDetailController.getIdByProductData.value?.offer}",
-                                fontSize: AppDimensions.fontSmall - 2.sp,
-                                fontWeight: AppFontWeights.extraBold,
-                                color: AppColors.backGroundColor,
-                              ),
+                            CommonText(
+                              text: "₹${double.tryParse(productsDetailController.getIdByProductData.value?.mrp ?? '0')?.toStringAsFixed(0)}",
+                              fontSize: AppDimensions.fontSmall,
+                              fontWeight: AppFontWeights.semiBold,
+                              color: AppColors.blueLightGray,decoration: TextDecoration.lineThrough,
                             ),
+                            Spacing.width(5),
+                            if (productsDetailController.getIdByProductData.value?.offer != null &&
+                                productsDetailController.getIdByProductData.value!.offer != "0% OFF")
+                              Container(
+                                padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                                decoration: BoxDecoration(
+                                  color: AppColors.blue,
+                                  borderRadius: BorderRadius.circular(4.r),
+                                ),
+                                child: CommonText(
+                                  text: "${productsDetailController.getIdByProductData.value?.offer}",
+                                  fontSize: AppDimensions.fontSmall - 2.sp,
+                                  fontWeight: AppFontWeights.extraBold,
+                                  color: AppColors.backGroundColor,
+                                ),
+                              ),
                             Spacer(),
                             Obx(
                               () {

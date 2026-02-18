@@ -152,8 +152,6 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final void Function()? cartOnTap;
   final Color? backgroundColor;
-
-  /// New properties
   final bool forceMaterialTransparency;
   final Color? iconColor;
   final Color? textColor;
@@ -190,102 +188,97 @@ class CommonAppBar extends StatelessWidget implements PreferredSizeWidget {
         color: textColor ?? AppColors.buttonColor,
         fontWeight: AppFontWeights.bold,
       ),
-      actions: actions ?? [
-        InkWell(
-          onTap: cartOnTap ?? () {
-            Get.to(() => CartChecklistScreen());
-          },
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              getSvgImage(
-                'bag_image.svg',
-                color: iconColor ?? AppColors.buttonColor,
+      actions: actions ??
+          [
+            InkWell(
+              onTap: cartOnTap ??
+                  () {
+                    Get.to(() => CartChecklistScreen());
+                  },
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  getSvgImage(ImagePath.bagImageSvg, color: iconColor ?? AppColors.buttonColor),
+                  Positioned(
+                    top: -6,
+                    right: -6,
+                    child: Obx(() {
+                      final count = cartController.getCartList.length;
+                      if (count == 0) return SizedBox.shrink();
+                      return Container(
+                        padding: EdgeInsets.all(4.r),
+                        constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                        decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.2.w)),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '$count',
+                          style: TextStyle(
+                            color: AppColors.backGroundColor,
+                            fontSize: AppDimensions.fontSmall - 4.sp,
+                            fontWeight: AppFontWeights.bold,
+                          ),
+                        ),
+                      );
+                    }),
+                  ),
+                ],
               ),
-              Positioned(
-                top: -6,
-                right: -6,
-                child: Obx(() {
-                  final count = cartController.getCartList.length;
-                  if (count == 0) return SizedBox.shrink();
-                  return Container(
-                    padding: EdgeInsets.all(4.r),
-                    constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                    decoration: BoxDecoration(
-                      color: AppColors.alertRed,
-                      shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.2.w)
+            ),
+            Spacing.width(12),
+            InkWell(
+                onTap: () {
+                  Get.to(() => NotificationScreen());
+                },
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    getSvgImage(ImagePath.notificationSvg, color: iconColor ?? AppColors.buttonColor),
+                    Positioned(
+                      top: -6,
+                      right: -4,
+                      child: Obx(() {
+                        final count = notificationController.unreadCount.value;
+                        if (count == 0) return SizedBox.shrink();
+                        return Container(
+                          padding: EdgeInsets.all(4.r),
+                          constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                          decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.2.w)),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '$count',
+                            style: TextStyle(
+                              color: AppColors.backGroundColor,
+                              fontSize: AppDimensions.fontSmall - 4.sp,
+                              fontWeight: AppFontWeights.bold,
+                            ),
+                          ),
+                        );
+                      }),
                     ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '$count',
-                      style: TextStyle(
-                        color: AppColors.backGroundColor,
-                        fontSize: AppDimensions.fontSmall - 4.sp,
-                        fontWeight: AppFontWeights.bold,
-                      ),
-                    ),
-                  );
-                }),
-              ),
-            ],
-          ),
-        ),
-        Spacing.width(12),
-        InkWell(
-          onTap:(){
-            Get.to(() => NotificationScreen());
-          }, child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-              getSvgImage(ImagePath.notificationSvg, color: iconColor ?? AppColors.buttonColor),
-              Positioned(
-                top: -6,
-                right: -4,
-                child: Obx(() {
-                  final count = notificationController.unreadCount.value;
-                  if (count == 0) return SizedBox.shrink();
-                  return Container(
-                    padding: EdgeInsets.all(4.r),
-                    constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                    decoration: BoxDecoration(
-                        color: AppColors.alertRed,
-                        shape: BoxShape.circle,border: Border.all(color: AppColors.backGroundColor,width: 1.2.w)
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '$count',
-                      style: TextStyle(
-                        color: AppColors.backGroundColor,
-                        fontSize: AppDimensions.fontSmall - 4.sp,
-                        fontWeight: AppFontWeights.bold,
-                      ),
-                    ),
-                  );
-                }),
-              ),
-            ],
-          )),
-        Spacing.width(16),
-      ],
+                  ],
+                )),
+            Spacing.width(16),
+          ],
     );
 
-    return showGradient ? PreferredSize(
-      preferredSize:  Size.fromHeight(kToolbarHeight),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color(0xFFE54296),
-              Color(0xFFEE85BB),
-              AppColors.backGroundColor,
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        child: appBar,
-      ),
-    )
+    return showGradient
+        ? PreferredSize(
+            preferredSize: Size.fromHeight(kToolbarHeight),
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFFE54296),
+                    Color(0xFFEE85BB),
+                    AppColors.backGroundColor,
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
+              child: appBar,
+            ),
+          )
         : appBar;
   }
 

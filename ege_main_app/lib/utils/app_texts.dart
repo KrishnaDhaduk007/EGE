@@ -73,6 +73,10 @@ class AppTexts {
   static const String recentSearches = "Recent Searches";
   static const String popularSearches = "Popular Searches";
   static const String home = "Home";
+  static const String store = "Store";
+  static const String seasonal = "Seasonal";
+  static const String fAQs = "FAQs";
+  static const String contact = "Contact";
   static const String star = "star";
   static const String subscribeVitaminAPack = "Subscribe Vitamin A Pack";
   static const String profile = "Profile";
@@ -433,8 +437,16 @@ class AppTexts {
   static const String irrigationType = "Irrigation Type";
   static const String organicCertified = "Organic Certified";
   static const String organic = "Organic";
+  static const String recommendedSmall = "recommended";
+  static const String specialTodaySmall = "special_today";
+  static const String bestSellerSmall = "best_seller";
+  static const String bestSellersWithSpace = "Best Sellers";
+  static const String productRecommendations = "Product Recommendations";
+  static const String specialToday = "Special Today";
   static const String voucherUsed = "Voucher Used";
   static const String highestPrice = "Highest Price";
+  static const String highToLowPrice = "Price : High to Low";
+  static const String lowToHighPrice = "Price : Low to High";
   static const String lowestPrice = "Lowest price";
   static const String mostPurchases = "Most Purchases";
   static const String pesticidesUsed = "Pesticides Used";

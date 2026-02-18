@@ -41,8 +41,9 @@ class WishListController extends GetxController {
   RxInt selectedIndex = 0.obs;
   RxBool isSortMenuVisible = false.obs;
 
-  RxString selectedSortOption = AppTexts.highestPrice.obs;
-  final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
+  RxString selectedSortOption = AppTexts.highToLowPrice.obs;
+  final List<String> sortOptions = [AppTexts.highToLowPrice, AppTexts.lowToHighPrice];
+  // final List<String> sortOptions = [AppTexts.highestPrice, AppTexts.lowestPrice];
 
   void updateSortOption(String option) {
     selectedSortOption.value = option;

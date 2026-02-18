@@ -80,20 +80,23 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
         leading: const Icon(Icons.arrow_back, color: AppColors.buttonColor),
         title: AppTexts.search,
         actions: [
-          IconButton(
-            icon: Container(
-              decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.pinkMagenta),
-              child: Padding(
-                padding: EdgeInsets.all(8.0.r),
-                child: getSvgImage(ImagePath.filterImageSvg, color: AppColors.backGroundColor),
-              ),
-            ),
-            onPressed: _showSortBottomSheet,
-          ),
+          Obx(() => productSearchController.searchText.value.isNotEmpty
+              ? IconButton(
+                  icon: Container(
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.pinkMagenta),
+                    child: Padding(
+                      padding: EdgeInsets.all(8.0.r),
+                      child: getSvgImage(ImagePath.filterImageSvg, color: AppColors.backGroundColor),
+                    ),
+                  ),
+                  onPressed: _showSortBottomSheet,
+                )
+              : const SizedBox.shrink()),
           Spacing.width(10),
         ],
       ),
-      body: Obx(() {
+      body: Obx(
+        () {
           return Column(
             children: [
               Padding(
@@ -106,6 +109,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                   child: TextField(
                     controller: productSearchController.searchValueController,
                     focusNode: productSearchController.searchFocusNode,
+                    onChanged: productSearchController.onTextChanged,
                     decoration: InputDecoration(
                       hintText: AppTexts.search,
                       hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
