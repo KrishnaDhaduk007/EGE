@@ -88,7 +88,7 @@ class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
   final WishListController? wishlistController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite, this.searchQuery,  this.isShowAddToBag});
+  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite, this.searchQuery,  this.isShowAddToBag, this.isShowSelection, this.onSelectionTap, this.onLongTap, this.isSelected});
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
@@ -99,6 +99,10 @@ class ProductRecommendationsView extends StatelessWidget {
   final void Function(Map<String, String>)? onFavorite;
   final String? searchQuery;
   final bool? isShowAddToBag;
+  final RxBool? isShowSelection;
+  final void Function(Map<String, String>)? onSelectionTap;
+  final void Function()? onLongTap;
+  final bool Function(Map<String, String>)? isSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -108,7 +112,7 @@ class ProductRecommendationsView extends StatelessWidget {
 
     List<Map<String, String>> allProducts = productsOverride ?? cWebHomeController?.products ?? [];
     List<Map<String, String>> filteredProducts = allProducts;
-    
+
     if (searchQuery != null && searchQuery!.isNotEmpty) {
       filteredProducts = allProducts.where((product) {
         final productName = product['name'] ?? '';
@@ -182,7 +186,11 @@ class ProductRecommendationsView extends StatelessWidget {
                           print("product['id'].toString()v  ${product['id'].toString()}");
                           // Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
                         },
-                        product: product,
+                        onLongTap: onLongTap,
+                        isShowSelection: isShowSelection,
+                        onSelectionTap: onSelectionTap,
+                        isSelected: isSelected,
+                        product: product, 
                         isShowCarbonProduct: true,
                         isMobile: false,
                         isFavorite: showFavoriteAsFilled == true ? true : null,
@@ -245,6 +253,10 @@ class ProductRecommendationsView extends StatelessWidget {
               print("product['id'] ${product['id'].toString()}");
               Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
             },
+            onLongTap: onLongTap,
+            isShowSelection: isShowSelection,
+            onSelectionTap: onSelectionTap,
+            isSelected: isSelected,
             product: product,
             isShowCarbonProduct: false,
             isMobile: true,

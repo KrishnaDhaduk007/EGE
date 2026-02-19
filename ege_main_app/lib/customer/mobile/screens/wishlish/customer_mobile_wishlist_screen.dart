@@ -1,8 +1,9 @@
+import 'dart:convert';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
-import 'package:ege_main_app/customer/controller/favorite/favorite_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
+import 'package:ege_main_app/customer/models/wishlist/selected_product_model.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
@@ -20,6 +21,7 @@ import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../controller/favorite/favorite_controller.dart';
 
 class CustomerMobileWishlistScreen extends StatefulWidget {
   const CustomerMobileWishlistScreen({super.key});
@@ -142,17 +144,28 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                     () => CommonText(text: '${wishListController.filteredWishlistItems.length} ${AppTexts.products}', fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.bold),
                   ),
                   Spacer(),
-                  Obx(
-                    () {
-                      return InkWell(
-                        splashColor: AppColors.transparent,
-                        onTap: () {
-                          favoriteController.productListCheck.value = !favoriteController.productListCheck.value;
-                        },
-                        child: favoriteController.productListCheck.value ? getSvgImage(ImagePath.layoutListSvg) : getSvgImage(ImagePath.more),
-                      );
+                  Obx(() => wishListController.isLongPressMode.value
+                      ? InkWell(
+                          onTap: () {
+                            wishListController.isLongPressMode.value = false;
+                            wishListController.selectedProducts.clear();
+                          },
+                          child: CommonText(
+                            text: AppTexts.cancel, 
+                            color: AppColors.darkOrange, 
+                            fontSize: AppDimensions.fontSmall, 
+                            fontWeight: AppFontWeights.medium
+                          ),
+                        )
+                      : InkWell(
+                    splashColor: AppColors.transparent,
+                    onTap: () {
+                      favoriteController.productListCheck.value = !favoriteController.productListCheck.value;
                     },
+                    child: favoriteController.productListCheck.value ? getSvgImage(ImagePath.layoutListSvg) : getSvgImage(ImagePath.more),
                   )
+                  ),
+
                 ],
               ),
             ),
@@ -280,9 +293,33 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
 
                           return ProductRecommendationsView(
                             cWebHomeController: customerWebHomeController,
+                            onLongTap:(){
+                              print("fsdfsafsga");
+                              wishListController.isLongPressMode.value = true;
+                            },
+                            onSelectionTap: (product) {
+                              final productId = product['id'];
+                              if (productId != null) {
+                                final existingProduct = wishListController.selectedProducts.firstWhereOrNull((p) => p.id == productId);
+                                if (existingProduct != null) {
+                                  wishListController.selectedProducts.remove(existingProduct);
+                                } else {
+                               /*
+                                  final weightString = product['weight'] ?? '1';
+                                  final parsedQty = double.tryParse(
+                                    weightString.replaceAll(RegExp(r'[^0-9.]'), ''),
+                                  ) ?? 1.0;
+                                  final qty = parsedQty.toInt().clamp(1, 999);*/
+
+                                  wishListController.selectedProducts.add(SelectedProduct(id: productId, quantity: 1));
+                                }
+                              }
+                            },
+                            isSelected: (product) => wishListController.selectedProducts.any((p) => p.id == product['id']),
+                            isShowSelection:wishListController.isLongPressMode,
                             cartController: cartController,
                             wishlistController: wishListController,
-                            showHeader: false,
+                              showHeader: false,
                             productsOverride: products,
                             showFavoriteAsFilled: true,
                             isAddToBagLoading: cartController.isAddToCartLoading.value,
@@ -315,7 +352,26 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                       );
               },
             ),
-            Spacing.height(20),
+            Spacing.height(MediaQuery.of(context).size.width/10),
+            Padding(
+              padding: AppDimensions.paddingHorizontalXMedium,
+              child: Obx(() => !wishListController.isLoadingWishlist.value ?
+              CommonButton(
+                width: double.infinity,
+                backgroundColor: AppColors.greenColor,
+                text: AppTexts.subscribeItems,
+                isLoading: wishListController.isSubscribing.value,
+                onPressed: () {
+                  if (wishListController.selectedProducts.isEmpty) {
+                    Get.snackbar("No Selection", "Please select products to subscribe");
+                    return;
+                  }
+                  if (wishListController.isSubscribing.value) return;
+                  wishListController.isSubscribing.value = true;
+                  wishListController.wishListSubcribeItem(wishListController.selectedProducts);
+                },
+              ):SizedBox.shrink(),)
+            )
           ],
         ),
       ),

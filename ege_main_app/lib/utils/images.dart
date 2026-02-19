@@ -144,5 +144,8 @@ class ImagePath {
   static const String receiptTextSvg = "receipt_text.svg";
   static const String transactionCompletedSvg = "transaction_completed.svg";
   static const String truckDeliverySvg = "truck-delivery.svg";
+  static const String checkboxBlankSvg = "Checkbox_blank.svg";
+  static const String checkboxFillSvg = "Checkbox_fill.svg";
+
 
 }

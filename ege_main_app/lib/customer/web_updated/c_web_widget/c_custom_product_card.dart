@@ -21,14 +21,18 @@ class CustomProductCard extends StatelessWidget {
   final bool? isMobile;
   final bool? isFavorite;
   final bool isRatingShow;
+  final RxBool? isShowSelection;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
   final CartController? cartController;
   final WishListController? wishlistController;
   final void Function()? onFavorite;
   final void Function()? onTap;
+  final void Function(Map<String, String>)? onSelectionTap;
+  final void Function()? onLongTap;
+  final bool Function(Map<String, String>)? isSelected;
 
-  const CustomProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true});
+  const CustomProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true, this.onLongTap,  this.isShowSelection, this.onSelectionTap, this.isSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,24 @@ class CustomProductCard extends StatelessWidget {
     final imageHeight = isMobile! ? Get.width * 0.3 : Get.height * 0.18;
 
     return GestureDetector(
-      onTap: onTap,
+      behavior: HitTestBehavior.translucent,
+      onTap: (){
+        if( isShowSelection != null  &&  isShowSelection!.value){
+          if (onSelectionTap != null) {
+            onSelectionTap!(product);
+          }
+        }else{
+          if(onTap !=null ){
+            onTap!();
+          }
+        }
+
+      },
+      onLongPress: (){
+        if(onLongTap !=null){
+          onLongTap!();
+        }
+      },
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12.r),
@@ -71,7 +92,43 @@ class CustomProductCard extends StatelessWidget {
                   Positioned(
                     top: 8.h,
                     right: 8.w,
-                    child: InkWell(
+                    child:  isShowSelection != null ? Obx(() => isShowSelection!.value
+                        ? InkWell(
+                      onTap: () {
+                        if (onSelectionTap != null) {
+                          onSelectionTap!(product);
+                        }
+                      },
+                      child: getSvgImage(
+                        isSelected != null && isSelected!(product)
+                            ? ImagePath.checkboxFillSvg
+                            : ImagePath.checkboxBlankSvg,
+                      ),
+                    )
+                        : InkWell(
+                      onTap: wishlistController?.loadingProductId.value == product['id']
+                          ? null
+                          : () {
+                        if (onFavorite != null) {
+                          onFavorite!();
+                        }
+                      },
+                      child: Icon(
+                        (product['isLiked'] == 'true') ||
+                            (isFavorite != null
+                                ? isFavorite!
+                                : controller.isFavorite(product['name'] ?? ""))
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        color: (product['isLiked'] == 'true') ||
+                            (isFavorite != null
+                                ? isFavorite!
+                                : controller.isFavorite(product['name'] ?? ""))
+                            ? AppColors.pinkMagenta
+                            : AppColors.darkGray,
+                        size: isMobile! ? 16.sp : 20.sp,
+                      ),
+                    )):InkWell(
                       onTap: wishlistController?.loadingProductId.value == product['id']
                           ? null
                           : () {

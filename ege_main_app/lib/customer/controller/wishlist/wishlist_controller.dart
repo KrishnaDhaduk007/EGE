@@ -4,10 +4,13 @@ import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/filter_option_model.dart';
 import 'package:ege_main_app/customer/models/wishlist/wishlist_model.dart';
+import 'package:ege_main_app/customer/models/wishlist/selected_product_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+
+import '../../mobile/screens/cart _checklist/customer_mobile_cart_checklist_screen.dart';
 
 class WishListController extends GetxController {
 
@@ -19,6 +22,10 @@ class WishListController extends GetxController {
   RxList<WishlistItemModel> filteredWishlistItems = <WishlistItemModel>[].obs;
   RxString searchQuery = ''.obs;
   RxString loadingProductId = ''.obs;
+
+  final RxBool isLongPressMode = false.obs;
+  final RxList<SelectedProduct> selectedProducts = <SelectedProduct>[].obs;
+  final RxBool isSubscribing = false.obs;
 
   RxInt selectedSortIndex = 0.obs;
   // final List<String> sortOptions = [
@@ -133,12 +140,12 @@ class WishListController extends GetxController {
 
   void getWishlist({String? sortBy}) {
     isLoadingWishlist.value = true;
-    
+
     Map<String, dynamic> queryParams = {};
     if (sortBy != null && sortBy.isNotEmpty) {
       queryParams['sortBy'] = sortBy;
     }
-    
+
     ApiClient().getRequest(
       url: ApiConstant.wishlistUrl,
       queryParams: queryParams.isNotEmpty ? queryParams : null,
@@ -175,6 +182,39 @@ class WishListController extends GetxController {
         },
         onErrorCallback: (message, statusCode) {
           loadingProductId.value = '';
+          Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
+
+
+  void wishListSubcribeItem( List<SelectedProduct> products) {
+    Map<String, dynamic> body = {
+      "products": products.map((p) => p.toJson()).toList(),
+      "interval": "weekly",
+      "duration": 4,
+      "durationType": "weeks",
+      "startDate": DateTime.now().toIso8601String().split('T').first,
+      "deliveryAddress": "Customer Home Address...",
+      "pincode": "123456",
+      "customerContactNumber": "9876543210",
+      "paymentMethod": "cash_on_delivery"
+    };
+    ApiClient().postRequest(
+      url: ApiConstant.subscribeCustomUrl,
+      body:body,
+      listener: CommonApiResponseListener<Map<String, dynamic>>(
+        onSuccessCallback: (data) {
+          isSubscribing.value = false;
+          Get.snackbar("Success", "Subscription created successfully");
+          isLongPressMode.value = false;
+          isSubscribing.value =false;
+          selectedProducts.clear();
+          Get.to(() => CartChecklistScreen());
+        },
+        onErrorCallback: (message, statusCode) {
+          isSubscribing.value = false;
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),
