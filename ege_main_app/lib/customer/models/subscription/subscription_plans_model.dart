@@ -52,6 +52,14 @@ class SubscriptionPlanModel {
   final DateTime? updatedAt;
   final int? v;
   final bool? isAvailable;
+  final String? deliveryAddress;
+  final String? pincode;
+  final String? customerContactNumber;
+  final String? paymentMethod;
+  final double? b2bDiscountPercent;
+  final bool? purchased;
+  final bool? isLiked;
+  final String? offer;
 
   SubscriptionPlanModel({
     this.id,
@@ -76,6 +84,14 @@ class SubscriptionPlanModel {
     this.updatedAt,
     this.v,
     this.isAvailable,
+    this.deliveryAddress,
+    this.pincode,
+    this.customerContactNumber,
+    this.paymentMethod,
+    this.b2bDiscountPercent,
+    this.purchased,
+    this.isLiked,
+    this.offer,
   });
 
   factory SubscriptionPlanModel.fromJson(Map<String, dynamic>? json) {
@@ -106,6 +122,14 @@ class SubscriptionPlanModel {
       updatedAt: json['updatedAt'] != null ? DateTime.tryParse(json['updatedAt']) : null,
       v: json['__v'] as int?,
       isAvailable: json['isAvailable'] as bool?,
+      deliveryAddress: json['deliveryAddress'] as String?,
+      pincode: json['pincode'] as String?,
+      customerContactNumber: json['customerContactNumber'] as String?,
+      paymentMethod: json['paymentMethod'] as String?,
+      b2bDiscountPercent: (json['b2bDiscountPercent'] as num?)?.toDouble(),
+      purchased: json['Purchased'] as bool? ?? json['purchased'] as bool?,
+      isLiked: json['isLiked'] as bool?,
+      offer: json['offer'] as String?,
     );
   }
 
@@ -133,6 +157,14 @@ class SubscriptionPlanModel {
       'updatedAt': updatedAt?.toIso8601String(),
       '__v': v,
       'isAvailable': isAvailable,
+      'deliveryAddress': deliveryAddress,
+      'pincode': pincode,
+      'customerContactNumber': customerContactNumber,
+      'paymentMethod': paymentMethod,
+      'b2bDiscountPercent': b2bDiscountPercent,
+      'Purchased': purchased,
+      'isLiked': isLiked,
+      'offer': offer,
     };
   }
 }
@@ -197,6 +229,10 @@ class SubscriptionProductDetailModel {
   final NutritionInfo? nutritionInfo;
   final double? b2bPricePerKg;
   final dynamic barcodeMetadata;
+  final double? retailMarkupPercent;
+  final double? averageCo2Rating;
+  final int? co2RatingCount;
+  final DateTime? expiryDate;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final int? v;
@@ -227,6 +263,10 @@ class SubscriptionProductDetailModel {
     this.nutritionInfo,
     this.b2bPricePerKg,
     this.barcodeMetadata,
+    this.retailMarkupPercent,
+    this.averageCo2Rating,
+    this.co2RatingCount,
+    this.expiryDate,
     this.createdAt,
     this.updatedAt,
     this.v,
@@ -261,6 +301,10 @@ class SubscriptionProductDetailModel {
       nutritionInfo: NutritionInfo.fromJson(json['nutrition_info'] as Map<String, dynamic>?),
       b2bPricePerKg: (json['b2b_price_per_kg'] as num?)?.toDouble(),
       barcodeMetadata: json['barcode_metadata'],
+      retailMarkupPercent: (json['retailMarkupPercent'] as num?)?.toDouble(),
+      averageCo2Rating: (json['average_co2_rating'] as num?)?.toDouble(),
+      co2RatingCount: json['co2_rating_count'] as int?,
+      expiryDate: json['expiryDate'] != null ? DateTime.tryParse(json['expiryDate']) : null,
       createdAt: json['createdAt'] != null ? DateTime.tryParse(json['createdAt']) : null,
       updatedAt: json['updatedAt'] != null ? DateTime.tryParse(json['updatedAt']) : null,
       v: json['__v'] as int?,
@@ -294,6 +338,10 @@ class SubscriptionProductDetailModel {
       'nutrition_info': nutritionInfo?.toJson(),
       'b2b_price_per_kg': b2bPricePerKg,
       'barcode_metadata': barcodeMetadata,
+      'retailMarkupPercent': retailMarkupPercent,
+      'average_co2_rating': averageCo2Rating,
+      'co2_rating_count': co2RatingCount,
+      'expiryDate': expiryDate?.toIso8601String(),
       'createdAt': createdAt?.toIso8601String(),
       'updatedAt': updatedAt?.toIso8601String(),
       '__v': v,

@@ -14,7 +14,7 @@ class SubscriptionController extends GetxController {
   RxString selectedPlan = ''.obs;
   RxSet<String> selectedPlans = <String>{}.obs;
   RxBool subscriptionListCheck = false.obs;
-  RxBool planCheck = false.obs;
+  // RxBool planCheck = false.obs;
   var subscriptionPlansData = Rx<SubscriptionPlansModel?>(null);
   var subscriptionProductModel = Rx<SubscriptionProductModel?>(null);
   var allSubscriptionProducts = <SubscriptionProductModel>[].obs;
@@ -83,7 +83,7 @@ class SubscriptionController extends GetxController {
           isSubscribeLoading(false);
           final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? AppTexts.successfullySubscribedToPlan;
           Constant().showCommonSnackBar(message: responseMessage);
-          planCheck.value = true;
+          // planCheck.value = true;
           Get.back();
         },
         onErrorCallback: (message, code) {

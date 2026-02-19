@@ -468,7 +468,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     subscriptionController: cSubscriptionController,
                     searchQuery: homeController.searchQuery.value,
                     onTap: (name) {
-                      Get.to(() => SubscriptionListScreen(titleText:name));
+                      Get.to(() => CustomerMobileSubscriptionScreen());
+                      // Get.to(() => SubscriptionListScreen(titleText:name));
                     },
                     seeAllOnTap: () {
                       Get.to(() => CustomerMobileSubscriptionScreen());

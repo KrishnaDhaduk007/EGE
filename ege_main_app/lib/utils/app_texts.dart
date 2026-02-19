@@ -77,7 +77,11 @@ class AppTexts {
   static const String seasonal = "Seasonal";
   static const String fAQs = "FAQs";
   static const String contact = "Contact";
+  static const String subscribeItems = "Subscribe Items";
+  static const String startDate = "Start Date";
+  static const String endDate = "End Date";
   static const String star = "star";
+  static const String pleaseSelectSubscriptionDatesFirst = "Please select subscription dates first";
   static const String subscribeVitaminAPack = "Subscribe Vitamin A Pack";
   static const String profile = "Profile";
   static const String setting = "Setting";
