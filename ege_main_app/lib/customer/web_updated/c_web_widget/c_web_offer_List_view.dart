@@ -8,63 +8,99 @@ class OfferCardsListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenHeight = MediaQuery.of(context).size.height;
-    final screenWidth = MediaQuery.of(context).size.width;
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
+    final isMobile = w < 600;
+    final isTablet = w >= 600 && w < 1024;
 
     final List<Map<String, dynamic>> offerData = [
       {
-        'color': Color(0xFFD9E9CB),
+        'color': const Color(0xFFD9E9CB),
         'title': 'UPTO 25% OFF',
         'subtitle': 'Fresh Vegetables &\nOrganic Fruits',
         'price': null,
       },
       {
-        'color': Color(0xFFC9F2FF),
+        'color': const Color(0xFFC9F2FF),
         'title': 'UPTO 30% OFF',
         'subtitle': 'Dairy Products &\nFresh Milk',
         'price': null,
       },
       {
-        'color': Color(0xFFDBC6AF),
+        'color': const Color(0xFFDBC6AF),
         'title': 'SPECIAL DEAL',
         'subtitle': 'Premium Quality\nMeat & Seafood',
         'price': '9.99',
       },
     ];
 
+    if (isMobile) {
+      // Stack cards vertically on mobile
+      return Column(
+        children: offerData.map((offer) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _OfferCard(
+              offer: offer,
+              w: w,
+              h: h,
+              isMobile: true,
+              isTablet: false,
+            ),
+          );
+        }).toList(),
+      );
+    }
+
+    // Side by side for tablet & desktop
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: offerData
-          .map((offer) => customOfferCard(
-        context,
-        offer['color'],
-        offer['title'],
-        subtitle: offer['subtitle'],
-        price: offer['price'],
-        screenHeight: screenHeight,
-        screenWidth: screenWidth,
-      ))
-          .toList(),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: offerData.map((offer) {
+        return Expanded(
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: w * 0.005),
+            child: _OfferCard(
+              offer: offer,
+              w: w,
+              h: h,
+              isMobile: false,
+              isTablet: isTablet,
+            ),
+          ),
+        );
+      }).toList(),
     );
   }
 }
 
-Widget customOfferCard(BuildContext context, Color color, String title,
-    {String? subtitle,
-      String? price,
-      required double screenHeight,
-      required double screenWidth}) {
-  return Expanded(
-    child: Container(
-      height: screenHeight * 0.35,
+class _OfferCard extends StatelessWidget {
+  final Map<String, dynamic> offer;
+  final double w;
+  final double h;
+  final bool isMobile;
+  final bool isTablet;
+
+  const _OfferCard({
+    required this.offer,
+    required this.w,
+    required this.h,
+    required this.isMobile,
+    required this.isTablet,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final cardHeight = isMobile ? h * 0.22 : isTablet ? h * 0.30 : h * 0.35;
+
+    return Container(
+      height: cardHeight,
       padding: EdgeInsets.symmetric(
-        horizontal: screenWidth * 0.025,
-        vertical: screenHeight * 0.045,
+        horizontal: isMobile ? 16 : isTablet ? w * 0.02 : w * 0.025,
+        vertical: isMobile ? 16 : isTablet ? h * 0.03 : h * 0.045,
       ),
-      margin: EdgeInsets.symmetric(horizontal: screenWidth * 0.005),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(screenWidth * 0.011),
+        color: offer['color'],
+        borderRadius: BorderRadius.circular(isMobile ? 16 : w * 0.011),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,61 +111,59 @@ Widget customOfferCard(BuildContext context, Color color, String title,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CommonText(
-                  text: title,
+                  text: offer['title'],
                   color: AppColors.buttonColor,
-                  fontSize: AppDimensions.fontXMedium,
+                  fontSize: isMobile ? 12 : isTablet ? 13 : AppDimensions.fontXMedium,
                   fontWeight: AppFontWeights.semiBold,
                   letterSpacing: 2,
                 ),
-                SizedBox(height: screenHeight * 0.015),
+                SizedBox(height: isMobile ? 8 : h * 0.015),
                 CommonText(
-                  text: subtitle ?? "The bounty of nature to\nyour doorstep",
+                  text: offer['subtitle'] ?? "The bounty of nature to\nyour doorstep",
                   color: AppColors.buttonColor,
-                  fontSize: AppDimensions.fontLarge,
+                  fontSize: isMobile ? 16 : isTablet ? 18 : AppDimensions.fontLarge,
                   fontWeight: AppFontWeights.extraBold,
                 ),
-                SizedBox(height: screenHeight * 0.047),
-                Row(
-                  children: [
-                    ElevatedButton.icon(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Color(0xffFED700),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.01,
-                          vertical: screenHeight * 0.015,
-                        ),
-                      ),
-                      label: Row(
-                        children: [
-                          CommonText(
-                            text: "Shop Now",
-                            fontSize: screenWidth * 0.010,
-                            color: AppColors.buttonColor,
-                            fontWeight: AppFontWeights.semiBold,
-                          ),
-                          SizedBox(width: screenHeight * 0.003),
-                          Icon(
-                            Icons.arrow_forward,
-                            color: AppColors.buttonColor,
-                            size: screenWidth * 0.012,
-                          ),
-                        ],
-                      ),
+                const Spacer(),
+                ElevatedButton.icon(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xffFED700),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(30),
                     ),
-                  ],
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isMobile ? 12 : w * 0.01,
+                      vertical: isMobile ? 10 : h * 0.012,
+                    ),
+                  ),
+                  label: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CommonText(
+                        text: "Shop Now",
+                        fontSize: isMobile ? 11 : isTablet ? 11 : w * 0.010,
+                        color: AppColors.buttonColor,
+                        fontWeight: AppFontWeights.semiBold,
+                      ),
+                      const SizedBox(width: 4),
+                      Icon(
+                        Icons.arrow_forward,
+                        color: AppColors.buttonColor,
+                        size: isMobile ? 14 : w * 0.012,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
-          if (price != null) ...[
+          if (offer['price'] != null) ...[
+            const SizedBox(width: 8),
             Container(
-              width: screenWidth * 0.06,
-              height: screenWidth * 0.06,
-              decoration: BoxDecoration(
+              width: isMobile ? w * 0.18 : isTablet ? w * 0.1 : w * 0.06,
+              height: isMobile ? w * 0.18 : isTablet ? w * 0.1 : w * 0.06,
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 image: DecorationImage(
                   image: AssetImage("assets/images/offer_box.png"),
@@ -138,13 +172,13 @@ Widget customOfferCard(BuildContext context, Color color, String title,
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   CommonText(
                     text: "Special offer",
-                    fontSize: screenWidth * 0.007,
+                    fontSize: isMobile ? 8 : w * 0.007,
                     color: AppColors.backGroundColor,
                     fontWeight: AppFontWeights.medium,
+                    textAlign: TextAlign.center,
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -152,13 +186,13 @@ Widget customOfferCard(BuildContext context, Color color, String title,
                     children: [
                       CommonText(
                         text: "₹",
-                        fontSize: screenWidth * 0.012,
+                        fontSize: isMobile ? 10 : w * 0.012,
                         color: AppColors.backGroundColor,
                         fontWeight: AppFontWeights.medium,
                       ),
                       CommonText(
-                        text: price,
-                        fontSize: screenWidth * 0.014,
+                        text: offer['price'],
+                        fontSize: isMobile ? 12 : w * 0.014,
                         color: AppColors.backGroundColor,
                         fontWeight: AppFontWeights.extraBold,
                       ),
@@ -170,6 +204,6 @@ Widget customOfferCard(BuildContext context, Color color, String title,
           ],
         ],
       ),
-    ),
-  );
+    );
+  }
 }

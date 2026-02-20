@@ -1,73 +1,3 @@
-// import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
-// import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
-// import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:ege_main_app/utils/colors.dart';
-// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-//
-// class ProductRecommendationsView extends StatelessWidget {
-//   final CWebHomeController cWebHomeController;
-//   const ProductRecommendationsView({super.key, required this.cWebHomeController});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         _recommendationsHeaderBar(),
-//         Spacing.height(32),
-//         _recommendationsListView(),
-//       ],
-//     );
-//   }
-//
-//   Widget _recommendationsHeaderBar() {
-//     return Row(
-//       children: [
-//         Expanded(
-//           child: Obx(() => CommonTabsFilterBar(
-//             tabs: cWebHomeController.deliveryHeaderList,
-//             selectedIndex: cWebHomeController.selectRecommendationsIndex.value,
-//             onTap: (index) => cWebHomeController.selectItem(index)
-//           )),
-//         ),
-//         // SizedBox(width: Get.width * 0.2),
-//         Expanded(
-//           child: Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-//         ),
-//         SizedBox(width: 20.w),
-//         ArrowButton(icon: Icons.arrow_back_ios_new, color: AppColors.darkGray),
-//         Spacing.width(10),
-//         ArrowButton(icon: Icons.arrow_forward_ios, color: AppColors.buttonColor),
-//       ],
-//     );
-//   }
-//
-//   Widget _recommendationsListView() {
-//     return Obx(() {
-//       final products = cWebHomeController.products;
-//       return SizedBox(
-//         height: Get.height * 0.35,
-//         child: ListView.builder(
-//           scrollDirection: Axis.horizontal,
-//           itemCount: products.length + 1,
-//           itemBuilder: (context, index) {
-//             if (index == products.length) return ShopNowCard();
-//             return Padding(
-//               padding: EdgeInsets.symmetric(horizontal: 8.w),
-//               child: SizedBox(
-//                 width: Get.width * 0.12,
-//                 child: ProductCard(product: products[index],isShowCarbonProduct: false),
-//               ),
-//             );
-//           },
-//         ),
-//       );
-//     });
-//   }
-// }
 import 'package:ege_main_app/customer/mobile/screens/products_detail/products_detail_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_custom_product_card.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_explore_more_card.dart';
@@ -79,16 +9,13 @@ import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
   final WishListController? wishlistController;
-  const ProductRecommendationsView({super.key, this.cWebHomeController, this.cartController, this.wishlistController, this.showLastWidget, this.isLoading,this.isAddToBagLoading, this.showHeader, this.productsOverride, this.showFavoriteAsFilled, this.onAddToBag, this.onFavorite, this.searchQuery,  this.isShowAddToBag, this.isShowSelection, this.onSelectionTap, this.onLongTap, this.isSelected});
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
@@ -104,11 +31,45 @@ class ProductRecommendationsView extends StatelessWidget {
   final void Function()? onLongTap;
   final bool Function(Map<String, String>)? isSelected;
 
+  const ProductRecommendationsView({
+    super.key,
+    this.cWebHomeController,
+    this.cartController,
+    this.wishlistController,
+    this.showLastWidget,
+    this.showHeader,
+    this.isLoading,
+    this.isAddToBagLoading,
+    this.productsOverride,
+    this.showFavoriteAsFilled,
+    this.onAddToBag,
+    this.onFavorite,
+    this.searchQuery,
+    this.isShowAddToBag,
+    this.isShowSelection,
+    this.onSelectionTap,
+    this.onLongTap,
+    this.isSelected,
+  });
+
+  double _cardWidth(double w, bool isTablet) {
+    if (w >= 1440) return w * 0.11;
+    if (w >= 1024) return w * 0.13;
+    if (isTablet) return w * 0.18;
+    return w * 0.12;
+  }
+
+  int _mobileCrossAxisCount(double w) {
+    if (w >= 500) return 3;
+    if (w >= 350) return 3;
+    return 2;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isMobile = Get.width <= 600;
-    final isTablet = Get.width > 600 && Get.width <= 1024;
-    final isDesktop = Get.width > 1024;
+    final w = MediaQuery.of(context).size.width;
+    final isMobile = w < 600;
+    final isTablet = w >= 600 && w < 1024;
 
     List<Map<String, String>> allProducts = productsOverride ?? cWebHomeController?.products ?? [];
     List<Map<String, String>> filteredProducts = allProducts;
@@ -121,18 +82,18 @@ class ProductRecommendationsView extends StatelessWidget {
     }
 
     if (filteredProducts.isEmpty && searchQuery != null && searchQuery!.isNotEmpty) {
-      return SizedBox.shrink();
+      return const SizedBox.shrink();
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if((showHeader ?? false) && cWebHomeController != null)
-        _recommendationsHeaderBar(isMobile),
-        Spacing.height(isMobile ? 16.h : 32.h),
+        if ((showHeader ?? false) && cWebHomeController != null)
+          _recommendationsHeaderBar(isMobile),
+        Spacing.height(isMobile ? 16 : 32),
         isMobile
-            ? _mobileGridView(filteredProducts,isShowAddToBag: isShowAddToBag??true)
-            : _recommendationsListView(isTablet, isDesktop, showLastWidget??false, filteredProducts),
+            ? _mobileGridView(filteredProducts, w, isShowAddToBag: isShowAddToBag ?? true)
+            : _desktopListView(filteredProducts, w, isTablet),
       ],
     );
   }
@@ -143,10 +104,11 @@ class ProductRecommendationsView extends StatelessWidget {
         Expanded(
           flex: 2,
           child: Obx(() => CommonTabsFilterBar(
-              tabs: cWebHomeController!.deliveryHeaderList,
-              selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
-              isMobile:isMobile,
-              onTap: (index) => cWebHomeController!.selectItem(index))),
+            tabs: cWebHomeController!.deliveryHeaderList,
+            selectedIndex: cWebHomeController!.selectRecommendationsIndex.value,
+            isMobile: isMobile,
+            onTap: (index) => cWebHomeController!.selectItem(index),
+          )),
         ),
         if (!isMobile) ...[
           Spacing.width(10),
@@ -163,122 +125,112 @@ class ProductRecommendationsView extends StatelessWidget {
     );
   }
 
-  Widget _recommendationsListView(bool isTablet, bool isDesktop, bool showLastWidget, List<Map<String, String>> filteredProducts) {
-    final listHeight = Get.height * 0.30;
-    final cardWidth  = isTablet ? Get.width * 0.18 : Get.width * 0.12;
+  Widget _desktopListView(List<Map<String, String>> filteredProducts, double w, bool isTablet) {
+    final listHeight = w >= 1024 ? 300.0 : 260.0;
+    final cardWidth = _cardWidth(w, isTablet);
 
-    return isLoading == true ? CommonLoader() : SizedBox(
-        height: listHeight,
-        child: Row(
-          children: [
-            Expanded(
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: filteredProducts.length,
-                itemBuilder: (context, index) {
-                  final product = filteredProducts[index];
-                  return Padding(
-                    padding: EdgeInsets.only(left:  12.w,right: 12.w,bottom: 15),
-                    child: SizedBox(
-                      width: cardWidth,
-                      child: CustomProductCard(
-                        onTap: (){
-                          print("product['id'].toString()v  ${product['id'].toString()}");
-                          // Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
-                        },
-                        onLongTap: onLongTap,
-                        isShowSelection: isShowSelection,
-                        onSelectionTap: onSelectionTap,
-                        isSelected: isSelected,
-                        product: product, 
-                        isShowCarbonProduct: true,
-                        isMobile: false,
-                        isFavorite: showFavoriteAsFilled == true ? true : null,
-                        isRatingShow: false,
-                        isAddToBagLoading: isAddToBagLoading,
-                        cartController: cartController,
-                        wishlistController: wishlistController,
-                        onAddToBag: () {
-                          if(onAddToBag != null ) {
-                            onAddToBag!(product);
-                          }
-                        },
-                        onFavorite: () {
-                          if(onFavorite != null) {
-                            onFavorite!(product);
-                          }
-                        },
-                      ),
+    return isLoading == true
+        ? const CommonLoader()
+        : SizedBox(
+      height: listHeight,
+      child: Row(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: filteredProducts.length,
+              itemBuilder: (context, index) {
+                final product = filteredProducts[index];
+                return Padding(
+                  padding: const EdgeInsets.only(left: 12, right: 12, bottom: 15),
+                  child: SizedBox(
+                    width: cardWidth,
+                    child: CustomProductCard(
+                      onTap: () {
+                        Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+                      },
+                      onLongTap: onLongTap,
+                      isShowSelection: isShowSelection,
+                      onSelectionTap: onSelectionTap,
+                      isSelected: isSelected,
+                      product: product,
+                      isShowCarbonProduct: true,
+                      isMobile: false,
+                      isFavorite: showFavoriteAsFilled == true ? true : null,
+                      isRatingShow: false,
+                      isAddToBagLoading: isAddToBagLoading,
+                      cartController: cartController,
+                      wishlistController: wishlistController,
+                      onAddToBag: () {
+                        if (onAddToBag != null) onAddToBag!(product);
+                      },
+                      onFavorite: () {
+                        if (onFavorite != null) onFavorite!(product);
+                      },
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
-            if(showLastWidget)
+          ),
+          if (showLastWidget ?? false)
             Padding(
-              padding: EdgeInsets.only(left:  8.w,right: 8.w,bottom: 20),
+              padding: const EdgeInsets.only(left: 8, right: 8, bottom: 20),
               child: SizedBox(
                 width: cardWidth,
                 height: listHeight,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16.r),
-                  child: ExploreMoreCardView(),
+                  borderRadius: BorderRadius.circular(16),
+                  child: const ExploreMoreCardView(),
                 ),
               ),
             ),
-          ],
-        ),
-      );
-
+        ],
+      ),
+    );
   }
 
-  Widget _mobileGridView(List<Map<String, String>> filteredProducts,
+  Widget _mobileGridView(List<Map<String, String>> filteredProducts, double w,
       {required bool isShowAddToBag}) {
-    // return Obx(() {
-      final products = productsOverride ?? cWebHomeController?.products ?? [];
-      return isLoading == true ? CommonLoader() : GridView.builder(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: filteredProducts.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
-          mainAxisSpacing: 8.w,
-          crossAxisSpacing: 8.h,
-          childAspectRatio: 0.65,
-        ),
-        itemBuilder: (context, index) {
-          final product = filteredProducts[index];
-          return CustomProductCard(
-            onTap: (){
-              print("product['id'] ${product['id'].toString()}");
-              Get.to(()=> ProductDetailScreen(productId: product['id'].toString(),));
-            },
-            onLongTap: onLongTap,
-            isShowSelection: isShowSelection,
-            onSelectionTap: onSelectionTap,
-            isSelected: isSelected,
-            product: product,
-            isShowCarbonProduct: false,
-            isMobile: true,
-            isFavorite: showFavoriteAsFilled == true ? true : null,
-            isRatingShow: true,
-            isAddToBagLoading: isAddToBagLoading,
-            cartController: cartController,
-            wishlistController: wishlistController,
-            isShowAddToBag: isShowAddToBag,
-            onAddToBag: () {
-              if(onAddToBag != null ){
-                onAddToBag!(product);
-              }
-            },
-            onFavorite: () {
-              if(onFavorite != null) {
-                onFavorite!(product);
-              }
-            },
-          );
-        },
-      );
-    // });
+    return isLoading == true
+        ? const CommonLoader()
+        : GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: filteredProducts.length,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: _mobileCrossAxisCount(w),
+        mainAxisSpacing: 8,
+        crossAxisSpacing: 8,
+        childAspectRatio: 0.65,
+      ),
+      itemBuilder: (context, index) {
+        final product = filteredProducts[index];
+        return CustomProductCard(
+          onTap: () {
+            Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+          },
+          onLongTap: onLongTap,
+          isShowSelection: isShowSelection,
+          onSelectionTap: onSelectionTap,
+          isSelected: isSelected,
+          product: product,
+          isShowCarbonProduct: false,
+          isMobile: true,
+          isFavorite: showFavoriteAsFilled == true ? true : null,
+          isRatingShow: true,
+          isAddToBagLoading: isAddToBagLoading,
+          cartController: cartController,
+          wishlistController: wishlistController,
+          isShowAddToBag: isShowAddToBag,
+          onAddToBag: () {
+            if (onAddToBag != null) onAddToBag!(product);
+          },
+          onFavorite: () {
+            if (onFavorite != null) onFavorite!(product);
+          },
+        );
+      },
+    );
   }
 }

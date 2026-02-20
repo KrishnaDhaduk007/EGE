@@ -12,6 +12,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
@@ -41,7 +42,7 @@ class CommonHeaderWidget extends StatelessWidget {
             child: Column(
               children: [
                 Spacing.height(Get.height * 0.010),
-                _searchHeaderBar(),
+                _searchHeaderBar(context),
                 Spacing.height(Get.height * 0.023),
                 _buildNavigationBar(),
               ],
@@ -83,7 +84,7 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _searchHeaderBar() {
+  Widget _searchHeaderBar(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
@@ -91,7 +92,7 @@ class CommonHeaderWidget extends StatelessWidget {
         Spacing.width(Get.width * 0.2),
         Expanded(child: _buildSearchField()),
         Spacing.width(Get.width * 0.02),
-        _buildBusinessSwitch(),
+        _buildBusinessSwitch(context),
         Spacing.width(Get.width * 0.015),
         Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed)),
         Spacing.width(Get.width * 0.015),
@@ -177,7 +178,9 @@ class CommonHeaderWidget extends StatelessWidget {
 
 
 
-  Widget _buildBusinessSwitch() {
+  Widget _buildBusinessSwitch(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
     return Row(
       children: [
         CommonText(
@@ -193,10 +196,10 @@ class CommonHeaderWidget extends StatelessWidget {
           activeColor: AppColors.darkGreen,
           inactiveColor: AppColors.lightGray,
           toggleColor: AppColors.backGroundColor,
-          width: Get.width * 0.033,
-          height: Get.height * 0.04,
-          toggleSize: Get.width * 0.02,
-          borderRadius: 30.0,
+          width: width * 0.025,
+          height: Get.height * 0.03,
+          toggleSize: width/80,
+          borderRadius: 50.0.r,
           padding: 2.0,
           showOnOff: false,
         )),
@@ -246,7 +249,7 @@ class CommonHeaderWidget extends StatelessWidget {
   Widget _buildCategoryDropdown() {
     return Obx(
       () => Container(
-        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.01, vertical: Get.height * 0.015),
+        padding: EdgeInsets.symmetric(horizontal: Get.width * 0.01, vertical: Get.height * 0.008),
         decoration: BoxDecoration(color: AppColors.darkGreen, borderRadius: BorderRadius.circular(Get.width * 0.06)),
         child: Row(
           children: [

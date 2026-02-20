@@ -42,8 +42,18 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
     });
   }
 
+  EdgeInsets _pagePadding(double w) {
+    if (w >= 1440) return EdgeInsets.symmetric(horizontal: w * 0.09);
+    if (w >= 1024) return EdgeInsets.symmetric(horizontal: w * 0.06);
+    if (w >= 600) return EdgeInsets.symmetric(horizontal: w * 0.04);
+    return const EdgeInsets.symmetric(horizontal: 16);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final w = MediaQuery.of(context).size.width;
+    final isMobile = w < 600;
+
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       body: SingleChildScrollView(
@@ -52,46 +62,50 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
           children: [
             CommonHeaderWidget(isTopBanner: true),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.09),
+              padding: _pagePadding(w),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Spacing.height(24),
-                  CWebOfferBannerView(),
-                  Spacing.height(15),
-                  CategoryCircles(),
-                  Spacing.height(20),
+                /*  Spacing.height(isMobile ? 16 : 24),
+                  const CWebOfferBannerView(),
+                  Spacing.height(isMobile ? 12 : 15),
+                  const CategoryCircles(),
+                  Spacing.height(isMobile ? 16 : 20),*/
                   TrendingNowSection(
                     isGridView: true,
                     isCarbonView: true,
                     isHeader: true,
-                    titleText: "Trending right now",
+                    titleText: "Trending right now",isShowAddToBag: true,
                     lastRow: false,
                   ),
-                  Spacing.height(15),
+                  Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-                  Spacing.height(15),
-                  BannerWithCategoriesSection(),
-                  Spacing.height(15),
+                  Spacing.height(isMobile ? 12 : 15),
+                   BannerWithCategoriesSection(),
+                  Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
-                  Spacing.height(15),
-                  OfferCardsListView(),
-                  Spacing.height(35),
+                  Spacing.height(isMobile ? 12 : 15),
+                  const OfferCardsListView(),
+                  Spacing.height(isMobile ? 24 : 35),
                   Obx(() {
                     final products = cWebHomeController.productTypeList
                         .map((p) => {
-                              'id': p.id ?? '',
-                              'name': p.name ?? '',
-                              'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                              'weight': p.weight ?? '0 kg',
-                              'price': (p.displayPrice != null && p.displayPrice != 0) ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
-                              'mrp': p.mrp ?? '00',
-                              'discount': p.offer ?? '00',
-                              'offer': p.offer ?? '00',
-                              'rating': p.averageRating?.toString() ?? '0.0',
-                              'isLiked': p.isLiked?.toString() ?? 'false'
-                            })
+                      'id': p.id ?? '',
+                      'name': p.name ?? '',
+                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                      'weight': p.weight ?? '0 kg',
+                      'price': (p.displayPrice != null && p.displayPrice != 0)
+                          ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                          : (p.pricePerKg != null && p.pricePerKg != 0)
+                          ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                          : '₹0.00',
+                      'mrp': p.mrp ?? '00',
+                      'discount': p.offer ?? '00',
+                      'offer': p.offer ?? '00',
+                      'rating': p.averageRating?.toString() ?? '0.0',
+                      'isLiked': p.isLiked?.toString() ?? 'false',
+                    })
                         .toList();
 
                     return ProductRecommendationsView(
@@ -111,7 +125,6 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       onFavorite: (product) {
                         if (product['id'] != null && product['id'].toString().isNotEmpty) {
                           final productId = product['id']!;
-
                           if (product['isLiked'] == 'false') {
                             wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
                               cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
@@ -124,28 +137,46 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       },
                     );
                   }),
-                  Spacing.height(15),
+                  Spacing.height(isMobile ? 12 : 15),
                   SubscriptionPackSection(
                     subscriptionController: subscriptionController,
                     showLastWidget: true,
                     buttonName: AppTexts.selectProducts,
                     cardTitle: AppTexts.subscribeYourOwnList,
                   ),
-                  Spacing.height(40),
-                  CommonText(text: AppTexts.recentView, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor),
-                  ProductRecommendationsView(cWebHomeController: cWebHomeController, showLastWidget: true),
-                  Spacing.height(40),
-                  CommonText(text: AppTexts.wishlistProducts, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.extraBold, color: AppColors.buttonColor),
+                  Spacing.height(isMobile ? 24 : 40),
+                  CommonText(
+                    text: AppTexts.recentView,
+                    fontSize: AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.buttonColor,
+                  ),
+                  ProductRecommendationsView(
+                    cWebHomeController: cWebHomeController,
+                    showLastWidget: true,
+                  ),
+                  Spacing.height(isMobile ? 24 : 40),
+                  CommonText(
+                    text: AppTexts.wishlistProducts,
+                    fontSize: AppDimensions.fontSmall,
+                    fontWeight: AppFontWeights.extraBold,
+                    color: AppColors.buttonColor,
+                  ),
                   Obx(() {
-                    final wishlistProducts = wishlistController.wishlistItems.where((item) => item.product != null).map((item) {
+                    final wishlistProducts = wishlistController.wishlistItems
+                        .where((item) => item.product != null)
+                        .map((item) {
                       final product = item.product!;
-
                       return {
                         'id': product.id,
                         'name': product.name,
                         'image': (product.images.isNotEmpty) ? product.images.first : '',
                         'weight': product.weight,
-                        'price': (product.displayPrice != 0) ? '₹${product.displayPrice.toStringAsFixed(2)}' : (product.pricePerKg != 0) ? '₹${product.pricePerKg.toStringAsFixed(2)}' : '₹0.00',
+                        'price': (product.displayPrice != 0)
+                            ? '₹${product.displayPrice.toStringAsFixed(2)}'
+                            : (product.pricePerKg != 0)
+                            ? '₹${product.pricePerKg.toStringAsFixed(2)}'
+                            : '₹0.00',
                         'mrp': product.mrp,
                         'discount': product.offer,
                         'offer': product.offer,
@@ -179,7 +210,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 ],
               ),
             ),
-            CommonWebFooter(),
+             CommonWebFooter(),
           ],
         ),
       ),

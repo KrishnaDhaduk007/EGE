@@ -5,7 +5,6 @@ import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -22,16 +21,14 @@ class CategoryCircles extends StatelessWidget {
 
     Future.microtask(() => homeController.getAllCategory());
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
+    final w = MediaQuery.of(context).size.width;
+    final h = MediaQuery.of(context).size.height;
+    final isMobile = w < 600;
+    final isTablet = w >= 600 && w < 1024;
 
     return Obx(() {
       if (homeController.isLoading.value) {
-        if (isMobile) {
-          return _buildMobileCategoryShimmer();
-        } else {
-          return CommonLoader();
-        }
+        return isMobile ? _buildMobileCategoryShimmer(w, h) : const CommonLoader();
       }
 
       final categories = homeController.categoryList;
@@ -40,49 +37,74 @@ class CategoryCircles extends StatelessWidget {
         return const NoDataFound(message: AppTexts.noCategoriesFound);
       }
 
-      final row = Row(
-        mainAxisAlignment: isMobile ? MainAxisAlignment.start : MainAxisAlignment.spaceEvenly,
-        children: categories.map((category) {
-          if (isMobile) {
-            return Padding(
-              padding: EdgeInsets.all(8.0.r),
-              child: InkWell(
-                onTap: isMobile ? () {
-                  Get.to(() => CustomerMobileCategoryScreen());
-                } : null,
-                child: Column(
-                  children: [
-                    Container(
-                      height: Get.height * 0.10,
-                      width: Get.width * 0.16,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: category.image != null && category.image!.isNotEmpty ? NetworkImage(category.image!.first)
-                              : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
-                          fit: BoxFit.cover,
-                          onError: (exception, stackTrace) {},
+      if (isMobile) {
+        return SizedBox(
+          height: h * 0.16,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: categories.length,
+            itemBuilder: (context, i) {
+              final category = categories[i];
+              return Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  onTap: () => Get.to(() => CustomerMobileCategoryScreen()),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: h * 0.10,
+                        width: w * 0.16,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            image: category.image != null && category.image!.isNotEmpty
+                                ? NetworkImage(category.image!.first)
+                                : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
+                            fit: BoxFit.cover,
+                          ),
                         ),
                       ),
-                    ),
-                    CommonText(text: category.name ?? "", fontSize: isMobile ? AppDimensions.fontNenoSmall : AppDimensions.fontNenoSmall + 6.sp, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
-                  ],
+                      const SizedBox(height: 4),
+                      SizedBox(
+                        width: w * 0.16,
+                        child: CommonText(
+                          text: category.name ?? "",
+                          fontSize: AppDimensions.fontNenoSmall,
+                          fontWeight: AppFontWeights.bold,
+                          color: AppColors.buttonColor,
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          } else {
+              );
+            },
+          ),
+        );
+      }
+
+      // Tablet / Desktop
+      final circleSize = isTablet ? w * 0.12 : w * 0.09;
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: categories.map((category) {
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              padding: EdgeInsets.symmetric(horizontal: isTablet ? 6 : 8),
               child: Container(
-                height: Get.height * 0.2175,
-                width: Get.width * 0.09,
+                height: circleSize,
+                width: circleSize,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
                     image: category.image != null && category.image!.isNotEmpty
                         ? NetworkImage(category.image!.first)
                         : NetworkImage("https://static.vecteezy.com/system/resources/thumbnails/007/746/401/small/add-photo-button-concept-illustration-flat-design-eps10-modern-graphic-element-for-landing-page-empty-state-ui-infographic-icon-vector.jpg"),
-                    fit: BoxFit.cover
+                    fit: BoxFit.cover,
                   ),
                 ),
                 child: Stack(
@@ -105,10 +127,10 @@ class CategoryCircles extends StatelessWidget {
                     Align(
                       alignment: Alignment.bottomCenter,
                       child: Padding(
-                        padding: EdgeInsets.only(bottom: 40.0.h, left: 8.0.w, right: 8.0.w),
+                        padding: EdgeInsets.only(bottom: circleSize * 0.18, left: 6, right: 6),
                         child: CommonText(
                           text: category.name ?? "",
-                          fontSize: AppDimensions.fontNenoSmall,
+                          fontSize: isTablet ? 10 : AppDimensions.fontNenoSmall,
                           fontWeight: AppFontWeights.bold,
                           color: AppColors.backGroundColor,
                           textAlign: TextAlign.center,
@@ -121,17 +143,15 @@ class CategoryCircles extends StatelessWidget {
                 ),
               ),
             );
-          }
-        }).toList(),
+          }).toList(),
+        ),
       );
-
-      return SingleChildScrollView(scrollDirection: Axis.horizontal, child: row);
     });
   }
 
-  Widget _buildMobileCategoryShimmer() {
+  Widget _buildMobileCategoryShimmer(double w, double h) {
     return SizedBox(
-      height: Get.height * 0.15,
+      height: h * 0.16,
       child: Shimmer.fromColors(
         baseColor: Colors.grey[200]!,
         highlightColor: Colors.grey[300]!,
@@ -139,24 +159,24 @@ class CategoryCircles extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           child: Row(
             children: List.generate(6, (index) => Padding(
-              padding: EdgeInsets.all(8.0.r),
+              padding: const EdgeInsets.all(8.0),
               child: Column(
                 children: [
                   Container(
-                    height: Get.height * 0.10,
-                    width: Get.width * 0.16,
-                    decoration: BoxDecoration(
+                    height: h * 0.10,
+                    width: w * 0.16,
+                    decoration: const BoxDecoration(
                       shape: BoxShape.circle,
-                      color:AppColors.backGroundColor,
+                      color: Colors.white,
                     ),
                   ),
-                  SizedBox(height: 4.h),
+                  const SizedBox(height: 4),
                   Container(
-                    width: 50.w,
-                    height: 12.h,
+                    width: 50,
+                    height: 12,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4.r),
-                      color: AppColors.backGroundColor,
+                      borderRadius: BorderRadius.circular(4),
+                      color: Colors.white,
                     ),
                   ),
                 ],

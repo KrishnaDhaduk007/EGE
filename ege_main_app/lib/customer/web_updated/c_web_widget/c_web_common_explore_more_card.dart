@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ExploreMoreCardView extends StatefulWidget {
-  const ExploreMoreCardView({super.key, this.title, this.buttonName, this.lastRow});
+  const ExploreMoreCardView({super.key, this.title, this.buttonName, this.lastRow, this.twoLineOnly, this.buttonPadding});
   final String?  title;
   final String?  buttonName;
   final bool?  lastRow;
+  final bool?  twoLineOnly;
+  final double?  buttonPadding;
 
   @override
   State<ExploreMoreCardView> createState() => _ExploreMoreCardViewState();
@@ -19,35 +21,17 @@ class _ExploreMoreCardViewState extends State<ExploreMoreCardView> {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
+        color: Color(0xFFF1F2F2),
         borderRadius: BorderRadius.circular(16.r),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Expanded(
-            flex: 2,
-            child: Row(
-              children: [
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-              ],
-            ),
-          ),
-          // SizedBox(height: 1.h),
-          Expanded(
-            flex: 2,
-            child: Row(
-              children: [
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-                )),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-                Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
-              ],
-            ),
-          ),
-          if(widget.lastRow??true)
-            Expanded(
-              flex: 2,
+          SizedBox(height: 10),
+          Padding(
+            padding:  EdgeInsets.symmetric(horizontal: 8.r),
+            child: SizedBox(
+              height: 70.h,
               child: Row(
                 children: [
                   Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
@@ -56,22 +40,51 @@ class _ExploreMoreCardViewState extends State<ExploreMoreCardView> {
                 ],
               ),
             ),
-          SizedBox(height: 6.h),
+          ),
+          // SizedBox(height: 1.h),
+          Padding(
+            padding:  EdgeInsets.symmetric(horizontal: 8.r),
+            child: SizedBox(
+              height: 70.h,
+              child: Row(
+                children: [
+                  Expanded(child: _imageBox('https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                  Expanded(child: _imageBox('https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                  Expanded(child: _imageBox('https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                ],
+              ),
+            ),
+          ),
+          if(widget.lastRow??true)
+            Padding(
+              padding:  EdgeInsets.symmetric(horizontal: 8.r),
+              child: SizedBox(
+                height: 70.h,
+                child: Row(
+                  children: [
+                    Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                    Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                    Expanded(child: _imageBox(      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',)),
+                  ],
+                ),
+              ),
+            ),
+          SizedBox(height: 12.h),
           CommonText(
             text: widget.title ?? "More than you \nexpect...",
-            fontSize:  8.sp,
+            fontSize:  12.sp,
             fontWeight: AppFontWeights.bold,
             color: AppColors.buttonColor,
             textAlign: TextAlign.center,
             overflow:  TextOverflow.ellipsis,
           ),
-          SizedBox(height: 4.h),
+          SizedBox(height: 15.h),
           Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 20.r),
+            padding:  EdgeInsets.symmetric(horizontal: widget.buttonPadding ??50.r),
             child: ElevatedButton.icon(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.blue,
+                backgroundColor: AppColors.greenColor,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30.r),
                 ),
@@ -84,14 +97,14 @@ class _ExploreMoreCardViewState extends State<ExploreMoreCardView> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CommonText(
-                    text: widget.buttonName ?? "Check Now",
+                    text: widget.buttonName ?? "Shop Now",
                     fontSize:  7.sp,
                     color: AppColors.backGroundColor,
                     fontWeight: AppFontWeights.medium,
                   ),
                   SizedBox(width: 4.w),
-                  Icon(Icons.arrow_forward,
-                      size:  14.sp,
+                  Icon(Icons.arrow_right_alt_outlined,
+                      size:  10.sp,
                       color: AppColors.backGroundColor),
                 ],
               ),
@@ -105,7 +118,7 @@ class _ExploreMoreCardViewState extends State<ExploreMoreCardView> {
 
   Widget _imageBox(String url) {
     return Padding(
-      padding:  EdgeInsets.all(4.r),
+      padding:  EdgeInsets.symmetric(vertical:4.r,horizontal: 4.r),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10.r),

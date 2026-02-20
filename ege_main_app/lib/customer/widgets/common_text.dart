@@ -38,36 +38,73 @@ class CommonText extends StatelessWidget {
     this.textHeight,
   });
 
+  double _responsiveFontSize(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    if (width >= 1440) return fontSize;
+    if (width >= 1024) return fontSize * 0.92;
+    if (width >= 600) return fontSize;
+    return fontSize;
+  }
+
   @override
   Widget build(BuildContext context) {
-    TextStyle style;
+    final double resolvedFontSize = _responsiveFontSize(context);
+    final effectiveColor = videoScreenCheck ? AppColors.backGroundColor : color;
 
+    TextStyle style;
     try {
       style = GoogleFonts.plusJakartaSans(
-        textStyle: TextStyle(fontSize: fontSize.sp, fontWeight: fontWeight, color: videoScreenCheck == true ? AppColors.backGroundColor : color, decoration: decoration, decorationColor: decorationColor, decorationThickness: decorationThickness),
+        textStyle: TextStyle(
+          fontSize: resolvedFontSize.sp,
+          fontWeight: fontWeight,
+          color: effectiveColor,
+          decoration: decoration,
+          decorationColor: decorationColor,
+          decorationThickness: decorationThickness,
+          letterSpacing: letterSpacing,
+          height: textHeight,
+        ),
       );
     } catch (_) {
-      style =  TextStyle(fontSize: fontSize.sp, fontWeight: fontWeight, color: videoScreenCheck == true ? AppColors.backGroundColor : color, decoration: decoration, decorationColor: decorationColor, decorationThickness: decorationThickness);
+      style = TextStyle(
+        fontSize: resolvedFontSize,
+        fontWeight: fontWeight,
+        color: effectiveColor,
+        decoration: decoration,
+        decorationColor: decorationColor,
+        decorationThickness: decorationThickness,
+        letterSpacing: letterSpacing,
+        height: textHeight,
+      );
     }
 
-    return (AppConfig.appFlavor == AppFlavor.farmer)
-        ? Text(
-            text,
-            textAlign: textAlign,
-            maxLines: maxLines,
-            overflow: overflow,
-            softWrap: softWrap,
-            style: TextStyle(
-              fontFamily: "GeneralSans",
-              fontSize: fontSize.sp,
-              height: textHeight,
-              fontWeight: fontWeight,
-              color: videoScreenCheck == true ? AppColors.backGroundColor : color,
-              decoration: decoration,
-              letterSpacing: letterSpacing,
-              decorationColor: decorationColor,
-            ),
-          )
-        : Text(text, textAlign: textAlign, maxLines: maxLines, overflow: overflow, style: style);
+    if (AppConfig.appFlavor == AppFlavor.farmer) {
+      return Text(
+        text,
+        textAlign: textAlign,
+        maxLines: maxLines,
+        overflow: overflow,
+        softWrap: softWrap,
+        style: TextStyle(
+          fontFamily: "GeneralSans",
+          fontSize: resolvedFontSize,
+          height: textHeight,
+          fontWeight: fontWeight,
+          color: effectiveColor,
+          decoration: decoration,
+          letterSpacing: letterSpacing,
+          decorationColor: decorationColor,
+        ),
+      );
+    }
+
+    return Text(
+      text,
+      textAlign: textAlign,
+      maxLines: maxLines,
+      overflow: overflow,
+      softWrap: softWrap,
+      style: style,
+    );
   }
 }

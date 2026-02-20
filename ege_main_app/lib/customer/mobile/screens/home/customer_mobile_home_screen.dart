@@ -464,7 +464,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
                   return cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
-                  SubscriptionPackSection(
+                  SubscriptionPackSection(title: 'Subscription pack',
                     subscriptionController: cSubscriptionController,
                     searchQuery: homeController.searchQuery.value,
                     onTap: (name) {

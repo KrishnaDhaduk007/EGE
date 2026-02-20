@@ -4,6 +4,8 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 
 class BannerWithCategoriesSection1 extends StatelessWidget {
   BannerWithCategoriesSection1({super.key});
@@ -209,6 +211,8 @@ class BannerWithCategoriesSection extends StatelessWidget {
         final isMobile = constraints.maxWidth <= 600;
         final isTablet = constraints.maxWidth > 600 && constraints.maxWidth <= 1024;
         final isDesktop = constraints.maxWidth > 1024;
+       double width= MediaQuery.of(context).size.width;
+        double height = MediaQuery.of(context).size.height;
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -217,6 +221,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
               Expanded(
                 flex: isDesktop ? 1 : 2,
                 child: Container(
+                  height:MediaQuery.of(context).size.height/2,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(26.r),
                     color: AppColors.darkGreen,
@@ -227,7 +232,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                     children: [
                       Spacing.height(isMobile ? 12 : 20),
                       CommonText(
-                        text: "Best sales of the week",
+                        text: "Best sales of the\n week",
                         fontSize: isDesktop
                             ? 32.sp : isTablet ? 24.sp : 18.sp,
                         fontWeight: AppFontWeights.medium,
@@ -237,44 +242,73 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       Spacing.height(8),
                       CommonText(
                         text:
-                        "Fresh vegetables are an essential component of a healthy and wholesome diet.",
+                        "Fresh vegetables are an essential component of a healthy and\n wholesome diet.",
                         fontSize: isMobile ? 10.sp : 14.sp,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.backGroundColor,
                         textAlign: TextAlign.center,
                       ),
                       Spacing.height(isMobile ? 10 : 16),
-                      ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Color(0xffFED700),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(30.r),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: isMobile ? 12.w : 16.w,
-                            vertical: isMobile ? 12.h : 20.h,
-                          ),
-                          minimumSize: Size.zero,
-                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            CommonText(
-                              text: "Shop Now",
-                              fontSize: isMobile ? 10.sp : 12.sp,
-                              color: AppColors.buttonColor,
-                              fontWeight: AppFontWeights.medium,
+                      Row(mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          ElevatedButton(
+                            onPressed: () {},
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Color(0xffFED700),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(30.r),
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isMobile ? 12.w : 16.w,
+                                vertical: isMobile ? 12.h : 15.h,
+                              ),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            SizedBox(width: 4.w),
-                            Icon(
-                              Icons.arrow_forward,
-                              size: isMobile ? 12.sp : 16.sp,
-                              color: AppColors.buttonColor,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                CommonText(
+                                  text: "Shop Now",
+                                  fontSize: isMobile ? 10.sp : 16.sp,
+                                  color: AppColors.buttonColor,
+                                  fontWeight: AppFontWeights.semiBold,
+                                ),
+                                SizedBox(width: 4.w),
+                                Icon(
+                                  Icons.arrow_forward,
+                                  size: isMobile ? 12.sp : 16.sp,
+                                  color: AppColors.buttonColor,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          Spacing.width(40),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 30),
+                            child: Container(
+                              width: width /12,
+                              height:  height /12,
+                              decoration: BoxDecoration(
+                                color:  AppColors.red,
+                                shape: BoxShape.circle,
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  CommonText(text:"Save Upto",
+                                      fontSize: width /250,
+                                      color: AppColors.backGroundColor,
+                                      fontWeight: AppFontWeights.medium),
+                                  CommonText(text:"50%\nOFF",
+                                      fontSize:  width /220,
+                                      color: AppColors.backGroundColor,
+                                      fontWeight: AppFontWeights.bold),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -376,31 +410,31 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       );
                     },
                   ),
-                  if (!isMobile && categories.length > 8)
-                    Padding(
-                      padding: EdgeInsets.only(top: 12.h),
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.buttonColor,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20.r),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: isMobile ? 12.w : 20.w,
-                            vertical: isMobile ? 6.h : 10.h,
-                          ),
-                        ),
-                        child: Text(
-                          "View All",
-                          style: TextStyle(
-                            fontSize: isMobile ? 12.sp : 14.sp,
-                            color: AppColors.backGroundColor,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                    ),
+                  // if (!isMobile && categories.length > 8)
+                  //   Padding(
+                  //     padding: EdgeInsets.only(top: 12.h),
+                  //     child: ElevatedButton(
+                  //       onPressed: () {},
+                  //       style: ElevatedButton.styleFrom(
+                  //         backgroundColor: AppColors.buttonColor,
+                  //         shape: RoundedRectangleBorder(
+                  //           borderRadius: BorderRadius.circular(20.r),
+                  //         ),
+                  //         padding: EdgeInsets.symmetric(
+                  //           horizontal: isMobile ? 12.w : 20.w,
+                  //           vertical: isMobile ? 6.h : 10.h,
+                  //         ),
+                  //       ),
+                  //       child: Text(
+                  //         "View All",
+                  //         style: TextStyle(
+                  //           fontSize: isMobile ? 12.sp : 14.sp,
+                  //           color: AppColors.backGroundColor,
+                  //           fontWeight: FontWeight.bold,
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
                 ],
               ),
             ),
