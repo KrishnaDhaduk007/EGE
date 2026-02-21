@@ -67,11 +67,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                /*  Spacing.height(isMobile ? 16 : 24),
+                  Spacing.height(isMobile ? 16 : 24),
                   const CWebOfferBannerView(),
                   Spacing.height(isMobile ? 12 : 15),
                   const CategoryCircles(),
-                  Spacing.height(isMobile ? 16 : 20),*/
+                  Spacing.height(isMobile ? 16 : 20),
                   TrendingNowSection(
                     isGridView: true,
                     isCarbonView: true,
@@ -210,7 +210,10 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 ],
               ),
             ),
-             CommonWebFooter(),
+             Padding(
+               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.13),
+               child: CommonWebFooter(padding: EdgeInsets.symmetric(horizontal: 20)),
+             ),
           ],
         ),
       ),

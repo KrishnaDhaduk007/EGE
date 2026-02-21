@@ -80,7 +80,7 @@ class _ExploreMoreCardViewState extends State<ExploreMoreCardView> {
           ),
           SizedBox(height: 15.h),
           Padding(
-            padding:  EdgeInsets.symmetric(horizontal: widget.buttonPadding ??50.r),
+            padding:  EdgeInsets.symmetric(horizontal: widget.buttonPadding ??30.r),
             child: ElevatedButton.icon(
               onPressed: () {},
               style: ElevatedButton.styleFrom(

@@ -512,7 +512,7 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
                   Padding(
                     padding:
                         EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
-                    child: TrendingNowSection(
+                    child: TrendingNowSection(lastRow: false,
                       titleText: "People love to order",
                       isGridView: true,
                       isCarbonView: false,
