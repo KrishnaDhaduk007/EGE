@@ -157,7 +157,7 @@ class SubscriptionPackSection extends StatelessWidget {
                         height: listHeight,
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16.r),
-                          child: LastShopCardView(title: cardTitle,buttonName: buttonName,),
+                          // child: LastShopCardView(title: cardTitle,buttonName: buttonName,),
                         ),
                       ),
                     ),
