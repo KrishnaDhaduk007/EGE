@@ -4,205 +4,43 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-
-class BannerWithCategoriesSection1 extends StatelessWidget {
-  BannerWithCategoriesSection1({super.key});
-
-  final List<Category> categories = [
-    Category(title: 'Fresh Vegetables', images: [
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-    ]),
-    Category(title: 'Mangoes & Melons', images: [
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-    ]),
-    Category(title: 'Fresh Fruits', images: [
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-    ]),
-    Category(title: 'Exotics & Premium', images: [
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-    ]),
-    Category(title: 'Leafy, Herbs & Seasonings', images: [
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-    ]),
-    Category(title: 'Organics & Hydroponics', images: [
-      'https://media.istockphoto.com/id/1340230644/photo/closeup-of-garlic-bulbs-on-wooden-table-with-garlics-blur-background-a-set-of-fresh-garlic-on.jpg?s=612x612&w=0&k=20&c=ViGupj8zL6dDwWKe79V5R2J_NyUqIMLpHduY1e58LGM=',
-      'https://media.istockphoto.com/id/1340230644/photo/closeup-of-garlic-bulbs-on-wooden-table-with-garlics-blur-background-a-set-of-fresh-garlic-on.jpg?s=612x612&w=0&k=20&c=ViGupj8zL6dDwWKe79V5R2J_NyUqIMLpHduY1e58LGM=',
-      'https://media.istockphoto.com/id/1340230644/photo/closeup-of-garlic-bulbs-on-wooden-table-with-garlics-blur-background-a-set-of-fresh-garlic-on.jpg?s=612x612&w=0&k=20&c=ViGupj8zL6dDwWKe79V5R2J_NyUqIMLpHduY1e58LGM=',
-      'https://media.istockphoto.com/id/1340230644/photo/closeup-of-garlic-bulbs-on-wooden-table-with-garlics-blur-background-a-set-of-fresh-garlic-on.jpg?s=612x612&w=0&k=20&c=ViGupj8zL6dDwWKe79V5R2J_NyUqIMLpHduY1e58LGM=',
-    ]),
-    Category(title: 'Cuts & Sprouts', images: [
-      'https://media.istockphoto.com/id/1413857266/photo/pile-of-sliced-and-whole-brussels-sprouts-with-chefs-knife-halved-and-thinly-sliced-brussels.jpg?s=612x612&w=0&k=20&c=M7SqpCJ8K3E-jX0Ut1ggSIZEGbfZ1sgMUfh1j3WsLFY=',
-      'https://media.istockphoto.com/id/1413857266/photo/pile-of-sliced-and-whole-brussels-sprouts-with-chefs-knife-halved-and-thinly-sliced-brussels.jpg?s=612x612&w=0&k=20&c=M7SqpCJ8K3E-jX0Ut1ggSIZEGbfZ1sgMUfh1j3WsLFY=',
-      'https://media.istockphoto.com/id/1413857266/photo/pile-of-sliced-and-whole-brussels-sprouts-with-chefs-knife-halved-and-thinly-sliced-brussels.jpg?s=612x612&w=0&k=20&c=M7SqpCJ8K3E-jX0Ut1ggSIZEGbfZ1sgMUfh1j3WsLFY=',
-      'https://media.istockphoto.com/id/1413857266/photo/pile-of-sliced-and-whole-brussels-sprouts-with-chefs-knife-halved-and-thinly-sliced-brussels.jpg?s=612x612&w=0&k=20&c=M7SqpCJ8K3E-jX0Ut1ggSIZEGbfZ1sgMUfh1j3WsLFY=',
-    ]),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(26.r),
-              color: AppColors.darkGreen,
-            ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40.0.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    children: [
-                      Spacing.height(42),
-                      CommonText(
-                        text: "Best sales of the week",
-                        fontSize: AppDimensions.fontXLarge36 + 6.sp,
-                        fontWeight: AppFontWeights.medium,
-                        color: AppColors.backGroundColor,
-                        textAlign: TextAlign.center,
-                        textHeight: 1,
-                      ),
-                      Spacing.height(18),
-                      CommonText(
-                        text: "Fresh vegetables are an essential component of a healthy and wholesome diet.",
-                        fontSize: AppDimensions.fontMedium,
-                        fontWeight: AppFontWeights.semiBold,
-                        color: AppColors.backGroundColor,
-                        textAlign: TextAlign.center,
-                      ),
-                      // ... rest of your first column content
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Spacing.width(24),
-          Expanded(
-            flex: 2,
-            child: Column(
-              children: [
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: categories.length > 8 ? 8 : categories.length,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 5,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 0.78,
-                  ),
-                  itemBuilder: (context, index) {
-                    return Container(
-                      // your grid item code
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-
-  }
-}
+import '../../models/home/get_all_product_model.dart';
 
 class BannerWithCategoriesSection extends StatelessWidget {
   final bool isShowLeftBanner;
   final void Function()? onTap;
   final List<Category> categories;
+  final List<GetAllProductModel>? products;
 
   BannerWithCategoriesSection({
     super.key,
     this.isShowLeftBanner = false,
     this.onTap,
     List<Category>? categories,
-  }) : categories = categories ?? _defaultCategories;
+    this.products,
+  }) : categories = categories ?? (products != null ? _convertProductsToCategories(products) : _defaultCategories);
 
-  static final List<Category> _defaultCategories = [
-    Category(title: 'Fresh Vegetables', images: [
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-    ]),
-    Category(title: 'Mangoes & Melons', images: [
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-    ]),
-    Category(title: 'Fresh Fruits', images: [
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-    ]),
-    Category(title: 'Exotics & Premium', images: [
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-    ]),
-    Category(title: 'Leafy, Herbs & Seasonings', images: [
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-    ]),
-    Category(title: 'Fresh Vegetables', images: [
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-      'https://plus.unsplash.com/premium_photo-1661811820259-2575b82101bf?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9tYXRvfGVufDB8fDB8fHww',
-    ]),
-    Category(title: 'Mangoes & Melons', images: [
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-      'https://www.shutterstock.com/image-photo/mango-watermelon-260nw-747095803.jpg',
-    ]),
-    Category(title: 'Fresh Fruits', images: [
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-      'https://media.istockphoto.com/id/1157804707/photo/still-life-with-bowl-of-fresh-fruits.jpg?s=612x612&w=0&k=20&c=RYi4NHFoRlFAheVX-mL-09goFZQIu33Yna1MGPxfmec=',
-    ]),
-    Category(title: 'Exotics & Premium', images: [
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROgRYwIjloTb-dhOlJo7mfeMNh3ztvPPnWhS2ZHrd-ww&s&ec=73068120',
-    ]),
-    Category(title: 'Leafy, Herbs & Seasonings', images: [
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-      'https://i0.wp.com/images-prod.healthline.com/hlcmsresource/images/topic_centers/Food-Nutrition/1296x728_Green_Beans_Nutrition_Facts_and_Health_Benefits-IMAGE_1.jpg?w=1155&h=1528',
-    ]),
-  ];
+  static List<Category> _convertProductsToCategories(List<GetAllProductModel> products) {
+    return products.take(10).map((product) {
+      List<String> productImages = [];
+      
+      if (product.images != null && product.images!.isNotEmpty) {
+        for (int i = 0; i < product.images!.length && i < 4; i++) {
+          productImages.add(product.images![i]);
+        }
+      }
+      while (productImages.length < 4) {
+        productImages.add('');
+      }
+      return Category(
+        title: product.name ?? 'Product',
+        images: productImages,
+        items: [{'product': product}],
+      );
+    }).toList();
+  }
+
+  static final List<Category> _defaultCategories = [];
 
   @override
   Widget build(BuildContext context) {
@@ -233,8 +71,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       Spacing.height(isMobile ? 12 : 20),
                       CommonText(
                         text: "Best sales of the\n week",
-                        fontSize: isDesktop
-                            ? 32.sp : isTablet ? 24.sp : 18.sp,
+                        fontSize: 26.sp ,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.backGroundColor,
                         textAlign: TextAlign.center,
@@ -243,7 +80,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       CommonText(
                         text:
                         "Fresh vegetables are an essential component of a healthy and\n wholesome diet.",
-                        fontSize: isMobile ? 10.sp : 14.sp,
+                        fontSize:  8.sp,
                         fontWeight: AppFontWeights.semiBold,
                         color: AppColors.backGroundColor,
                         textAlign: TextAlign.center,
@@ -377,7 +214,13 @@ class BannerWithCategoriesSection extends StatelessWidget {
                               SizedBox(height: 4.h),
                               if(!isMobile)
                               ElevatedButton.icon(
-                                onPressed: () {},
+                                onPressed: () {
+                                  // Navigate to product detail if product data is available
+                                  if (category.items.isNotEmpty && category.items.first['product'] != null) {
+                                    final product = category.items.first['product'] as GetAllProductModel;
+                                    // Get.to(() => ProductDetailScreen(productId: product.id.toString()));
+                                  }
+                                },
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: AppColors.blue,
                                   shape: RoundedRectangleBorder(
@@ -410,31 +253,7 @@ class BannerWithCategoriesSection extends StatelessWidget {
                       );
                     },
                   ),
-                  // if (!isMobile && categories.length > 8)
-                  //   Padding(
-                  //     padding: EdgeInsets.only(top: 12.h),
-                  //     child: ElevatedButton(
-                  //       onPressed: () {},
-                  //       style: ElevatedButton.styleFrom(
-                  //         backgroundColor: AppColors.buttonColor,
-                  //         shape: RoundedRectangleBorder(
-                  //           borderRadius: BorderRadius.circular(20.r),
-                  //         ),
-                  //         padding: EdgeInsets.symmetric(
-                  //           horizontal: isMobile ? 12.w : 20.w,
-                  //           vertical: isMobile ? 6.h : 10.h,
-                  //         ),
-                  //       ),
-                  //       child: Text(
-                  //         "View All",
-                  //         style: TextStyle(
-                  //           fontSize: isMobile ? 12.sp : 14.sp,
-                  //           color: AppColors.backGroundColor,
-                  //           fontWeight: FontWeight.bold,
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
+
                 ],
               ),
             ),

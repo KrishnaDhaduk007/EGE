@@ -31,6 +31,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -334,7 +335,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(24),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.topBannerController),
+                child: bannerCard(context, homeController.topBannerController,homeController),
               ),
               // Spacing.height(18),
               Padding(
@@ -407,7 +408,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.middleBannerController),
+                child: bannerCard(context, homeController.middleBannerController,homeController),
               ),
               Spacing.height(18),
               Padding(
@@ -506,188 +507,47 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     }
   }
 
-  Widget bannerCard(BuildContext context, PageController controller) {
-    return Obx(() {
-      if (homeController.isBannersLoading.value) {
-        return CommonBannerCard(
-          backgroundImage: "",
-          title: "",
-          subtitle: "",
-          buttonText: "",
-          onPressed: () {},
-          isLoading: true,
-        );
-      }
 
-      return SizedBox(
-        height: 180.h,
-        child: PageView.builder(
-          controller: controller,
-          itemCount: homeController.productBannersList.length,
-          onPageChanged: (index) {
-            homeController.currentBannerIndex.value = index;
-          },
-          itemBuilder: (context, index) {
-            final banner = homeController.productBannersList[index];
-
-            return Padding(
-              padding: EdgeInsets.only(right: 8.w),
-              child: CommonBannerCard(
-                backgroundImage: banner.image ?? "",
-                title: banner.title ?? "",
-                subtitle: banner.description ?? "",
-                buttonText: AppTexts.saveCO2,
-                onPressed: () {},
-                isLoading: false,
-              ),
-            );
-          },
-        ),
-      );
-    },);
-  }
 }
 
-// class BestSellersScreen extends StatelessWidget {
-//   final List<CategoryModel> categories = [
-//     CategoryModel("Fresh Vegetables", ["veg1.png", "veg2.png", "veg3.png", "veg4.png"]),
-//     CategoryModel("Mangoes & Melons", ["mango1.png", "mango2.png", "mango3.png", "mango4.png"]),
-//     CategoryModel("Fresh Fruits", ["fruit1.png", "fruit2.png", "fruit3.png", "fruit4.png"]),
-//     CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
-//   ];
-//
-//    BestSellersScreen({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.backGroundColor,
-//       bottomNavigationBar: _buildBottomNavBar(),
-//       body: SafeArea(
-//         child: Padding(
-//           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                 children: [
-//                   Text(
-//                     AppTexts.bestSellers,
-//                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-//                   ),
-//                   Text(
-//                     AppTexts.seeAll,
-//                     style: TextStyle(color: Colors.blue, fontSize: 14),
-//                   ),
-//                 ],
-//               ),
-//               SizedBox(height: 20),
-//               // Grid View
-//               Expanded(
-//                 child: GridView.builder(
-//                   itemCount: categories.length,
-//                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                     crossAxisCount: 2,
-//                     childAspectRatio: 0.85,
-//                     crossAxisSpacing: 15,
-//                     mainAxisSpacing: 15,
-//                   ),
-//                   itemBuilder: (context, index) {
-//                     final cat = categories[index];
-//                     return _buildCategoryCard(cat);
-//                   },
-//                 ),
-//               )
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   Widget _buildCategoryCard(CategoryModel category) {
-//     return Container(
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(16),
-//         color: AppColors.backGroundColor,
-//         boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)],
-//       ),
-//       padding: EdgeInsets.all(10),
-//       child: Column(
-//         children: [
-//           Expanded(
-//             child: GridView.builder(
-//               physics: NeverScrollableScrollPhysics(),
-//               padding: EdgeInsets.zero,
-//               itemCount: category.images.length > 4 ? 4 : category.images.length,
-//               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                 crossAxisCount: 2,
-//                 mainAxisSpacing: 6,
-//                 crossAxisSpacing: 6,
-//               ),
-//               itemBuilder: (context, i) => ClipRRect(
-//                 borderRadius: BorderRadius.circular(8),
-//                 child: Image.network(
-//                   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW357WkqIvNWu2t-VUu6gnDufxz7wIk37afA&s",
-//                   // "assets/images/${category.images[i]}",
-//                   fit: BoxFit.cover,
-//                 ),
-//               ),
-//             ),
-//           ),
-//           SizedBox(height: 8),
-//           Text(
-//             category.title,
-//             style: TextStyle(fontWeight: FontWeight.bold),
-//             textAlign: TextAlign.center,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget _buildBottomNavBar() {
-//     return Container(
-//       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-//       decoration: BoxDecoration(
-//         color: Color(0xFFFEEFF6),
-//         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-//       ),
-//       child: Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceAround,
-//         children: [
-//           _buildNavItem(Icons.home, AppTexts.home, true),
-//           _buildNavItem(Icons.search, AppTexts.search, false),
-//           _buildNavItem(Icons.dashboard_customize, AppTexts.category, false),
-//           _buildNavItem(Icons.subscriptions, AppTexts.subscription, false),
-//           _buildNavItem(Icons.favorite_border, AppTexts.wishlist, false),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget _buildNavItem(IconData icon, String label, bool selected) {
-//     return Column(
-//       mainAxisSize: MainAxisSize.min,
-//       children: [
-//         Icon(icon, color: selected ? Colors.pink : Colors.grey),
-//         SizedBox(height: 4),
-//         Text(
-//           label,
-//           style: TextStyle(
-//             color: selected ? Colors.pink : Colors.grey,
-//             fontSize: 12,
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
-//
-// class CategoryModel {
-//   final String title;
-//   final List<String> images;
-//
-//   CategoryModel(this.title, this.images);
-// }
+Widget bannerCard(BuildContext context, PageController controller,HomeController homeController) {
+  return Obx(() {
+    final h = MediaQuery.of(context).size.height;
+    if (homeController.isBannersLoading.value) {
+      return CommonBannerCard(
+        backgroundImage: "",
+        title: "",
+        subtitle: "",
+        buttonText: "",
+        onPressed: () {},
+        isLoading: true,
+      );
+    }
+
+    return SizedBox(
+      height: kIsWeb?  h * 0.35: 180.h,
+      child: PageView.builder(
+        controller: controller,
+        itemCount: homeController.productBannersList.length,
+        onPageChanged: (index) {
+          homeController.currentBannerIndex.value = index;
+        },
+        itemBuilder: (context, index) {
+          final banner = homeController.productBannersList[index];
+
+          return Padding(
+            padding: EdgeInsets.only(right: 8.w),
+            child: CommonBannerCard(
+              backgroundImage: banner.image ?? "",
+              title: banner.title ?? "",
+              subtitle: banner.description ?? "",
+              buttonText: AppTexts.saveCO2,
+              onPressed: () {},
+              isLoading: false,
+            ),
+          );
+        },
+      ),
+    );
+  },);
+}

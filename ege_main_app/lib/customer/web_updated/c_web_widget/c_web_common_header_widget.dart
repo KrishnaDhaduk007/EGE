@@ -17,9 +17,13 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
 class CommonHeaderWidget extends StatelessWidget {
-  CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed});
+  CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed, this.onChanged, this.controller, this.bagOnTap, this.notiflyOnTap});
   final bool? isTopBanner;
   final void Function()? onPressed;
+  final void Function(String)? onChanged;
+  final TextEditingController? controller;
+  final void Function()? bagOnTap;
+  final void Function()? notiflyOnTap;
 
   final cWebHomeController = Get.put(CWebHomeController());
   final homeController = Get.put(HomeController());
@@ -42,7 +46,7 @@ class CommonHeaderWidget extends StatelessWidget {
             child: Column(
               children: [
                 Spacing.height(Get.height * 0.010),
-                _searchHeaderBar(context),
+                _searchHeaderBar(context,onChanged,controller,bagOnTap,notiflyOnTap),
                 Spacing.height(Get.height * 0.023),
                 _buildNavigationBar(),
               ],
@@ -84,19 +88,19 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _searchHeaderBar(BuildContext context) {
+  Widget _searchHeaderBar(BuildContext context,void Function(String)? onChanged,TextEditingController? controller,void Function()? bagOnTap,void Function()? notiflyOnTap) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         getSvgImage(ImagePath.egeLogoNewSvg, height: Get.height * 0.12, width: Get.width * 0.06),
         Spacing.width(Get.width * 0.2),
-        Expanded(child: _buildSearchField()),
+        Expanded(child: _buildSearchField(onChanged,controller)),
         Spacing.width(Get.width * 0.02),
         _buildBusinessSwitch(context),
         Spacing.width(Get.width * 0.015),
-        Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed)),
+        Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed,bagOnTap)),
         Spacing.width(Get.width * 0.015),
-        Obx(() => _buildIconWithBadge(ImagePath.notificationSvg, cWebHomeController.cartCount.value, AppColors.alertRed)),
+        Obx(() => _buildIconWithBadge(ImagePath.notificationSvg, cWebHomeController.cartCount.value, AppColors.alertRed,notiflyOnTap)),
         Spacing.width(Get.width * 0.015),
         CommonButton(
             textColor: AppColors.backGroundColor,
@@ -113,7 +117,7 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildSearchField() {
+  Widget _buildSearchField(void Function(String)? onChanged,TextEditingController? controller) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
@@ -132,6 +136,7 @@ class CommonHeaderWidget extends StatelessWidget {
             textAlign: TextAlign.start,
             textAlignVertical: TextAlignVertical.center,
             maxLines: 1,
+            controller: controller,
             strutStyle: StrutStyle(fontSize: height * 0.35, height: 1.0, forceStrutHeight: true),
             decoration: InputDecoration(
               isCollapsed: true,
@@ -145,6 +150,7 @@ class CommonHeaderWidget extends StatelessWidget {
             ),
             textInputAction: TextInputAction.search,
             onSubmitted: (value) {},
+            onChanged: onChanged,
           ),
         );
       },
@@ -292,27 +298,29 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildIconWithBadge(String image, int count, Color badgeColor) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Container(padding: EdgeInsets.all(Get.width * 0.01), decoration: BoxDecoration(color: AppColors.backGroundColor, shape: BoxShape.circle), child: getSvgImage(image, height: Get.height * 0.03, width: Get.width * 0.01)),
-        if (count > 0)
-          Positioned(
-            right: -Get.width * 0.007,
-            top: -Get.height * 0.01,
-            child: Container(
-              padding: EdgeInsets.all(Get.width * 0.004),
-              decoration: BoxDecoration(color: badgeColor, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: Get.width * 0.002)),
-              constraints: BoxConstraints(minWidth: Get.width * 0.02, minHeight: Get.height * 0.02),
-              child: Text(
-                count.toString(),
-                style: TextStyle(color: AppColors.backGroundColor, fontSize: Get.width * 0.01, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
+  Widget _buildIconWithBadge(String image, int count, Color badgeColor,void Function()? onTap) {
+    return GestureDetector(onTap: onTap,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(padding: EdgeInsets.all(Get.width * 0.01), decoration: BoxDecoration(color: AppColors.backGroundColor, shape: BoxShape.circle), child: getSvgImage(image, height: Get.height * 0.03, width: Get.width * 0.01)),
+          if (count > 0)
+            Positioned(
+              right: -Get.width * 0.007,
+              top: -Get.height * 0.01,
+              child: Container(
+                padding: EdgeInsets.all(Get.width * 0.004),
+                decoration: BoxDecoration(color: badgeColor, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: Get.width * 0.002)),
+                constraints: BoxConstraints(minWidth: Get.width * 0.02, minHeight: Get.height * 0.02),
+                child: Text(
+                  count.toString(),
+                  style: TextStyle(color: AppColors.backGroundColor, fontSize: Get.width * 0.01, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 

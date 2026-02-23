@@ -34,25 +34,6 @@ class OfferCardsListView extends StatelessWidget {
       },
     ];
 
-    if (isMobile) {
-      // Stack cards vertically on mobile
-      return Column(
-        children: offerData.map((offer) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: _OfferCard(
-              offer: offer,
-              w: w,
-              h: h,
-              isMobile: true,
-              isTablet: false,
-            ),
-          );
-        }).toList(),
-      );
-    }
-
-    // Side by side for tablet & desktop
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: offerData.map((offer) {

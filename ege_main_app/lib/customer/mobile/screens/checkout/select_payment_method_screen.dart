@@ -65,8 +65,6 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                   // Icon Circle
                   Spacing.width(16),
                   Container(
-                    // width: 48.h,
-                    // height: 48.w,
                     padding: EdgeInsets.all(10.r),
                     decoration: BoxDecoration(
                       color: AppColors.buttonColor,
@@ -75,8 +73,6 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                     child: getSvgImage("upi.svg"),
                   ),
                   Spacing.width(12),
-
-                  // Title & Subtitle
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,8 +91,6 @@ class _SelectPaymentMethodScreenState extends State<SelectPaymentMethodScreen> {
                       ],
                     ),
                   ),
-
-                  // Radio Button
                   Icon(
                     Icons.arrow_forward_ios_sharp,
                     color: AppColors.blueLightGray,

@@ -70,7 +70,6 @@ class TrendingNowSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (isHeader!) _buildHeader(isMobile, titleText, fontSize ?? 14.sp),
-            // SizedBox(height: isMobile ? 10.h : 15.h),
             Builder(
               builder: (context) {
                 final products = filteredProducts;

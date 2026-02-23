@@ -66,7 +66,7 @@ class CommonWebFooter extends StatelessWidget {
                   children: [
                     CommonText(
                       text: 'Quick Links',
-                      fontSize: AppDimensions.fontLarge - 2.0,
+                      fontSize: AppDimensions.fontLarge - 4.0,
                       fontWeight: AppFontWeights.medium,
                       color: AppColors.buttonColor,
                     ),
@@ -84,7 +84,7 @@ class CommonWebFooter extends StatelessWidget {
                   children: [
                     CommonText(
                       text: 'Contact Info',
-                      fontSize: AppDimensions.fontLarge - 2.0,
+                      fontSize: AppDimensions.fontLarge - 4.0,
                       fontWeight: AppFontWeights.medium,
                       color: AppColors.buttonColor,
                     ),
@@ -101,7 +101,7 @@ class CommonWebFooter extends StatelessWidget {
                   children: [
                     CommonText(
                       text: 'More',
-                      fontSize: AppDimensions.fontLarge - 2.0,
+                      fontSize: AppDimensions.fontLarge - 4.0,
                       fontWeight: AppFontWeights.medium,
                       color: AppColors.buttonColor,
                     ),
@@ -123,8 +123,8 @@ class CommonWebFooter extends StatelessWidget {
                           ),
                           border: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(
-                              horizontal: AppDimensions.paddingMedium - 4,
-                              vertical: AppDimensions.paddingMedium - 3),
+                              horizontal: AppDimensions.paddingMedium - 5,
+                              vertical: AppDimensions.paddingMedium - 4),
                         ),
                         textInputAction: TextInputAction.search,
                       ),
@@ -136,7 +136,7 @@ class CommonWebFooter extends StatelessWidget {
                           horizontal: AppDimensions.paddingXLarge40 - 5,
                         ),
                         backgroundColor: AppColors.buttonColor,
-                        fontSize: AppDimensions.fontXMedium,
+                        fontSize: AppDimensions.fontSmall,
                         text: 'Submit',
                         onPressed: onSubmit ??() {
                           Get.back();
@@ -200,7 +200,7 @@ Widget _buildFooterLink(String text) {
     padding: EdgeInsets.only(bottom: 8),
     child: CommonText(
       text: text,
-      fontSize: AppDimensions.fontXMedium,
+      fontSize: AppDimensions.fontSmall,
       fontWeight: AppFontWeights.normal,
       color: AppColors.grayColorWild,
     ),

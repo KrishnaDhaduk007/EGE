@@ -19,6 +19,8 @@ import 'package:get/get.dart';
 import '../../../../utils/constant.dart';
 import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/subscription/subscription_controller.dart';
+import '../../../mobile/screens/home/customer_mobile_home_screen.dart';
+import '../../../web/screen/order/customer_web_order_details_screen.dart';
 import '../../../widgets/best_sellers_widget.dart';
 import '../../../widgets/common_text.dart';
 
@@ -62,7 +64,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CommonHeaderWidget(isTopBanner: true),
+            CommonHeaderWidget(isTopBanner: true,controller: homeController.searchController,   onChanged: (value) => homeController.onSearchChanged(value),
+            bagOnTap: (){
+              Get.to(CustomerWebMyOrderDetailsScreen());
+            },
+            ),
             Padding(
               padding: _pagePadding(w),
               child: Column(
@@ -97,7 +103,26 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       isHeader: true,
                       titleText: "Trending right now",isShowAddToBag: true,
                       lastRow: false,
+                      searchQuery: homeController.searchQuery.value,
                       productsOverride: flashSaleProductData,
+                      onAddToBag: (product) {
+                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        }
+                      },
+                      onFavorite: (product) {
+                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                          final productId = product['id']!;
+                          if(product['isLiked'] == 'false') {
+                            wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                              homeController.getFlashSale();
+                            });
+                          } else {
+                            wishlistController.removeFromWishList(productId: productId ?? '');
+                            homeController.getFlashSale();
+                          }
+                        }
+                      },
                     );
                   },
                   ),
@@ -105,16 +130,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
-                  BannerWithCategoriesSection(),
-                  // Obx(() => BestSellersWidget(
-                  //   bestSellersList: homeController.bestSellersList,
-                  //   isLoading: homeController.isBestSellersLoading.value,
-                  //   showAll: homeController.showAllBestSellers.value,
-                  //   searchQuery: homeController.searchQuery.value,
-                  //   onTapSeeAll: () {
-                  //     homeController.showAllBestSellers.value = !homeController.showAllBestSellers.value;
-                  //   },
-                  // )),
+                  Obx(() => homeController.isBestSellersLoading.value 
+                    ? CommonLoader()
+                    : BannerWithCategoriesSection(
+                        products: homeController.bestSellersList,
+                      )),
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
@@ -147,6 +167,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       productsOverride: products,
                       showHeader: true,
                       showLastWidget: true,
+                      searchQuery: homeController.searchQuery.value,
                       isLoading: cWebHomeController.isProductTypeLoading.value,
                       isAddToBagLoading: cartController.isAddToCartLoading.value,
                       onAddToBag: (product) {
@@ -194,6 +215,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
                     showLastWidget: true,
+                    searchQuery: homeController.searchQuery.value,
                   ),
                   Spacing.height(isMobile ? 24 : 40),
                   CommonText(
@@ -234,6 +256,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       productsOverride: wishlistProducts,
                       showLastWidget: true,
                       showFavoriteAsFilled: true,
+                      searchQuery: homeController.searchQuery.value,
                       onAddToBag: (product) {
                         if (product['id'] != null && product['id'].toString().isNotEmpty) {
                           cartController.postCartData(productId: product['id'] ?? "");
