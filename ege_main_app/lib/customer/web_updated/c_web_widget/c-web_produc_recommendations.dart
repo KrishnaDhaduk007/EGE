@@ -174,15 +174,12 @@ class ProductRecommendationsView extends StatelessWidget {
             ),
           ),
           if (showLastWidget ?? false)
-            Padding(
-              padding: const EdgeInsets.only(left: 8, right: 8, bottom: 20),
-              child: SizedBox(
-                width: cardWidth,
-                height: listHeight,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: const ExploreMoreCardView(),
-                ),
+            SizedBox(
+              width: cardWidth,
+              height: 230,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: const ExploreMoreCardView(),
               ),
             ),
         ],

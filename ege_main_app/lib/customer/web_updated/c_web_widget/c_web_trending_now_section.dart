@@ -62,7 +62,7 @@ class TrendingNowSection extends StatelessWidget {
           }).toList();
         }
 
-        if (filteredProducts.isEmpty && searchQuery != null && searchQuery!.isNotEmpty) {
+        if (filteredProducts.isEmpty && filteredProducts.length > 0&& searchQuery != null && searchQuery!.isNotEmpty) {
           return SizedBox.shrink();
         }
 
@@ -79,7 +79,7 @@ class TrendingNowSection extends StatelessWidget {
                   final showPromoAtEnd = true;
                   final maxItems = 5;
                   final totalCount = isMobile ? (showAll ? products.length : (products.length >= maxItems ? maxItems : products.length)) : (showPromoAtEnd ? products.length + 1 : products.length);
-                  final itemHeight = isMobile ? 200.0.h : (isDesktop ? 260.0 : 300.0);
+                  final itemHeight = isMobile ? 200.0.h : (isDesktop ? 230.0 : 300.0);
 
                   return Container(
                     padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w, right: AppDimensions.paddingMedium.w, top: AppDimensions.paddingMedium.h),
@@ -115,12 +115,12 @@ class TrendingNowSection extends StatelessWidget {
                         crossAxisSpacing: isMobile ? 8.w : 12.w,
                       ),
                       itemBuilder: (context, index) {
-                        if (!isMobile && showPromoAtEnd && index == products.length) {
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 0),
-                            child: ExploreMoreCardView(
+                        if (!isMobile && showPromoAtEnd && index == products.length ) {
+                          return SizedBox(
+                            height: 230,
+                            child: filteredProducts.length >0 ?ExploreMoreCardView(
                               lastRow: lastRow,
-                            ),
+                            ):SizedBox.shrink(),
                           );
                         }
                         return CustomProductCard(

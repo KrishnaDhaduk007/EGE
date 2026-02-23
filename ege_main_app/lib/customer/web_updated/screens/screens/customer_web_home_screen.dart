@@ -17,7 +17,9 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../utils/constant.dart';
+import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/subscription/subscription_controller.dart';
+import '../../../widgets/best_sellers_widget.dart';
 import '../../../widgets/common_text.dart';
 
 class CustomerWebHomeScreen extends StatefulWidget {
@@ -67,26 +69,56 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Spacing.height(isMobile ? 16 : 24),
+                 Spacing.height(isMobile ? 16 : 24),
                   const CWebOfferBannerView(),
                   Spacing.height(isMobile ? 12 : 15),
                   const CategoryCircles(),
                   Spacing.height(isMobile ? 16 : 20),
-                  TrendingNowSection(
-                    isGridView: true,
-                    isCarbonView: true,
-                    isHeader: true,
-                    titleText: "Trending right now",isShowAddToBag: true,
-                    lastRow: false,
+                  Obx(() {
+                    final flashSaleProductData = homeController.flashSaleList.map((p) => {
+                      'id': p.id ?? '',
+                      'name': p.name ?? '',
+                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                      'weight': p.weight ?? '0 kg',
+                      'price': (p.displayPrice != null && p.displayPrice != 0)
+                          ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                      'mrp': p.mrp ?? '00',
+                      'discount': p.offer ?? '00',
+                      'offer': p.offer ?? '00',
+                      'rating': p.averageRating?.toString() ?? '0.0',
+                      'isLiked': p.isLiked?.toString() ?? 'false'
+                    })
+                        .toList();
+                    return homeController.isFlashSaleLoading.value ? CommonLoader() : TrendingNowSection(
+                      cartController: cartController,
+                      wishlistController: wishlistController,
+                      isGridView: true,
+                      isCarbonView: true,
+                      isHeader: true,
+                      titleText: "Trending right now",isShowAddToBag: true,
+                      lastRow: false,
+                      productsOverride: flashSaleProductData,
+                    );
+                  },
                   ),
+
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
-                   BannerWithCategoriesSection(),
+                  BannerWithCategoriesSection(),
+                  // Obx(() => BestSellersWidget(
+                  //   bestSellersList: homeController.bestSellersList,
+                  //   isLoading: homeController.isBestSellersLoading.value,
+                  //   showAll: homeController.showAllBestSellers.value,
+                  //   searchQuery: homeController.searchQuery.value,
+                  //   onTapSeeAll: () {
+                  //     homeController.showAllBestSellers.value = !homeController.showAllBestSellers.value;
+                  //   },
+                  // )),
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
-                  const OfferCardsListView(),
+                        const OfferCardsListView(),
                   Spacing.height(isMobile ? 24 : 35),
                   Obx(() {
                     final products = cWebHomeController.productTypeList
@@ -138,12 +170,20 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                     );
                   }),
                   Spacing.height(isMobile ? 12 : 15),
-                  SubscriptionPackSection(
-                    subscriptionController: subscriptionController,
-                    showLastWidget: true,
-                    buttonName: AppTexts.selectProducts,
-                    cardTitle: AppTexts.subscribeYourOwnList,
-                  ),
+                  Obx(() {
+                    return subscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
+                    SubscriptionPackSection(title: 'Subscription pack',
+                      subscriptionController: subscriptionController,
+                      searchQuery: homeController.searchQuery.value,
+                      onTap: (name) {
+                        // Get.to(() => CustomerMobileSubscriptionScreen());
+                        // Get.to(() => SubscriptionListScreen(titleText:name));
+                      },
+                      seeAllOnTap: () {
+                        // Get.to(() => CustomerMobileSubscriptionScreen());
+                      },
+                    );
+                  }),
                   Spacing.height(isMobile ? 24 : 40),
                   CommonText(
                     text: AppTexts.recentView,

@@ -283,8 +283,8 @@ class CommonHeaderWidget extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CommonText(text: AppTexts.getInTouch, fontSize: AppDimensions.fontNenoSmall, color: AppColors.buttonColor, fontWeight: AppFontWeights.normal),
-            CommonText(text: "+91 6548 2365", fontSize: AppDimensions.fontSmall, color: AppColors.buttonColor, fontWeight: AppFontWeights.semiBold),
+            CommonText(text: AppTexts.getInTouch, fontSize: 8, color: AppColors.buttonColor, fontWeight: AppFontWeights.normal),
+            CommonText(text: "+91 6548 2365", fontSize: 8, color: AppColors.buttonColor, fontWeight: AppFontWeights.semiBold),
           ],
         ),
         // SizedBox(width: Get.width * 0.015),
