@@ -223,9 +223,12 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 // Spacing.height(10),
                 Obx(
                   () {
+                    final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
+                    final grandTotal = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                     return OrderSummaryRow(
                       label: AppTexts.grandTotal,
-                      value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
+                      value: '₹${grandTotal.toStringAsFixed(2)}',
+                      // value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
                       // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
                       // value: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
                       valueColor: AppColors.buttonColor,
@@ -285,9 +288,10 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     return;
                   }
 
-                  final totalAmount = cartController.finalAmount.value;
+                  final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
+                  final totalAmount = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                   cartCheckListController.isCheckoutLoading(true);
-
+    print("totalAmount${totalAmount}");
                   Future.delayed(const Duration(milliseconds: 100), () {
                     paymentController.openCheckout(
                       amount: totalAmount.toInt() * 100,
@@ -308,6 +312,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
             ),
           ),
         ],
+        
       ),
     );
   }

@@ -263,6 +263,7 @@ class AppTexts {
   static const String waitingPayment = "Waiting Payment";
   static const String pending = "Pending";
   static const String assigned = "Assigned";
+  static const String paymentPending = "Payment Pending";
   static const String confirmed = "Confirmed";
   static const String received = "Received";
   static const String cancelled = "Cancelled";

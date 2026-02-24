@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
@@ -6,9 +7,13 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:dio/dio.dart';
 
+import '../../../customer/models/order/live_tracking_data_model.dart';
+
 class DeliveryController extends GetxController {
   RxBool isReviewLoading = false.obs;
   RxBool isLiveTrackingLoading = false.obs;
+
+  var liveTrackingDelivery = Rx<LiveTrackingDataModel?>(null);
 
 
   void submitDeliveryReview({
@@ -55,7 +60,8 @@ class DeliveryController extends GetxController {
       url: ApiConstant.getLiveTrackingUrl(orderId),
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
-
+          liveTrackingDelivery.value = LiveTrackingDataModel.fromJson(data as Map<String, dynamic>);
+          print("liveTrackingDelivery ${jsonEncode(liveTrackingDelivery)}");
           isLiveTrackingLoading(false);
         },
         onErrorCallback: (message, statusCode) {

@@ -38,6 +38,7 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
 import '../checkout/checkout_success_screen.dart';
+import '../order_waiting_payment/customer_mobile_live_tracking_screen.dart';
 import '../subscription/subscription_list_screen.dart';
 
 class CustomerMobileHomeScreen extends StatefulWidget {

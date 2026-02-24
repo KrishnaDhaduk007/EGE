@@ -104,24 +104,42 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
                     );
                   }
 
-                  final timeline = trackingOrderController.orderTrackingData.value?.timeline ?? [];
+                  final timeline =
+                      trackingOrderController.orderTrackingData.value?.timeline ?? [];
+
+                  final firstIncompleteIndex =
+                  timeline.indexWhere((element) => !element.completed);
 
                   return Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: List.generate(
                       trackingOrderController.orderStatusImages.length,
-                      (index) {
-                        bool isCompleted = timeline.length > index ? timeline[index].completed : false;
+                          (index) {
+                        final isCompleted =
+                        timeline.length > index ? timeline[index].completed : false;
+
+                        final isActive =
+                            index == firstIncompleteIndex && !isCompleted;
+
                         return Container(
                           width: 64.w,
                           height: 64.h,
                           decoration: BoxDecoration(
-                            color: isCompleted ? AppColors.lightXPick : AppColors.lightPick,
+                            color: isCompleted
+                                ? AppColors.lightXPick
+                                : isActive
+                                ? AppColors.lightXPick
+                                : AppColors.lightPick,
                             shape: BoxShape.circle,
                           ),
                           child: Padding(
                             padding: EdgeInsets.all(14.0.r),
-                            child: getSvgImage(trackingOrderController.orderStatusImages[index], color: isCompleted ? AppColors.darkOrange : AppColors.darkGray),
+                            child: getSvgImage(
+                              trackingOrderController.orderStatusImages[index],
+                              color: isCompleted || isActive
+                                  ? AppColors.darkOrange
+                                  : AppColors.darkGray,
+                            ),
                           ),
                         );
                       },
@@ -138,17 +156,28 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
                       children: List.generate(7, (index) {
                         if (index.isEven) {
                           final dotIndex = index ~/ 2;
-                          final isCompleted = timeline.length > dotIndex ? timeline[dotIndex].completed : false;
-                          final isActive = timeline.length > dotIndex && !timeline[dotIndex].completed && dotIndex == 2;
+
+                          final firstIncompleteIndex =
+                          timeline.indexWhere((element) => !element.completed);
+
+                          final isCompleted =
+                          timeline.length > dotIndex ? timeline[dotIndex].completed : false;
+
+                          final isActive =
+                              dotIndex == firstIncompleteIndex && !isCompleted;
 
                           return _buildProgressDot(
-                            trackingOrderController.isTrackingLoading.value ? false : isCompleted,
-                            isActive: trackingOrderController.isTrackingLoading.value ? false : isActive,
+                            trackingOrderController.isTrackingLoading.value
+                                ? false
+                                : isCompleted,
+                            isActive: trackingOrderController.isTrackingLoading.value
+                                ? false
+                                : isActive,
                           );
                         } else {
                           final lineIndex = index ~/ 2;
-                          final isCompleted = timeline.length > (lineIndex + 1) ? timeline[lineIndex + 1].completed : false;
-
+                          final currentDotIndex = lineIndex;
+                          final isCompleted = timeline.length > currentDotIndex ? timeline[currentDotIndex].completed : false;
                           return Expanded(child: _buildProgressLine(trackingOrderController.isTrackingLoading.value ? false : isCompleted));
                         }
                       }),
@@ -212,7 +241,7 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
               width: double.infinity,
               child: CommonButton(
                 width: double.infinity,
-                height: 50.h,
+                height: 65.h,
                 text: AppTexts.liveTrackOrder,
                 fontSize: AppDimensions.fontMedium,
                 onPressed: () {
