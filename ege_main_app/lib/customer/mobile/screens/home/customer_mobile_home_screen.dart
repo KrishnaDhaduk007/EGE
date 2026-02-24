@@ -114,7 +114,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   children: [
                     InkWell(
                       onTap: () {
-                        Get.to(() => CheckoutSuccessScreen());
+                        Get.to(() => CustomerProfileScreen());
                       },
                       child: Obx(() {
                         if (profileController.isProfileLoading.value) {
