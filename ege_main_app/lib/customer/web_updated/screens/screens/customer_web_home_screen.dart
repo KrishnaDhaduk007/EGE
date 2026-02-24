@@ -254,6 +254,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       wishlistController: wishlistController,
                       isAddToBagLoading: cartController.isAddToCartLoading.value,
                       productsOverride: wishlistProducts,
+                      isRatingShow: false,
                       showLastWidget: true,
                       showFavoriteAsFilled: true,
                       searchQuery: homeController.searchQuery.value,
@@ -273,6 +274,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 ],
               ),
             ),
+            Spacing.height(40),
              Padding(
                padding: EdgeInsets.symmetric(horizontal: Get.width * 0.13),
                child: CommonWebFooter(padding: EdgeInsets.symmetric(horizontal: 20)),

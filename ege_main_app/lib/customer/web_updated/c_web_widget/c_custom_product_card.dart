@@ -159,14 +159,21 @@ class CustomProductCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 2),
                         getSvgImage("carbon.svg", color: AppColors.darkGreen, height: 8, width: 8),
-                        SizedBox(height: mobile ? 2 : 4),
-                        CommonText(
-                          text: product['weight'] ?? "",
-                          fontSize: weightFontSize,
-                          fontWeight: AppFontWeights.extraBold,
-                          color: AppColors.buttonColor,
-                        ),
+                        // SizedBox(height: mobile ? 2 : 4),
+                        // CommonText(
+                        //   text: product['weight'] ?? "",
+                        //   fontSize: weightFontSize,
+                        //   fontWeight: AppFontWeights.extraBold,
+                        //   color: AppColors.buttonColor,
+                        // ),
                       ],
+                    ),
+                    SizedBox(height: mobile ? 2 : 4),
+                    CommonText(
+                      text: product['weight'] ?? "",
+                      fontSize: weightFontSize,
+                      fontWeight: AppFontWeights.extraBold,
+                      color: AppColors.buttonColor,
                     ),
                     if (isRatingShow)
                       Row(

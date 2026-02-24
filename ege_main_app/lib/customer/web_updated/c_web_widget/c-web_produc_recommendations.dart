@@ -8,6 +8,7 @@ import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.da
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
@@ -26,6 +27,7 @@ class ProductRecommendationsView extends StatelessWidget {
   final void Function(Map<String, String>)? onFavorite;
   final String? searchQuery;
   final bool? isShowAddToBag;
+  final bool? isRatingShow;
   final RxBool? isShowSelection;
   final void Function(Map<String, String>)? onSelectionTap;
   final void Function()? onLongTap;
@@ -50,6 +52,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.onSelectionTap,
     this.onLongTap,
     this.isSelected,
+    this.isRatingShow,
   });
 
   double _cardWidth(double w, bool isTablet) {
@@ -93,7 +96,7 @@ class ProductRecommendationsView extends StatelessWidget {
         Spacing.height(isMobile ? 16 : 32),
         isMobile
             ? _mobileGridView(filteredProducts, w, isShowAddToBag: isShowAddToBag ?? true)
-            : _desktopListView(filteredProducts, w, isTablet),
+            : _desktopListView(filteredProducts, w, isTablet, context, isRatingShow: isRatingShow ?? true),
       ],
     );
   }
@@ -124,9 +127,10 @@ class ProductRecommendationsView extends StatelessWidget {
       ],
     );
   }
-
-  Widget _desktopListView(List<Map<String, String>> filteredProducts, double w, bool isTablet) {
-    final listHeight = w >= 1024 ? 300.0 : 260.0;
+  Widget _desktopListView(List<Map<String, String>> filteredProducts, double w, bool isTablet, BuildContext context, {bool isRatingShow = true}) {
+    final listHeight = w >= 1024 
+        ? (isRatingShow ? MediaQuery.of(context).size.height * 0.36 : MediaQuery.of(context).size.height * 0.3 + 27)
+        : 260.0;
     final cardWidth = _cardWidth(w, isTablet);
 
     return isLoading == true
@@ -157,7 +161,7 @@ class ProductRecommendationsView extends StatelessWidget {
                       isShowCarbonProduct: true,
                       isMobile: false,
                       isFavorite: showFavoriteAsFilled == true ? true : null,
-                      isRatingShow: false,
+                      isRatingShow: isRatingShow,
                       isAddToBagLoading: isAddToBagLoading,
                       cartController: cartController,
                       wishlistController: wishlistController,
@@ -176,9 +180,9 @@ class ProductRecommendationsView extends StatelessWidget {
           if (showLastWidget ?? false)
             SizedBox(
               width: cardWidth,
-              height: 230,
+              height: listHeight,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(16.r),
                 child: const ExploreMoreCardView(),
               ),
             ),
