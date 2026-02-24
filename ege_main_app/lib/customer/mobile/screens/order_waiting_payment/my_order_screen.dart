@@ -19,6 +19,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../home/customer_mobile_home_screen.dart';
 import '../wishlish/customer_mobile_wishlist_screen.dart';
 
 class MyOrderScreen extends StatefulWidget {
@@ -34,91 +35,94 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backGroundColor,
-      appBar: CommonAppBar(
-        showGradient: true,
-        leading: InkWell(
-          splashColor: Colors.transparent,
-          onTap: () {
-            Get.back();
-          },
-          child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
-        ),
-        actions: [
-          IconButton(
-            icon: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor),
-            onPressed: () {},
+    return WillPopScope(
+      onWillPop: () async => false,
+      child: Scaffold(
+        backgroundColor: AppColors.backGroundColor,
+        appBar: CommonAppBar(
+          showGradient: true,
+          leading: InkWell(
+            splashColor: Colors.transparent,
+            onTap: () {
+              Get.offAll(CustomerMobileHomeScreen());
+            },
+            child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
           ),
-        ],
-        title: AppTexts.myOrder,
-      ),
-      body: Column(
-        children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-            child: Row(
-              children: myOrderController.filters.asMap().entries.map((entry) {
-                int index = entry.key;
-                var filter = entry.value;
-                return Padding(
-                  padding: EdgeInsets.only(right: 8.0.w),
-                  child: Obx(() => FilterButton(
-                        label: filter['label'],
-                        icon: filter['icon'],
-                        isHighlighted: myOrderController.selectedFilterIndex.value == index,
-                        onTap: () {
-                          myOrderController.selectedFilterIndex.value = index;
-                        },
-                      )),
-                );
-              }).toList(),
+          actions: [
+            IconButton(
+              icon: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor),
+              onPressed: () {},
             ),
-          ),
-          Expanded(
-            child: Obx(() {
-              if (historyController.isHistoryLoading.value) {
-                return Padding(padding: EdgeInsets.all(20), child: Center(child: CommonLoader()));
-              }
+          ],
+          title: AppTexts.myOrder,
+        ),
+        body: Column(
+          children: [
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+              child: Row(
+                children: myOrderController.filters.asMap().entries.map((entry) {
+                  int index = entry.key;
+                  var filter = entry.value;
+                  return Padding(
+                    padding: EdgeInsets.only(right: 8.0.w),
+                    child: Obx(() => FilterButton(
+                          label: filter['label'],
+                          icon: filter['icon'],
+                          isHighlighted: myOrderController.selectedFilterIndex.value == index,
+                          onTap: () {
+                            myOrderController.selectedFilterIndex.value = index;
+                          },
+                        )),
+                  );
+                }).toList(),
+              ),
+            ),
+            Expanded(
+              child: Obx(() {
+                if (historyController.isHistoryLoading.value) {
+                  return Padding(padding: EdgeInsets.all(20), child: Center(child: CommonLoader()));
+                }
 
-              if (historyController.deliveryHistory.isEmpty) {
-                return Center(child: NoDataFound(message: AppTexts.noOrdersFound));
-              }
+                if (historyController.deliveryHistory.isEmpty) {
+                  return Center(child: NoDataFound(message: AppTexts.noOrdersFound));
+                }
 
-              List<DeliveryHistoryModel> filteredOrders = myOrderController.filterOrdersByStatus(historyController.deliveryHistory);
+                List<DeliveryHistoryModel> filteredOrders = myOrderController.filterOrdersByStatus(historyController.deliveryHistory);
 
-              if (filteredOrders.isEmpty) {
+                if (filteredOrders.isEmpty) {
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      historyController.getDeliveryHistory();
+                    },
+                    child: SingleChildScrollView(
+                      physics: AlwaysScrollableScrollPhysics(),
+                      child: SizedBox(
+                        height: MediaQuery.of(context).size.height * 0.6,
+                        child: Center(child: NoDataFound(message: AppTexts.noOrdersFound)),
+                      ),
+                    ),
+                  );
+                }
+
                 return RefreshIndicator(
                   onRefresh: () async {
                     historyController.getDeliveryHistory();
                   },
-                  child: SingleChildScrollView(
+                  child: ListView.builder(
                     physics: AlwaysScrollableScrollPhysics(),
-                    child: SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.6,
-                      child: Center(child: NoDataFound(message: AppTexts.noOrdersFound)),
-                    ),
+                    padding: EdgeInsets.all(20.r),
+                    itemCount: filteredOrders.length,
+                    itemBuilder: (context, index) {
+                      return CustomerMobileMyOrderCard(deliveryHistory: filteredOrders[index]);
+                    },
                   ),
                 );
-              }
-
-              return RefreshIndicator(
-                onRefresh: () async {
-                  historyController.getDeliveryHistory();
-                },
-                child: ListView.builder(
-                  physics: AlwaysScrollableScrollPhysics(),
-                  padding: EdgeInsets.all(20.r),
-                  itemCount: filteredOrders.length,
-                  itemBuilder: (context, index) {
-                    return CustomerMobileMyOrderCard(deliveryHistory: filteredOrders[index]);
-                  },
-                ),
-              );
-            }),
-          ),
-        ],
+              }),
+            ),
+          ],
+        ),
       ),
     );
   }

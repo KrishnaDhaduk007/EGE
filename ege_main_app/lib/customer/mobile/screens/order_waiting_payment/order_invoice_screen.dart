@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/invoice/invoice_controller.dart';
+import 'package:ege_main_app/customer/services/pdf_service.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
 import 'package:ege_main_app/farmer/screen/product_details/farmer_product_order_details_dialog.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -50,7 +51,12 @@ class _OrderInvoiceScreenState extends State<OrderInvoiceScreen> {
             decoration: BoxDecoration(color: AppColors.backGroundColor, shape: BoxShape.circle),
             child: InkWell(
               splashColor: Colors.transparent,
-              onTap: () {},
+              onTap: () async {
+                final invoice = invoiceController.getInvoiceList.value;
+                if (invoice != null) {
+                  await PdfService.generateAndDownloadInvoicePdf(invoice);
+                }
+              },
               child: getSvgImage(ImagePath.downloadSvg, color: AppColors.darkOrange, width: 22.w, height: 22.h),
             ),
           ),

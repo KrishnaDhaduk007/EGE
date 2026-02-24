@@ -1,6 +1,7 @@
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/models/cart/get_cart_model.dart';
 import 'package:ege_main_app/customer/models/coupon/get_coupon.dart';
 import 'package:ege_main_app/model/rating/rating_model.dart';
@@ -187,6 +188,7 @@ class CartController extends GetxController {
           getCartData();
           isAddToCartLoading(false);
           loadingProductId.value = '';
+          Get.to(CartChecklistScreen());
         },
         onErrorCallback: (error, statusCode) {
           Constant().showCommonSnackBar(message:error,isError: true);

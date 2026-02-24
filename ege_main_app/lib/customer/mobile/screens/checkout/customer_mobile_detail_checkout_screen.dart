@@ -175,51 +175,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     ),
                   ],
                 ),
-                // Spacing.height(20),
-                // CommonText(
-                //   text: AppTexts.paymentMethod,
-                //   fontSize: AppDimensions.fontXMedium,
-                //   fontWeight: AppFontWeights.bold,
-                // ),
-                // Spacing.height(20),
-                // Container(
-                //   margin: EdgeInsets.only(bottom: 15.h),
-                //   padding: EdgeInsets.symmetric(vertical: 10.h),
-                //   decoration: BoxDecoration(
-                //     color: AppColors.backGroundColor,
-                //     borderRadius: BorderRadius.circular(12.r),
-                //     border: Border.all(
-                //       color: AppColors.lightGray,
-                //     ),
-                //   ),
-                //   child: Row(
-                //     children: [
-                //       // Icon Circle
-                //       Spacing.width(16),
-                //       Container(
-                //         padding: EdgeInsets.all(10.r),
-                //         decoration: BoxDecoration(
-                //           color: AppColors.lightXXGray,
-                //           shape: BoxShape.circle,
-                //         ),
-                //         child: getSvgImage(ImagePath.upi),
-                //       ),
-                //       Spacing.width(12),
-                //       CommonText(
-                //         text: AppTexts.upi,
-                //         fontSize: AppDimensions.fontMedium,
-                //         fontWeight: AppFontWeights.bold,
-                //       ),
-                //       Spacer(),
-                //       CommonText(
-                //         text: AppTexts.random123upi,
-                //         fontSize: AppDimensions.fontSmall,
-                //         color: AppColors.blueLightGray,
-                //       ),
-                //       Spacing.width(16),
-                //     ],
-                //   ),
-                // ),
                 Spacing.height(25),
                 Obx(
                   () {
@@ -249,9 +204,9 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 // Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.deliveryFee,
-                  value: cartController.cartResponseData.value?.deliveryFee == 0
+                  value: (cartController.cartResponseData.value?.originalSubtotal ?? 0) >= 599
                       ? 'Free'
-                      : '₹${cartController.cartResponseData.value?.deliveryFee.toString() ?? '0'}',
+                      : '₹80',
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),

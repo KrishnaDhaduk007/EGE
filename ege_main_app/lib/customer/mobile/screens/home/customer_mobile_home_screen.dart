@@ -37,6 +37,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../checkout/checkout_success_screen.dart';
 import '../subscription/subscription_list_screen.dart';
 
 class CustomerMobileHomeScreen extends StatefulWidget {
@@ -113,7 +114,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   children: [
                     InkWell(
                       onTap: () {
-                        Get.to(() => CustomerProfileScreen());
+                        Get.to(() => CheckoutSuccessScreen());
                       },
                       child: Obx(() {
                         if (profileController.isProfileLoading.value) {
@@ -375,7 +376,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     wishlistController: wishlistController,
                     titleText: AppTexts.flashSale,
                     isDurationWidget: false,
-                    isGradient: true,
+                    isGradient: true,isShowAddToBag: true,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
                     showAll: homeController.showAllFlashSale.value,
                     searchQuery: homeController.searchQuery.value,
@@ -432,7 +433,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     wishlistController: wishlistController,
                     showHeader: true,
                     searchQuery: homeController.searchQuery.value,
-                    productsOverride: products,
+                    productsOverride: products,isShowAddToBag: true,
                     isLoading: cWebHomeController.isProductTypeLoading.value,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
                     onAddToBag: (product) {

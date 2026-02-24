@@ -294,7 +294,11 @@ class _CustomerMobileDetailOrderScreenState extends State<CustomerMobileDetailOr
                               value: '₹${myOrderController.orderDetailList.value?.order.subscriptionBenefit ?? '0.00'}',
                             ),
                             Spacing.height(10),
-                            OrderSummaryRow(label: AppTexts.deliveryFee, value: AppTexts.free, valueColor: AppColors.alertRed),
+                            OrderSummaryRow(label: AppTexts.deliveryFee,
+                                value: (myOrderController.orderDetailList.value?.order.originalSubtotal ?? 0) >= 599
+                                    ? 'Free'
+                                    : '₹80',
+                                valueColor: AppColors.alertRed),
                             Spacing.height(10),
                             OrderSummaryRow(
                               label: AppTexts.carbonImpact,

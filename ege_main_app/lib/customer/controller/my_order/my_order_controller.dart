@@ -9,6 +9,7 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class MyOrderController extends GetxController {
   RxInt selectedFilterIndex = 0.obs;
@@ -82,7 +83,91 @@ class MyOrderController extends GetxController {
         filteredOrders.add(deliveryHistory);
       }
     }
-
+    filteredOrders.sort((a, b) {
+      try {
+        DateTime dateTimeA;
+        DateTime dateTimeB;
+        try {
+          dateTimeA = DateTime.parse('${a.date} ${a.time}');
+        } catch (e) {
+          try {
+            final dateFormats = [
+              'MMM dd, yyyy',
+              'dd/MM/yyyy',
+              'yyyy-MM-dd',
+              'MM/dd/yyyy',
+            ];
+            
+            dateTimeA = DateTime.now(); // fallback
+            for (String format in dateFormats) {
+              try {
+                dateTimeA = DateFormat(format).parse(a.date);
+                break;
+              } catch (e) {
+                continue;
+              }
+            }
+            if (a.time.isNotEmpty) {
+              final timeParts = a.time.split(':');
+              if (timeParts.length >= 2) {
+                dateTimeA = DateTime(
+                  dateTimeA.year,
+                  dateTimeA.month,
+                  dateTimeA.day,
+                  int.tryParse(timeParts[0]) ?? 0,
+                  int.tryParse(timeParts[1]) ?? 0,
+                );
+              }
+            }
+          } catch (e) {
+            dateTimeA = DateTime.now();
+          }
+        }
+        try {
+          dateTimeB = DateTime.parse('${b.date} ${b.time}');
+        } catch (e) {
+          try {
+            final dateFormats = [
+              'MMM dd, yyyy',
+              'dd/MM/yyyy',
+              'yyyy-MM-dd',
+              'MM/dd/yyyy',
+            ];
+            
+            dateTimeB = DateTime.now();
+            for (String format in dateFormats) {
+              try {
+                dateTimeB = DateFormat(format).parse(b.date);
+                break;
+              } catch (e) {
+                continue;
+              }
+            }
+            
+            if (b.time.isNotEmpty) {
+              final timeParts = b.time.split(':');
+              if (timeParts.length >= 2) {
+                dateTimeB = DateTime(
+                  dateTimeB.year,
+                  dateTimeB.month,
+                  dateTimeB.day,
+                  int.tryParse(timeParts[0]) ?? 0,
+                  int.tryParse(timeParts[1]) ?? 0,
+                );
+              }
+            }
+          } catch (e) {
+            dateTimeB = DateTime.now();
+          }
+        }
+        return dateTimeB.compareTo(dateTimeA);
+      } catch (e) {
+        String combinedA = '${a.date} ${a.time}';
+        String combinedB = '${b.date} ${b.time}';
+        return combinedB.compareTo(combinedA);
+      }
+    });
+    
     return filteredOrders;
   }
 

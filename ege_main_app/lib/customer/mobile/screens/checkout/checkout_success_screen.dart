@@ -21,18 +21,27 @@ class CheckoutSuccessScreen extends StatefulWidget {
 }
 
 class _CheckoutSuccessScreenState extends State<CheckoutSuccessScreen> {
+
+
+  @override
+  void initState() {
+    Future.delayed(Duration(seconds: 3),() {
+      Get.offAll(MyOrderScreen());
+    },);
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
       appBar: CommonAppBar(
-        leading: InkWell(
+      /*  leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
             Get.back();
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
-        ),
+        ),*/
         title: "",
       ),
       body: Stack(

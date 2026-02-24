@@ -53,7 +53,7 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
         actions: [
           PopupMenuButton<String>(
           color: AppColors.backGroundColor,
-          child: getSvgImage(ImagePath.menuIconSvg),
+            icon: getSvgImage(ImagePath.menuIconSvg),
           onSelected: (String value) {
             if (value == ApiParams.invoice) {
               Get.to(OrderInvoiceScreen(orderId: widget.orderId));
@@ -77,7 +77,6 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
             ),
           ],
         ),
-          Spacing.width(25)
         ],
         title: AppTexts.orderStatus,
       ),
