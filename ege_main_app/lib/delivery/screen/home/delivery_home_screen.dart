@@ -162,17 +162,16 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             Spacing.height(16),
             Row(
               children: [
-                Expanded(
-                  child: PerformanceCard(
-                    title: AppTexts.netIncome,
-                    value: "₹${getStatisticsData?.netIncome ?? '0'}",
-                    // value: "₹8,245.00",
-                    change: 0,
-                    changeColor: AppColors.pinkMagenta,
-                    image: "dollar_circle_image.svg",
-                  ),
-                ),
-                Spacing.width(15),
+                // Expanded(
+                //   child: PerformanceCard(
+                //     title: AppTexts.netIncome,
+                //     value: "₹${getStatisticsData?.netIncome ?? '0'}",
+                //     // value: "₹8,245.00",
+                //     change: 0,
+                //     changeColor: AppColors.pinkMagenta,
+                //     image: "dollar_circle_image.svg",
+                //   ),
+                // ),
                 Expanded(
                   child: PerformanceCard(
                     title: AppTexts.totalDeliveries,
@@ -182,6 +181,16 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
                     image: "shopping_image.svg",
                   ),
                 ),
+                Spacing.width(15),
+                Expanded(
+                  child: PerformanceCard(
+                    title: AppTexts.pending,
+                    value: "${getStatisticsData?.pendingDeliveries ?? '0'}",
+                    change: 0,
+                    changeColor: AppColors.pinkMagenta,
+                    image: "ticket_icon.svg",
+                  ),
+                ),
               ],
             ),
             Spacing.height(16),
@@ -189,22 +198,16 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               children: [
                 Expanded(
                   child: PerformanceCard(
-                    title: AppTexts.pending,
-                    value: "₹${getStatisticsData?.pendingDeliveries ?? '0'}",
-                    change: 0,
-                    changeColor: AppColors.pinkMagenta,
-                    image: "ticket_icon.svg",
-                  ),
-                ),
-                Spacing.width(15),
-                Expanded(
-                  child: PerformanceCard(
                     title: AppTexts.completed,
-                    value: "₹${getStatisticsData?.completedDeliveries ?? '0'}",//value: "12",
+                    value: "${getStatisticsData?.completedDeliveries ?? '0'}",//value: "12",
                     change: 0,
                     changeColor: AppColors.primaryPink,
                     image: "completed_icon.svg",
                   ),
+                ),
+                Spacing.width(15),
+                Expanded(
+                  child: SizedBox.shrink(),
                 ),
               ],
             ),

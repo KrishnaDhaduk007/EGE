@@ -48,6 +48,7 @@ class DeliveryHomeController extends GetxController {
 
           if (data["orders"] != null && data["orders"] is List) {
             List<DeliveryOrderModel> allOrders = (data["orders"] as List).map((e) => DeliveryOrderModel.fromJson(e)).toList();
+            allOrders.sort((a, b) => b.createdAt.compareTo(a.createdAt));
             deliveryOrders.value = allOrders;
 
           allOrders.forEach((element) async {
@@ -126,21 +127,33 @@ class DeliveryHomeController extends GetxController {
       case 0:
         return "all";
       case 1:
-        return "assigned";
-      case 2:
         return "completed";
-      case 3:
-        return "collected";
-      case 4:
-        return "pending";
-      case 5:
+      case 2:
         return "cancelled";
+      // Commented out cases for hidden status items
+      // case 1:
+      //   return "assigned";
+      // case 2:
+      //   return "completed";
+      // case 3:
+      //   return "collected";
+      // case 4:
+      //   return "pending";
+      // case 5:
+      //   return "cancelled";
       default:
         return "all";
     }
   }
 
-  final List<String> deliveryHeaderList = ["All Order", "Today Assigned", "Completed", "Collected", "Pending", "Cancelled"];
+  final List<String> deliveryHeaderList = [
+    "All Order", 
+    // "Today Assigned", 
+    "Completed", 
+    // "Collected", 
+    // "Pending", 
+    "Cancelled"
+  ];
 
   @override
   void onInit() {
