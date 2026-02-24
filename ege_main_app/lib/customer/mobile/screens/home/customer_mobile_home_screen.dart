@@ -333,10 +333,16 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 child: CustomerRewardVoucherCard(),
               ),
               Spacing.height(24),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.topBannerController),
-              ),
+              Obx(() {
+                if(homeController.productBannersList.isEmpty){
+                  return SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context, homeController.middleBannerController),
+                );
+              },),
+
               // Spacing.height(18),
               Padding(
                 padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w),
@@ -406,10 +412,16 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 },
               ),
               Spacing.height(18),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.middleBannerController),
-              ),
+              Obx(() {
+                if(homeController.productBannersList.isEmpty){
+                  return SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context, homeController.middleBannerController),
+                );
+              },),
+
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),

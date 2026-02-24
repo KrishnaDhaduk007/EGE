@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 
 class DeliveryController extends GetxController {
   RxBool isReviewLoading = false.obs;
+  RxBool isLiveTrackingLoading = false.obs;
 
 
   void submitDeliveryReview({
@@ -40,6 +41,25 @@ class DeliveryController extends GetxController {
         onErrorCallback: (message, code) {
           isReviewLoading(false);
           Constant().showCommonSnackBar(message: message, isError: true);
+        },
+      ),
+    );
+  }
+
+
+  void getLiveTrackingDelivery(String orderId) {
+    isLiveTrackingLoading(true);
+
+
+    ApiClient().getRequest(
+      url: ApiConstant.getLiveTrackingUrl(orderId),
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+
+          isLiveTrackingLoading(false);
+        },
+        onErrorCallback: (message, statusCode) {
+          isLiveTrackingLoading(false);
         },
       ),
     );

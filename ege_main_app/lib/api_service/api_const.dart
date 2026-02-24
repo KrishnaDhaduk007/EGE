@@ -94,8 +94,8 @@ class ApiConstant {
     return "${baseUrl}orders/$orderId/review";
   }
 
-  static String getLocationUrl(String orderId) {
-    return "${baseUrl}live-tracking/orders/$orderId/location";
+  static String getLiveTrackingUrl(String orderId) {
+    return "${baseUrl}orders/$orderId/live-tracking-data";
   }
 
   static String orderTrackingUrl(String orderId) {

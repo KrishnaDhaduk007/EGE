@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/my_order/my_order_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_order_status_screen.dart';
+import 'package:ege_main_app/customer/widgets/c_common_bottom_nav.dart';
 import 'package:ege_main_app/delivery/controller/history/delivery_history_controller.dart';
 import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/customer_mobile_detail_order_screen.dart';
@@ -44,7 +45,7 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
           leading: InkWell(
             splashColor: Colors.transparent,
             onTap: () {
-              Get.offAll(CustomerMobileHomeScreen());
+              Get.offAll(CustomerMainScreen());
             },
             child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
           ),

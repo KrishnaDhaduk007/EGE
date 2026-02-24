@@ -11,12 +11,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
-class CustomerMobileLiveTrackingScreen extends StatelessWidget {
-  CustomerMobileLiveTrackingScreen({super.key});
+class CustomerMobileLiveTrackingScreen extends StatefulWidget {
+  const CustomerMobileLiveTrackingScreen({super.key, required this.orderId});
+  final String orderId;
+
+  @override
+  State<CustomerMobileLiveTrackingScreen> createState() => _CustomerMobileLiveTrackingScreenState();
+}
+
+class _CustomerMobileLiveTrackingScreenState extends State<CustomerMobileLiveTrackingScreen> {
   final pickup = LatLng(48.8584, 2.2945);
 
   final DeliveryController deliveryController = Get.put(DeliveryController());
-
+@override
+  void initState() {
+       deliveryController.getLiveTrackingDelivery(widget.orderId);
+    super.initState();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

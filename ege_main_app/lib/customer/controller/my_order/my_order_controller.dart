@@ -39,7 +39,7 @@ class MyOrderController extends GetxController {
 
   final List<Map<String, dynamic>> filters = [
     {'label': 'Assigned ', 'isHighlighted': true},
-    {'label': 'Pending', 'isHighlighted': false},
+    // {'label': 'Pending', 'isHighlighted': false},
     {'label': 'Completed', 'isHighlighted': false},
     // {'label': 'Received', 'isHighlighted': false}, // Temporarily hidden
     // {'label': 'Confirmed', 'isHighlighted': false}, // Temporarily hidden
@@ -50,33 +50,22 @@ class MyOrderController extends GetxController {
     List<DeliveryHistoryModel> filteredOrders = [];
 
     for (var deliveryHistory in allOrders) {
-      String selectedStatus = '';
-
       switch (selectedFilterIndex.value) {
         case 0:
-          selectedStatus = AppTexts.assigned;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          filterStatus = deliveryHistory.status.toLowerCase() == AppTexts.assigned.toLowerCase();
           break;
+        // case 1:
+        //   filterStatus = deliveryHistory.status.toLowerCase() == AppTexts.pending.toLowerCase();
+        //   break;
         case 1:
-          selectedStatus = AppTexts.pending;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          filterStatus = deliveryHistory.status.toLowerCase() == AppTexts.completed.toLowerCase();
           break;
         case 2:
-          selectedStatus = AppTexts.completed;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
+          filterStatus = deliveryHistory.status.toLowerCase() == AppTexts.cancelled.toLowerCase() ||
+              deliveryHistory.status.toLowerCase() == 'canceled';
           break;
-        // case 3:
-        //   selectedStatus = AppTexts.received;
-        //   filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
-        //   break;
-        // case 4:
-        //   selectedStatus = AppTexts.confirmed;
-        //   filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
-        //   break;
-        case 3:
-          selectedStatus = AppTexts.cancelled;
-          filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase() || deliveryHistory.status.toLowerCase() == 'Canceled';
-          break;
+        default:
+          filterStatus = false;
       }
 
       if (filterStatus) {
@@ -84,90 +73,75 @@ class MyOrderController extends GetxController {
       }
     }
     filteredOrders.sort((a, b) {
-      try {
-        DateTime dateTimeA;
-        DateTime dateTimeB;
-        try {
-          dateTimeA = DateTime.parse('${a.date} ${a.time}');
-        } catch (e) {
+      DateTime parseDateTime(String date, String time) {
+        DateTime? parsedDate;
+
+        final dateFormats = [
+          'd MMM yyyy',
+          'dd MMM yyyy',
+          'MMM dd, yyyy',
+          'dd/MM/yyyy',
+          'yyyy-MM-dd',
+          'MM/dd/yyyy',
+        ];
+
+        for (String format in dateFormats) {
           try {
-            final dateFormats = [
-              'MMM dd, yyyy',
-              'dd/MM/yyyy',
-              'yyyy-MM-dd',
-              'MM/dd/yyyy',
-            ];
-            
-            dateTimeA = DateTime.now(); // fallback
-            for (String format in dateFormats) {
-              try {
-                dateTimeA = DateFormat(format).parse(a.date);
-                break;
-              } catch (e) {
-                continue;
-              }
-            }
-            if (a.time.isNotEmpty) {
-              final timeParts = a.time.split(':');
+            parsedDate = DateFormat(format).parse(date.trim());
+            break;
+          } catch (_) {}
+        }
+
+        if (parsedDate == null) return DateTime(0);
+
+        if (time.isNotEmpty) {
+          try {
+            final parsedTime = DateFormat('hh:mm a').parse(time.trim().toUpperCase());
+            return DateTime(
+              parsedDate.year,
+              parsedDate.month,
+              parsedDate.day,
+              parsedTime.hour,
+              parsedTime.minute,
+            );
+          } catch (_) {
+            try {
+              final isPm = time.toLowerCase().contains('pm');
+              final isAm = time.toLowerCase().contains('am');
+              final cleanTime = time.toLowerCase().replaceAll('pm', '').replaceAll('am', '').trim();
+              final timeParts = cleanTime.split(':');
               if (timeParts.length >= 2) {
-                dateTimeA = DateTime(
-                  dateTimeA.year,
-                  dateTimeA.month,
-                  dateTimeA.day,
-                  int.tryParse(timeParts[0]) ?? 0,
-                  int.tryParse(timeParts[1]) ?? 0,
+                int hour = int.tryParse(timeParts[0]) ?? 0;
+                int minute = int.tryParse(timeParts[1]) ?? 0;
+                if (isPm && hour != 12) hour += 12;
+                if (isAm && hour == 12) hour = 0;
+                return DateTime(
+                  parsedDate.year,
+                  parsedDate.month,
+                  parsedDate.day,
+                  hour,
+                  minute,
                 );
               }
-            }
-          } catch (e) {
-            dateTimeA = DateTime.now();
+            } catch (_) {}
           }
         }
-        try {
-          dateTimeB = DateTime.parse('${b.date} ${b.time}');
-        } catch (e) {
-          try {
-            final dateFormats = [
-              'MMM dd, yyyy',
-              'dd/MM/yyyy',
-              'yyyy-MM-dd',
-              'MM/dd/yyyy',
-            ];
-            
-            dateTimeB = DateTime.now();
-            for (String format in dateFormats) {
-              try {
-                dateTimeB = DateFormat(format).parse(b.date);
-                break;
-              } catch (e) {
-                continue;
-              }
-            }
-            
-            if (b.time.isNotEmpty) {
-              final timeParts = b.time.split(':');
-              if (timeParts.length >= 2) {
-                dateTimeB = DateTime(
-                  dateTimeB.year,
-                  dateTimeB.month,
-                  dateTimeB.day,
-                  int.tryParse(timeParts[0]) ?? 0,
-                  int.tryParse(timeParts[1]) ?? 0,
-                );
-              }
-            }
-          } catch (e) {
-            dateTimeB = DateTime.now();
-          }
-        }
-        return dateTimeB.compareTo(dateTimeA);
-      } catch (e) {
-        String combinedA = '${a.date} ${a.time}';
-        String combinedB = '${b.date} ${b.time}';
-        return combinedB.compareTo(combinedA);
+
+        return parsedDate;
       }
+
+      final dateTimeA = parseDateTime(a.date, a.time);
+      final dateTimeB = parseDateTime(b.date, b.time);
+      final dateOnlyA = DateTime(dateTimeA.year, dateTimeA.month, dateTimeA.day);
+      final dateOnlyB = DateTime(dateTimeB.year, dateTimeB.month, dateTimeB.day);
+
+      int dateCompare = dateOnlyB.compareTo(dateOnlyA);
+
+      if (dateCompare != 0) {
+        return dateCompare;
+      }
+      return dateTimeB.compareTo(dateTimeA);
     });
-    
     return filteredOrders;
   }
 
