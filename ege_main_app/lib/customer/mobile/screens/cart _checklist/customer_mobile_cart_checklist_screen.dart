@@ -16,6 +16,8 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -159,7 +161,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       onPressed: () {}),
                 ),
                 Spacing.height(10),
-                GestureDetector(
+                cartController.getCartList.isNotEmpty ? GestureDetector(
                   onTap: () async {
                     final result = await showDialog(
                       context: context,
@@ -240,10 +242,35 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       ],
                     ),
                   ),
-                ),
+                ) : SizedBox.shrink(),
                 Spacing.height(30),
                 Obx(
                   () {
+
+                    if(cartController.isCartLoading.value) {
+                      return CommonLoader();
+                    }
+
+                    if (cartController.getCartList.isEmpty) {
+                      return SizedBox(
+                        height: 300.h,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.shopping_cart_outlined,
+                                size: 80.sp,
+                                color: AppColors.blueLightGray,
+                              ),
+                              Spacing.height(20),
+                              NoDataFound(message:AppTexts.emptyCart ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+                    
                     return ListView.separated(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
@@ -359,7 +386,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                                     child: Container(
                                                       width: 24.w,
                                                       height: 24.h,
-                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6.r)),
+                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6)),
                                                       child: Icon(Icons.add, size: 16.sp, color: AppColors.buttonColor),
                                                     ),
                                                   ),
@@ -451,13 +478,15 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                             isLoading: cartCheckListController.isCheckoutLoading.value,
                             fontSize: AppDimensions.fontSmall + 1.sp,
                             onPressed: () {
-                              DeliveryTypeBottomSheet.show(
-                                context: context,
-                                onDeliverySelected: (deliveryType) {
-                                  print("deliveryType=====$deliveryType");
-                                  Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
-                                },
-                              );
+                              if(cartController.getCartList.isNotEmpty){
+                                DeliveryTypeBottomSheet.show(
+                                  context: context,
+                                  onDeliverySelected: (deliveryType) {
+                                    print("deliveryType=====$deliveryType");
+                                    Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
+                                  },
+                                );
+                              }
                               
                               // Hidden payment logic - can be restored later if needed
                               /*
