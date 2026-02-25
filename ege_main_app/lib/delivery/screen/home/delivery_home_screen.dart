@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -37,13 +38,29 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   var customerLatitude = Rx<double?>(null);
   var customerLongitude = Rx<double?>(null);
   var isGeocodingLoading = false.obs;
+  
+  StreamSubscription<void>? _orderStreamSubscription;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       initData();
+      _startOrderStream();
     });
+  }
+
+  @override
+  void dispose() {
+    _orderStreamSubscription?.cancel();
+    super.dispose();
+  }
+
+  void _startOrderStream() {
+    _orderStreamSubscription = Stream.periodic(Duration(seconds: 3), (count) {
+      final status = dHomeController.getStatusFromIndex(dHomeController.selectStatusIndex.value);
+      dHomeController.getDeliveryOrders(status: status);
+    }).listen((_) {});
   }
 
   initData() {
@@ -297,12 +314,12 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
         return Container();
       }
 
-      if (dHomeController.isOrdersLoading.value) {
+      /*if (dHomeController.isOrdersLoading.value) {
         return Padding(
           padding:EdgeInsets.only(top: 40.0.h),
           child: CommonLoader(),
         );
-      }
+      }*/
 
       if (dHomeController.deliveryOrders.isEmpty) {
         return Padding(

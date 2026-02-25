@@ -118,11 +118,11 @@ class DeliveryHomeController extends GetxController {
 
   void selectItem(int index) {
     selectStatusIndex.value = index;
-    final status = _getStatusFromIndex(index);
+    final status = getStatusFromIndex(index);
     getDeliveryOrders(status: status);
   }
 
-  String _getStatusFromIndex(int index) {
+  String getStatusFromIndex(int index) {
     switch (index) {
       case 0:
         return "all";
@@ -328,7 +328,7 @@ class DeliveryHomeController extends GetxController {
           Constant().showCommonSnackBar(message: message);
 
           /// Refresh orders list after collect
-          final status = _getStatusFromIndex(selectStatusIndex.value);
+          final status = getStatusFromIndex(selectStatusIndex.value);
           getDeliveryOrders(status: status);
           Get.offAll(() => DeliveryScreen(showCollectedTab: true));
         },
@@ -357,7 +357,7 @@ class DeliveryHomeController extends GetxController {
           Constant().showCommonSnackBar(message: message);
 
           /// Refresh orders list after accept
-          final status = _getStatusFromIndex(selectStatusIndex.value);
+          final status = getStatusFromIndex(selectStatusIndex.value);
           getDeliveryOrders(status: status);
         },
         onErrorCallback: (message, code) {
