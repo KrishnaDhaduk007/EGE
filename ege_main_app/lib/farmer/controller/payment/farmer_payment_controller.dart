@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 import '../../../customer/controller/cart_checklist/cart_check_list_controller.dart';
+import '../../../customer/mobile/screens/checkout/checkout_success_screen.dart';
 
 class PaymentController extends GetxController {
   late Razorpay _razorpay;
@@ -90,14 +91,14 @@ class PaymentController extends GetxController {
     debugPrint("   Payment ID   : ${response.paymentId}");
     debugPrint("   Order ID     : ${response.orderId}");
     debugPrint("   Signature    : ${response.signature}");
-
+    CartCheckListController controller = Get.find<CartCheckListController>();
+    controller.isCheckoutLoading(false);
     try {
       CartCheckListController cartController = Get.find<CartCheckListController>();
       cartController.isCheckoutLoading(false);
     } catch (e) {
       debugPrint("❌ Error resetting loading state: $e");
     }
-
     // Show success message immediately
     Get.snackbar(
       'Payment Success ✅',
@@ -109,13 +110,12 @@ class PaymentController extends GetxController {
     );
 
     try {
-      CartCheckListController controller = Get.find<CartCheckListController>();
       controller.verifyPayment(
         razorpayOrderId: response.orderId!,
         razorpayPaymentId: response.paymentId!,
         razorpaySignature: response.signature!,
       );
-
+      Get.to(() => CheckoutSuccessScreen());
     } catch (e) {
       debugPrint(" Error finding CartCheckListController: $e");
       Get.offAllNamed('/home');

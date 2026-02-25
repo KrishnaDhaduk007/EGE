@@ -24,6 +24,10 @@ import 'package:get/get.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../customer/mobile/screens/login/mobile_login_screen_1.dart';
+import '../../../farmer/screen/login/login_screen.dart';
+import '../../../utils/storage.dart';
+
 class DeliveryHomeScreen extends StatefulWidget {
   const DeliveryHomeScreen({super.key});
 
@@ -64,6 +68,10 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   }
 
   initData() {
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken == null){
+      Get.offAll(MobileLoginScreen1());
+    }
     dHomeController.updateAvailabilityFromProfile();
     dHomeController.getDeliveryStatistics();
     dHomeController.getDailyCapacity();

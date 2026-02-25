@@ -252,7 +252,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
               padding: AppDimensions.paddingAllLarge,
               color: AppColors.transparent,
               width: double.infinity,
-              child: CommonButton(
+              child: Obx(() =>  CommonButton(
                 width: double.infinity,
                 text: AppTexts.confirmOrder,
                 isLoading: cartCheckListController.isCheckoutLoading.value,
@@ -262,34 +262,34 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     deliveryAddressId: widget.selectAddressId ?? '',
                     deliverySpeed: widget.deliveryType,
                   );
+                  //
+                  // final loginData = GetStorageData().getLoginData();
+                  // final profileData = profileController.profileData.value;
+                  // String userName = '';
+                  // String userEmail = '';
+                  // String userContact = '';
+                  //
+                  // if (loginData?.user != null) {
+                  //   final user = loginData!.user!;
+                  //   userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
+                  //   userContact = user.mobile ?? '';
+                  // }
+                  // if (profileData != null) {
+                  //   if (userName.isEmpty) {
+                  //     userName = '${profileData.firstName} ${profileData.lastName}'.trim();
+                  //   }
+                  //   if (userContact.isEmpty) {
+                  //     userContact = profileData.mobile;
+                  //   }
+                  //   userEmail = profileData.email ?? '';
+                  // }
+                  // if (userName.isEmpty) {
+                  //   Constant().showCommonSnackBar(message: AppTexts.profileRequiredPleaseComplete, isError: true);
+                  //   return;
+                  // }
 
-                  final loginData = GetStorageData().getLoginData();
-                  final profileData = profileController.profileData.value;
-                  String userName = '';
-                  String userEmail = '';
-                  String userContact = '';
-
-                  if (loginData?.user != null) {
-                    final user = loginData!.user!;
-                    userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
-                    userContact = user.mobile ?? '';
-                  }
-                  if (profileData != null) {
-                    if (userName.isEmpty) {
-                      userName = '${profileData.firstName} ${profileData.lastName}'.trim();
-                    }
-                    if (userContact.isEmpty) {
-                      userContact = profileData.mobile;
-                    }
-                    userEmail = profileData.email ?? '';
-                  }
-                  if (userName.isEmpty) {
-                    Constant().showCommonSnackBar(message: AppTexts.profileRequiredPleaseComplete, isError: true);
-                    return;
-                  }
-
-                  final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
-                  final totalAmount = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
+                  // final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
+                  // final totalAmount = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                   cartCheckListController.isCheckoutLoading(true);
                   Future.delayed(const Duration(milliseconds: 100), () {
                     cartCheckListController.checkoutPayment(
@@ -297,15 +297,17 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                       deliverySpeed: widget.deliveryType,
                       paymentMethod: "razorpay",
                     );
-                    Future.delayed(const Duration(seconds: 2), () {
-                      if (cartCheckListController.isCheckoutLoading.value) {
-                        cartCheckListController.isCheckoutLoading(false);
-                      }
-                    });
+                    // Future.delayed(const Duration(seconds: 2), () {
+                    //   if (cartCheckListController.isCheckoutLoading.value) {
+                    //     cartCheckListController.isCheckoutLoading(false);
+                    //
+                    //
+                    //   }
+                    // });
                   });
                   // Get.to(CheckoutSuccessScreen());
                 },
-              ),
+              ),)
             ),
           ),
         ],

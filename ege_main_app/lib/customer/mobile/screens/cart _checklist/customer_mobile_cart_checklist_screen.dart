@@ -462,7 +462,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 );
                               } else {
                                 return CommonText(
-                                    text: '₹${(
+                                    text: '₹${( cartController.cartResponseData.value!.cart.isEmpty ? 0.00 :
                                         cartController.totalAmount.value >= 599
                                             ? cartController.totalAmount.value
                                             : cartController.totalAmount.value - 80
@@ -486,7 +486,6 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 DeliveryTypeBottomSheet.show(
                                   context: context,
                                   onDeliverySelected: (deliveryType) {
-                                    print("deliveryType=====$deliveryType");
                                     Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
                                   },
                                 );

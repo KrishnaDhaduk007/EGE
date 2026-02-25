@@ -7,6 +7,8 @@ import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/constant.dart';
 
+import '../../../utils/storage.dart';
+
 class NotificationController extends GetxController {
   var notifications = <NotificationModel>[].obs;
   var isLoading = false.obs;
@@ -25,7 +27,10 @@ class NotificationController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getNotifications();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      getNotifications();
+    }
   }
 
   void getNotifications({int page = 1}) async {

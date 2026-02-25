@@ -37,6 +37,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/storage.dart';
+import '../../../widgets/c_common_bottom_nav.dart';
 import '../checkout/checkout_success_screen.dart';
 import '../order_waiting_payment/customer_mobile_live_tracking_screen.dart';
 import '../subscription/subscription_list_screen.dart';
@@ -60,7 +62,10 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   @override
   void initState() {
     super.initState();
-
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken == null){
+      Get.offAll(CustomerMainScreen());
+    }
     cartController.getCartData();
     try {
       profileController = Get.find<ProfileController>();

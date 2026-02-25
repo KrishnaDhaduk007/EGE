@@ -2267,6 +2267,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
+import '../../../utils/storage.dart';
+import '../login/login_screen.dart';
+
 class FarmerHomeScreen extends StatefulWidget {
   const FarmerHomeScreen({super.key});
 
@@ -2315,6 +2318,10 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
     // Delay API calls until after build phase to prevent setState during build error
     SchedulerBinding.instance.addPostFrameCallback((_) {
       initData();
+      final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+      if(storedToken == null){
+        Get.offAll(LoginScreen());
+      }
     });
   }
 
