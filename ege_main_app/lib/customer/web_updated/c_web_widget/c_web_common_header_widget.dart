@@ -111,7 +111,6 @@ class CommonHeaderWidget extends StatelessWidget {
             text: AppTexts.signInCap,
             onPressed: onPressed ??
                 () {
-                  Get.to(CWebProductScreen());
                 }),
       ],
     );

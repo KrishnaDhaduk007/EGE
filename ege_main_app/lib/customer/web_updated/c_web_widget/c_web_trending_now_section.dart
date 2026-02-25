@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_expl
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/product/c_web_product_screen.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -124,7 +125,7 @@ class TrendingNowSection extends StatelessWidget {
                         }
                         return CustomProductCard(
                           onTap: () {
-                            Get.to(() => ProductDetailScreen(
+                            Get.to(() => CWebProductScreen(
                                   productId: products[index]['id'].toString(),
                                 ));
                           },

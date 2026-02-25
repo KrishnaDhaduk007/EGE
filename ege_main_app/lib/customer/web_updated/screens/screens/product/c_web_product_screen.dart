@@ -16,9 +16,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../utils/app_texts.dart';
+import '../../../../../widgets/common_loader/common_loader.dart';
+import '../../../../controller/cart/cart_controller.dart';
+import '../../../../controller/products_detail/products_detail_controller.dart';
+import '../../../../models/home/get_all_product_model.dart';
+
 
 class CWebProductScreen extends StatefulWidget {
-  const CWebProductScreen({super.key});
+  final String productId;
+
+  const CWebProductScreen({super.key, required this.productId});
 
   @override
   State<CWebProductScreen> createState() => _CWebProductScreenState();
@@ -29,9 +37,17 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
       Get.put(ProductSearchController());
   final ProfileController profileController = Get.put(ProfileController());
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
-
+  final CartController cartController = Get.put(CartController());
+  final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
 
   bool isRating =false;
+
+  @override
+  void initState() {
+    productsDetailController.getProductById(widget.productId);
+    cartController.getCartData();
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,43 +55,61 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
       backgroundColor: AppColors.backGroundColor,
       body: LayoutBuilder(
         builder: (context, constraints) {
-          return SingleChildScrollView(
-            child: Center(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          return  Obx(() {
+            if (productsDetailController.isProductDetailsLoading.value) {
+              return Center(child: CommonLoader());
+            }
+
+            if (productsDetailController.getIdByProductData.value == null) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.error_outline, size: 64.sp, color: Colors.grey),
+                    Spacing.height(16),
+                    Text(AppTexts.productNotFound, style: TextStyle(fontSize: AppDimensions.fontXMedium + 2.sp, color: Colors.grey)),
+                  ],
+                ),
+              );
+            }
+            return SingleChildScrollView(
+              child: Center(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     CommonHeaderWidget(
                       isTopBanner: false,
                       onPressed: (){
                         Get.to(CustomerWebSubscriptionScreen());
                       },
                     ),
-                  _buildDesktopLayout(),
-                  Padding(
-                    padding: EdgeInsets.symmetric(        horizontal: 70.w,),
-                    child: TrendingNowSection(titleText: "Top products in this category",isGridView: false,),
-                  ),
-                  Spacing.height(80),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 150),
-                    child: CommonWebFooter(
-                      padding: EdgeInsets.zero,
-                      onSubmit: () {
-                        Get.to(CustomerWebSubscriptionScreen());
-                      },
+                    _buildDesktopLayout(productsDetailController.getIdByProductData),
+                    Padding(
+                      padding: EdgeInsets.symmetric(        horizontal: 70.w,),
+                      child: TrendingNowSection(titleText: "Top products in this category",isGridView: false,),
                     ),
-                  ),
-                  Spacing.height(20),
-                ],
+                    Spacing.height(80),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 150),
+                      child: CommonWebFooter(
+                        padding: EdgeInsets.zero,
+                        onSubmit: () {
+                          Get.to(CustomerWebSubscriptionScreen());
+                        },
+                      ),
+                    ),
+                    Spacing.height(20),
+                  ],
+                ),
               ),
-            ),
-          );
+            );
+          },);
         },
       ),
     );
   }
 
-  Widget _buildDesktopLayout() {
+  Widget _buildDesktopLayout(Rxn<GetAllProductModel> getIdByProductData) {
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 100.w,
@@ -88,23 +122,23 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
             children: [
               Expanded(
                 flex: 1,
-                child: _buildProductImagesReviewSection(),
+                child: _buildProductImagesReviewSection(productsDetailController.getIdByProductData),
               ),
               Spacing.width(50),
               Expanded(
                 flex: 1,
-                child: _buildProductInfo(),
+                child: _buildProductInfo(productsDetailController.getIdByProductData),
               ),
             ],
           ),
           Spacing.height(60),
-          _buildCustomerReviews(),
+          _buildCustomerReviews(productsDetailController.getIdByProductData),
         ],
       ),
     );
   }
 
-  Widget _buildProductImagesReviewSection() {
+  Widget _buildProductImagesReviewSection(Rxn<GetAllProductModel> getIdByProductData) {
     return Column(
       children: [
         Container(
@@ -116,7 +150,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(18.r),
             child: Image.network(
-              'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnZBhMH7F0jDDfVW7pa9aa0O7i8dKhd3ZHyQ&s',
+              getIdByProductData.value!.images!.first,
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
                 return Center(
@@ -132,6 +166,30 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Spacing.height(12),
         Row(
           children: List.generate(3, (index) {
+            if (getIdByProductData.value?.images == null ||
+                index >= getIdByProductData.value!.images!.length) {
+              return  Expanded(child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 6.w),
+                child: Container(
+                  height: 143.h,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(18.r),
+                    border: Border.all(
+                      color: profileController.selectedImageIndex == index
+                          ? AppColors.pinkMagenta
+                          : Colors.transparent,
+                      width: 1.w,
+                    ),
+                    image: DecorationImage(
+                      image: NetworkImage("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnZBhMH7F0jDDfVW7pa9aa0O7i8dKhd3ZHyQ&s"),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+              )); // Empty placeholder
+            }
+
+            final imageData = getIdByProductData.value!.images![index];
             return Expanded(
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6.w),
@@ -151,9 +209,8 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                             : Colors.transparent,
                         width: 1.w,
                       ),
-                      image: const DecorationImage(
-                        image: NetworkImage(
-                            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnZBhMH7F0jDDfVW7pa9aa0O7i8dKhd3ZHyQ&s"),
+                      image: DecorationImage(
+                        image: NetworkImage(imageData),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -167,20 +224,20 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
     );
   }
 
-  Widget _buildProductInfo() {
+  Widget _buildProductInfo(Rxn<GetAllProductModel> getIdByProductData) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
             CommonText(
-              text: "Home/Fresh Vegetables/",
+              text: "Home/${getIdByProductData.value!.category!.name}/",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
             ),
             CommonText(
-              text: "White onion",
+              text: "${getIdByProductData.value!.name}",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.medium,
               color: AppColors.buttonColor.withOpacity(0.5),
@@ -191,7 +248,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Row(
           children: [
             CommonText(
-              text: "White onions",
+              text: "${getIdByProductData.value!.name}",
               fontSize: AppDimensions.fontXLarge32,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
@@ -220,11 +277,12 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                   getSvgImage("carbon.svg"),
                   Spacing.width(4),
                   CommonText(
-                    text: "Low Carbon",
+                    text: "${getIdByProductData.value!.carbonFootprint}",
                     fontSize: AppDimensions.fontSmall - 2,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.backGroundColor,
                   ),
+
                 ],
               ),
             ),
@@ -468,7 +526,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
     );
   }
 
-  Widget _buildCustomerReviews() {
+  Widget _buildCustomerReviews(Rxn<GetAllProductModel> getIdByProductData) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -691,9 +749,11 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                 List.generate(profileController.reviewList.length, (index) {
               final review = profileController.reviewList[index];
               return _buildReviewItem(
+                  getIdByProductData,
                 review['name'],
                 review['review'],
                 review['rating'].toDouble(),
+
               );
             }),
           );
@@ -703,7 +763,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
     );
   }
 
-  Widget _buildReviewItem(String name, String review, double rating) {
+  Widget _buildReviewItem(Rxn<GetAllProductModel> getIdByProductData,String name, String review, double rating) {
     return Container(
       margin: EdgeInsets.only(bottom: 16),
       child: Column(

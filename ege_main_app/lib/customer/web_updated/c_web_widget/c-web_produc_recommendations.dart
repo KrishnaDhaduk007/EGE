@@ -32,6 +32,7 @@ class ProductRecommendationsView extends StatelessWidget {
   final void Function(Map<String, String>)? onSelectionTap;
   final void Function()? onLongTap;
   final bool Function(Map<String, String>)? isSelected;
+  final EdgeInsetsGeometry? padding;
 
   const ProductRecommendationsView({
     super.key,
@@ -52,7 +53,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.onSelectionTap,
     this.onLongTap,
     this.isSelected,
-    this.isRatingShow,
+    this.isRatingShow, this.padding,
   });
 
   double _cardWidth(double w, bool isTablet) {
@@ -146,7 +147,7 @@ class ProductRecommendationsView extends StatelessWidget {
               itemBuilder: (context, index) {
                 final product = filteredProducts[index];
                 return Padding(
-                  padding: const EdgeInsets.only(left: 12, right: 12, bottom: 15),
+                  padding: padding ?? const EdgeInsets.only(left: 12, right: 0, bottom: 15),
                   child: SizedBox(
                     width: cardWidth,
                     child: CustomProductCard(
@@ -181,8 +182,8 @@ class ProductRecommendationsView extends StatelessWidget {
             SizedBox(
               width: cardWidth,
               height: listHeight,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16.r),
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 70),
                 child: const ExploreMoreCardView(),
               ),
             ),
