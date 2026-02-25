@@ -291,15 +291,12 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
                   final totalAmount = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                   cartCheckListController.isCheckoutLoading(true);
-    print("totalAmount${totalAmount}");
                   Future.delayed(const Duration(milliseconds: 100), () {
-                    paymentController.openCheckout(
-                      amount: totalAmount.toInt() * 100,
-                      name: userName.isNotEmpty ? userName : AppTexts.customer,
-                      email: userEmail.isNotEmpty ? userEmail : AppTexts.customerExampleCom,
-                      contact: userContact.isNotEmpty ? userContact : AppTexts.customerExampleNo,
+                    cartCheckListController.checkoutPayment(
+                      deliveryAddressId: widget.selectAddressId ?? '',
+                      deliverySpeed: widget.deliveryType,
+                      paymentMethod: "razorpay",
                     );
-
                     Future.delayed(const Duration(seconds: 2), () {
                       if (cartCheckListController.isCheckoutLoading.value) {
                         cartCheckListController.isCheckoutLoading(false);

@@ -462,7 +462,11 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 );
                               } else {
                                 return CommonText(
-                                  text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                                    text: '₹${(
+                                        cartController.totalAmount.value >= 599
+                                            ? cartController.totalAmount.value
+                                            : cartController.totalAmount.value - 80
+                                    ).toStringAsFixed(2)}',
                                   fontSize: AppDimensions.fontLarge,
                                   fontWeight: AppFontWeights.bold
                                 );
@@ -473,7 +477,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       ),
                       Obx(() => CommonButton(
                             width: 150.w,
-                            height: 50.h,
+                            height: 60.h,
                             text: cartCheckListController.isCheckoutLoading.value ? "Processing..." : "${AppTexts.checkout} (${cartController.getCartList.value.length})",
                             isLoading: cartCheckListController.isCheckoutLoading.value,
                             fontSize: AppDimensions.fontSmall + 1.sp,
@@ -487,7 +491,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                   },
                                 );
                               }
-                              
+
                               // Hidden payment logic - can be restored later if needed
                               /*
                               final loginData = GetStorageData().getLoginData();
@@ -495,7 +499,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                               String userName = '';
                               String userEmail = '';
                               String userContact = '';
-                              
+
                               if (loginData?.user != null) {
                                 final user = loginData!.user!;
                                 userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
@@ -523,7 +527,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
 
                               final totalAmount = cartController.finalAmount.value;
                               cartCheckListController.isCheckoutLoading(true);
-                              
+
                               Future.delayed(const Duration(milliseconds: 100), () {
                                 paymentController.openCheckout(
                                   amount: totalAmount.toInt() * 100,
@@ -531,7 +535,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                   email: userEmail.isNotEmpty ? userEmail : 'customer@example.com',
                                   contact: userContact.isNotEmpty ? userContact : '0000000000',
                                 );
-                                
+
                                 Future.delayed(const Duration(seconds: 2), () {
                                   if (cartCheckListController.isCheckoutLoading.value) {
                                     cartCheckListController.isCheckoutLoading(false);

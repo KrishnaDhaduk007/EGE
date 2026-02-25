@@ -33,7 +33,7 @@ class _CustomerMobileLiveTrackingScreenState extends State<CustomerMobileLiveTra
   void initState() {
   WidgetsBinding.instance.addPostFrameCallback((_) {
     _initializeLocationTracking();
-    deliveryController.getLiveTrackingDelivery("699da43bf79cd5b16a22353b");
+    deliveryController.getLiveTrackingDelivery(widget.orderId);
   });
 
 

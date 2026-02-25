@@ -7,6 +7,8 @@ import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/utils/constant.dart';
 
+import '../../../farmer/controller/payment/farmer_payment_controller.dart';
+
 
 class CartCheckListController extends GetxController {
   RxMap<String, int> itemQuantities = <String, int>{}.obs;
@@ -67,17 +69,16 @@ class CartCheckListController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
-          String message = response['message'] ?? 'Checkout session created successfully';
+          String razorpayOrderId = response['razorpayOrder']['id'];
+          int amount = response['razorpayOrder']['amount'];
+          PaymentController paymentController = Get.find<PaymentController>();
 
-            // verifyPayment(
-            //   razorpayOrderId: response.orderId!,
-            //   razorpayPaymentId: response.paymentId!,
-            //   razorpaySignature: response.signature!,
-            // );
-          Constant().showCommonSnackBar(message: message, isError: false);
+          paymentController.openCheckout(
+            amount: amount,
+            orderId: razorpayOrderId,
+          );
+
           isCheckoutLoading(false);
-          
-          Get.to(() => CheckoutSuccessScreen());
           },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);
