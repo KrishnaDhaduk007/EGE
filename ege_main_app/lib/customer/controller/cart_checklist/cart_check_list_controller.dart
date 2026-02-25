@@ -113,7 +113,7 @@ class CartCheckListController extends GetxController {
           isCheckoutLoading(false);
           
           // Navigate to success screen after verification
-          Get.to(() => CheckoutSuccessScreen());
+          // Get.to(() => CheckoutSuccessScreen());
         },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);
