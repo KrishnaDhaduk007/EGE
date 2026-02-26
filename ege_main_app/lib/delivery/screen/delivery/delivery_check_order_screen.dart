@@ -23,6 +23,7 @@ import 'dart:math';
 
 class OrderCheckScreen extends StatefulWidget {
   final bool isStartDelivery;
+  final String? trackingStatus;
   final String? orderId;
   final String? deliveryMobileNumber;
   final double? deliveryLatitude;
@@ -37,7 +38,7 @@ class OrderCheckScreen extends StatefulWidget {
     this.deliveryLatitude,
     this.deliveryLongitude,
     this.deliveryLocation,
-    this.sourceScreen, this.deliveryMobileNumber,
+    this.sourceScreen, this.deliveryMobileNumber, required this.trackingStatus,
   });
 
   @override
@@ -276,8 +277,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
           _mapPreview(context),
           _backArrowButton(),
           if (widget.isStartDelivery) _reachTime(),
-          // /// Temp
-          // _orderDeliveredButton(),
+         widget.trackingStatus == ApiParams.delivered ? _orderDeliveredButton() : SizedBox.shrink(),
           widget.isStartDelivery ? SizedBox.shrink() : _collectAcceptDeliveryButton(),
         ],
       ),
@@ -491,7 +491,7 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
       right: 20.w,
       child: CommonButton(
         width: double.infinity,
-        text: 'Order Delivered',
+        text: AppTexts.orderDelivered,
         backgroundColor: AppColors.pinkMagenta,
         textColor: AppColors.backGroundColor,
         onPressed: () {
@@ -504,18 +504,20 @@ class _OrderCheckScreenState extends State<OrderCheckScreen> with TickerProvider
               borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
             ),
             builder: (context) {
-              return DeliveryReviewSheet(
-                isReviewLoading: false,
-                writeReviewController: _writeReviewController,
-                reviewOnPressed: (photo, reviewText) {
-                  if (reviewText.isEmpty) {
-                    Constant().showCommonSnackBar(message: "Please write a review before submitting", isError: true);
-                    return;
-                  }
+              return Obx(() {
+                return DeliveryReviewSheet(
+                  isReviewLoading: deliveryController.isReviewLoading.value,
+                  writeReviewController: _writeReviewController,
+                  reviewOnPressed: (photo, reviewText) {
+                    if (reviewText.isEmpty) {
+                      Constant().showCommonSnackBar(message: AppTexts.pleaseWriteAReviewBeforeSubmitting, isError: true);
+                      return;
+                    }
 
-                  deliveryController.submitDeliveryReview(orderId: widget.orderId ?? "", review: reviewText, photo: photo);
-                },
-              );
+                    deliveryController.submitDeliveryReview(orderId: widget.orderId ?? "", review: reviewText, photo: photo, sourceScreen: widget.sourceScreen);
+                  },
+                );
+              },);
             },
           );
         },

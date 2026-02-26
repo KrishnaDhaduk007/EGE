@@ -471,6 +471,7 @@ class AppTexts {
   static const String customerEmail = "Customer Email";
   static const String loyaltyPoints = "Loyalty Points";
   static const String points = "points";
+  static const String pleaseWriteAReviewBeforeSubmitting = "Please write a review before submitting";
   static const String whatsOtherSaved = "What\'s other saved";
   static const String cO2Average = "CO2 Average";
   static const String membershipType = "Membership Type";

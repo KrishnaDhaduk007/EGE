@@ -37,6 +37,7 @@ class ApiParams {
   static const String userId = "userId";
   static const String rating = "rating";
   static const String review = "review";
+  static const String delivered = "delivered";
   static const String latitude = "latitude";
   static const String longitude = "longitude";
   static const String postalCode = "postalCode";

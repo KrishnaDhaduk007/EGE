@@ -173,7 +173,7 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
                     orderId: order.id,
                     deliveryLatitude: customerLatitude.value,
                     deliveryLongitude: customerLongitude.value,
-                    deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,
+                    deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,trackingStatus: order.trackingStatus,
                   ));
                 });
               } else {

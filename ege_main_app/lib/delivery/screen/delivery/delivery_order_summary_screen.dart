@@ -305,7 +305,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
               deliveryLatitude: updatedLatitude,
               deliveryLongitude: updatedLongitude,
               deliveryMobileNumber: orderDetail.deliveryAddressId?.phone ?? orderDetail.user.mobile,
-              sourceScreen: widget.sourceScreen,
+              sourceScreen: widget.sourceScreen,trackingStatus: orderDetail.trackingStatus,
             ));
           } else {
             print("deliveryLatitude==$deliveryLatitude");
@@ -317,7 +317,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
               deliveryLatitude: deliveryLatitude,
               deliveryLongitude: deliveryLongitude,
               deliveryMobileNumber: orderDetail.deliveryAddressId?.phone ?? orderDetail.user.mobile,
-              sourceScreen: widget.sourceScreen,
+              sourceScreen: widget.sourceScreen,trackingStatus: orderDetail.trackingStatus,
             ));
           }
         },

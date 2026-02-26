@@ -348,12 +348,14 @@ class TimelineData {
   String status;
   String label;
   String? timestamp;
+  String? timestampIST;
   bool completed;
 
   TimelineData({
     required this.status,
     required this.label,
     this.timestamp,
+    this.timestampIST,
     required this.completed,
   });
 
@@ -362,6 +364,7 @@ class TimelineData {
       status: json['status'] ?? '',
       label: json['label'] ?? '',
       timestamp: json['timestamp'],
+      timestampIST: json['timestampIST'],
       completed: json['completed'] ?? false,
     );
   }
@@ -371,6 +374,7 @@ class TimelineData {
       'status': status,
       'label': label,
       'timestamp': timestamp,
+      'timestampIST': timestampIST,
       'completed': completed,
     };
   }

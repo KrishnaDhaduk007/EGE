@@ -119,6 +119,7 @@ class DeliveryHomeController extends GetxController {
   void selectItem(int index) {
     selectStatusIndex.value = index;
     final status = getStatusFromIndex(index);
+    deliveryOrders.clear();
     getDeliveryOrders(status: status);
   }
 

@@ -218,7 +218,8 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
                                     final item = timeline[index];
                                     final isLast = index == timeline.length - 1;
 
-                                    return _buildTimelineItem(item.label, trackingOrderController.formatTimestamp(item.timestamp), item.completed, isLast);
+                                    return _buildTimelineItem(item.label, trackingOrderController.formatTimestamp(item.timestampIST), item.completed, isLast);
+                                    // return _buildTimelineItem(item.label, trackingOrderController.formatTimestamp(item.timestamp), item.completed, isLast);
                                   }),
                                 ),
                               );

@@ -3,6 +3,9 @@ import 'dart:io';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
+import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:dio/dio.dart';
@@ -20,10 +23,11 @@ class DeliveryController extends GetxController {
     required String orderId,
     required String review,
     File? photo,
+    String? sourceScreen,
   }) async {
     isReviewLoading(true);
     final fields = {
-      "review": review,
+      ApiParams.review: review,
     };
 
     MultipartFile? photoMultipart;
@@ -42,6 +46,14 @@ class DeliveryController extends GetxController {
           final message = response?['message'] ?? 'Operation successful';
 
           Constant().showCommonSnackBar(message: message);
+          
+          if (sourceScreen == ApiParams.deliveryHomeScreen) {
+            Get.offAll(() => DeliveryHomeScreen());
+          } else if (sourceScreen == ApiParams.deliverScreen) {
+            Get.offAll(() => DeliveryScreen());
+          } else {
+            Get.offAll(() => DeliveryHomeScreen());
+          }
         },
         onErrorCallback: (message, code) {
           isReviewLoading(false);
