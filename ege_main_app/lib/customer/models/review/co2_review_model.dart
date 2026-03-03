@@ -25,7 +25,7 @@ class CO2ReviewResponseModel {
 class CO2ReviewModel {
   final String id;
   final String productId;
-  final String? userId;
+  final ReviewUserModel? userId;
   final double rating;
   final String review;
   final String type;
@@ -51,7 +51,9 @@ class CO2ReviewModel {
     return CO2ReviewModel(
       id: json["_id"] ?? '',
       productId: json["productId"] ?? '',
-      userId: json["userId"],
+      userId: json["userId"] != null
+          ? ReviewUserModel.fromJson(json["userId"])
+          : null,
       rating: (json["rating"] != null) ? double.tryParse(json["rating"].toString()) ?? 0.0 : 0.0,
       review: json["review"] ?? '',
       type: json["type"] ?? '',
@@ -78,3 +80,32 @@ class CO2ReviewModel {
   }
 }
 
+class ReviewUserModel {
+  final String id;
+  final String firstName;
+  final String lastName;
+
+  ReviewUserModel({
+    required this.id,
+    required this.firstName,
+    required this.lastName,
+  });
+
+  factory ReviewUserModel.fromJson(Map<String, dynamic> json) {
+    return ReviewUserModel(
+      id: json["_id"] ?? json["id"] ?? '',
+      firstName: json["firstName"] ?? '',
+      lastName: json["lastName"] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "_id": id,
+      "firstName": firstName,
+      "lastName": lastName,
+    };
+  }
+
+  String get fullName => "$firstName $lastName";
+}

@@ -7,11 +7,14 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+
+import '../screens/screens/product/c_web_product_screen.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
@@ -152,7 +155,13 @@ class ProductRecommendationsView extends StatelessWidget {
                     width: cardWidth,
                     child: CustomProductCard(
                       onTap: () {
-                        Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+                        if(kIsWeb){
+                          Get.to(() => CWebProductScreen(
+                            productId: product['id'].toString(),
+                          ));
+                        }else{
+                          Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+                        }
                       },
                       onLongTap: onLongTap,
                       isShowSelection: isShowSelection,

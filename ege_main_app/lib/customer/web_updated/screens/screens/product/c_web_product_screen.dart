@@ -16,10 +16,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../api_service/api_params.dart';
 import '../../../../../utils/app_texts.dart';
 import '../../../../../widgets/common_loader/common_loader.dart';
 import '../../../../controller/cart/cart_controller.dart';
 import '../../../../controller/products_detail/products_detail_controller.dart';
+import '../../../../controller/review/customer_review_contoller.dart';
+import '../../../../controller/wishlist/wishlist_controller.dart';
 import '../../../../models/home/get_all_product_model.dart';
 
 
@@ -39,6 +42,8 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
   final CartController cartController = Get.put(CartController());
   final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
+  final WishListController wishlistController = Get.put(WishListController());
+   final CustomerReviewController customerReviewController = Get.put(CustomerReviewController());
 
   bool isRating =false;
 
@@ -46,6 +51,8 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
   void initState() {
     productsDetailController.getProductById(widget.productId);
     cartController.getCartData();
+    customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.review);
+    customerReviewController.getCO2ReviewsByProduct(productId:  widget.productId, type: ApiParams.co2Review);
     super.initState();
   }
 
@@ -225,6 +232,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
   }
 
   Widget _buildProductInfo(Rxn<GetAllProductModel> getIdByProductData) {
+    final WishListController wishListController = Get.put(WishListController());
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -277,7 +285,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                   getSvgImage("carbon.svg"),
                   Spacing.width(4),
                   CommonText(
-                    text: "${getIdByProductData.value!.carbonFootprint}",
+                    text: "${getIdByProductData.value!.carbonFootprint?.tag}",
                     fontSize: AppDimensions.fontSmall - 2,
                     fontWeight: AppFontWeights.bold,
                     color: AppColors.backGroundColor,
@@ -289,7 +297,15 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
             Spacer(),
             Obx(() => GestureDetector(
                   onTap: () {
-                    profileController.toggleFavorite();
+                    if (  getIdByProductData.value!.isLiked??false) {
+                      final wishlistItem = wishListController.wishlistItems.where((wishlistItem) => wishlistItem.product?.id == getIdByProductData.value!.id).firstOrNull;
+                        wishListController.removeFromWishList(productId: getIdByProductData.value!.id);
+                      productsDetailController.getProductById(widget.productId);
+                    } else {
+                      wishListController.addToWishlist(getIdByProductData.value!.id.toString(), onSuccess: (wishlistItemId) {
+                        productsDetailController.getProductById(widget.productId);
+                      });
+                    }
                   },
                   child: Container(
                     padding: AppDimensions.paddingAllSmall,
@@ -298,10 +314,10 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      profileController.isFavorite.value
+                      getIdByProductData.value!.isLiked ??false
                           ? Icons.favorite
                           : Icons.favorite_outline,
-                      color: profileController.isFavorite.value
+                      color:  getIdByProductData.value!.isLiked ??false
                           ? AppColors.pinkMagenta
                           : Colors.grey[600],
                     ),
@@ -320,7 +336,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
             ),
             Spacing.width(4),
             CommonText(
-              text: "Carbon footprint rating: 3/5 leaves",
+              text: "Carbon footprint rating: ${getIdByProductData.value?.carbonFootprint?.rating}/5 leaves",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.medium,
               color: AppColors.buttonColor,
@@ -337,7 +353,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
               color: AppColors.buttonColor,
             ),
             CommonText(
-              text: "Central Asia",
+              text: getIdByProductData.value?.sourceLocation ?? "Central Asia",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.bold,
               color: AppColors.buttonColor,
@@ -355,7 +371,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
             ),
             Spacing.width(6),
             CustomRatingBar(
-              currentRating: 5,
+              currentRating: getIdByProductData.value?.ratingCount,
               // currentRating: profileController.rating2.value,
               onRatingChanged: (rating) {
                 setState(() {
@@ -370,7 +386,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
             ),
             Spacing.width(6),
             CommonText(
-              text: "4.9",
+              text: "${getIdByProductData.value?.ratingCount}",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.semiBold,
               color: AppColors.buttonColor,
@@ -384,7 +400,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                 )),
             Spacing.width(12),
             CommonText(
-              text: "250 kg sold",
+              text: "${getIdByProductData.value?.soldKg} kg sold",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.semiBold,
               color: AppColors.buttonColor,
@@ -395,8 +411,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
         Spacing.height(14),
         CommonText(
-          text:
-              "White onions are a versatile and flavorful ingredient, perfect for cooking and meal preparation. These premium-quality onions are carefully selected for their crisp texture and mild taste.",
+          text: "${getIdByProductData.value?.description}",
           fontSize: AppDimensions.fontXMedium,
           fontWeight: AppFontWeights.normal,
           color: AppColors.buttonColor,
@@ -405,7 +420,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Divider(color: AppColors.blueLightGray.withOpacity(0.2), height: 1.h),
         Spacing.height(12),
         CommonText(
-          text: "Nutrition Information per 100g",
+          text: "Nutrition Information",
           fontSize: AppDimensions.fontXMedium + 2,
           fontWeight: AppFontWeights.semiBold,
           color: AppColors.buttonColor,
@@ -413,14 +428,14 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Spacing.height(12),
         CommonText(
           text:
-              "Energy (kJ)58, Protein (g)0.6, Available carbohydrate (g)2.3, - sugars (g)2.3 , Dietary Fiber (g)0.8, Sodium (mg)1",
+              "Energy (kJ)${getIdByProductData.value?.nutritionInfo?.energyKj}, Protein (g)${getIdByProductData.value?.nutritionInfo?.proteinG}, Available carbohydrate (g)${getIdByProductData.value?.nutritionInfo?.carbohydrateG}, - sugars (g)${getIdByProductData.value?.nutritionInfo?.sugarsG}, Dietary Fiber (g)${getIdByProductData.value?.nutritionInfo?.dietaryFiberG}, Sodium (mg)${getIdByProductData.value?.nutritionInfo?.sodiumMg}",
           fontSize: AppDimensions.fontXMedium,
           fontWeight: AppFontWeights.normal,
           color: AppColors.buttonColor,
         ),
         Spacing.height(30),
         CommonText(
-          text: "(950-1000) g",
+          text: "(${getIdByProductData.value?.totalStockKg}) g",
           fontSize: AppDimensions.fontMedium,
           fontWeight: AppFontWeights.semiBold,
           color: AppColors.buttonColor,
@@ -429,13 +444,13 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         Row(
           children: [
             CommonText(
-              text: "₹40",
+              text: "₹${getIdByProductData.value?.basePrice}",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.semiBold,
               color: AppColors.buttonColor,
             ),
             CommonText(
-              text: "MRP ₹48",
+              text: "MRP ₹${getIdByProductData.value?.mrp}",
               fontSize: AppDimensions.fontXMedium,
               fontWeight: AppFontWeights.semiBold,
               color: AppColors.buttonColor.withOpacity(0.5),
@@ -448,7 +463,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
               padding: EdgeInsets.all(4),
               child: Center(
                 child: CommonText(
-                  text: "24% OFF",
+                  text: "${getIdByProductData.value?.offer}",
                   fontSize: AppDimensions.marginSmall + 2,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.backGroundColor,
@@ -491,8 +506,13 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                 text: 'Add to Bag',
                 fontSize: AppDimensions.fontMedium,
                 backgroundColor: AppColors.greenColor,
+                isLoading: cartController.isAddToCartLoading.value,
                 textColor: AppColors.backGroundColor,
-                onPressed: () {},
+                onPressed: () {
+                  if (widget.productId != null && widget.productId .toString().isNotEmpty) {
+                    cartController.postCartData(productId: (widget.productId  ?? ""));
+                  }
+                },
               ),
             ),
             Spacing.width(12),
@@ -538,7 +558,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 CommonText(
-                  text: "Customer Reviews",
+                  text: AppTexts.customerReviews,
                   fontSize: AppDimensions.fontXLarge32 - 2,
                   fontWeight: AppFontWeights.bold,
                   color: AppColors.buttonColor,
@@ -577,7 +597,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                           Row(
                             children: [
                               CommonText(
-                                text: "4.9",
+                                text: "${customerReviewController.co2ReviewsList.value.length?? 0}",
                                 fontSize: AppDimensions.fontXLarge32 + 2,
                                 fontWeight: AppFontWeights.bold,
                                 color: AppColors.buttonColor,
@@ -592,7 +612,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                           ),
                           Spacing.height(4),
                           CommonText(
-                            text: "23 Rating: 890 Reviews",
+                            text: "${customerReviewController.co2ReviewsList.length} Rating: ${customerReviewController.co2ReviewsList.length} Reviews",
                             fontSize: AppDimensions.fontXMedium,
                             fontWeight: AppFontWeights.medium,
                             color: AppColors.blueLightGray,
@@ -603,7 +623,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                             onRatingChanged: (rating) {
                               setState(() {
                                 profileController.rating2.value = rating;
-                              });
+                              } );
                             },
                             allowHalfRating: true,
                             size: 23.r,
@@ -746,14 +766,14 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         !isRating ? Obx(() {
           return Column(
             children:
-                List.generate(profileController.reviewList.length, (index) {
-              final review = profileController.reviewList[index];
+                List.generate(customerReviewController.co2ReviewsList.value.length, (index) {
+              final review = customerReviewController.co2ReviewsList[index];
               return _buildReviewItem(
                   getIdByProductData,
-                review['name'],
-                review['review'],
-                review['rating'].toDouble(),
-
+                review.userName,
+                review.review,
+                review.rating.toDouble(),
+                review.createdAt
               );
             }),
           );
@@ -763,7 +783,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
     );
   }
 
-  Widget _buildReviewItem(Rxn<GetAllProductModel> getIdByProductData,String name, String review, double rating) {
+  Widget _buildReviewItem(Rxn<GetAllProductModel> getIdByProductData,String name, String review, double rating,DateTime time) {
     return Container(
       margin: EdgeInsets.only(bottom: 16),
       child: Column(
@@ -802,7 +822,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
           ),
           Spacing.height(4),
           CommonText(
-            text: "2 days ago",
+            text: timeAgo(time),
             fontSize: AppDimensions.fontXMedium,
             fontWeight: AppFontWeights.medium,
             color: AppColors.blueLightGray,
@@ -819,5 +839,28 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         ],
       ),
     );
+  }
+  String timeAgo(DateTime dateTime) {
+    final now = DateTime.now().toUtc();
+    final difference = now.difference(dateTime.toUtc());
+
+    if (difference.inSeconds < 60) {
+      return "Just now";
+    } else if (difference.inMinutes < 60) {
+      return "${difference.inMinutes}m ago";
+    } else if (difference.inHours < 24) {
+      return "${difference.inHours}h ago";
+    } else if (difference.inDays < 7) {
+      final days = difference.inDays;
+      final hours = difference.inHours % 24;
+
+      if (hours == 0) {
+        return "${days}d ago";
+      } else {
+        return "${days}d ${hours}h ago";
+      }
+    } else {
+      return "${difference.inDays}d ago";
+    }
   }
 }

@@ -52,6 +52,7 @@ class CustomerReviewController extends GetxController {
         },
         onErrorCallback: (error, code) {
           Constant().showCommonSnackBar(message: error, isError: true);
+          print("error--> : ${error}");
           if (type == ApiParams.co2Review) {
             isGetCO2ReviewsLoading(false);
           } else {

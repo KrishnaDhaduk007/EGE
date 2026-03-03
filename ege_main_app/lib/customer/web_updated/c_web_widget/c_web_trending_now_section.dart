@@ -10,6 +10,7 @@ import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -125,9 +126,16 @@ class TrendingNowSection extends StatelessWidget {
                         }
                         return CustomProductCard(
                           onTap: () {
-                            Get.to(() => CWebProductScreen(
-                                  productId: products[index]['id'].toString(),
-                                ));
+                            if(kIsWeb){
+                              Get.to(() => CWebProductScreen(
+                                productId: products[index]['id'].toString(),
+                              ));
+                            }else{
+                              Get.to(() => ProductDetailScreen(
+                                productId: products[index]['id'].toString(),
+                              ));
+                            }
+
                           },
                           product: products[index],
                           isShowCarbonProduct: isCarbonView,
