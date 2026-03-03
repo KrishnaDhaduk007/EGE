@@ -150,15 +150,15 @@ class MyOrderController extends GetxController {
       case 0:
         return AppTexts.assigned;
       case 1:
-        return AppTexts.pending;
-      case 2:
         return AppTexts.completed;
+      case 2:
+        return AppTexts.canceled;
       // case 3:
       //   return AppTexts.received;
       // case 4:
       //   return AppTexts.confirmed;
-      case 3:
-        return AppTexts.canceled;
+      // case 3:
+      //   return AppTexts.canceled;
       default:
         return AppTexts.assigned;
     }
@@ -169,15 +169,15 @@ class MyOrderController extends GetxController {
       case 0:
         return AppColors.buttonColor.withOpacity(0.09);
       case 1:
-        return const Color(0xffFFF5EA);
-      case 2:
         return const Color(0xFFF2FDF6);
+      case 2:
+        return  AppColors.alertRed.withOpacity(0.09);
       // case 3:
       //   return AppColors.pinkMagenta.withOpacity(0.09);
       // case 4:
       //   return AppColors.alertRed.withOpacity(0.09);
-      case 3:
-        return AppColors.blue.withOpacity(0.09);
+      // case 3:
+      //   return AppColors.blue.withOpacity(0.09);
       default:
         return AppColors.lightXXGray;
     }
@@ -188,15 +188,15 @@ class MyOrderController extends GetxController {
       case 0:
         return AppColors.buttonColor;
       case 1:
-        return AppColors.darkOrange;
-      case 2:
         return AppColors.successGreen;
+      case 2:
+        return AppColors.alertRed;
       // case 3:
       //   return AppColors.pinkMagenta;
       // case 4:
       //   return AppColors.alertRed;
-      case 3:
-        return AppColors.blue;
+      // case 3:
+      //   return AppColors.blue;
       default:
         return Colors.green;
     }

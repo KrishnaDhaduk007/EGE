@@ -322,12 +322,12 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
         return Container();
       }
 
-      if (dHomeController.isOrdersLoading.value) {
+     /* if (dHomeController.isOrdersLoading.value) {
         return Padding(
           padding:EdgeInsets.only(top: 40.0.h),
           child: CommonLoader(),
         );
-      }
+      }*/
 
       if (dHomeController.deliveryOrders.isEmpty) {
         return Padding(

@@ -2,6 +2,7 @@ import 'package:ege_main_app/delivery/controller/profile/delivery_profile_contro
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
+import 'package:ege_main_app/config/app_config.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -241,7 +242,27 @@ class DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
                                     },
                                   ),
                                   Spacing.height(24),
-                                  if ((controller.profileData.value?.role.toLowerCase() ?? '').contains('delivery')) ...[
+                                  if (AppConfig.appFlavor == AppFlavor.delivery) ...[
+                                    CommonText(
+                                      text: AppTexts.pinCode,
+                                      color: AppColors.blueLightGray,
+                                      fontSize: AppDimensions.fontMedium,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                    Spacing.height(12),
+                                    CustomTextField(
+                                      controller: controller.pinCodeController,
+                                      hintText: AppTexts.pinCode,
+                                      focusedPrefixIconColor: AppColors.buttonColor,
+                                      prefixIcon: Icons.location_on_outlined,
+                                      prefixIconColor: AppColors.blueLightGray,
+                                      keyboardType: TextInputType.number,
+                                      // maxLength: 6,
+                                      validator: validatePinCode,
+                                    ),
+                                    Spacing.height(24),
+                                  ],
+                                  if (AppConfig.appFlavor == AppFlavor.delivery) ...[
                                     CommonText(
                                       text: 'Government ID',
                                       color: AppColors.blueLightGray,
@@ -345,7 +366,7 @@ class DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
                                     () {
                                       return CommonButton(
                                         width: double.infinity,
-                                        text: 'Update',
+                                        text: AppTexts.update,
                                         isLoading: controller.isUpdateProfileLoading.value,
                                         onPressed: () {
                                           if (_formKey.currentState?.validate() ?? false) {
@@ -353,6 +374,7 @@ class DeliveryEditProfileScreenState extends State<DeliveryEditProfileScreen> {
                                               email: controller.emailController.text,
                                               firstName: controller.nameController.text,
                                               mobile: controller.phoneController.text,
+                                              pinCode: controller.pinCodeController.text,
                                               profileImage: controller.profileImageFile.value,
                                             );
                                           }

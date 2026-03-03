@@ -116,7 +116,7 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
                     padding: EdgeInsets.all(20.r),
                     itemCount: filteredOrders.length,
                     itemBuilder: (context, index) {
-                      return CustomerMobileMyOrderCard(deliveryHistory: filteredOrders[index]);
+                      return CustomerMobileMyOrderCard(deliveryHistory: filteredOrders[index],orderId:filteredOrders[index].id);
                     },
                   ),
                 );

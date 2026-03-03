@@ -5,7 +5,9 @@ import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
+import 'package:ege_main_app/delivery/controller/delivery/delivery_controller.dart';
 import 'package:ege_main_app/delivery/model/history/delivery_history_model.dart';
+import 'package:ege_main_app/delivery/widgets/delivery_review_sheet.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -15,23 +17,54 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class CustomerMobileMyOrderCard extends StatelessWidget {
-  CustomerMobileMyOrderCard({super.key, required this.deliveryHistory});
+  final String? orderId;
+  CustomerMobileMyOrderCard({super.key, required this.deliveryHistory, this.orderId});
 
   final MyOrderController myOrderController = Get.put(MyOrderController());
+  final DeliveryController deliveryController = Get.put(DeliveryController());
+  final TextEditingController _writeReviewController = TextEditingController();
+
   final DeliveryHistoryModel deliveryHistory;
 
   int get filter => myOrderController.selectedFilterIndex.value;
 
   String getButtonText() {
     if (filter == 2) return deliveryHistory.status;
-    if (filter == 1) return AppTexts.payNow;
+    if (filter == 1) return AppTexts.addReview;
     if (filter == 0) return AppTexts.trackOrder;
     return AppTexts.viewDetails;
   }
 
   void onButtonTap() {
-    if (filter == 0 || filter == 1) {
-      Get.to(CustomerMobileOrderStatusScreen(orderId: deliveryHistory.id));
+
+    if (filter == 0) {
+           Get.to(CustomerMobileOrderStatusScreen(orderId: deliveryHistory.id));
+    } else if (filter == 1) {
+      showModalBottomSheet(
+        context: Get.context!,
+        isScrollControlled: true,
+        backgroundColor: AppColors.backGroundColor,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+        ),
+        builder: (context) {
+          return Obx(() {
+            return DeliveryReviewSheet(
+              isReviewLoading: deliveryController.isReviewLoading.value,
+              writeReviewController: _writeReviewController,
+              reviewOnPressed: (photo, reviewText) {
+                if (reviewText.isEmpty) {
+                  Constant().showCommonSnackBar(message: AppTexts.pleaseWriteAReviewBeforeSubmitting, isError: true);
+                  return;
+                }
+
+                deliveryController.submitDeliveryReview(orderId: orderId ?? "", review: reviewText, photo: photo);
+                // deliveryController.submitDeliveryReview(orderId: orderId ?? "", review: reviewText, photo: photo, sourceScreen: widget.sourceScreen);
+              },
+            );
+          },);
+        },
+      );
     } else {
       Get.to(CustomerMobileDetailOrderScreen(orderId: deliveryHistory.id));
     }
@@ -177,7 +210,8 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                if (filter != 5)
+                if (filter != 2)
+                // if (filter != 5)
                   CommonButton(
                     width: 120,
                     height: 50,

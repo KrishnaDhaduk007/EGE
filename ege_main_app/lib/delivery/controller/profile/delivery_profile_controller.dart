@@ -19,6 +19,7 @@ class DeliveryProfileController extends GetxController {
   final TextEditingController nameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
+  final TextEditingController pinCodeController = TextEditingController();
 
   Rx<GetProfileModel?> profileData = Rx<GetProfileModel?>(null);
   RxBool isProfileLoading = false.obs;
@@ -372,6 +373,7 @@ class DeliveryProfileController extends GetxController {
             nameController.text = profile.firstName;
             emailController.text = profile.email ?? "";
             phoneController.text = profile.mobile.isNotEmpty == true ? profile.mobile : "";
+            pinCodeController.text = profile.postalCode.isNotEmpty == true ? profile.postalCode : "";
 
             if (profile.profileImage != null && profile.profileImage!.isNotEmpty) {
               profileImageUrl.value = profile.profileImage!;
@@ -416,6 +418,7 @@ class DeliveryProfileController extends GetxController {
     required String firstName,
     required String email,
     required String mobile,
+    required String pinCode,
     File? profileImage,
   }) async {
     isUpdateProfileLoading(true);
@@ -424,6 +427,7 @@ class DeliveryProfileController extends GetxController {
       "firstName": firstName,
       "email": email,
       "mobile": mobile,
+      "postalCode": pinCode,
     };
 
     List<MultipartFile> files = [];
@@ -511,6 +515,7 @@ class DeliveryProfileController extends GetxController {
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
+    pinCodeController.dispose();
     super.onClose();
   }
 }
