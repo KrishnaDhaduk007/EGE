@@ -316,14 +316,14 @@ class CustomProductCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 2.h),
       decoration: BoxDecoration(
-        color: AppColors.blue,
+        color: product['notify'] == 'true' ? AppColors.pinkMagenta : AppColors.blue,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
         child: isLoading
             ? CommonLoader(color: AppColors.backGroundColor, size: 14.sp, strokeWidth: 2.w)
             : CommonText(
-          text: AppTexts.addToBag,
+          text: product['notify'] == 'true' ? AppTexts.notifyMe : AppTexts.addToBag,
           fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall - 1.sp,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,

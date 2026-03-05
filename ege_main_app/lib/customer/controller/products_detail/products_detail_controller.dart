@@ -40,15 +40,21 @@ class ProductsDetailController extends GetxController {
     );
   }
 
-  void customerNotifyMe() {
+  void customerNotifyMe({String? productId}) {
     final product = getIdByProductData.value;
-    if (product?.id == null) {
-      return;
-    }
+
+    final String? id = product?.id ?? productId;
+
+    if (id == null) { return; }
+
+    // if (product?.id == null) {
+    //   return;
+    // }
 
     isNotifyLoading(true);
     ApiClient().postRequest(
-      url: ApiConstant.productNotifyUrl(product!.id!),
+      url: ApiConstant.productNotifyUrl(id),
+      // url: ApiConstant.productNotifyUrl(product!.id!),
       body: {},
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {

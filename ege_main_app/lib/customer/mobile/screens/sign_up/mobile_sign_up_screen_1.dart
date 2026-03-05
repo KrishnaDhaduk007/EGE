@@ -95,17 +95,17 @@ class _MobileSignUpScreen1State extends State<MobileSignUpScreen1> {
                         // ),
                         CustomTextField(
                           controller: dSignUpController.emailOrMobileController,
-                          hintText: AppTexts.emailOrMobile,
+                          hintText: AppTexts.mobileNumber,
                           videoScreen: false,
-                          prefixIcon: Icons.email_outlined,
+                          prefixIcon: Icons.phone_outlined,
                           prefixIconColor: AppColors.blueLightGray,
                           focusedPrefixIconColor: AppColors.buttonColor,
-                          keyboardType: TextInputType.emailAddress,
+                          keyboardType: TextInputType.phone,
                           fillColor: AppColors.gray,
                           onChanged: (value) {
                             dSignUpController.validateSignUpFields();
                           },
-                          validator: validateEmailOrMobile,
+                          validator: validateMobile,
                         ),
                         Spacing.height(15),
                         CustomTextField(

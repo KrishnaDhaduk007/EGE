@@ -80,7 +80,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
 
                   CommonButton(
                     width: double.infinity,
-                    text: AppTexts.continueWithEmail,
+                    text: AppTexts.continueWithMobile,
                     backgroundColor: Colors.transparent,
                     textColor: AppColors.buttonColor,
                     borderColor: AppColors.lightGray,

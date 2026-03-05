@@ -19,8 +19,8 @@ import 'package:ege_main_app/api_service/api_params.dart';
 import '../../widgets/c_common_bottom_nav.dart';
 
 class LoginController extends GetxController {
-  final TextEditingController emailController = TextEditingController(text: "9712651676");
-  final TextEditingController passwordController = TextEditingController(text: "Test@1234");
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
   // final TextEditingController emailController = TextEditingController(text: "admin@delivery.com");
   // final TextEditingController passwordController = TextEditingController(text: "Delivery@123");
   // final TextEditingController webMobileNumberController = TextEditingController();

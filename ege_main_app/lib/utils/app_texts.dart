@@ -207,6 +207,7 @@ class AppTexts {
   static const String failedToStartSpeechRecognition = "Failed to start speech recognition";
   static const String speechRecognitionInitializationFailed = "Speech recognition initialization failed";
   static const String mobileNumber = "Mobile number";
+  static const String mobileNumberCap = "Mobile Number";
   static const String general = "General";
   static const String pleaseSelectAReasonForCancellingTheOrder = "⚠️ Please select a reason for cancelling the order.";
   static const String pleaseEnterValidEmail = "Please enter valid email";
@@ -791,6 +792,7 @@ class AppTexts {
   static const String oneBestAppForAllNeeds  = "One best app for all your needs";
   static const String orderCarbonImpactedProducts = "Order carbon\nimpacted products";
   static const String continueWithEmail  = "Continue with Email";
+  static const String continueWithMobile  = "Continue with Mobile";
   static const String continueWithGoogle   = "Continue with Google";
   static const String continueWithApple    = "Continue with Apple";
   static const String termsOfService = "terms of service";

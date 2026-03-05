@@ -71,20 +71,20 @@ class CartItemModel {
 class ProductModel {
   final String id;
   final String name;
-  final int totalStockKg;
-  final int soldKg;
-  final int seasonalCapacity;
+  final dynamic totalStockKg;
+  final dynamic soldKg;
+  final dynamic seasonalCapacity;
   final List<String> productSKUs;
   final List<String> images;
   final String description;
   final String status;
   final String category;
   final String userId;
-  final int pricePerKg;
-  final int reservedKg;
+  final dynamic pricePerKg;
+  final dynamic reservedKg;
   final String sourceLocation;
-  final double averageRating;
-  final int ratingCount;
+  final dynamic averageRating;
+  final dynamic ratingCount;
   final List<dynamic> ratings;
   final bool isMostSelling;
   final bool isLiked;
@@ -93,17 +93,17 @@ class ProductModel {
   final String? barcodeImage;
   final BarcodeMetadata? barcodeMetadata;
   final bool notify;
-  final int retailMarkupPercent;
-  final int averageCo2Rating;
-  final int co2RatingCount;
+  final dynamic retailMarkupPercent;
+  final dynamic averageCo2Rating;
+  final dynamic co2RatingCount;
   final String? coldStorageId;
   final DateTime createdAt;
   final DateTime updatedAt;
   final String? flashSaleEndTime;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
-  final int basePrice;
-  final int markupPercent;
+  final dynamic basePrice;
+  final dynamic markupPercent;
 
   ProductModel({
     required this.id,
@@ -191,7 +191,7 @@ class ProductModel {
 }
 
 class CarbonFootprint {
-  final int rating;
+  final dynamic rating;
   final String tag;
 
   CarbonFootprint({
@@ -270,8 +270,8 @@ class BarcodeMetadata {
 class AppliedCoupon {
   final String code;
   final String description;
-  final int discountType;
-  final int discountValue;
+  final dynamic discountType;
+  final dynamic discountValue;
 
   AppliedCoupon({
     required this.code,

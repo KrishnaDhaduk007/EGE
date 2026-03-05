@@ -6,7 +6,7 @@ class DeliveryOrderModel {
   final String? farmerStatus;
   final String status;
   final String trackingStatus;
-  final double totalAmount;
+  final dynamic totalAmount;
   final String? deliveryAddress;
   final DeliveryAddressId? deliveryAddressId;
   final String? pinCode;
@@ -32,17 +32,17 @@ class DeliveryOrderModel {
   final String? customerNotes;
   final LastUpdatedBy? lastUpdatedBy;
   final List<dynamic>? updateHistory;
-  double? deliveryDistance;
-  final double? co2SavedGrams;
+  dynamic deliveryDistance;
+  final dynamic co2SavedGrams;
   final String? co2CalculatedAt;
   final String orderType;
   final String? deliverySpeed;
   final String? subscriptionId;
   final dynamic coupon;
   final String? couponCode;
-  final double discountAmount;
-  double? customerLatitude;
-  double? customerLongitude;
+  final dynamic discountAmount;
+  dynamic customerLatitude;
+  dynamic customerLongitude;
 
   DeliveryOrderModel({
     required this.id,
@@ -165,11 +165,11 @@ class DeliveryAddressId {
   final String postalCode;
   final String country;
   final String phone;
-  final double latitude;
-  final double longitude;
+  final dynamic latitude;
+  final dynamic longitude;
   final String createdAt;
   final String updatedAt;
-  final int v;
+  final dynamic v;
 
   DeliveryAddressId({
     required this.id,
@@ -211,8 +211,8 @@ class DeliveryAddressId {
 }
 
 class CurrentLocation {
-  final double? latitude;
-  final double? longitude;
+  final dynamic latitude;
+  final dynamic longitude;
 
   CurrentLocation({
     this.latitude,
@@ -229,8 +229,8 @@ class CurrentLocation {
 
 class OrderProduct {
   final ProductModel product;
-  final int quantity;
-  final double price;
+  final dynamic quantity;
+  final dynamic price;
   final String id;
 
   OrderProduct({
@@ -254,12 +254,12 @@ class ProductModel {
   final String id;
   final String name;
   final List<String> images;
-  final double totalStockKg;
-  final double reservedKg;
-  final double soldKg;
-  final double seasonalCapacity;
+  final dynamic totalStockKg;
+  final dynamic reservedKg;
+  final dynamic soldKg;
+  final dynamic seasonalCapacity;
   final List<String> productSKUs;
-  final double pricePerKg;
+  final dynamic pricePerKg;
   final String? barcodeValue;
   final String? barcodeImage;
   final String? description;
@@ -267,22 +267,22 @@ class ProductModel {
   final String category;
   final String userId;
   final String? sourceLocation;
-  final double averageRating;
-  final int ratingCount;
+  final dynamic averageRating;
+  final dynamic ratingCount;
   final List<dynamic> ratings;
   final bool notify;
   final bool isMostSelling;
   final String? expiryDate;
   final String? coldStorageId;
-  final double averageCo2Rating;
-  final int co2RatingCount;
+  final dynamic averageCo2Rating;
+  final dynamic co2RatingCount;
   final String? flashSaleEndTime;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
   final String createdAt;
   final String updatedAt;
-  final int v;
-  final double retailMarkupPercent;
+  final dynamic v;
+  final dynamic retailMarkupPercent;
   final dynamic barcodeMetadata;
 
   ProductModel({
@@ -389,7 +389,7 @@ class ProductModel {
 }
 
 class CarbonFootprint {
-  final int rating;
+  final dynamic rating;
   final String tag;
 
   CarbonFootprint({
@@ -406,13 +406,13 @@ class CarbonFootprint {
 }
 
 class NutritionInfo {
-  final double energyKj;
-  final double proteinG;
-  final double carbohydrateG;
-  final double sugarsG;
-  final double dietaryFiberG;
-  final double sodiumMg;
-  final double servingSizeG;
+  final dynamic energyKj;
+  final dynamic proteinG;
+  final dynamic carbohydrateG;
+  final dynamic sugarsG;
+  final dynamic dietaryFiberG;
+  final dynamic sodiumMg;
+  final dynamic servingSizeG;
 
   NutritionInfo({
     required this.energyKj,

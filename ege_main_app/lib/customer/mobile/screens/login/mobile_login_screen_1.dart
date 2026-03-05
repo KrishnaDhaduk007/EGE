@@ -89,36 +89,48 @@ class _MobileLoginScreen1State extends State<MobileLoginScreen1> {
                       //         keyboardType: TextInputType.number,
                       //         validator: validateMobile)
 
-                      (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
-                          ? CustomTextField(
-                              controller: loginController.emailController,
-                              hintText: AppTexts.emailOrMobile,
-                              videoScreen: false,
-                              prefixIcon: Icons.person_outline,
-                              prefixIconColor: AppColors.blueLightGray,
-                              focusedPrefixIconColor: AppColors.buttonColor,
-                              focusedBorderColor: AppColors.pinkMagenta,
-                              fillColor: AppColors.gray,
-                              // fillColorCheck: true,
-                              keyboardType: TextInputType.emailAddress,
-                              validator: validateEmailOrMobile,
-                            )
-                          : CustomTextField(
-                              controller: loginController.emailController,
-                              hintText: AppTexts.email,
-                              videoScreen: false,
-                              prefixIcon: Icons.email_outlined,
-                              prefixIconColor: AppColors.blueLightGray,
-                              focusedPrefixIconColor: AppColors.buttonColor,
-                              keyboardType: TextInputType.emailAddress,
-                              fillColor: AppColors.gray,
-                              focusedBorderColor: AppColors.pinkMagenta,
-                              validator: (email) {
-                                if (email == null || (!isValidEmail(email, isRequired: true))) {
-                                  return AppTexts.pleaseEnterValidEmail;
-                                }
-                                return null;
-                              }),
+                      // (AppConfig.appFlavor == AppFlavor.customer || AppConfig.appFlavor == AppFlavor.delivery)
+                      //     ? CustomTextField(
+                      //         controller: loginController.emailController,
+                      //         hintText: AppTexts.emailOrMobile,
+                      //         videoScreen: false,
+                      //         prefixIcon: Icons.person_outline,
+                      //         prefixIconColor: AppColors.blueLightGray,
+                      //         focusedPrefixIconColor: AppColors.buttonColor,
+                      //         focusedBorderColor: AppColors.pinkMagenta,
+                      //         fillColor: AppColors.gray,
+                      //         // fillColorCheck: true,
+                      //         keyboardType: TextInputType.emailAddress,
+                      //         validator: validateEmailOrMobile,
+                      //       )
+                      //     : CustomTextField(
+                      //         controller: loginController.emailController,
+                      //         hintText: AppTexts.email,
+                      //         videoScreen: false,
+                      //         prefixIcon: Icons.email_outlined,
+                      //         prefixIconColor: AppColors.blueLightGray,
+                      //         focusedPrefixIconColor: AppColors.buttonColor,
+                      //         keyboardType: TextInputType.emailAddress,
+                      //         fillColor: AppColors.gray,
+                      //         focusedBorderColor: AppColors.pinkMagenta,
+                      //         validator: (email) {
+                      //           if (email == null || (!isValidEmail(email, isRequired: true))) {
+                      //             return AppTexts.pleaseEnterValidEmail;
+                      //           }
+                      //           return null;
+                      //         }),
+                      CustomTextField(
+                        controller: loginController.emailController,
+                        hintText: AppTexts.mobileNumberCap,
+                        videoScreen: false,
+                        prefixIcon: Icons.phone,
+                        prefixIconColor: AppColors.blueLightGray,
+                        focusedPrefixIconColor: AppColors.buttonColor,
+                        focusedBorderColor: AppColors.pinkMagenta,
+                        fillColor: AppColors.gray,
+                        keyboardType: TextInputType.number,
+                        validator: validateMobile,
+                      ),
                       Spacing.height(15),
                       CustomTextField(
                         controller: loginController.passwordController,

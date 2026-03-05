@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -136,7 +137,7 @@ class DeliverOrderCard extends StatelessWidget {
                             fontWeight: AppFontWeights.medium,
                             color: AppColors.buttonColor,
                           ),
-                          CommonText(
+                          distance == 0.0 ? CommonLoader(strokeWidth: 1.3.w,size: 10) : CommonText(
                             text: '${(distance ?? 0.0).toStringAsFixed(1)}km',
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.extraBold,

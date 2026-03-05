@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
+import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
@@ -57,6 +58,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
   final SpeechController speechController = Get.put(SpeechController());
+  final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
   late final ProfileController profileController;
 
   @override
@@ -380,7 +382,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
                             'rating': p.averageRating?.toString() ?? '0.0',
-                            'isLiked': p.isLiked?.toString() ?? 'false'
+                            'isLiked': p.isLiked?.toString() ?? 'false',
+                            'notify': p.notify?.toString() ?? 'false'
                           })
                       .toList();
                   return homeController.isFlashSaleLoading.value ? CommonLoader() : TrendingNowSection(
@@ -394,8 +397,12 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     searchQuery: homeController.searchQuery.value,
                     productsOverride: flashSaleProductData,
                     onAddToBag: (product) {
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        cartController.postCartData(productId: (product['id'] ?? ""));
+                      if(product['notify'] == "true") {
+                        productsDetailController.customerNotifyMe(productId: product['id']);
+                      } else {
+                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        }
                       }
                     },
                     onFavorite: (product) {
@@ -443,7 +450,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
                             'rating': p.averageRating?.toString() ?? '0.0',
-                            'isLiked': p.isLiked?.toString() ?? 'false'
+                            'isLiked': p.isLiked?.toString() ?? 'false',
+                            'notify': p.notify?.toString() ?? 'false'
+
                   }).toList();
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
