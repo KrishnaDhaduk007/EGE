@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
@@ -26,10 +28,12 @@ class SubscriptionController extends GetxController {
   var isSingleSubscriptionLoading = false.obs;
   var isDeletingSubscription = false.obs;
   var isGridView = true.obs;
+  var isSubscriptionDetailShow = false.obs;
 
 @override
   void onInit() {
     getSubscriptionPlans();
+    // getSubscriptionById(subscriptionId: "690e399de9c660dda6ded124");
     super.onInit();
   }
 

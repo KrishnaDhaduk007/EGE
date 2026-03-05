@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';

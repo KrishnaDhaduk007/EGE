@@ -16,8 +16,15 @@ import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../../../utils/storage.dart';
+import '../../../controller/cart_checklist/cart_check_list_controller.dart';
+import '../../../controller/settings/settings_controller.dart';
+import '../../../mobile/screens/order_waiting_payment/promo_select_promo_available_screen.dart';
+import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
+import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../widgets/constant_widget.dart';
 import '../order/customer_web_order_details_screen.dart';
 
@@ -25,20 +32,28 @@ class CustomerWishlistBagScreen extends StatefulWidget {
   const CustomerWishlistBagScreen({super.key});
 
   @override
-  State<CustomerWishlistBagScreen> createState() => _CustomerWishlistBagScreenState();
+  State<CustomerWishlistBagScreen> createState() =>
+      _CustomerWishlistBagScreenState();
 }
 
 class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   final ProfileController profileController = Get.put(ProfileController());
-  final ProductSearchController searchController = Get.put(ProductSearchController());
+  final ProductSearchController searchController =
+      Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
   final CheckOutController checkOutController = Get.put(CheckOutController());
   final CartController cartController = Get.put(CartController());
+  final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final CartCheckListController cartCheckListController = Get.put(CartCheckListController());
+  final PaymentController paymentController = Get.put(PaymentController());
+  final SettingsController settingsController = Get.put(SettingsController());
 
   @override
   void initState() {
     super.initState();
     cartController.getCartData();
+    settingsController.getAddresses();
+
   }
 
   @override
@@ -64,17 +79,9 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Spacing.height(34),
-                      isTabletOrMobile
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                _buildLeftSection(),
-                                Spacing.height(24),
-                                _buildRightSection(),
-                              ],
-                            )
-                          : Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -86,7 +93,8 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                                   ),
                                   Spacing.height(20),
                                   Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Expanded(child: _buildLeftSection()),
                                       Spacing.width(50),
@@ -99,11 +107,88 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                                     ],
                                   ),
                                   Spacing.height(20),
-                                  TrendingNowSection(
-                                    titleText: AppTexts.recommendedProducts,
-                                    isGridView: true,
-                                    isCarbonView: false,
-                                  ),
+                                  Obx(() {
+                                    final products =
+                                        cWebHomeController.productTypeList
+                                            .map((p) => {
+                                                  'id': p.id ?? '',
+                                                  'name': p.name ?? '',
+                                                  'image': (p.images != null &&
+                                                          p.images!.isNotEmpty)
+                                                      ? p.images!.first
+                                                      : '',
+                                                  'weight': p.weight ?? '0 kg',
+                                                  'price': (p.displayPrice !=
+                                                              null &&
+                                                          p.displayPrice != 0)
+                                                      ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                                                      : (p.pricePerKg != null &&
+                                                              p.pricePerKg != 0)
+                                                          ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                                                          : '₹0.00',
+                                                  'mrp': p.mrp ?? '00',
+                                                  'discount': p.offer ?? '00',
+                                                  'offer': p.offer ?? '00',
+                                                  'rating': p.averageRating
+                                                          ?.toString() ??
+                                                      '0.0',
+                                                  'isLiked':
+                                                      p.isLiked?.toString() ??
+                                                          'false',
+                                                })
+                                            .toList();
+
+                                    return ProductRecommendationsView(
+                                      cartController: cartController,
+                                      wishlistController: wishListController,
+                                      cWebHomeController: cWebHomeController,
+                                      productsOverride: products,
+                                      showHeader: false,
+                                      showLastWidget: false,
+                                      isLoading: cWebHomeController
+                                          .isProductTypeLoading.value,
+                                      isAddToBagLoading: cartController
+                                          .isAddToCartLoading.value,
+                                      onAddToBag: (product) {
+                                        if (product['id'] != null &&
+                                            product['id']
+                                                .toString()
+                                                .isNotEmpty) {
+                                          cartController.postCartData(
+                                              productId: (product['id'] ?? ""));
+                                        }
+                                      },
+                                      onFavorite: (product) {
+                                        if (product['id'] != null &&
+                                            product['id']
+                                                .toString()
+                                                .isNotEmpty) {
+                                          final productId = product['id']!;
+                                          if (product['isLiked'] == 'false') {
+                                            wishListController.addToWishlist(
+                                                productId,
+                                                onSuccess: (wishlistItemId) {
+                                              cWebHomeController
+                                                  .getProductsByType(
+                                                      cWebHomeController
+                                                          .selectedProductType
+                                                          .value);
+                                            });
+                                          } else {
+                                            wishListController
+                                                .removeFromWishList(
+                                                    productId:
+                                                        product["id"] ?? '');
+                                            cWebHomeController
+                                                .getProductsByType(
+                                                    cWebHomeController
+                                                        .selectedProductType
+                                                        .value);
+                                          }
+                                        }
+                                      },
+                                    );
+                                  }),
                                 ],
                               ),
                             ),
@@ -111,7 +196,10 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                   ),
                 ),
                 Spacing.height(90),
-                CommonWebFooter(padding: EdgeInsets.zero),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: Get.width * 0.11),
+                  child: CommonWebFooter(padding: EdgeInsets.zero),
+                ),
                 Spacing.height(20),
               ],
             ),
@@ -129,47 +217,61 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
 
       if (cartController.getCartList.isEmpty) {
         return Center(
-          child: CommonText(text: AppTexts.emptyCart, fontSize: AppDimensions.fontMedium, color: AppColors.grayColorWild),
+          child: CommonText(
+              text: AppTexts.emptyCart,
+              fontSize: AppDimensions.fontMedium,
+              color: AppColors.grayColorWild),
         );
       }
 
       return WishListProductListCard(
         products: cartController.getCartList
             .map((cartItem) => {
-                  'netWorkImage': cartItem.product.images.isNotEmpty ? cartItem.product.images.first : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                  'netWorkImage': cartItem.product.images.isNotEmpty
+                      ? cartItem.product.images.first
+                      : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                   'name': cartItem.product.name,
                   'quantity': '${cartItem.quantity}kg',
-                  'price': '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
+                  'price':
+                      '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
                 })
             .toList(),
-        quantities: cartController.getCartList.map((item) => item.quantity).toList(),
-        favorites: cartController.getCartList.map((item) => item.product.isLiked).toList(),
+        quantities:
+            cartController.getCartList.map((item) => item.quantity).toList(),
+        favorites: cartController.getCartList
+            .map((item) => item.product.isLiked)
+            .toList(),
         onQuantityIncrement: (index) {
           final cartItem = cartController.getCartList[index];
-          cartController.incrementQuantity(cartItem.id, cartItem.product.id, cartItem.quantity);
+          cartController.incrementQuantity(
+              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
         onQuantityDecrement: (index) {
           final cartItem = cartController.getCartList[index];
-          cartController.decrementQuantity(cartItem.id, cartItem.product.id, cartItem.quantity);
+          cartController.decrementQuantity(
+              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
         onFavoriteToWishlist: (index) {
           final cartItem = cartController.getCartList[index];
           final product = cartItem.product;
-          
+
           if (product.isLiked == true) {
-            wishListController.removeFromWishList(productId: cartItem.product.id);
+            wishListController.removeFromWishList(
+                productId: cartItem.product.id);
             print("Remove from wishlist - Product ID: ${product.id}");
             cartController.getCartData();
           } else {
             print("Adding to wishlist product ID: ${product.id}");
-            wishListController.addToWishlist(product.id ?? '', onSuccess: (wishlistItemId) {
+            wishListController.addToWishlist(product.id ?? '',
+                onSuccess: (wishlistItemId) {
               cartController.getCartData();
             });
           }
         },
         onDeleteToWishlist: (index) {
           final cartItem = cartController.getCartList[index];
-          cartController.deleteCartItem(cartItem.id, cartItem.product.id, cartItem.quantity);
+          cartController.deleteCartItem(
+              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
       );
     });
@@ -180,37 +282,127 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Spacing.height(18),
-        Obx(() {
-          if (!wishListController.isCheckoutTapped.value) {
-            return SizedBox.shrink();
-          }
-
-          return Column(
-            children: [
-              Row(
-                children: [
-                  CommonText(
-                    text: AppTexts.paymentMethod,
-                    fontSize: AppDimensions.fontXMedium + 2,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.buttonColor,
+        Column(
+          children: [
+            Row(
+              children: [
+                CommonText(
+                  text: AppTexts.paymentMethod,
+                  fontSize: AppDimensions.fontXMedium + 2,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.buttonColor,
+                ),
+                Spacer(),
+                CommonText(
+                  text: AppTexts.viewAll,
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.darkOrange,
+                ),
+              ],
+            ),
+            Spacing.height(20),
+            Column(
+              children: List.generate(checkOutController.paymentMethods.length,
+                  (index) {
+                final method = checkOutController.paymentMethods[index];
+                return GestureDetector(
+                  onTap: () {
+                    checkOutController.selectedPaymentMethod.value =
+                        method['title'];
+                  },
+                  child: Container(
+                    margin: EdgeInsets.only(bottom: 15.h),
+                    padding: EdgeInsets.symmetric(vertical: 16.h),
+                    decoration: BoxDecoration(
+                      color: AppColors.backGroundColor,
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: AppColors.lightGray,
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Spacing.width(12),
+                        Container(
+                          padding: EdgeInsets.all(12.r),
+                          decoration: BoxDecoration(
+                            color: AppColors.lightXXGray,
+                            shape: BoxShape.circle,
+                          ),
+                          child: getSvgImage(
+                            method['image'],
+                            height: 40.h,
+                            width: 40.w,
+                          ),
+                        ),
+                        Spacing.width(12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CommonText(
+                                text: method['title'],
+                                fontSize: AppDimensions.fontMedium,
+                                fontWeight: AppFontWeights.bold,
+                              ),
+                              SizedBox(height: 4.h),
+                              CommonText(
+                                text: method['subtitle'],
+                                fontSize: AppDimensions.fontSmall,
+                                color: AppColors.blueLightGray,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Obx(
+                          () => Radio<String>(
+                            value: method['title'],
+                            groupValue:
+                                checkOutController.selectedPaymentMethod.value,
+                            onChanged: (value) {
+                              checkOutController.selectedPaymentMethod.value =
+                                  value!;
+                            },
+                            activeColor: AppColors.buttonColor,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  Spacer(),
-                  CommonText(
-                    text: AppTexts.viewAll,
-                    fontSize: AppDimensions.fontXMedium,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.darkOrange,
-                  ),
-                ],
-              ),
-              Spacing.height(20),
-              Column(
-                children: List.generate(checkOutController.paymentMethods.length, (index) {
-                  final method = checkOutController.paymentMethods[index];
+                );
+              }),
+            ),
+            Spacing.height(8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CommonText(
+                  text: AppTexts.billingAddress,
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: AppFontWeights.bold,
+                ),
+                CommonText(
+                  text: AppTexts.addNew,
+                  fontSize: AppDimensions.fontMedium,
+                  fontWeight: AppFontWeights.bold,
+                  color: AppColors.darkOrange,
+                ),
+              ],
+            ),
+            Spacing.height(20),
+            Column(
+              children: List.generate(1,
+                  (index) {
+                final method = checkOutController.billingAddress[index];
+                return Obx(() {
+                  if( settingsController.isLoadingAddresses.value){
+                    return CommonLoader();
+                  }
                   return GestureDetector(
                     onTap: () {
-                      checkOutController.selectedPaymentMethod.value = method['title'];
+                      checkOutController.selectedBillingAddress.value =
+                          method['title'];
                     },
                     child: Container(
                       margin: EdgeInsets.only(bottom: 15.h),
@@ -224,17 +416,17 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                       ),
                       child: Row(
                         children: [
-                          Spacing.width(12),
+                          Spacing.width(16),
                           Container(
-                            padding: EdgeInsets.all(12.r),
+                            width: 48.h,
+                            height: 48.w,
                             decoration: BoxDecoration(
                               color: AppColors.lightXXGray,
                               shape: BoxShape.circle,
                             ),
-                            child: getSvgImage(
-                              method['image'],
-                              height: 40.h,
-                              width: 40.w,
+                            child: Icon(
+                              Icons.home,
+                              size: 20.sp,
                             ),
                           ),
                           Spacing.width(12),
@@ -243,135 +435,50 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 CommonText(
-                                  text: method['title'],
+                                  text:settingsController.addressList[0].label,
                                   fontSize: AppDimensions.fontMedium,
                                   fontWeight: AppFontWeights.bold,
                                 ),
                                 SizedBox(height: 4.h),
                                 CommonText(
-                                  text: method['subtitle'],
+                                  text: settingsController.addressList[0].address,
                                   fontSize: AppDimensions.fontSmall,
                                   color: AppColors.blueLightGray,
                                 ),
                               ],
                             ),
                           ),
-                          Obx(
-                            () => Radio<String>(
-                              value: method['title'],
-                              groupValue: checkOutController.selectedPaymentMethod.value,
-                              onChanged: (value) {
-                                checkOutController.selectedPaymentMethod.value = value!;
-                              },
-                              activeColor: AppColors.buttonColor,
-                            ),
+                          Radio<String>(
+                            value: method['title'],
+                            groupValue:
+                                checkOutController.selectedBillingAddress.value,
+                            onChanged: (value) {
+                              checkOutController.selectedBillingAddress.value =
+                                  value!;
+                            },
+                            activeColor: AppColors.buttonColor,
                           ),
                         ],
                       ),
                     ),
                   );
-                }),
-              ),
-              Spacing.height(8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CommonText(
-                    text: AppTexts.billingAddress,
-                    fontSize: AppDimensions.fontXMedium,
-                    fontWeight: AppFontWeights.bold,
-                  ),
-                  CommonText(
-                    text: AppTexts.addNew,
-                    fontSize: AppDimensions.fontMedium,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.darkOrange,
-                  ),
-                ],
-              ),
-              Spacing.height(20),
-              Column(
-                children: List.generate(checkOutController.billingAddress.length, (index) {
-                  final method = checkOutController.billingAddress[index];
-                  return Obx(() {
-                    return GestureDetector(
-                      onTap: () {
-                        checkOutController.selectedBillingAddress.value = method['title'];
-                      },
-                      child: Container(
-                        margin: EdgeInsets.only(bottom: 15.h),
-                        padding: EdgeInsets.symmetric(vertical: 16.h),
-                        decoration: BoxDecoration(
-                          color: AppColors.backGroundColor,
-                          borderRadius: BorderRadius.circular(12.r),
-                          border: Border.all(
-                            color: AppColors.lightGray,
-                          ),
-                        ),
-                        child: Row(
-                          children: [
-                            Spacing.width(16),
-                            Container(
-                              width: 48.h,
-                              height: 48.w,
-                              decoration: BoxDecoration(
-                                color: AppColors.lightXXGray,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(
-                                method['icon'],
-                                color: method['iconColor'],
-                                size: 20.sp,
-                              ),
-                            ),
-                            Spacing.width(12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  CommonText(
-                                    text: method['title'],
-                                    fontSize: AppDimensions.fontMedium,
-                                    fontWeight: AppFontWeights.bold,
-                                  ),
-                                  SizedBox(height: 4.h),
-                                  CommonText(
-                                    text: method['subtitle'],
-                                    fontSize: AppDimensions.fontSmall,
-                                    color: AppColors.blueLightGray,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Radio<String>(
-                              value: method['title'],
-                              groupValue: checkOutController.selectedBillingAddress.value,
-                              onChanged: (value) {
-                                checkOutController.selectedBillingAddress.value = value!;
-                              },
-                              activeColor: AppColors.buttonColor,
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  });
-                }),
-              ),
-            ],
-          );
-        }),
+                });
+              }),
+            ),
+          ],
+        ),
         Spacing.height(20),
         _carbonSavingInfo(),
         Spacing.height(20),
-        OrderSummaryCard(
-          orderSummaryTitle: 'Order Summary',
-          subtotal: "₹${cartController.totalAmount.value.toStringAsFixed(2)}",
-          discount: "-₹10.00",
-          subscriptionBenefit: "₹0.00",
-          deliveryFee: "Free",
-          carbonImpact: "-₹5.00",
-        ),
+    Obx(() => OrderSummaryCard(
+    orderSummaryTitle: 'Order Summary',
+    subtotal:
+    "₹${(cartController.cartResponseData.value?.subtotal ?? 0).toDouble().toStringAsFixed(2)}",
+     discount: "₹${(cartController.cartResponseData.value?.discount ?? 0).toDouble().toStringAsFixed(2)}",
+    subscriptionBenefit: "₹0.00",
+    deliveryFee: "${(cartController.cartResponseData.value?.deliveryFee==0 ? "Free": cartController.cartResponseData.value?.deliveryFee?? 0)}",
+    carbonImpact: "₹ ${(cartController.cartResponseData.value?.carbonImpactPoints ?? 0).toDouble().toStringAsFixed(2)}",
+    )),
         Spacing.height(30),
         Obx(() {
           if (!wishListController.isCheckoutTapped.value) {
@@ -388,31 +495,42 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
         Row(
           children: [
             Expanded(
-              child: SizedBox(
-                height: 60.h,
-                child: TextField(
-                  controller: wishListController.promoCodeController,
-                  keyboardType: TextInputType.text,
-                  onChanged: (value) {},
-                  decoration: InputDecoration(
-                    hintText: AppTexts.enterPromoCode,
-                    hintStyle: TextStyle(color: AppColors.grayColorWild, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.normal),
-                    contentPadding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(color: AppColors.lightXGray, width: 1.w),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(color: AppColors.lightXGray, width: 1.w),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(50.r),
-                      borderSide: BorderSide(color: AppColors.buttonColor, width: 1.w),
+              child:  Obx(() {
+                wishListController.promoCodeController.text =
+                    cartController.cartResponseData.value?.appliedCoupon?.code ?? '';
+                return SizedBox(
+                  height: 60.h,
+                  child: TextField(
+                    controller: wishListController.promoCodeController,
+                    keyboardType: TextInputType.text,
+                    onChanged: (value) {},
+                    decoration: InputDecoration(
+                      hintText: AppTexts.enterPromoCode,
+                      hintStyle: TextStyle(
+                          color: AppColors.grayColorWild,
+                          fontSize: AppDimensions.fontMedium,
+                          fontWeight: AppFontWeights.normal),
+                      contentPadding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(50.r),
+                        borderSide:
+                        BorderSide(color: AppColors.lightXGray, width: 1.w),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(50.r),
+                        borderSide:
+                        BorderSide(color: AppColors.lightXGray, width: 1.w),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(50.r),
+                        borderSide:
+                        BorderSide(color: AppColors.buttonColor, width: 1.w),
+                      ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },)
             ),
             Spacing.width(12),
             SizedBox(
@@ -433,10 +551,44 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
           return CommonButton(
             backgroundColor: AppColors.buttonColor,
             width: double.infinity,
-            text: isTapped ? AppTexts.placeYourOrder : '${AppTexts.checkout} (${cartController.getCartList.length})',
+            isLoading: cartCheckListController.isCheckoutLoading.value,
+            text: isTapped
+                ? AppTexts.placeYourOrder
+                : '${AppTexts.checkout} (${cartController.getCartList.length})',
             textColor: AppColors.backGroundColor,
             onPressed: () {
-              wishListController.isCheckoutTapped.value = !isTapped;
+              final loginData = GetStorageData().getLoginData();
+
+              String userName = '';
+              String userEmail = '';
+              String userContact = '';
+
+              if (loginData?.user != null) {
+                final user = loginData!.user!;
+                userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
+                userContact = user.mobile ?? '';
+              }
+              final totalAmount = cartController.finalAmount.value;
+
+              cartCheckListController.isCheckoutLoading(true);
+              Future.delayed(const Duration(milliseconds: 100), () {
+                paymentController.openCheckout(
+                  amount: totalAmount.toInt()  * 100,
+                  name: userName.isNotEmpty ? userName : AppTexts.customer,
+                  email: userEmail.isNotEmpty ? userEmail : AppTexts.customerExampleCom,
+                  contact: userContact.isNotEmpty ? userContact : AppTexts.customerExampleNo,
+                );
+
+                Future.delayed(const Duration(seconds: 2), () {
+                  if (cartCheckListController.isCheckoutLoading.value) {
+                    cartCheckListController.isCheckoutLoading(false);
+                  }
+                });
+
+                Get.to(CustomerWebMyOrderDetailsScreen());
+              });
+              // G
+              // wishListController.isCheckoutTapped.value = !isTapped;
             },
           );
         })
@@ -478,32 +630,44 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   }
 
   Widget _voucherSection() {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: AppDimensions.paddingMedium - 4,
-        vertical: AppDimensions.paddingSmall - 4,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.backGroundColor,
-        borderRadius: BorderRadius.circular(50.r),
-        border: Border.all(
-          color: AppColors.lightXGray,
-          width: 1.w,
+    return  GestureDetector(
+      onTap: () async {
+         await showDialog(
+          context: context,
+          builder: (context) {
+            return Padding(
+              padding:  EdgeInsets.all(8.0.r),
+              child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
+            );
+          },
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(
+          horizontal: AppDimensions.paddingMedium - 4,
+          vertical: AppDimensions.paddingSmall - 4,
         ),
-      ),
-      child: Row(
-        children: [
-          getSvgImage("ticket-discount.svg", color: AppColors.darkOrange),
-          Spacing.width(12),
-          CommonText(
-            text: AppTexts.vouchersUsed(1),
-            // text: "1 Voucher Used",
-            color: AppColors.buttonColor,
-            fontSize: AppDimensions.fontXMedium - 2,
-            fontWeight: AppFontWeights.bold,
+        decoration: BoxDecoration(
+          color: AppColors.backGroundColor,
+          borderRadius: BorderRadius.circular(50.r),
+          border: Border.all(
+            color: AppColors.lightXGray,
+            width: 1.w,
           ),
-          Spacer(),
+        ),
+        child: Row(
+          children: [
+            getSvgImage("ticket-discount.svg", color: AppColors.darkOrange),
+            Spacing.width(12),
+            CommonText(
+              text: AppTexts.vouchersUsed(1),
+              // text: "1 Voucher Used",
+              color: AppColors.buttonColor,
+              fontSize: AppDimensions.fontXMedium - 2,
+              fontWeight: AppFontWeights.bold,
+            ),
+            Spacer(),
           Container(
             padding: EdgeInsets.all(8.r),
             decoration: BoxDecoration(
@@ -514,20 +678,23 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                 width: 1.w,
               ),
             ),
-            child: CommonText(
-              text: "${AppTexts.discount} ₹10",
+              child:Obx(() {
+              return  CommonText(
+              text: "₹${(cartController.cartResponseData.value?.discount ?? 0).toDouble().toStringAsFixed(2)}",
               color: AppColors.successGreen,
               fontSize: AppDimensions.fontMedium - 2,
               fontWeight: AppFontWeights.medium,
+              );
+            })
+          ),
+            Spacing.width(8),
+            Icon(
+              Icons.arrow_forward_ios,
+              color: AppColors.blueLightGray,
+              size: 25.r,
             ),
-          ),
-          Spacing.width(8),
-          Icon(
-            Icons.arrow_forward_ios,
-            color: AppColors.blueLightGray,
-            size: 25.r,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

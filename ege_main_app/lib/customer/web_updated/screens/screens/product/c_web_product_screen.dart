@@ -20,10 +20,12 @@ import '../../../../../api_service/api_params.dart';
 import '../../../../../utils/app_texts.dart';
 import '../../../../../widgets/common_loader/common_loader.dart';
 import '../../../../controller/cart/cart_controller.dart';
+import '../../../../controller/home/home_controller.dart';
 import '../../../../controller/products_detail/products_detail_controller.dart';
 import '../../../../controller/review/customer_review_contoller.dart';
 import '../../../../controller/wishlist/wishlist_controller.dart';
 import '../../../../models/home/get_all_product_model.dart';
+import '../../../c_web_widget/c-web_produc_recommendations.dart';
 
 
 class CWebProductScreen extends StatefulWidget {
@@ -44,6 +46,7 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
   final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
   final WishListController wishlistController = Get.put(WishListController());
    final CustomerReviewController customerReviewController = Get.put(CustomerReviewController());
+  final HomeController homeController = Get.put(HomeController());
 
   bool isRating =false;
 
@@ -91,10 +94,59 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                       },
                     ),
                     _buildDesktopLayout(productsDetailController.getIdByProductData),
-                    Padding(
-                      padding: EdgeInsets.symmetric(        horizontal: 70.w,),
-                      child: TrendingNowSection(titleText: "Top products in this category",isGridView: false,),
-                    ),
+                    Obx(() {
+                      final products = cWebHomeController.productTypeList
+                          .map((p) => {
+                        'id': p.id ?? '',
+                        'name': p.name ?? '',
+                        'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                        'weight': p.weight ?? '0 kg',
+                        'price': (p.displayPrice != null && p.displayPrice != 0)
+                            ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                            : (p.pricePerKg != null && p.pricePerKg != 0)
+                            ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                            : '₹0.00',
+                        'mrp': p.mrp ?? '00',
+                        'discount': p.offer ?? '00',
+                        'offer': p.offer ?? '00',
+                        'rating': p.averageRating?.toString() ?? '0.0',
+                        'isLiked': p.isLiked?.toString() ?? 'false',
+                      })
+                          .toList();
+
+                      return Padding(
+                        padding: EdgeInsets.symmetric(        horizontal: 70.w,),
+                        child: ProductRecommendationsView(
+                          cartController: cartController,
+                          wishlistController: wishlistController,
+                          cWebHomeController: cWebHomeController,
+                          productsOverride: products,
+                          showHeader: false,
+                          showLastWidget: false,
+                          searchQuery: homeController.searchQuery.value,
+                          isLoading: cWebHomeController.isProductTypeLoading.value,
+                          isAddToBagLoading: cartController.isAddToCartLoading.value,
+                          onAddToBag: (product) {
+                            if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                              cartController.postCartData(productId: (product['id'] ?? ""));
+                            }
+                          },
+                          onFavorite: (product) {
+                            if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                              final productId = product['id']!;
+                              if (product['isLiked'] == 'false') {
+                                wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                                  cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                                });
+                              } else {
+                                wishlistController.removeFromWishList(productId: product["id"] ?? '');
+                                cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                              }
+                            }
+                          },
+                        ),
+                      );
+                    }),
                     Spacing.height(80),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 150),

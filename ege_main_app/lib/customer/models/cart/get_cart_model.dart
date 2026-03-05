@@ -191,7 +191,7 @@ class ProductModel {
 }
 
 class CarbonFootprint {
-  final int rating;
+  final double  rating;
   final String tag;
 
   CarbonFootprint({
@@ -201,7 +201,7 @@ class CarbonFootprint {
 
   factory CarbonFootprint.fromJson(Map<String, dynamic> json) {
     return CarbonFootprint(
-      rating: json['rating'] ?? 0,
+      rating: (json['rating'] ?? 0).toDouble(),
       tag: json['tag'] ?? '',
     );
   }

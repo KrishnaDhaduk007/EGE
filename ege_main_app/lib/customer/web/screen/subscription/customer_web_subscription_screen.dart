@@ -193,9 +193,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../../../widgets/common_loader/common_loader.dart';
+import '../../../controller/cart/cart_controller.dart';
+import '../../../controller/cart_checklist/cart_check_list_controller.dart';
+import '../../../controller/check_out/check_out_controller.dart';
+import '../../../controller/settings/settings_controller.dart';
+import '../../../controller/wishlist/wishlist_controller.dart';
+import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
+import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import '../../../widgets/common_button_widget.dart';
 
@@ -212,7 +221,18 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
   final SubscriptionController subscriptionController =
       Get.put(SubscriptionController());
   bool checkPlan = false;
-
+  final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final CartCheckListController cartCheckListController = Get.put(CartCheckListController());
+  final PaymentController paymentController = Get.put(PaymentController());
+  final SettingsController settingsController = Get.put(SettingsController());
+  final WishListController wishListController = Get.put(WishListController());
+  final CheckOutController checkOutController = Get.put(CheckOutController());
+  final CartController cartController = Get.put(CartController());
+@override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -233,232 +253,248 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
                     },
                   ),
                   Spacing.height(20),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 100.w),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        CommonText(
-                          text:
-                              'Vitamin A Deficiency(Total 10 products in this pack)',
-                          fontSize: AppDimensions.fontLarge + 2,
-                          letterSpacing: 0.1,
-                          color: AppColors.buttonColor,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        if (!checkPlan)
-                          CommonButton(
-                              backgroundColor: AppColors.buttonColor,
-                              height: 45,
-                              text: 'Subscribe Vitamin A Pack',
-                              onPressed: () {
-                                setState(() {
-                                  checkPlan = !checkPlan;
-                                });
-                              }),
-                        if (checkPlan)
-                          Container(
-                            // margin: const EdgeInsets.all(16.0),
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 20.0.w, vertical: 8.0.h),
-                            decoration: BoxDecoration(
-                              color: AppColors.buttonColor,
-                              borderRadius: BorderRadius.circular(16.r),
-                            ),
-                            child: Row(
-                              children: [
-                                Container(
-                                  padding: EdgeInsets.all(5.0.r),
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.1),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.calendar_month,
-                                    color: AppColors.backGroundColor,
-                                    size: 20.0,
-                                  ),
-                                ),
-                                Spacing.width(16),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    CommonText(
-                                      text: "Weekly plan",
-                                      color: AppColors.blueLightGray,
-                                      fontSize: AppDimensions.fontMedium,
-                                      fontWeight: AppFontWeights.medium,
-                                    ),
-                                    Spacing.height(4),
-                                    RichText(
-                                      text: TextSpan(
-                                        children: [
-                                          TextSpan(
-                                            text: '₹29.00',
-                                            style: TextStyle(
-                                              color: AppColors.backGroundColor,
-                                              fontSize:
-                                                  AppDimensions.fontXMedium,
-                                              fontWeight:
-                                                  AppFontWeights.semiBold,
-                                            ),
-                                          ),
-                                          TextSpan(
-                                            text: " per week",
-                                            style: TextStyle(
-                                              color: AppColors.backGroundColor,
-                                              fontSize:
-                                                  AppDimensions.fontMedium,
-                                              fontWeight:
-                                                  AppFontWeights.semiBold,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
 
-                                Spacing.width(16),
-                                TextButton(
-                                  onPressed: () {
-                                    setState(() {
-                                      checkPlan = !checkPlan;
-                                    });
-                                  },
-                                  style: TextButton.styleFrom(
-                                    backgroundColor: AppColors.backGroundColor,
-                                    foregroundColor: AppColors.backGroundColor,
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 6.w,
-                                      vertical: 3.h,
-                                    ),
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(6.r),
-                                    ),
-                                  ),
-                                  child: CommonText(
-                                    text: 'Manage Plan',
-                                    fontSize: AppDimensions.fontMedium,
-                                    fontWeight: AppFontWeights.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          )
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
-                    child: SizedBox(
-                      height: 625,
+                  Obx(() {
+                    if(!subscriptionController.isSubscriptionDetailShow.value){
+                      return SizedBox();
+                    }
+                    return  Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 100.w),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Expanded(
-                              flex: 7,
-                              child: TrendingNowSection(
-                                isHeader: false,
-                                titleText: "",
-                                isGridView: true,
-                                isCarbonView: false,
-                              )),
-                          Spacing.width(10),
-                          Expanded(
-                            flex: isDesktop ? 3 : 2,
-                            child: Container(
-                              height: Get.height,
+                          CommonText(
+                            text:
+                            'Vitamin A Deficiency(Total 10 products in this pack)',
+                            fontSize: AppDimensions.fontLarge + 2,
+                            letterSpacing: 0.1,
+                            color: AppColors.buttonColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          if (!checkPlan)
+                            CommonButton(
+                                backgroundColor: AppColors.buttonColor,
+                                height: 45,
+                                text: 'Subscribe Vitamin A Pack',
+                                onPressed: () {
+                                  setState(() {
+                                    checkPlan = !checkPlan;
+                                  });
+                                }),
+                          if (checkPlan)
+                            Container(
+                              // margin: const EdgeInsets.all(16.0),
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 20.0.w, vertical: 8.0.h),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(26.r),
-                                color: AppColors.darkGreen,
+                                color: AppColors.buttonColor,
+                                borderRadius: BorderRadius.circular(16.r),
                               ),
-                              padding: EdgeInsets.all(20.w),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.center,
+                              child: Row(
                                 children: [
-                                  Spacing.height(20),
-                                  CommonText(
-                                    text: "Subscribe your \nown list",
-                                    fontSize: isDesktop
-                                        ? 32.sp
-                                        : isTablet
-                                            ? 28.sp
-                                            : 22.sp,
-                                    fontWeight: AppFontWeights.bold,
-                                    color: AppColors.backGroundColor,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  Spacing.height(12),
-                                  CommonText(
-                                    text:
-                                        "Fresh vegetables are an essential component of a healthy and wholesome diet.",
-                                    fontSize: 12.sp,
-                                    fontWeight: AppFontWeights.semiBold,
-                                    color: AppColors.backGroundColor,
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  Spacing.height(16),
-                                  ElevatedButton(
-                                    onPressed: () {},
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Color(0xffFED700),
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(30.r),
-                                      ),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                        vertical: 20.h,
-                                      ),
-                                      minimumSize: Size.zero,
-                                      tapTargetSize:
-                                          MaterialTapTargetSize.shrinkWrap,
+                                  Container(
+                                    padding: EdgeInsets.all(5.0.r),
+                                    decoration: BoxDecoration(
+                                      color: Colors.white.withOpacity(0.1),
+                                      shape: BoxShape.circle,
                                     ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        CommonText(
-                                            text: "Select Products",
-                                            fontSize: Get.width * 0.010,
-                                            color: AppColors.buttonColor,
-                                            fontWeight: AppFontWeights.medium),
-                                        SizedBox(width: 2.w),
-                                        Icon(
-                                          Icons.arrow_forward,
-                                          size: 16.sp,
-                                          color: AppColors.buttonColor,
+                                    child: const Icon(
+                                      Icons.calendar_month,
+                                      color: AppColors.backGroundColor,
+                                      size: 20.0,
+                                    ),
+                                  ),
+                                  Spacing.width(16),
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      CommonText(
+                                        text: "Weekly plan",
+                                        color: AppColors.blueLightGray,
+                                        fontSize: AppDimensions.fontMedium,
+                                        fontWeight: AppFontWeights.medium,
+                                      ),
+                                      Spacing.height(4),
+                                      RichText(
+                                        text: TextSpan(
+                                          children: [
+                                            TextSpan(
+                                              text: '₹29.00',
+                                              style: TextStyle(
+                                                color: AppColors.backGroundColor,
+                                                fontSize:
+                                                AppDimensions.fontXMedium,
+                                                fontWeight:
+                                                AppFontWeights.semiBold,
+                                              ),
+                                            ),
+                                            TextSpan(
+                                              text: " per week",
+                                              style: TextStyle(
+                                                color: AppColors.backGroundColor,
+                                                fontSize:
+                                                AppDimensions.fontMedium,
+                                                fontWeight:
+                                                AppFontWeights.semiBold,
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                      ],
+                                      ),
+                                    ],
+                                  ),
+
+                                  Spacing.width(16),
+                                  TextButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        checkPlan = !checkPlan;
+                                      });
+                                    },
+                                    style: TextButton.styleFrom(
+                                      backgroundColor: AppColors.backGroundColor,
+                                      foregroundColor: AppColors.backGroundColor,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 6.w,
+                                        vertical: 3.h,
+                                      ),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(6.r),
+                                      ),
+                                    ),
+                                    child: CommonText(
+                                      text: 'Manage Plan',
+                                      fontSize: AppDimensions.fontMedium,
+                                      fontWeight: AppFontWeights.bold,
                                     ),
                                   ),
                                 ],
                               ),
-                            ),
-                          ),
+                            )
                         ],
                       ),
-                    ),
-                  ),
+                    );
+                  },),
+                 Obx(() {
+                   if(!subscriptionController.isSubscriptionDetailShow.value){
+                     return SizedBox();
+                   }
+                   return    Padding(
+                     padding:
+                     EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
+                     child: SizedBox(
+                       height: 625,
+                       child: Row(
+                         children: [
+                           Expanded(
+                               flex: 7,
+                               child: TrendingNowSection(
+                                 isHeader: false,
+                                 titleText: "",
+                                 isGridView: true,
+                                 isCarbonView: false,
+                               )),
+                           Spacing.width(10),
+                           Expanded(
+                             flex: isDesktop ? 3 : 2,
+                             child: Container(
+                               height: Get.height,
+                               decoration: BoxDecoration(
+                                 borderRadius: BorderRadius.circular(26.r),
+                                 color: AppColors.darkGreen,
+                               ),
+                               padding: EdgeInsets.all(20.w),
+                               child: Column(
+                                 mainAxisAlignment: MainAxisAlignment.center,
+                                 crossAxisAlignment: CrossAxisAlignment.center,
+                                 children: [
+                                   Spacing.height(20),
+                                   CommonText(
+                                     text: "Subscribe your \nown list",
+                                     fontSize: isDesktop
+                                         ? 32.sp
+                                         : isTablet
+                                         ? 28.sp
+                                         : 22.sp,
+                                     fontWeight: AppFontWeights.bold,
+                                     color: AppColors.backGroundColor,
+                                     textAlign: TextAlign.center,
+                                   ),
+                                   Spacing.height(12),
+                                   CommonText(
+                                     text:
+                                     "Fresh vegetables are an essential component of a healthy and wholesome diet.",
+                                     fontSize: 12.sp,
+                                     fontWeight: AppFontWeights.semiBold,
+                                     color: AppColors.backGroundColor,
+                                     textAlign: TextAlign.center,
+                                   ),
+                                   Spacing.height(16),
+                                   ElevatedButton(
+                                     onPressed: () {},
+                                     style: ElevatedButton.styleFrom(
+                                       backgroundColor: Color(0xffFED700),
+                                       shape: RoundedRectangleBorder(
+                                         borderRadius:
+                                         BorderRadius.circular(30.r),
+                                       ),
+                                       padding: EdgeInsets.symmetric(
+                                         horizontal: 16.w,
+                                         vertical: 20.h,
+                                       ),
+                                       minimumSize: Size.zero,
+                                       tapTargetSize:
+                                       MaterialTapTargetSize.shrinkWrap,
+                                     ),
+                                     child: Row(
+                                       mainAxisSize: MainAxisSize.min,
+                                       children: [
+                                         CommonText(
+                                             text: "Select Products",
+                                             fontSize: Get.width * 0.010,
+                                             color: AppColors.buttonColor,
+                                             fontWeight: AppFontWeights.medium),
+                                         SizedBox(width: 2.w),
+                                         Icon(
+                                           Icons.arrow_forward,
+                                           size: 16.sp,
+                                           color: AppColors.buttonColor,
+                                         ),
+                                       ],
+                                     ),
+                                   ),
+                                 ],
+                               ),
+                             ),
+                           ),
+                         ],
+                       ),
+                     ),
+                   );
+                 },),
                   Spacing.height(60),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 100.w),
-                    child: SubscriptionPackSection(
-                      subscriptionController: subscriptionController,
-                      title: 'Other packs',
-                    ),
-                  ),
+                  Obx(() {
+                    return subscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 100.w),
+                      child: SubscriptionPackSection(
+
+                        title: !subscriptionController.isSubscriptionDetailShow.value ? "Subscription pack":  'Other packs',
+                        subscriptionController: subscriptionController,
+                        onTap: (name) {},
+                      ),
+                    );
+                  }),
                   Spacing.height(20),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 100.w),
                     child: Container(
-                      height: 266,
+                      // height: 266,
                       width: Get.width,
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(12.r),
-                        color: AppColors.backGroundColor,
+                        color: AppColors.mintCream,
                         border: Border.all(color: Colors.grey.shade300),
                       ),
                       child: Padding(
@@ -485,7 +521,7 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
                             Container(
                               height: 42,
                               padding: EdgeInsets.symmetric(
-                                  horizontal: 20.w, vertical: 10.h),
+                                  horizontal: 20.w, vertical: 5.h),
                               decoration: BoxDecoration(
                                 color: Colors.amber,
                                 borderRadius: BorderRadius.circular(25.r),
@@ -502,21 +538,91 @@ class _CustomerWebSubscriptionScreenState extends State<CustomerWebSubscriptionS
                       ),
                     ),
                   ),
-                  Spacing.height(30),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 100.w),
-                    child: SubscriptionPackSection(
-                      subscriptionController: subscriptionController,
-                    ),
-                  ),
                   Padding(
                     padding:
-                        EdgeInsets.symmetric(horizontal: 100.w, vertical: 30.h),
-                    child: TrendingNowSection(lastRow: false,
-                      titleText: "People love to order",
-                      isGridView: true,
-                      isCarbonView: false,
-                    ),
+                        EdgeInsets.symmetric(horizontal: 100.w),
+                    child:  Obx(() {
+                      final products =
+                      cWebHomeController.productTypeList
+                          .map((p) => {
+                        'id': p.id ?? '',
+                        'name': p.name ?? '',
+                        'image': (p.images != null &&
+                            p.images!.isNotEmpty)
+                            ? p.images!.first
+                            : '',
+                        'weight': p.weight ?? '0 kg',
+                        'price': (p.displayPrice !=
+                            null &&
+                            p.displayPrice != 0)
+                            ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                            : (p.pricePerKg != null &&
+                            p.pricePerKg != 0)
+                            ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                            : '₹0.00',
+                        'mrp': p.mrp ?? '00',
+                        'discount': p.offer ?? '00',
+                        'offer': p.offer ?? '00',
+                        'rating': p.averageRating
+                            ?.toString() ??
+                            '0.0',
+                        'isLiked':
+                        p.isLiked?.toString() ??
+                            'false',
+                      })
+                          .toList();
+
+                      return ProductRecommendationsView(
+                        cartController: cartController,
+                        wishlistController: wishListController,
+                        cWebHomeController: cWebHomeController,
+                        productsOverride: products,
+                        showHeader: false,
+                        showLastWidget: false,
+                        isLoading: cWebHomeController
+                            .isProductTypeLoading.value,
+                        isAddToBagLoading: cartController
+                            .isAddToCartLoading.value,
+                        onAddToBag: (product) {
+                          if (product['id'] != null &&
+                              product['id']
+                                  .toString()
+                                  .isNotEmpty) {
+                            cartController.postCartData(
+                                productId: (product['id'] ?? ""));
+                          }
+                        },
+                        onFavorite: (product) {
+                          if (product['id'] != null &&
+                              product['id']
+                                  .toString()
+                                  .isNotEmpty) {
+                            final productId = product['id']!;
+                            if (product['isLiked'] == 'false') {
+                              wishListController.addToWishlist(
+                                  productId,
+                                  onSuccess: (wishlistItemId) {
+                                    cWebHomeController
+                                        .getProductsByType(
+                                        cWebHomeController
+                                            .selectedProductType
+                                            .value);
+                                  });
+                            } else {
+                              wishListController
+                                  .removeFromWishList(
+                                  productId:
+                                  product["id"] ?? '');
+                              cWebHomeController
+                                  .getProductsByType(
+                                  cWebHomeController
+                                      .selectedProductType
+                                      .value);
+                            }
+                          }
+                        },
+                      );
+                    }),
                   ),
                   Spacing.height(80),
                   Padding(
