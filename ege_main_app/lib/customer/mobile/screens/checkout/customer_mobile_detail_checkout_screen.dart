@@ -45,6 +45,12 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
         leading: InkWell(
           splashColor: Colors.transparent,
           onTap: () {
+            if (Get.isDialogOpen ?? false) {
+              Get.back();
+            }
+            if (Get.isBottomSheetOpen ?? false) {
+              Get.back();
+            }
             Get.back();
             Get.back();
           },
@@ -223,7 +229,8 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 // Spacing.height(10),
                 Obx(
                   () {
-                    final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
+                    final originalSubtotal = cartController.cartResponseData.value?.totalAmount ?? 0;
+                    // final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
                     final grandTotal = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                     return OrderSummaryRow(
                       label: AppTexts.grandTotal,

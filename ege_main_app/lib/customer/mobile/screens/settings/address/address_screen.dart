@@ -1,6 +1,7 @@
 import 'package:ege_main_app/customer/controller/settings/settings_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/new_address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/customer_mobile_detail_checkout_screen.dart';
+import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
@@ -16,7 +17,8 @@ import 'package:get/get.dart';
 
 class CustomerAddressScreen extends StatefulWidget {
   final String? deliveryType;
-  const CustomerAddressScreen({super.key, this.deliveryType});
+  final bool? isFromCheckout;
+  const CustomerAddressScreen({super.key, this.deliveryType, this.isFromCheckout});
 
   @override
   State<CustomerAddressScreen> createState() => _CustomerAddressScreenState();
@@ -46,19 +48,18 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
             final selectedIndex = controller.selectedAddIndex.value;
             final addressList = controller.filteredAddressList;
             final canEdit = addressList.isNotEmpty && selectedIndex < addressList.length;
-            
+
             return InkWell(
-              onTap: canEdit ? () {
-                final selectedAddress = addressList[selectedIndex];
-                controller.populateFormForEdit(selectedAddress);
-                Get.to(NewAddressScreen(isEditAddress: true));
-              } : null,
+              onTap: canEdit
+                  ? () {
+                      final selectedAddress = addressList[selectedIndex];
+                      controller.populateFormForEdit(selectedAddress);
+                      Get.to(NewAddressScreen(isEditAddress: true));
+                    }
+                  : null,
               child: Row(
                 children: [
-                  getSvgImage("edit.svg", 
-                    color: canEdit ? AppColors.pinkMagenta : AppColors.lightGray,
-                    height: 20.h, 
-                    width: 20.w),
+                  getSvgImage("edit.svg", color: canEdit ? AppColors.pinkMagenta : AppColors.lightGray, height: 20.h, width: 20.w),
                   Spacing.width(4),
                   CommonText(
                     text: "Edit",
@@ -135,14 +136,15 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                           child: Obx(() {
                             final isSelected = controller.selectedAddIndex.value == index;
                             return Padding(
-                              padding:EdgeInsets.only(bottom: 14.0.h),
+                              padding: EdgeInsets.only(bottom: 14.0.h),
                               child: _addressCard(
-                                title: item.label, 
-                                address: fullAddress, 
-                                phone: item.phone, 
+                                title: item.label,
+                                address: fullAddress,
+                                phone: item.phone,
                                 isSelected: isSelected,
                                 latitude: item.latitude,
                                 longitude: item.longitude,
+                                addressId: item.id,
                               ),
                             );
                           }),
@@ -150,34 +152,31 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                       } else {
                         return Column(
                           children: [
-                            Spacing.height(26),
-                            CommonButton(
-                              width: double.infinity,
-                              text: 'Save',
-                              onPressed: () {
-                                final addressList = controller.filteredAddressList;
-                                if (addressList.isNotEmpty && controller.selectedAddIndex.value < addressList.length) {
-                                  final selectedAddress = addressList[controller.selectedAddIndex.value];
-                                  final selectedAddressId = controller.addressList.isNotEmpty &&
-                                      controller.selectedAddIndex.value < controller.addressList.length
-                                      ? controller.addressList[controller.selectedAddIndex.value].id
-                                      : '';
-                                  final fullAddress = '${selectedAddress.address}, ${selectedAddress.city}, ${selectedAddress.province}, ${selectedAddress.postalCode}, ${selectedAddress.country}';
+                            Spacing.height(20),
+                            (widget.isFromCheckout ?? false)
+                                ? CommonButton(
+                                    width: double.infinity,
+                                    text: 'Save',
+                                    onPressed: () {
+                                      final addressList = controller.filteredAddressList;
+                                      if (addressList.isNotEmpty && controller.selectedAddIndex.value < addressList.length) {
+                                        final selectedAddress = addressList[controller.selectedAddIndex.value];
+                                        final selectedAddressId = controller.addressList.isNotEmpty && controller.selectedAddIndex.value < controller.addressList.length ? controller.addressList[controller.selectedAddIndex.value].id : '';
+                                        final fullAddress = '${selectedAddress.address}, ${selectedAddress.city}, ${selectedAddress.province}, ${selectedAddress.postalCode}, ${selectedAddress.country}';
 
-
-                                  Get.to(() => CustomerMobileDetailCheckoutScreen(
-                                    deliveryType: "${widget.deliveryType}",
-                                    selectedAddress: selectedAddress,
-                                    fullAddress: fullAddress,
-                                    addressLabel: selectedAddress.label,
-                                    selectAddressId: selectedAddressId,
-                                  ));
-                                } else {
-                                  Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: "${widget.deliveryType}"));
-                                }
-                              },
-                            ),
-                            Spacing.height(16),
+                                        Get.to(() => CustomerMobileDetailCheckoutScreen(
+                                              deliveryType: "${widget.deliveryType}",
+                                              selectedAddress: selectedAddress,
+                                              fullAddress: fullAddress,
+                                              addressLabel: selectedAddress.label,
+                                              selectAddressId: selectedAddressId,
+                                            ));
+                                      } else {
+                                        Get.to(() => CustomerMobileDetailCheckoutScreen(deliveryType: "${widget.deliveryType}"));
+                                      }
+                                    },
+                                  ).paddingOnly(bottom: 16.h)
+                                : SizedBox.shrink(),
                             _newAddressButton(),
                             Spacing.height(30),
                           ],
@@ -194,14 +193,10 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
     );
   }
 
-  Widget _addressCard({String? title, String? address, String? phone, bool? isSelected, double? latitude, double? longitude}) {
-
+  Widget _addressCard({String? title, String? address, String? phone, bool? isSelected, double? latitude, double? longitude, String? addressId}) {
     return Container(
       padding: AppDimensions.paddingAllXMedium,
-      decoration: BoxDecoration(
-          color: AppColors.backGroundColor,
-          borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: (isSelected ?? false) ? AppColors.pinkMagenta : AppColors.lightGray, width: 1.w)),
+      decoration: BoxDecoration(color: AppColors.backGroundColor, borderRadius: BorderRadius.circular(16.r), border: Border.all(color: (isSelected ?? false) ? AppColors.pinkMagenta : AppColors.lightGray, width: 1.w)),
       child: Column(
         children: [
           Row(
@@ -215,7 +210,16 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                 fontWeight: FontWeight.w700,
               ),
               Spacer(),
-              if (isSelected ?? false) Icon(Icons.check_rounded, color: AppColors.pinkMagenta, size: 24),
+              if (isSelected ?? false) ...[
+                Icon(Icons.check_rounded, color: AppColors.pinkMagenta, size: 24),
+                Spacing.width(8),
+              ],
+              GestureDetector(
+                onTap: () {
+                  _showDeleteConfirmationDialog();
+                },
+                child: Icon(Icons.delete_outline, color: AppColors.alertRed, size: 24.sp),
+              ),
             ],
           ),
           Spacing.height(16),
@@ -268,13 +272,83 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
   Widget _newAddressButton() {
     return CommonButton(
       width: double.infinity,
-      text: 'New Address',
+      text: AppTexts.newAddress,
       backgroundColor: Colors.transparent,
       textColor: AppColors.pinkMagenta,
       borderColor: AppColors.pinkMagenta,
       onPressed: () {
         Get.to(NewAddressScreen(isEditAddress: false));
       },
+    );
+  }
+
+  void _showDeleteConfirmationDialog() {
+    Get.dialog(
+      Center(
+        child: Container(
+          padding: EdgeInsets.all(20.w),
+          margin: EdgeInsets.symmetric(horizontal: 20.w),
+          decoration: BoxDecoration(
+            color: AppColors.backGroundColor,
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          child: Material(
+            color: Colors.transparent,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CommonText(
+                  text: AppTexts.deleteAddress,
+                  fontSize: AppDimensions.fontXMedium,
+                  fontWeight: FontWeight.bold,
+                ),
+                Spacing.height(10.h),
+                CommonText(
+                  text: AppTexts.areYouSureYouWantToDeleteThisAddress,
+                  fontSize: AppDimensions.fontMedium,
+                  maxLines: 3,
+                  softWrap: true,
+                ),
+                Spacing.height(20.h),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CommonButton(
+                        text: AppTexts.cancel,
+                        isLoading: controller.isDeletingAddress.value,
+                        textColor: AppColors.pinkMagenta,
+                        backgroundColor: AppColors.transparent,
+                        borderColor: AppColors.pinkMagenta,
+                        onPressed: () {
+                          Get.back();
+                        },
+                      ),
+                    ),
+                    Spacing.width(10.h),
+                    Obx(() => Expanded(
+                          child: CommonButton(
+                            text: AppTexts.delete,
+                            isLoading: controller.isDeletingAddress.value,
+                            backgroundColor: AppColors.pinkMagenta,
+                            onPressed: () {
+                              Get.back();
+
+                              if (controller.filteredAddressList.isNotEmpty && controller.selectedAddIndex.value < controller.filteredAddressList.length) {
+                                final selectedAddress = controller.filteredAddressList[controller.selectedAddIndex.value];
+
+                                controller.deleteAddress(addressId: selectedAddress.id);
+                              }
+                            },
+                          ),
+                        )),
+                  ],
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -26,6 +26,14 @@ class NewAddressScreenState extends State<NewAddressScreen> {
   final SettingsController controller = Get.put(SettingsController());
 
   @override
+  void initState() {
+    super.initState();
+    if (!widget.isEditAddress) {
+      controller.clearAddressForm();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.backGroundColor,
@@ -99,62 +107,65 @@ class NewAddressScreenState extends State<NewAddressScreen> {
                 },
               ),
               Spacing.height(16),
-              CustomTextField(
-                controller: controller.cityController,
-                hintText: AppTexts.city,
-                prefixIconColor: AppColors.blueLightGray,
-                keyboardType: TextInputType.text,
-                textCapitalization: TextCapitalization.words,
-                validator: (city) {
-                  if (city == null || city.isEmpty) {
-                    return AppTexts.pleaseEnterCity;
-                  }
-                  if (city.length < 2) {
-                    return AppTexts.pleaseEnterAValidCity;
-                  }
-                  return null;
-                },
-              ),
+              Obx(() => dropdownField(
+                    controller.selectedProvince.value.isEmpty ? AppTexts.pleaseSelectProvince : controller.selectedProvince.value,
+                    controller.provinces,
+                    (value) {
+                      controller.selectedProvince.value = value!;
+                      controller.updateCitiesForProvince(value);
+                    },
+                    hint: AppTexts.pleaseSelectProvince,
+                  )),
               Spacing.height(16),
-              CustomTextField(
-                controller: controller.stateNAController,
-                hintText: AppTexts.state,
-                focusedPrefixIconColor: AppColors.buttonColor,
-                textCapitalization: TextCapitalization.words,
-                keyboardType: TextInputType.text,
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return AppTexts.pleaseEnterState;
-                  }
-                  return null;
-                },
-              ),
+              Obx(() => dropdownField(
+                    controller.selectedCity.value.isEmpty || controller.selectedCity.value == '' || controller.selectedCity.value == 'Please choose one' ? 'Please select city' : controller.selectedCity.value,
+                    controller.cities,
+                    (value) {
+                        controller.selectedCity.value = value!;
+                    },
+                    hint: AppTexts.pleaseSelectCity,
+                  )),
               Spacing.height(16),
               CustomTextField(
                 controller: controller.pinCodeController,
-                hintText: AppTexts.pincode,
+                hintText: AppTexts.postalCode,
                 focusedPrefixIconColor: AppColors.buttonColor,
                 keyboardType: TextInputType.number,
-                validator: validatePinCode,
+                maxLength: 6,
+                onChanged: (value) {
+                  if (value.length == 6) {
+                    final locationUpdated = controller.validateAndUpdateLocation(value);
+                    if (locationUpdated) {
+                      Constant().showCommonSnackBar(message: "Location auto-updated: ${controller.selectedProvince.value}, ${controller.selectedCity.value}", isError: false);
+                    }
+                  }
+                },
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppTexts.pleaseEnterPostalCode;
+                  }
+                  if (value.length != 6) {
+                    return AppTexts.pleaseEnterAValidDigitPostalCode;
+                  }
+                  return null;
+                },
               ),
-              // Spacing.height(16),
-              // _selectPinPointTile(),
               Spacing.height(16),
               _mapPreviewCard(),
               Spacing.height(12),
               Obx(() => CommonButton(
-                width: double.infinity,
-                text: controller.isAddingAddress.value 
-                  ? (widget.isEditAddress ? '${AppTexts.updating}...' : '${AppTexts.saving}...')
-                  : AppTexts.save,
-                onPressed: controller.isAddingAddress.value ? null : () {
-                  if (widget.isEditAddress) {
-                    controller.updateAddress();
-                  } else {
-                    controller.addAddress();
-                  }
-                },
-              )),
+                    width: double.infinity,
+                    text: controller.isAddingAddress.value ? (widget.isEditAddress ? '${AppTexts.updating}...' : '${AppTexts.saving}...') : AppTexts.save,
+                    onPressed: controller.isAddingAddress.value
+                        ? null
+                        : () {
+                            if (widget.isEditAddress) {
+                              controller.updateAddress();
+                            } else {
+                              controller.addAddress();
+                            }
+                          },
+                  )),
               Spacing.height(40),
             ],
           ),
@@ -163,101 +174,85 @@ class NewAddressScreenState extends State<NewAddressScreen> {
     );
   }
 
-  // Widget _buildDropdownField() {
-  //   return Column(
-  //     crossAxisAlignment: CrossAxisAlignment.start,
-  //     children: [
-  //       Text(
-  //         'Country',
-  //         style: TextStyle(
-  //           fontSize: 14,
-  //           color: Colors.grey[600],
-  //           fontWeight: FontWeight.w500,
-  //         ),
-  //       ),
-  //       SizedBox(height: 8),
-  //       Container(
-  //         decoration: BoxDecoration(
-  //           color: AppColors.backGroundColor,
-  //           borderRadius: BorderRadius.circular(12),
-  //           border: Border.all(color: Colors.grey[300]!, width: 1),
-  //         ),
-  //         child: DropdownButtonHideUnderline(
-  //           child: DropdownButton<String>(
-  //             value: controller.selectedCountry.value,
-  //             isExpanded: true,
-  //             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-  //             items: ['United States', 'Canada', 'Mexico'].map((String value) {
-  //               return DropdownMenuItem<String>(
-  //                 value: value,
-  //                 child: Text(value),
-  //               );
-  //             }).toList(),
-  //             onChanged: (String? newValue) {
-  //               setState(() {
-  //                 controller.selectedCountry.value = newValue!;
-  //               });
-  //             },
-  //           ),
-  //         ),
-  //       ),
-  //     ],
-  //   );
-  // }
-
-  Widget _selectPinPointTile() {
-    return InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => PinpointScreen()),
-        );
-      },
-      child: Container(
-        // height: 56.h,
-        padding: AppDimensions.paddingAllMedium,
-        decoration: BoxDecoration(
-            color: AppColors.backGroundColor,
-            borderRadius: BorderRadius.circular(30.r),
-            border: Border.all(color: AppColors.lightGray, width: 1.5.w)),
-        child: Row(
-          children: [
-            getSvgImage("location.svg", color: AppColors.buttonColor),
-            Spacing.width(10),
-            CommonText(
-              text: AppTexts.selectPinPoint,
-              color: AppColors.buttonColor,
-              fontSize: AppDimensions.fontMedium,
-              fontWeight: FontWeight.w500,
-            ),
-            Spacer(),
-            Icon(Icons.arrow_forward_ios, size: 16.r, color: AppColors.blueLightGray),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _mapPreviewCard() {
     return Obx(() => Container(
-      height: 150.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(color: Colors.grey[300]!, width: 1),
+          height: 150.h,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: Colors.grey[300]!, width: 1.w),
+          ),
+          child: MapPreviewCard(
+            latitude: controller.selectedLatitude.value != 0.0 ? controller.selectedLatitude.value : 28.6139,
+            longitude: controller.selectedLongitude.value != 0.0 ? controller.selectedLongitude.value : 77.2090,
+            height: 150.h,
+            borderRadius: 12.r,
+          ),
+        ));
+  }
+
+  Widget dropdownField(String value, List<String> items, ValueChanged<String?> onChanged, {String? hint}) {
+    return Container(
+      constraints: BoxConstraints(minWidth: 100.w, maxWidth: double.infinity),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r)),
+      child: DropdownButtonFormField<String>(
+        value: (value.isEmpty || value == hint) ? null : (items.contains(value) ? value : null),
+        hint: hint != null ?  CommonText(
+          text: hint,
+          color: AppColors.blueGrey,
+          fontWeight: AppFontWeights.medium,
+          fontSize: AppDimensions.fontXMedium,
+        ) : null,
+        isDense: true,
+        isExpanded: true,
+        decoration: InputDecoration(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(30.r),
+            borderSide: BorderSide(color: AppColors.lightGray),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(30.r),
+            borderSide: BorderSide(color: AppColors.lightGray),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(30.r),
+            borderSide: BorderSide(color: AppColors.lightGray),
+          ),
+          isDense: true,
+          contentPadding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 16.h),
+        ),
+        icon: const Icon(Icons.keyboard_arrow_down, color: Color(0xFF6B7280)),
+        style: TextStyle(color: AppColors.blueColor, fontSize: AppDimensions.fontSmall),
+        items: items.map((String item) {
+          return DropdownMenuItem<String>(
+            value: item,
+            child: SizedBox(
+              width: double.infinity,
+              child: CommonText(
+                text: item,
+                fontSize: AppDimensions.fontXMedium,
+                color: AppColors.blueColor,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          );
+        }).toList(),
+        onChanged: onChanged,
+        selectedItemBuilder: (BuildContext context) {
+          return items.map((String item) {
+            return SizedBox(
+              width: double.infinity,
+              child: CommonText(
+                text: item,
+                fontSize: AppDimensions.fontMedium,
+                color: AppColors.blueColor,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+          }).toList();
+        },
       ),
-      child: MapPreviewCard(
-        latitude: controller.selectedLatitude.value != 0.0 
-            ? controller.selectedLatitude.value 
-            : 28.6139,
-        longitude: controller.selectedLongitude.value != 0.0 
-            ? controller.selectedLongitude.value 
-            : 77.2090,
-        // markerLabel: controller.selectedLatitude.value != 0.0
-        //     ? 'Selected Location'
-        //     : 'Default Location',
-        height: 150,
-        borderRadius: 12,
-      ),
-    ));
+    );
   }
 }

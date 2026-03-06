@@ -385,6 +385,7 @@ class AppTexts {
   static const String contactUs = "Contact Us";
   static const String helpSupport = "Help & Support";
   static const String faq = "FAQ";
+  static const String areYouSureYouWantToDeleteThisAddress = "Are you sure you want to delete this address?";
   static const String rateApp = "Rate App";
   static const String shareApp = "Share App";
   static const String language = "Language";
@@ -682,10 +683,13 @@ class AppTexts {
   static const String personalAddress = "Personal Address";
   static const String countryOrRegion = "Country or Region";
   static const String selectCity = "Select city";
+  static const String pleaseSelectCity = "Please select city";
+  static const String pleaseSelectProvince = "Please select province";
   static const String noCitiesAvailable = "No cities available";
   static const String sampleAddress = "39 Southend Avenue";
   static const String postalCode = "Postal code";
   static const String pleaseEnterPostalCode = "Please enter postal code";
+  static const String pleaseEnterAValidDigitPostalCode = "Please enter a valid 6-digit postal code";
   static const String savingInProgress = "Saving...";
   static const String saveProfile = "Save Profile";
   static const String storeName = "Store name";

@@ -486,7 +486,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                 DeliveryTypeBottomSheet.show(
                                   context: context,
                                   onDeliverySelected: (deliveryType) {
-                                    Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
+                                    Get.to(() => CustomerAddressScreen(deliveryType: deliveryType,isFromCheckout: true));
                                   },
                                 );
                               }
