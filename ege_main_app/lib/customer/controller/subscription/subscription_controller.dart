@@ -18,6 +18,7 @@ class SubscriptionController extends GetxController {
   var subscriptionPlansData = Rx<SubscriptionPlansModel?>(null);
   var subscriptionProductModel = Rx<SubscriptionProductModel?>(null);
   var allSubscriptionProducts = <SubscriptionProductModel>[].obs;
+  var selectedPlanProducts = <SubscriptionProductModel>[].obs;
   var isSubscriptionPlansLoading = false.obs;
   var isSubscribeLoading = false.obs;
   var mySubscriptionsData = Rx<MySubscriptionsResponseModel?>(null);
@@ -69,6 +70,31 @@ class SubscriptionController extends GetxController {
     );
   }
 
+  List<SubscriptionProductModel> getProductsForPlan(String planName) {
+    final plan = subscriptionPlansData.value?.subscriptionPlans?.firstWhere(
+      (plan) => plan.name == planName,
+      orElse: () => SubscriptionPlanModel(),
+    );
+    
+    if (plan?.products != null && plan!.products!.isNotEmpty) {
+      return plan.products!;
+    }
+    
+    return [];
+  }
+
+  void setSelectedPlanProducts(String planName) {
+    selectedPlanProducts.value = [];
+    if (subscriptionPlansData.value?.subscriptionPlans != null) {
+      final selectedPlan = subscriptionPlansData.value!.subscriptionPlans!.firstWhereOrNull(
+        (plan) => plan.name == planName,
+      );
+      if (selectedPlan?.products != null) {
+        selectedPlanProducts.value = selectedPlan!.products!;
+      }
+    }
+  }
+
   void subscribePlan({
     required String subscriptionsId,
     required SubscribePlanRequestModel requestData,
@@ -83,12 +109,11 @@ class SubscriptionController extends GetxController {
           isSubscribeLoading(false);
           final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? AppTexts.successfullySubscribedToPlan;
           Constant().showCommonSnackBar(message: responseMessage);
-          // planCheck.value = true;
-          Get.back();
+          getSubscriptionPlans();
         },
         onErrorCallback: (message, code) {
           isSubscribeLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );
@@ -106,13 +131,13 @@ class SubscriptionController extends GetxController {
         },
         onErrorCallback: (message, code) {
           isMySubscriptionsLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );
   }
 
-  void getSubscriptionById({required String subscriptionId}) {
+  void getSingleSubscriptionById({required String subscriptionId}) {
     isSingleSubscriptionLoading(true);
 
     ApiClient().getRequest<Map<String, dynamic>>(
@@ -124,7 +149,7 @@ class SubscriptionController extends GetxController {
         },
         onErrorCallback: (message, code) {
           isSingleSubscriptionLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );

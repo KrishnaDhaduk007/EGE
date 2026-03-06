@@ -174,12 +174,14 @@ class SubscriptionProductModel {
   final int? quantity;
   final double? price;
   final String? id;
+  final String? offer;
 
   SubscriptionProductModel({
     this.product,
     this.quantity,
     this.price,
     this.id,
+    this.offer,
   });
 
   factory SubscriptionProductModel.fromJson(Map<String, dynamic>? json) {
@@ -190,6 +192,7 @@ class SubscriptionProductModel {
       quantity: json['quantity'] as int?,
       price: (json['price'] as num?)?.toDouble(),
       id: json['_id'] as String?,
+      offer: json['offer'] as String?,
     );
   }
 
@@ -199,6 +202,7 @@ class SubscriptionProductModel {
       'quantity': quantity,
       'price': price,
       '_id': id,
+      'offer': offer,
     };
   }
 }

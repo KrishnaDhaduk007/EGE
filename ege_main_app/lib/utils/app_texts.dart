@@ -231,6 +231,7 @@ class AppTexts {
   static const String analytics = "Analytics";
   static const String reports = "Reports";
   static const String save = "Save";
+  static const String subscriptionPack = "Subscription pack";
   static const String selectPinPoint = "Select pin point";
   static const String cancel = "Cancel";
   static const String delete = "Delete";
@@ -284,6 +285,7 @@ class AppTexts {
   static const String shipment = "Shipment";
   static const String receipt = "Receipt";
   static const String customer = "Customer";
+  static const String noSubscriptionDataFound = "No subscription data found";
   static const String customerExampleCom = "customer@example.com";
   static const String customerExampleNo = "0000000000";
   static const String shippingInformation = "Shipping Information";

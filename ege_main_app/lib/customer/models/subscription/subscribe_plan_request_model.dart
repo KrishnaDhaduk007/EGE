@@ -1,5 +1,6 @@
 class SubscribePlanRequestModel {
   final String? startDate;
+  final String? endDate;
   final String? deliveryAddress;
   final String? pincode;
   final String? customerContactNumber;
@@ -10,6 +11,7 @@ class SubscribePlanRequestModel {
 
   SubscribePlanRequestModel({
     this.startDate,
+    this.endDate,
     this.deliveryAddress,
     this.pincode,
     this.customerContactNumber,
@@ -22,6 +24,7 @@ class SubscribePlanRequestModel {
   Map<String, dynamic> toJson() {
     return {
       'startDate': startDate,
+      'endDate': endDate,
       'deliveryAddress': deliveryAddress,
       'pincode': pincode,
       'customerContactNumber': customerContactNumber,
@@ -37,6 +40,7 @@ class SubscribePlanRequestModel {
 
     return SubscribePlanRequestModel(
       startDate: json['startDate'] as String?,
+      endDate: json['endDate'] as String?,
       deliveryAddress: json['deliveryAddress'] as String?,
       pincode: json['pincode'] as String?,
       customerContactNumber: json['customerContactNumber'] as String?,

@@ -59,321 +59,325 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
         ),
         title: AppTexts.wishlist,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Padding(
-              padding: AppDimensions.paddingAllSmall,
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.lightGray),
-                  borderRadius: BorderRadius.circular(30.r),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                Padding(
+                  padding: AppDimensions.paddingAllSmall,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: AppColors.lightGray),
+                      borderRadius: BorderRadius.circular(30.r),
+                    ),
+                    child: TextField(
+                      controller: wishListController.searchController,
+                      focusNode: wishListController.searchFocusNode,
+                      onChanged: (value) {
+                        wishListController.updateSearchQuery(value);
+                      },
+                      decoration: InputDecoration(
+                        hintText: AppTexts.search,
+                        hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
+                        prefixIcon: Icon(Icons.search, color: AppColors.darkGray),
+                        suffixIcon: Obx(() => wishListController.searchQuery.value.isNotEmpty
+                            ? IconButton(
+                                icon: Icon(Icons.close, color: AppColors.darkGray, size: 20.sp),
+                                onPressed: () {
+                                  wishListController.clearSearch();
+                                },
+                              )
+                            : SizedBox.shrink()),
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                      ),
+                      textInputAction: TextInputAction.search,
+                    ),
+                  ),
                 ),
-                child: TextField(
-                  controller: wishListController.searchController,
-                  focusNode: wishListController.searchFocusNode,
-                  onChanged: (value) {
-                    wishListController.updateSearchQuery(value);
-                  },
-                  decoration: InputDecoration(
-                    hintText: AppTexts.search,
-                    hintStyle: TextStyle(color: AppColors.blueGrey, fontSize: AppDimensions.fontXMedium),
-                    prefixIcon: Icon(Icons.search, color: AppColors.darkGray),
-                    suffixIcon: Obx(() => wishListController.searchQuery.value.isNotEmpty
-                        ? IconButton(
-                            icon: Icon(Icons.close, color: AppColors.darkGray, size: 20.sp),
-                            onPressed: () {
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
+                  child: Row(
+                    children: favoriteController.filters.asMap().entries.where((entry) => entry.key != 3).map((entry) {
+                      int index = entry.key;
+                      var filter = entry.value;
+                      return Padding(
+                        padding: EdgeInsets.only(right: 8.0.w),
+                        child: Obx(() => FilterButton(
+                              label: filter['label'],
+                              icon: filter['icon'],
+                              isHighlighted: favoriteController.selectedFilterIndex.value == index,
+                              onTap: () {
+                                if (index == 0) {
+                                  wishListController.getWishlist();
+                                } else if (index == 1) {
+                                  _showSortBottomSheet();
+                                } else if (index == 3) {
+                                  _showFilterBottomSheet(context);
+                                }
+                                favoriteController.selectedFilterIndex.value = index;
+                              },
+                            )),
+                      );
+                    }).toList(),
+                  ),
+                ),
+                Spacing.height(15),
+                Padding(
+                  padding: AppDimensions.paddingHorizontalMedium,
+                  child: Row(
+                    children: [
+                      Obx(
+                        () => CommonText(text: '${wishListController.filteredWishlistItems.length} ${AppTexts.products}', fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.bold),
+                      ),
+                      Spacer(),
+                      Obx(() => wishListController.isLongPressMode.value
+                          ? InkWell(
+                              onTap: () {
+                                wishListController.isLongPressMode.value = false;
+                                wishListController.selectedProducts.clear();
+                              },
+                              child: CommonText(text: AppTexts.cancel, color: AppColors.darkOrange, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium),
+                            )
+                          : InkWell(
+                              splashColor: AppColors.transparent,
+                              onTap: () {
+                                favoriteController.productListCheck.value = !favoriteController.productListCheck.value;
+                              },
+                              child: favoriteController.productListCheck.value ? getSvgImage(ImagePath.layoutListSvg) : getSvgImage(ImagePath.more),
+                            )),
+                    ],
+                  ),
+                ),
+                Spacing.height(5),
+                Obx(
+                  () {
+                    if (wishListController.isLoadingWishlist.value) {
+                      return CommonLoader();
+                    }
+            
+                    if (wishListController.filteredWishlistItems.isEmpty) {
+                      if (wishListController.searchQuery.value.isNotEmpty) {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 50.h),
+                          child: NoResultsWidget(
+                            searchText: wishListController.searchQuery.value,
+                            onTryAnotherKeyword: () {
                               wishListController.clearSearch();
                             },
-                          )
-                        : SizedBox.shrink()),
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-                  ),
-                  textInputAction: TextInputAction.search,
-                ),
-              ),
-            ),
-            // Spacing.height(10),
-            // InkWell(
-            //     onTap: () {
-            //       Get.to(() => CartChecklistScreen());
-            //     },
-            //     child: Text("Checklist Screen")),
-            // Spacing.height(10),
-            // InkWell(
-            //     onTap: () {
-            //       Get.to(() => CustomerMobileCarbonImpactScreen());
-            //     },
-            //     child: Text("CManage Subscription Screen")),
-            // Spacing.height(10),
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-              child: Row(
-                children: favoriteController.filters.asMap().entries.where((entry) => entry.key != 3).map((entry) {
-                  int index = entry.key;
-                  var filter = entry.value;
-                  return Padding(
-                    padding: EdgeInsets.only(right: 8.0.w),
-                    child: Obx(() => FilterButton(
-                          label: filter['label'],
-                          icon: filter['icon'],
-                          isHighlighted: favoriteController.selectedFilterIndex.value == index,
-                          onTap: () {
-                            if (index == 0) {
-                              wishListController.getWishlist();
-                            } else if (index == 1) {
-                              _showSortBottomSheet();
-                            } else if (index == 3) {
-                              _showFilterBottomSheet(context);
-                            }
-                            favoriteController.selectedFilterIndex.value = index;
-                          },
-                        )),
-                  );
-                }).toList(),
-              ),
-            ),
-            Spacing.height(15),
-            Padding(
-              padding: AppDimensions.paddingHorizontalMedium,
-              child: Row(
-                children: [
-                  Obx(
-                    () => CommonText(text: '${wishListController.filteredWishlistItems.length} ${AppTexts.products}', fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.bold),
-                  ),
-                  Spacer(),
-                  Obx(() => wishListController.isLongPressMode.value
-                      ? InkWell(
-                          onTap: () {
-                            wishListController.isLongPressMode.value = false;
-                            wishListController.selectedProducts.clear();
-                          },
-                          child: CommonText(
-                            text: AppTexts.cancel, 
-                            color: AppColors.darkOrange, 
-                            fontSize: AppDimensions.fontSmall, 
-                            fontWeight: AppFontWeights.medium
                           ),
-                        )
-                      : InkWell(
-                    splashColor: AppColors.transparent,
-                    onTap: () {
-                      favoriteController.productListCheck.value = !favoriteController.productListCheck.value;
-                    },
-                    child: favoriteController.productListCheck.value ? getSvgImage(ImagePath.layoutListSvg) : getSvgImage(ImagePath.more),
-                  )
-                  ),
-
-                ],
-              ),
-            ),
-            Spacing.height(5),
-            Obx(
-              () {
-                if (wishListController.isLoadingWishlist.value) {
-                  return CommonLoader();
-                }
-
-                if (wishListController.filteredWishlistItems.isEmpty) {
-                  if (wishListController.searchQuery.value.isNotEmpty) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 50.h),
-                      child: NoResultsWidget(
-                        searchText: wishListController.searchQuery.value,
-                        onTryAnotherKeyword: () {
-                          wishListController.clearSearch();
-                        },
-                      ),
-                    );
-                  } else {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 50.h),
-                      child: NoDataFound(message: AppTexts.emptyWishlist),
-                    );
-                  }
-                }
-
-                return favoriteController.productListCheck.value
-                    ? ListView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: EdgeInsets.symmetric(vertical: 8.h),
-                        itemCount: wishListController.filteredWishlistItems.length,
-                        itemBuilder: (context, index) {
-                          final item = wishListController.filteredWishlistItems[index];
-                          final product = item.product;
-
-                          final productName = product?.name ?? '-';
-                          final productPrice = product != null ? '₹${product.pricePerKg.toStringAsFixed(2)} ${AppTexts.perKg}' : '₹0.00 ${AppTexts.perKg}';
-                          final productImage = (product?.images.isNotEmpty ?? false) ? product!.images.first : 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop';
-
-                          return Padding(
-                            padding: EdgeInsets.only(bottom: 15.h),
-                            child: Container(
-                              padding: AppDimensions.paddingHorizontalLarge,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Container(
-                                    height: 88.h,
-                                    width: 88.w,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8.r),
-                                      color: Colors.grey[200],
-                                    ),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(8.r),
-                                      child: Image.network(
-                                        productImage,
-                                        fit: BoxFit.cover,
-                                        loadingBuilder: (context, child, loadingProgress) {
-                                          if (loadingProgress == null) return child;
-                                          return Container(
-                                            color: AppColors.blueGrey,
-                                            child: Center(
-                                              child: CommonLoader(),
-                                            ),
-                                          );
-                                        },
-                                        errorBuilder: (context, error, stackTrace) {
-                                          return Image.network(
-                                            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-                                            width: double.infinity,
+                        );
+                      } else {
+                        return Padding(
+                          padding: EdgeInsets.symmetric(vertical: 50.h),
+                          child: NoDataFound(message: AppTexts.emptyWishlist),
+                        );
+                      }
+                    }
+            
+                    return favoriteController.productListCheck.value
+                        ? ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: EdgeInsets.symmetric(vertical: 8.h),
+                            itemCount: wishListController.filteredWishlistItems.length,
+                            itemBuilder: (context, index) {
+                              final item = wishListController.filteredWishlistItems[index];
+                              final product = item.product;
+            
+                              final productName = product?.name ?? '-';
+                              final productPrice = product != null ? '₹${product.pricePerKg.toStringAsFixed(2)} ${AppTexts.perKg}' : '₹0.00 ${AppTexts.perKg}';
+                              final productImage = (product?.images.isNotEmpty ?? false) ? product!.images.first : 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=200&fit=crop';
+            
+                              return Padding(
+                                padding: EdgeInsets.only(bottom: 15.h),
+                                child: Container(
+                                  padding: AppDimensions.paddingHorizontalLarge,
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.center,
+                                    children: [
+                                      Container(
+                                        height: 88.h,
+                                        width: 88.w,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8.r),
+                                          color: Colors.grey[200],
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(8.r),
+                                          child: Image.network(
+                                            productImage,
                                             fit: BoxFit.cover,
-                                          );
-                                        },
+                                            loadingBuilder: (context, child, loadingProgress) {
+                                              if (loadingProgress == null) return child;
+                                              return Container(
+                                                color: AppColors.blueGrey,
+                                                child: Center(
+                                                  child: CommonLoader(),
+                                                ),
+                                              );
+                                            },
+                                            errorBuilder: (context, error, stackTrace) {
+                                              return Image.network(
+                                                'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                                                width: double.infinity,
+                                                fit: BoxFit.cover,
+                                              );
+                                            },
+                                          ),
+                                        ),
                                       ),
-                                    ),
+                                      Spacing.width(12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            CommonText(text: productName, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium),
+                                            Spacing.height(5),
+                                            CommonText(text: productPrice, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
+                                            Spacing.height(5),
+                                          ],
+                                        ),
+                                      ),
+                                      InkWell(
+                                        onTap: () {
+                                          wishListController.removeFromWishList(productId: item.product?.id);
+                                        },
+                                        child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: 24.sp),
+                                        // child: Icon(Icons.favorite_border, color: AppColors.blueGrey, size: 24.sp),
+                                      ),
+                                    ],
                                   ),
-                                  Spacing.width(12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        CommonText(text: productName, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium),
-                                        Spacing.height(5),
-                                        CommonText(text: productPrice, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
-                                        Spacing.height(5),
-                                      ],
-                                    ),
-                                  ),
-                                  InkWell(
-                                    onTap: () {
-                                      wishListController.removeFromWishList(productId: item.product?.id);
-                                    },
-                                    child: Icon(Icons.favorite, color: AppColors.pinkMagenta, size: 24.sp),
-                                    // child: Icon(Icons.favorite_border, color: AppColors.blueGrey, size: 24.sp),
-                                  ),
-                                ],
-                              ),
-                            ),
+                                ),
+                              );
+                            },
+                          )
+                        : Padding(
+                            padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                            child: Obx(() {
+                              final products = wishListController.filteredWishlistItems.where((item) => item.product != null).map((item) {
+                                final p = item.product!;
+                                return {
+                                  'id': p.id ?? '',
+                                  'name': p.name,
+                                  'image': (p.images.isNotEmpty) ? p.images.first : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                                  'weight': p.weight,
+                                  'price': (p.displayPrice != 0)
+                                      ? '₹${p.displayPrice.toStringAsFixed(2)}'
+                                      : (p.pricePerKg != 0)
+                                          ? '₹${p.pricePerKg.toStringAsFixed(2)}'
+                                          : '₹0.00',
+                                  'mrp': p.mrp,
+                                  'discount': p.offer,
+                                  'offer': p.offer,
+                                  'rating': p.averageRating.toString(),
+                                  'isLiked': p.isLiked.toString()
+                                };
+                              }).toList();
+            
+                              return ProductRecommendationsView(
+                                cWebHomeController: customerWebHomeController,
+                                onLongTap: () {
+                                  print("fsdfsafsga");
+                                  wishListController.isLongPressMode.value = true;
+                                },
+                                onSelectionTap: (product) {
+                                  final productId = product['id'];
+                                  if (productId != null) {
+                                    final existingProduct = wishListController.selectedProducts.firstWhereOrNull((p) => p.id == productId);
+                                    if (existingProduct != null) {
+                                      wishListController.selectedProducts.remove(existingProduct);
+                                    } else {
+                                      /*
+                                      final weightString = product['weight'] ?? '1';
+                                      final parsedQty = double.tryParse(
+                                        weightString.replaceAll(RegExp(r'[^0-9.]'), ''),
+                                      ) ?? 1.0;
+                                      final qty = parsedQty.toInt().clamp(1, 999);*/
+            
+                                      wishListController.selectedProducts.add(SelectedProduct(id: productId, quantity: 1));
+                                    }
+                                  }
+                                },
+                                isSelected: (product) => wishListController.selectedProducts.any((p) => p.id == product['id']),
+                                isShowSelection: wishListController.isLongPressMode,
+                                cartController: cartController,
+                                wishlistController: wishListController,
+                                showHeader: false,
+                                productsOverride: products,
+                                showFavoriteAsFilled: true,
+                                isAddToBagLoading: cartController.isAddToCartLoading.value,
+                                onAddToBag: (product) {
+                                  print("Adding to bag: ${product['name']}");
+                                  print("Adding to id: ${product['id']}");
+                                  if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                                    cartController.postCartData(productId: (product['id'] ?? ""));
+                                  }
+                                },
+                                onFavorite: (product) {
+                                  print("product name: ${product['name']}");
+                                  print("product id: ${product['id']}");
+                                  if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                                    final productId = product['id']!;
+            
+                                    if (product['isLiked'] == 'false') {
+                                      wishListController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                                        customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
+                                      });
+                                    } else {
+                                      wishListController.removeFromWishList(productId: productId ?? '');
+                                      // wishListController.removeFromWishList(productId : product["wishlistItemId"] ?? '');
+                                      customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
+                                    }
+                                  }
+                                },
+                              );
+                            }),
                           );
-                        },
-                      )
-                    : Padding(
-                        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                        child: Obx(() {
-                          final products = wishListController.filteredWishlistItems.where((item) => item.product != null).map((item) {
-                            final p = item.product!;
-                            return {
-                              'id': p.id ?? '',
-                              'name': p.name,
-                              'image': (p.images.isNotEmpty) ? p.images.first : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-                              'weight': p.weight,
-                              'price': (p.displayPrice != 0) ? '₹${p.displayPrice.toStringAsFixed(2)}' : (p.pricePerKg != 0) ? '₹${p.pricePerKg.toStringAsFixed(2)}' : '₹0.00',
-                              'mrp': p.mrp,
-                              'discount': p.offer,
-                              'offer': p.offer,
-                              'rating': p.averageRating.toString(),
-                              'isLiked': p.isLiked.toString()
-                            };
-                          }).toList();
-
-                          return ProductRecommendationsView(
-                            cWebHomeController: customerWebHomeController,
-                            onLongTap:(){
-                              print("fsdfsafsga");
-                              wishListController.isLongPressMode.value = true;
-                            },
-                            onSelectionTap: (product) {
-                              final productId = product['id'];
-                              if (productId != null) {
-                                final existingProduct = wishListController.selectedProducts.firstWhereOrNull((p) => p.id == productId);
-                                if (existingProduct != null) {
-                                  wishListController.selectedProducts.remove(existingProduct);
-                                } else {
-                               /*
-                                  final weightString = product['weight'] ?? '1';
-                                  final parsedQty = double.tryParse(
-                                    weightString.replaceAll(RegExp(r'[^0-9.]'), ''),
-                                  ) ?? 1.0;
-                                  final qty = parsedQty.toInt().clamp(1, 999);*/
-
-                                  wishListController.selectedProducts.add(SelectedProduct(id: productId, quantity: 1));
-                                }
-                              }
-                            },
-                            isSelected: (product) => wishListController.selectedProducts.any((p) => p.id == product['id']),
-                            isShowSelection:wishListController.isLongPressMode,
-                            cartController: cartController,
-                            wishlistController: wishListController,
-                              showHeader: false,
-                            productsOverride: products,
-                            showFavoriteAsFilled: true,
-                            isAddToBagLoading: cartController.isAddToCartLoading.value,
-                            onAddToBag: (product) {
-                              print("Adding to bag: ${product['name']}");
-                              print("Adding to id: ${product['id']}");
-                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                                cartController.postCartData(productId: (product['id'] ?? ""));
-                              }
-                            },
-                            onFavorite: (product) {
-                              print("product name: ${product['name']}");
-                              print("product id: ${product['id']}");
-                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                                final productId = product['id']!;
-
-                                if (product['isLiked'] == 'false') {
-                                  wishListController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                                    customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
-                                  });
-                                } else {
-                                  wishListController.removeFromWishList(productId: productId ?? '');
-                                  // wishListController.removeFromWishList(productId : product["wishlistItemId"] ?? '');
-                                  customerWebHomeController.getProductsByType(customerWebHomeController.selectedProductType.value);
-                                }
-                              }
-                            },
-                          );
-                        }),
-                      );
-              },
+                  },
+                ),
+                SizedBox(height: MediaQuery.of(context).size.height),
+              ],
             ),
-            Spacing.height(MediaQuery.of(context).size.width/10),
-            Padding(
-              padding: AppDimensions.paddingHorizontalXMedium,
-              child: Obx(() => !wishListController.isLoadingWishlist.value ?
-              CommonButton(
-                width: double.infinity,
-                backgroundColor: AppColors.greenColor,
-                text: AppTexts.subscribeItems,
-                isLoading: wishListController.isSubscribing.value,
-                onPressed: () {
-                  if (wishListController.selectedProducts.isEmpty) {
-                    Get.snackbar("No Selection", "Please select products to subscribe");
-                    return;
-                  }
-                  if (wishListController.isSubscribing.value) return;
-                  wishListController.isSubscribing.value = true;
-                  wishListController.wishListSubcribeItem(wishListController.selectedProducts);
-                },
-              ):SizedBox.shrink(),)
-            )
-          ],
-        ),
+          ),
+          Obx(
+                () {
+              return !wishListController.isLoadingWishlist.value
+                  ? Positioned(
+                bottom: 0,
+                left: 0,
+                right: 0,
+                child: Container(
+                  padding: AppDimensions.paddingAllLarge,
+                  decoration: BoxDecoration(
+                    color: AppColors.backGroundColor,
+                    boxShadow: [
+                      BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10, offset: Offset(0, -2)),
+                    ],
+                  ),
+                  child:  CommonButton(
+                    width: double.infinity,
+                    backgroundColor: AppColors.pinkMagenta,
+                    text: AppTexts.subscribeItems,
+                    isLoading: wishListController.isSubscribing.value,
+                    onPressed: () {
+                      if (wishListController.selectedProducts.isEmpty) {
+                        Constant().showCommonSnackBar(message: "Please select products to subscribe", isError: false);
+                        return;
+                      }
+                      if (wishListController.isSubscribing.value) return;
+                      wishListController.isSubscribing.value = true;
+                      wishListController.wishListSubcribeItem(wishListController.selectedProducts);
+                    },
+                  ),
+                ),
+              )
+                  : SizedBox.shrink();
+            },
+          )
+        ],
       ),
     );
   }
@@ -440,8 +444,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                       children: [
                         for (int i = 0; i < wishListController.sortOptions.length; i++) ...[
                           _buildSortOption(wishListController.sortOptions[i], setModalState),
-                          if (i < wishListController.sortOptions.length - 1)
-                            Divider(height: 1, thickness: 1, color: AppColors.blueLightGray, indent: 20, endIndent: 20),
+                          if (i < wishListController.sortOptions.length - 1) Divider(height: 1, thickness: 1, color: AppColors.blueLightGray, indent: 20, endIndent: 20),
                         ]
                       ],
                     ),
@@ -495,21 +498,15 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CommonText(
-                text: title,
-                fontSize: AppDimensions.fontMedium,
-                fontWeight: AppFontWeights.medium,
-                color: AppColors.buttonColor
-              ),
+              CommonText(text: title, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium, color: AppColors.buttonColor),
               Container(
-                width: 20.w,
-                height: 20.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
-                ),
-                child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null
-              ),
+                  width: 20.w,
+                  height: 20.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: isSelected ? Color(0xFF1A2B47) : AppColors.blueLightGray, width: 1.w),
+                  ),
+                  child: isSelected ? Icon(Icons.circle, size: 12.sp, color: AppColors.buttonColor) : null),
             ],
           ),
         ),

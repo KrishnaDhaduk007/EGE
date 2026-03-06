@@ -88,7 +88,7 @@ class CustomProductCard extends StatelessWidget {
                       },
                     ),
                   ),
-                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
+                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF" && product['offer'] != "00") Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 8.h,
                     right: 8.w,
@@ -284,7 +284,7 @@ class CustomProductCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
+                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF" && product['offer'] != "00")
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
                             decoration: BoxDecoration(
@@ -316,14 +316,14 @@ class CustomProductCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 2.h),
       decoration: BoxDecoration(
-        color: product['notify'] == 'true' ? AppColors.pinkMagenta : AppColors.blue,
+        color: AppColors.blue,
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
         child: isLoading
             ? CommonLoader(color: AppColors.backGroundColor, size: 14.sp, strokeWidth: 2.w)
             : CommonText(
-          text: product['notify'] == 'true' ? AppTexts.notifyMe : AppTexts.addToBag,
+          text: AppTexts.addToBag,
           fontSize: isMobile! ? 10.sp : AppDimensions.fontNenoSmall - 1.sp,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,
@@ -427,7 +427,7 @@ class CustomVerticalProductCard extends StatelessWidget {
                       },
                     ),
                   ),
-                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
+                  if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF" && product['offer'] != "00") Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 8.h,
                     right: 8.w,
@@ -529,7 +529,7 @@ class CustomVerticalProductCard extends StatelessWidget {
                             ],
                           ),
                         ),
-                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
+                        if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF" && product['offer'] != "00")
                           Container(
                             padding: EdgeInsets.symmetric(horizontal: (isMobile ?? false) ? 4.w : 6.w, vertical: (isMobile ?? false) ? 2.h : 4.h),
                             decoration: BoxDecoration(
