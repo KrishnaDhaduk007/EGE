@@ -260,12 +260,12 @@ class WishListController extends GetxController {
       filteredWishlistItems.value = wishlistItems.where((item) {
         final product = item.product;
         if (product == null) return false;
-        
+
         final query = searchQuery.value.toLowerCase();
         final name = product.name.toLowerCase();
         final category = product.category.toLowerCase();
         final description = product.description.toLowerCase();
-        
+
         return name.contains(query) || category.contains(query) || description.contains(query);
       }).toList();
     }
@@ -282,7 +282,7 @@ class WishListController extends GetxController {
 
   void getWishlistWithSort() {
     String? sortBy;
-    
+
     switch (selectedSortOption.value) {
       case AppTexts.highestPrice:
         sortBy = ApiParams.priceHigh;
@@ -293,7 +293,7 @@ class WishListController extends GetxController {
       default:
         sortBy = null;
     }
-    
+
     getWishlist(sortBy: sortBy);
   }
 

@@ -58,7 +58,7 @@ class NotificationController extends GetxController {
               currentPage.value = paginationData['current'] ?? page;
               totalPages.value = paginationData['pages'] ?? 1;
               totalCount.value = paginationData['total'] ?? response.unreadCount;
-              
+
               hasNextPage.value = currentPage.value < totalPages.value;
               hasPrevPage.value = currentPage.value > 1;
             } else {
@@ -67,7 +67,7 @@ class NotificationController extends GetxController {
               int itemsPerPage = 10;
               totalPages.value = (totalCount.value / itemsPerPage).ceil();
               if (totalPages.value == 0) totalPages.value = 1;
-              
+
               hasNextPage.value = currentPage.value < totalPages.value;
               hasPrevPage.value = currentPage.value > 1;
             }
