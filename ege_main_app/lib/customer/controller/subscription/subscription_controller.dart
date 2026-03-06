@@ -33,7 +33,6 @@ class SubscriptionController extends GetxController {
 @override
   void onInit() {
     getSubscriptionPlans();
-    // getSubscriptionById(subscriptionId: "690e399de9c660dda6ded124");
     super.onInit();
   }
 
@@ -46,7 +45,7 @@ class SubscriptionController extends GetxController {
     print('Removed ${product.name} from favorites');
   }
 
-  void getSubscriptionPlans() {
+   getSubscriptionPlans() {
     allSubscriptionProducts.value=[];
     isSubscriptionPlansLoading(true);
     ApiClient().getRequest<Map<String, dynamic>>(
@@ -54,6 +53,7 @@ class SubscriptionController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isSubscriptionPlansLoading(false);
+          print("isSubscriptionPlansLoading : ");
             final parsedData = SubscriptionPlansModel.fromJson(data);
             subscriptionPlansData.value = parsedData;
             subscriptionPlansData.value?.subscriptionPlans?.forEach((element) {
@@ -87,6 +87,7 @@ class SubscriptionController extends GetxController {
           isSubscribeLoading(false);
           final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? AppTexts.successfullySubscribedToPlan;
           Constant().showCommonSnackBar(message: responseMessage);
+          getSubscriptionPlans();
           // planCheck.value = true;
           Get.back();
         },

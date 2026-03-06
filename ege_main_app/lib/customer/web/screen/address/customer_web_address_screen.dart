@@ -9,15 +9,20 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../widgets/common_loader/common_loader.dart';
+import '../../../controller/settings/settings_controller.dart';
+import '../../../mobile/screens/settings/address/address_screen.dart';
+import '../../../mobile/screens/settings/address/new_address_screen.dart';
 import '../../../widgets/constant_widget.dart';
 
 class CustomerWebAddressScreen extends StatelessWidget {
   final ProductSearchController searchController = Get.put(ProductSearchController());
-  final AddressController controller = Get.put(AddressController());
 
   CustomerWebAddressScreen({super.key});
+  final SettingsController controller = Get.put(SettingsController());
 
   @override
   Widget build(BuildContext context) {
@@ -34,88 +39,90 @@ class CustomerWebAddressScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
-                mainAxisAlignment:
-                MainAxisAlignment.spaceBetween,
-                children: [
-                  CommonText(
-                    text: AppTexts.selectLanguage,
-                    color: AppColors.buttonColor,
-                    fontSize:
-                    AppDimensions.fontSmall,
-                    fontWeight: AppFontWeights.bold
-                  ),
-                  CommonButton(height: 40,
-                    text: AppTexts.edit,
-                    backgroundColor:
-                    Colors.transparent,
-                    textColor: AppColors.darkOrange,
-                    borderColor: AppColors.darkOrange,
-                    icon: getSvgImage(ImagePath.edit, color: AppColors.darkOrange),
-                    onPressed: () {
-                      // Add new address logic here
-                    },
-                  ),
-                ],
+            mainAxisAlignment:
+            MainAxisAlignment.spaceBetween,
+            children: [
+              CommonText(
+                  text: AppTexts.selectAddress,
+                  color: AppColors.buttonColor,
+                  fontSize:
+                  AppDimensions.fontSmall,
+                  fontWeight: AppFontWeights.bold
               ),
-              Spacing.height(20),
-              // Row(
-              //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              //   children: [
-              //     CommonText(
-              //       text: "Address",
-              //       // text: "Address",
-              //       color: AppColors.buttonColor,
-              //       fontSize: AppDimensions.fontXLarge32,
-              //       fontWeight: AppFontWeights.bold,
-              //     ),
-              //     CommonButton(
-              //       text: 'New Address',
-              //       backgroundColor: Colors.transparent,
-              //       textColor: AppColors.buttonColor,
-              //       borderColor: AppColors.buttonColor,
-              //       onPressed: () {
-              //         // Add new address logic here
-              //       },
-              //     ),
-              //   ],
-              // ),
-              // Spacing.height(30),
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  childAspectRatio: 1.6
-                ),
-                itemCount: controller.addressList.length,
-                itemBuilder: (context, index) {
-                  final address = controller.addressList[index];
-                  return Obx(() => GestureDetector(
-                    onTap: () {
-                      controller.selectAddress(index);
-                      // showDialog(
-                      //   context: context,
-                      //   builder: (context) {
-                      //     return Dialog(
-                      //       insetPadding: EdgeInsets.symmetric(horizontal: 40.w, vertical: 24.h),
-                      //       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
-                      //       child: SizedBox(
-                      //         width: 600,
-                      //         child: CancelOrderScreen(isCancelOrderDialog: true),
-                      //       ),
-                      //     );
-                      //   },
-                      // );
+              CommonButton(height: 40,
+                text: AppTexts.edit,
+                backgroundColor:
+                Colors.transparent,
+                textColor: AppColors.darkOrange,
+                borderColor: AppColors.darkOrange,
+                icon: getSvgImage(ImagePath.edit, color: AppColors.darkOrange),
+                onPressed: () {
+                  final selectedAddress = controller.filteredAddressList[controller.selectedAddIndex.value];
+                  controller.populateFormForEdit(selectedAddress);
+                  showDialog(
+                    context: context,
+                    builder: (_) {
+                      return Dialog(
+                        clipBehavior: Clip.antiAlias,
+                        backgroundColor: AppColors.backGroundColor,insetPadding: EdgeInsets.symmetric(horizontal: 400,vertical: 40),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45.r)),
+                        child:NewAddressScreen(isEditAddress: true),
+                      );
                     },
-                    child: CWebAddressCard(
-                      addressData: address,
-                      isSelected: controller.selectedIndex.value == index,
-                    ),
-                  ));
+                  );
                 },
               ),
+            ],
+          ),
+              Spacing.height(20),
+              Obx(() {
+                  if (controller.isLoadingAddresses.value) {
+                    return CommonLoader();
+                  }
+
+                  final addressList = controller.filteredAddressList;
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 3,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                        childAspectRatio: 1.6
+                    ),
+                    itemCount:  addressList.length,
+                    itemBuilder: (context, index) {
+                      return Obx(() => GestureDetector(
+                        onTap: () => controller.selectedAddIndex.value = index,
+                        child: CWebAddressCard(
+                          addressData: addressList[index],
+                          isSelected: controller.selectedAddIndex.value == index,
+                        ),
+                      ));
+                    },
+                  );
+                },),
+              Spacing.height(16),
+              CommonButton(
+            width: double.infinity,
+            text: 'New Address',
+            backgroundColor: Colors.transparent,
+            textColor: AppColors.pinkMagenta,
+            borderColor: AppColors.pinkMagenta,
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (_) {
+                  return Dialog(
+                    clipBehavior: Clip.antiAlias,
+                    backgroundColor: AppColors.backGroundColor,insetPadding: EdgeInsets.symmetric(horizontal: 400,vertical: 40),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45.r)),
+                    child:NewAddressScreen(isEditAddress: false),
+                  );
+                },
+              );
+            },
+          )
             ],
           ),
         ),

@@ -20,81 +20,66 @@ class CustomerMobilePushNotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.backGroundColor,
-      appBar: CommonAppBar(
-        leading: InkWell(
-          splashColor: AppColors.transparent,
-          onTap: () {},
-          child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
-        ),
-        title: AppTexts.pushNotifications,
-        actions: [
-          getSvgImage("alert-circle.svg"),
-          Spacing.width(15)
-        ],
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Row(
-            //   children: [
-            //     const Text(
-            //       "Notifications settings",
-            //       style: TextStyle(
-            //         fontSize: 20,
-            //         fontWeight: FontWeight.bold,
-            //         color: Colors.black87,
-            //       ),
-            //     ),
-            //     Spacing.width(10),
-            //     getSvgImage("alert-circle.svg")
-            //   ],
-            // ),
-            Spacing.height(10),
+    return  Padding(
+      padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Row(
+          //   children: [
+          //     const Text(
+          //       "Notifications settings",
+          //       style: TextStyle(
+          //         fontSize: 20,
+          //         fontWeight: FontWeight.bold,
+          //         color: Colors.black87,
+          //       ),
+          //     ),
+          //     Spacing.width(10),
+          //     getSvgImage("alert-circle.svg")
+          //   ],
+          // ),
+          Spacing.height(10),
 
-            CommonText(
-              text: AppTexts.activity,
-              color: AppColors.blueLightGray,
-              fontSize: AppDimensions.fontXMedium,
-              fontWeight: FontWeight.w700,
-            ),
-            Spacing.height(24),
-            _notificationTile(AppTexts.orderStatus, controller.orderStatus),
-            _notificationTile(AppTexts.offers, controller.offers),
-            _notificationTile(AppTexts.newUpdates, controller.newUpdates),
-            _notificationTile(AppTexts.subscriptions, controller.subscriptions),
-            _notificationTile(AppTexts.loginAlerts, controller.loginAlerts,isLast: true),
-            CommonText(
+          CommonText(
+            text: AppTexts.activity,
+            color: AppColors.blueLightGray,
+            fontSize: AppDimensions.fontXMedium,
+            fontWeight: FontWeight.w700,
+          ),
+          Spacing.height(24),
+          _notificationTile(AppTexts.orderStatus, controller.orderStatus),
+          _notificationTile(AppTexts.offers, controller.offers),
+          _notificationTile(AppTexts.newUpdates, controller.newUpdates),
+          _notificationTile(AppTexts.subscriptions, controller.subscriptions),
+          _notificationTile(AppTexts.loginAlerts, controller.loginAlerts,isLast: true),
+          CommonText(
               text: AppTexts.promo,
               color: AppColors.blueLightGray,
               fontSize: AppDimensions.fontXMedium,
               fontWeight: FontWeight.w700
-            ),
-            Spacing.height(24),
-            _notificationTile(
-              AppTexts.recommendations,
-              controller.recommendations,
-              isLast: true,
-              subTitle: AppTexts.enjoySpecialMarkedShopShippingDiscounts,
-              isSubText: true,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                CommonButton(
-                  text: AppTexts.saveChanges,padding: EdgeInsets.symmetric(horizontal: 30),
-                  fontSize: 10,height: 35,
-                  textColor: AppColors.backGroundColor,
-                  backgroundColor: AppColors.buttonColor,
-                  onPressed: () {},
-                )
-              ],
-            )
-          ],
-        ),
+          ),
+          Spacing.height(24),
+          _notificationTile(
+            AppTexts.recommendations,
+            controller.recommendations,
+            isLast: true,
+            subTitle: AppTexts.enjoySpecialMarkedShopShippingDiscounts,
+            isSubText: true,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              CommonButton(
+                text: AppTexts.saveChanges,padding: EdgeInsets.symmetric(horizontal: 30),
+                fontSize: 10,height: 35,
+                textColor: AppColors.backGroundColor,
+                backgroundColor: AppColors.buttonColor,
+                onPressed: () {},
+              )
+            ],
+          )
+        ],
       ),
     );
   }

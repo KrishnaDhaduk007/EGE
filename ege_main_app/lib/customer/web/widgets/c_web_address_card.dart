@@ -8,8 +8,10 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../models/settings/address/address_model.dart';
+
 class CWebAddressCard extends StatelessWidget {
-  final AddressData addressData;
+  final GetAddressModel addressData;
   final bool isSelected;
 
   const CWebAddressCard({
@@ -43,7 +45,7 @@ class CWebAddressCard extends StatelessWidget {
               ),
               Spacing.width(8),
               CommonText(
-                text: addressData.type,
+                text: addressData.label,
                 color: AppColors.buttonColor,
                 fontSize: AppDimensions.fontSmall,
                 fontWeight: FontWeight.w700,

@@ -11,6 +11,12 @@ import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../delivery/controller/history/delivery_history_controller.dart';
+import '../../../../delivery/model/history/delivery_history_model.dart';
+import '../../../../utils/app_texts.dart';
+import '../../../../widgets/common_loader/common_loader.dart';
+import '../../../../widgets/no_data/no_data_found.dart';
+import '../../../mobile/screens/order_waiting_payment/customer_mobile_order_status_screen.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../widgets/common_web_footer.dart';
 
@@ -24,6 +30,8 @@ class CustomerWebMyOrderScreen extends StatefulWidget {
 }
 
 class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
+  final HistoryController historyController = Get.put(HistoryController());
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,7 +52,7 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
                   Row(
                     children: [
                       CommonText(
-                        text: "My Order",
+                        text: AppTexts.myOrder,
                         fontSize: AppDimensions.fontMedium,
                         color: AppColors.buttonColor,
                         fontWeight: AppFontWeights.bold,
@@ -54,13 +62,16 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
                       ...myOrderController.filters.asMap().entries.map((entry) {
                         int index = entry.key;
                         var filter = entry.value;
-                        return Obx(() => FilterButton(
-                          label: filter['label'],
-                          icon: filter['icon'],
-                          isHighlighted: myOrderController.selectedFilterIndex.value == index,
-                          onTap: () {
-                            myOrderController.selectedFilterIndex.value = index;
-                          },
+                        return Obx(() => Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: FilterButton(
+                            label: filter['label'],
+                            icon: filter['icon'],
+                            isHighlighted: myOrderController.selectedFilterIndex.value == index,
+                            onTap: () {
+                              myOrderController.selectedFilterIndex.value = index;
+                            },
+                          ),
                         ));
                       }).toList(),
                     ],
@@ -84,19 +95,31 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
                         crossAxisCount = 1;
                       }
                       final childAspectRatio = 1.2;
-                      return GridView.builder(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: myOrderController.orders.length,
-                        padding: EdgeInsets.zero,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: crossAxisCount,       // <-- use the computed value
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
-                          childAspectRatio: childAspectRatio,
-                        ),
-                        itemBuilder: (_, i) => OrderCard(order: myOrderController.orders[i]),
-                      );
+                      return  Obx(() {
+                        List<DeliveryHistoryModel> filteredOrders = myOrderController.filterOrdersByStatus(historyController.deliveryHistory);
+
+                      if (historyController.isHistoryLoading.value) {
+                          return Padding(padding: EdgeInsets.all(20), child: Center(child: CommonLoader()));
+                        }
+
+                        if (historyController.deliveryHistory.isEmpty ||filteredOrders.isEmpty ) {
+                          return Center(child: NoDataFound(message: AppTexts.noOrdersFound));
+                        }
+
+                        return GridView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount:  filteredOrders.length,
+                          padding: EdgeInsets.zero,
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: crossAxisCount,       // <-- use the computed value
+                            crossAxisSpacing: 16,
+                            mainAxisSpacing: 16,
+                            childAspectRatio: childAspectRatio,
+                          ),
+                          itemBuilder: (_, i) => OrderCard(deliveryHistory: filteredOrders[i]),
+                        );
+                      },);
                     },
                   ),
                   Spacing.height(40),
@@ -115,22 +138,30 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
 }
 
 class OrderCard extends StatelessWidget {
-  final OrderItem order;
+   OrderCard({super.key, required this.deliveryHistory});
 
-  const OrderCard({super.key, required this.order});
+  final MyOrderController myOrderController = Get.put(MyOrderController());
+  final DeliveryHistoryModel deliveryHistory;
+
+  int get filter => myOrderController.selectedFilterIndex.value;
+
+  String getButtonText() {
+    if (filter == 2) return deliveryHistory.status;
+    if (filter == 1) return AppTexts.addReview;
+    if (filter == 0) return AppTexts.trackOrder;
+    return AppTexts.viewDetails;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final product = deliveryHistory.products.isNotEmpty ? deliveryHistory.products.first : null;
     return Container(
-      // margin: EdgeInsets.only(bottom: 16.h),
       padding: EdgeInsets.all(20.r),
       decoration: BoxDecoration(
-        // color: Colors.white,
           border: Border.all(color: AppColors.lightGray),
           borderRadius: BorderRadius.circular(16.r)),
       child: Column(
         children: [
-          // Store Header
           Row(
             children: [
               Icon(
@@ -141,7 +172,7 @@ class OrderCard extends StatelessWidget {
               Spacing.width(12),
               Expanded(
                 child: CommonText(
-                  text: order.storeName,
+                  text: product?.name ?? '-',
                   fontSize: AppDimensions.fontNenoSmall,
                   fontWeight: AppFontWeights.bold,
                   overflow: TextOverflow.ellipsis,
@@ -154,32 +185,14 @@ class OrderCard extends StatelessWidget {
                   return Container(
                     padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                     decoration: BoxDecoration(
-                      color: myOrderController.selectedFilterIndex.value == 3
-                          ? Color(0xffFFF0F0)
-                          : myOrderController.selectedFilterIndex.value == 2
-                          ? Color(0xffF2FDF6)
-                          : myOrderController.selectedFilterIndex.value == 1
-                          ? Color(0xffFFF5EA)
-                          : AppColors.lightXXGray,
+                      color:myOrderController.getStatusBgColor(),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: CommonText(
-                      text: myOrderController.selectedFilterIndex.value == 3
-                          ? "Canceled"
-                          : myOrderController.selectedFilterIndex.value == 2
-                          ? "Completed"
-                          : myOrderController.selectedFilterIndex.value == 1
-                          ? "In Progress"
-                          : "Waiting Payment",
+                      text: myOrderController.getStatusText(),
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.bold,
-                      color: myOrderController.selectedFilterIndex.value == 3
-                          ? AppColors.alertRed
-                          : myOrderController.selectedFilterIndex.value == 2
-                          ? AppColors.pinkMagenta
-                          : myOrderController.selectedFilterIndex.value == 1
-                          ? AppColors.darkOrange
-                          : AppColors.buttonColor,
+                      color:myOrderController.getStatusTextColor(),
                     ),
                   );
                 },
@@ -189,7 +202,6 @@ class OrderCard extends StatelessWidget {
           Spacing.height(10),
           Divider(color: AppColors.lightGray),
           Spacing.height(5),
-          // Product Details
           Row(
             children: [
               Container(
@@ -201,7 +213,16 @@ class OrderCard extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(12),
-                  child: getAssetImage("mushrooms.png", boxFit: BoxFit.cover),
+                  child: product != null && product.image.isNotEmpty
+                      ? Image.network(
+                    product.image,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.error),
+                  )
+                      : getAssetImage(
+                    "mushrooms.png",
+                    boxFit: BoxFit.cover,
+                  )
                 ),
               ),
               Spacing.width(16),
@@ -210,19 +231,19 @@ class OrderCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CommonText(
-                      text: order.productName,
+                      text:product?.name ?? '-',
                       fontSize: AppDimensions.fontNenoSmall,
                       fontWeight: AppFontWeights.bold,
                     ),
                     Spacing.height(4),
                     CommonText(
-                      text: 'Quantity: ${order.quantity}',
+                      text: '${AppTexts.quantity}: ${product?.qty ?? 0}',
                       fontSize: AppDimensions.fontNenoSmall,
                       fontWeight: AppFontWeights.medium,
                     ),
                     Spacing.height(5),
                     CommonText(
-                      text: '₹${order.price.toStringAsFixed(2)}',
+                      text: '₹${product?.price.toStringAsFixed(2) ?? '0.00'}',
                       fontSize: AppDimensions.fontNenoSmall,
                       fontWeight: AppFontWeights.bold,
                     ),
@@ -231,43 +252,10 @@ class OrderCard extends StatelessWidget {
               ),
             ],
           ),
-          Obx(
-                () {
-              return myOrderController.selectedFilterIndex.value == 0
-                  ? SizedBox()
-                  : Column(
-                children: [
-                  Spacing.height(5),
-                  Divider(color: AppColors.lightGray),
-                  Spacing.height(8),
-                  myOrderController.selectedFilterIndex.value == 0
-                      ? SizedBox()
-                      : Row(
-                    children: [
-                      CommonText(
-                        text: '2 more item',
-                        fontSize: 10,
-                        fontWeight: AppFontWeights.medium,
-                      ),
-                      Spacer(),
-                      Icon(
-                        Icons.arrow_forward_ios,
-                        size: 10.sp,
-                        color: AppColors.buttonColor,
-                      ),
-                    ],
-                  ),
-                  Spacing.height(8),
-                  Divider(color: AppColors.lightGray),
-                ],
-              );
-            },
-          ),
           Spacing.height(15),
-          // Order Total and Pay Button
           Obx(
                 () {
-              return myOrderController.selectedFilterIndex.value == 3
+              return myOrderController.selectedFilterIndex.value == 2
                   ? Row(
                 children: [
                   Column(
@@ -297,7 +285,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       CommonText(
-                        text: '₹${order.price.toStringAsFixed(2)}',
+                        text: '₹${product?.price.toStringAsFixed(2) ?? '0.00'}',
                         fontSize: AppDimensions.fontNenoSmall,
                         fontWeight: AppFontWeights.bold,
                       ),
@@ -318,7 +306,7 @@ class OrderCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       CommonText(
-                        text: '₹${order.price.toStringAsFixed(2)}',
+                        text: '₹${product?.price.toStringAsFixed(2) ?? '0.00'}',
                         fontSize: AppDimensions.fontNenoSmall,
                         fontWeight: AppFontWeights.bold,
                       ),
@@ -328,12 +316,9 @@ class OrderCard extends StatelessWidget {
                         () {
                       return CommonButton(
                         width: 100,
-                        height: 40,backgroundColor: AppColors.darkGreen,
-                        text: myOrderController.selectedFilterIndex.value == 2
-                            ? order.status
-                            : myOrderController.selectedFilterIndex.value == 1
-                            ? "Track Order"
-                            : "Pay Now",
+                        height: 40,
+                        backgroundColor: AppColors.pinkMagenta,
+                        text: getButtonText(),
                         fontSize: 10,
                         onPressed: () {
                           Get.to(CustomerMobileDetailOrderScreen(orderId: "",));

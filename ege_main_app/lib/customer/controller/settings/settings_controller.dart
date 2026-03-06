@@ -23,6 +23,12 @@ class SettingsController extends GetxController {
   final RxList<GetAddressModel> filteredAddressList = <GetAddressModel>[].obs;
   final RxDouble selectedLatitude = 0.0.obs;
   final RxDouble selectedLongitude = 0.0.obs;
+  var selectedIndex = 0.obs;
+
+  void selectAddress(int index) {
+    selectedIndex.value = index;
+    print("Selected Index: $index");
+  }
 
   void clearSearch() {
     searchController.clear();

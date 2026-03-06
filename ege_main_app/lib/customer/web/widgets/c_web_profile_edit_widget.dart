@@ -241,6 +241,7 @@ class ProfileEditWidget extends StatefulWidget {
   final Function(Map<String, String>) onSave;
   final VoidCallback? onCancel;
   final bool isShowAddress;
+  final bool  isLoading ;
 
 
   const ProfileEditWidget({
@@ -253,6 +254,7 @@ class ProfileEditWidget extends StatefulWidget {
     required this.onSave,
     this.onCancel,
     this.isShowAddress = true,
+    required this.isLoading,
   });
 
   @override
@@ -314,7 +316,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                         color: AppColors.backGroundColor,
                         shape: BoxShape.circle,
                         image: DecorationImage(
-                            image: NetworkImage(widget.profileImageUrl ??"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"))),
+                            image: NetworkImage(widget.profileImageUrl ??"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSg5rJ9bo6bWmO5V55oahnFe3fH8B38cp6guQ&s"),fit: BoxFit.cover)),
                   ),
                   Positioned(
                     bottom: 0,
@@ -465,6 +467,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           child: CommonButton(
             text: AppTexts.update,
             backgroundColor: AppColors.buttonColor,
+            isLoading: widget.isLoading,
             textColor: AppColors.backGroundColor,
             onPressed: () {
               if (_formKey.currentState!.validate()) {

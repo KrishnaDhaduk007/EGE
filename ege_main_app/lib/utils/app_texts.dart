@@ -225,6 +225,7 @@ class AppTexts {
   static const String privacyAndPolicy = "Privacy & Policy";
   static const String earnings = "Earnings";
   static const String selectLanguage = "Select Language";
+  static const String selectAddress = "Select Address";
   static const String vehicle = "Vehicle";
   static const String inventory = "Inventory";
   static const String analytics = "Analytics";

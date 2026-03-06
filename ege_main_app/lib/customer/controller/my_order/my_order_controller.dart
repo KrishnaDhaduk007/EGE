@@ -38,10 +38,7 @@ class MyOrderController extends GetxController {
 
   final List<Map<String, dynamic>> filters = [
     {'label': 'Assigned ', 'isHighlighted': true},
-    {'label': 'Pending', 'isHighlighted': false},
     {'label': 'Completed', 'isHighlighted': false},
-    // {'label': 'Received', 'isHighlighted': false}, // Temporarily hidden
-    // {'label': 'Confirmed', 'isHighlighted': false}, // Temporarily hidden
     {'label': 'Cancelled', 'isHighlighted': false},
   ];
 
@@ -57,11 +54,11 @@ class MyOrderController extends GetxController {
           filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
           break;
         case 1:
-          selectedStatus = AppTexts.pending;
+          selectedStatus = AppTexts.completed;
           filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
           break;
         case 2:
-          selectedStatus = AppTexts.completed;
+          selectedStatus = AppTexts.cancelled;
           filterStatus = deliveryHistory.status.toLowerCase() == selectedStatus.toLowerCase();
           break;
         // case 3:
@@ -91,9 +88,9 @@ class MyOrderController extends GetxController {
       case 0:
         return AppTexts.assigned;
       case 1:
-        return AppTexts.pending;
-      case 2:
         return AppTexts.completed;
+      case 2:
+        return AppTexts.canceled;
       // case 3:
       //   return AppTexts.received;
       // case 4:
@@ -108,11 +105,11 @@ class MyOrderController extends GetxController {
   Color getStatusBgColor() {
     switch (selectedFilterIndex.value) {
       case 0:
-        return AppColors.buttonColor.withOpacity(0.09);
+        return AppColors.buttonColor.withOpacity(0.05);
       case 1:
-        return const Color(0xffFFF5EA);
-      case 2:
         return const Color(0xFFF2FDF6);
+      case 2:
+        return AppColors.blue.withOpacity(0.09);
       // case 3:
       //   return AppColors.pinkMagenta.withOpacity(0.09);
       // case 4:
@@ -129,9 +126,9 @@ class MyOrderController extends GetxController {
       case 0:
         return AppColors.buttonColor;
       case 1:
-        return AppColors.darkOrange;
-      case 2:
         return AppColors.successGreen;
+      case 2:
+        return AppColors.alertRed;
       // case 3:
       //   return AppColors.pinkMagenta;
       // case 4:

@@ -100,12 +100,7 @@ class ProfileController extends GetxController {
       'icon': 'location.svg',
       'title': 'Notifications',
       'onTap': () {},
-    },
-    {
-      'icon': 'language.svg',
-      'title': 'Language',
-      'onTap': () {},
-    },
+    }
   ];
 
   final List<Map<String, dynamic>> othersMenuItems = [
@@ -171,7 +166,7 @@ class ProfileController extends GetxController {
 
   Rx<GetProfileModel?> profileData = Rx<GetProfileModel?>(null);
   RxBool isProfileLoading = false.obs;
-  
+
   /// CO2 Summary Section
   Rx<CO2SummaryModel?> co2SummaryData = Rx<CO2SummaryModel?>(null);
   RxBool isCO2SummaryLoading = false.obs;

@@ -528,25 +528,28 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        side: BorderSide(color: isHighlighted ? AppColors.darkOrange : AppColors.borderColor),
-        foregroundColor: AppColors.backGroundColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      ),
-      onPressed: onTap,
-      child: Row(
-        children: [
-          CommonText(text: label, color: isHighlighted ? AppColors.darkOrange : AppColors.buttonColor, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium),
-          if (icon != null) ...[
-            Spacing.width(4),
-            Padding(
-              padding: EdgeInsets.only(top: 4.h),
-              child: Icon(icon, size: 20.sp, color: isHighlighted ? AppColors.darkOrange : AppColors.buttonColor),
-            ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          side: BorderSide(color: isHighlighted ? AppColors.darkOrange : AppColors.borderColor),
+          foregroundColor: AppColors.backGroundColor,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        ),
+        onPressed: onTap,
+        child: Row(
+          children: [
+            CommonText(text: label, color: isHighlighted ? AppColors.darkOrange : AppColors.buttonColor, fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium),
+            if (icon != null) ...[
+              Spacing.width(4),
+              Padding(
+                padding: EdgeInsets.only(top: 4.h),
+                child: Icon(icon, size: 20.sp, color: isHighlighted ? AppColors.darkOrange : AppColors.buttonColor),
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
@@ -55,6 +57,7 @@ class CustomProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("product['image']--> ${product['image']}");
     final controller = Get.find<CWebHomeController>();
     final w = MediaQuery.of(context).size.width;
     final mobile = isMobile ?? (w < 600);

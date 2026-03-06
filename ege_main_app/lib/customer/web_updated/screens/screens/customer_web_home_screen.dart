@@ -21,6 +21,7 @@ import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/subscription/subscription_controller.dart';
 import '../../../mobile/screens/home/customer_mobile_home_screen.dart';
 import '../../../web/screen/order/customer_web_order_details_screen.dart';
+import '../../../web/screen/order/customer_web_order_screen.dart';
 import '../../../widgets/best_sellers_widget.dart';
 import '../../../widgets/common_text.dart';
 
@@ -36,7 +37,8 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
-  final SubscriptionController subscriptionController = Get.put(SubscriptionController());
+  final SubscriptionController subscriptionController =
+      Get.put(SubscriptionController());
 
   @override
   void initState() {
@@ -64,10 +66,18 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CommonHeaderWidget(isTopBanner: true,controller: homeController.searchController,   onChanged: (value) => homeController.onSearchChanged(value),
-            bagOnTap: (){
-              Get.to(CustomerWebMyOrderDetailsScreen());
-            },
+            CommonHeaderWidget(
+              notiflyOnTap: () {
+                Get.to(CustomerWebMyOrderScreen());
+              },
+              isTopBanner: true,
+              controller: homeController.searchController,
+              onChanged: (value) => homeController.onSearchChanged(
+                value,
+              ),
+              bagOnTap: () {
+                Get.to(CustomerWebMyOrderDetailsScreen());
+              },
             ),
             Padding(
               padding: _pagePadding(w),
@@ -75,89 +85,110 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                 Spacing.height(isMobile ? 16 : 24),
+                  Spacing.height(isMobile ? 16 : 24),
                   const CWebOfferBannerView(),
                   Spacing.height(isMobile ? 12 : 15),
                   const CategoryCircles(),
                   Spacing.height(isMobile ? 16 : 20),
-                  Obx(() {
-                    final flashSaleProductData = homeController.flashSaleList.map((p) => {
-                      'id': p.id ?? '',
-                      'name': p.name ?? '',
-                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                      'weight': p.weight ?? '0 kg',
-                      'price': (p.displayPrice != null && p.displayPrice != 0)
-                          ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
-                      'mrp': p.mrp ?? '00',
-                      'discount': p.offer ?? '00',
-                      'offer': p.offer ?? '00',
-                      'rating': p.averageRating?.toString() ?? '0.0',
-                      'isLiked': p.isLiked?.toString() ?? 'false'
-                    })
-                        .toList();
-                    return homeController.isFlashSaleLoading.value ? CommonLoader() : TrendingNowSection(
-                      cartController: cartController,
-                      wishlistController: wishlistController,
-                      isGridView: true,
-                      isCarbonView: true,
-                      isHeader: true,
-                      titleText: "Trending right now",isShowAddToBag: true,
-                      lastRow: false,
-                      searchQuery: homeController.searchQuery.value,
-                      productsOverride: flashSaleProductData,
-                      onAddToBag: (product) {
-                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(productId: (product['id'] ?? ""));
-                        }
-                      },
-                      onFavorite: (product) {
-                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                          final productId = product['id']!;
-                          if(product['isLiked'] == 'false') {
-                            wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                              homeController.getFlashSale();
-                            });
-                          } else {
-                            wishlistController.removeFromWishList(productId: productId ?? '');
-                            homeController.getFlashSale();
-                          }
-                        }
-                      },
-                    );
-                  },
+                  Obx(
+                    () {
+                      final flashSaleProductData = homeController.flashSaleList
+                          .map((p) => {
+                                'id': p.id ?? '',
+                                'name': p.name ?? '',
+                                'image':
+                                    (p.images != null && p.images!.isNotEmpty)
+                                        ? p.images!.first
+                                        : '',
+                                'weight': p.weight ?? '0 kg',
+                                'price': (p.displayPrice != null &&
+                                        p.displayPrice != 0)
+                                    ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                                    : (p.pricePerKg != null &&
+                                            p.pricePerKg != 0)
+                                        ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                                        : '₹0.00',
+                                'mrp': p.mrp ?? '00',
+                                'discount': p.offer ?? '00',
+                                'offer': p.offer ?? '00',
+                                'rating': p.averageRating?.toString() ?? '0.0',
+                                'isLiked': p.isLiked?.toString() ?? 'false'
+                              })
+                          .toList();
+                      return homeController.isFlashSaleLoading.value
+                          ? CommonLoader()
+                          : TrendingNowSection(
+                              cartController: cartController,
+                              wishlistController: wishlistController,
+                              isGridView: true,
+                              isCarbonView: true,
+                              isHeader: true,
+                              titleText: "Trending right now",
+                              isShowAddToBag: true,
+                              lastRow: false,
+                              searchQuery: homeController.searchQuery.value,
+                              productsOverride: flashSaleProductData,
+                              onAddToBag: (product) {
+                                if (product['id'] != null &&
+                                    product['id'].toString().isNotEmpty) {
+                                  cartController.postCartData(
+                                      productId: (product['id'] ?? ""));
+                                }
+                              },
+                              onFavorite: (product) {
+                                if (product['id'] != null &&
+                                    product['id'].toString().isNotEmpty) {
+                                  final productId = product['id']!;
+                                  if (product['isLiked'] == 'false') {
+                                    wishlistController.addToWishlist(productId,
+                                        onSuccess: (wishlistItemId) {
+                                      homeController.getFlashSale();
+                                    });
+                                  } else {
+                                    wishlistController.removeFromWishList(
+                                        productId: productId ?? '');
+                                    homeController.getFlashSale();
+                                  }
+                                }
+                              },
+                            );
+                    },
                   ),
-
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
-                  Obx(() => homeController.isBestSellersLoading.value 
-                    ? CommonLoader()
-                    : BannerWithCategoriesSection(
-                        products: homeController.bestSellersList,
-                      )),
+                  Obx(() => homeController.isBestSellersLoading.value
+                      ? CommonLoader()
+                      : BannerWithCategoriesSection(
+                          products: homeController.bestSellersList,
+                        )),
                   Spacing.height(isMobile ? 12 : 15),
                   Divider(color: AppColors.blueLightGray.withOpacity(0.5)),
                   Spacing.height(isMobile ? 12 : 15),
-                        const OfferCardsListView(),
+                  const OfferCardsListView(),
                   Spacing.height(isMobile ? 24 : 35),
                   Obx(() {
                     final products = cWebHomeController.productTypeList
                         .map((p) => {
-                      'id': p.id ?? '',
-                      'name': p.name ?? '',
-                      'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                      'weight': p.weight ?? '0 kg',
-                      'price': (p.displayPrice != null && p.displayPrice != 0)
-                          ? '₹${p.displayPrice!.toStringAsFixed(2)}'
-                          : (p.pricePerKg != null && p.pricePerKg != 0)
-                          ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                          : '₹0.00',
-                      'mrp': p.mrp ?? '00',
-                      'discount': p.offer ?? '00',
-                      'offer': p.offer ?? '00',
-                      'rating': p.averageRating?.toString() ?? '0.0',
-                      'isLiked': p.isLiked?.toString() ?? 'false',
-                    })
+                              'id': p.id ?? '',
+                              'name': p.name ?? '',
+                              'image':
+                                  (p.images != null && p.images!.isNotEmpty)
+                                      ? p.images!.first
+                                      : '',
+                              'weight': p.weight ?? '0 kg',
+                              'price': (p.displayPrice != null &&
+                                      p.displayPrice != 0)
+                                  ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                                  : (p.pricePerKg != null && p.pricePerKg != 0)
+                                      ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                                      : '₹0.00',
+                              'mrp': p.mrp ?? '00',
+                              'discount': p.offer ?? '00',
+                              'offer': p.offer ?? '00',
+                              'rating': p.averageRating?.toString() ?? '0.0',
+                              'isLiked': p.isLiked?.toString() ?? 'false',
+                            })
                         .toList();
 
                     return ProductRecommendationsView(
@@ -169,22 +200,30 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       showLastWidget: true,
                       searchQuery: homeController.searchQuery.value,
                       isLoading: cWebHomeController.isProductTypeLoading.value,
-                      isAddToBagLoading: cartController.isAddToCartLoading.value,
+                      isAddToBagLoading:
+                          cartController.isAddToCartLoading.value,
                       onAddToBag: (product) {
-                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        if (product['id'] != null &&
+                            product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(
+                              productId: (product['id'] ?? ""));
                         }
                       },
                       onFavorite: (product) {
-                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                        if (product['id'] != null &&
+                            product['id'].toString().isNotEmpty) {
                           final productId = product['id']!;
                           if (product['isLiked'] == 'false') {
-                            wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                              cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                            wishlistController.addToWishlist(productId,
+                                onSuccess: (wishlistItemId) {
+                              cWebHomeController.getProductsByType(
+                                  cWebHomeController.selectedProductType.value);
                             });
                           } else {
-                            wishlistController.removeFromWishList(productId: product["id"] ?? '');
-                            cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                            wishlistController.removeFromWishList(
+                                productId: product["id"] ?? '');
+                            cWebHomeController.getProductsByType(
+                                cWebHomeController.selectedProductType.value);
                           }
                         }
                       },
@@ -192,18 +231,21 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   }),
                   Spacing.height(isMobile ? 12 : 15),
                   Obx(() {
-                    return subscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
-                    SubscriptionPackSection(title: 'Subscription pack',
-                      subscriptionController: subscriptionController,
-                      searchQuery: homeController.searchQuery.value,
-                      onTap: (name) {
-                        // Get.to(() => CustomerMobileSubscriptionScreen());
-                        // Get.to(() => SubscriptionListScreen(titleText:name));
-                      },
-                      seeAllOnTap: () {
-                        // Get.to(() => CustomerMobileSubscriptionScreen());
-                      },
-                    );
+                    return subscriptionController
+                            .isSubscriptionPlansLoading.value
+                        ? CommonLoader()
+                        : SubscriptionPackSection(
+                            title: 'Subscription pack',
+                            subscriptionController: subscriptionController,
+                            searchQuery: homeController.searchQuery.value,
+                            onTap: (name) {
+                              // Get.to(() => CustomerMobileSubscriptionScreen());
+                              // Get.to(() => SubscriptionListScreen(titleText:name));
+                            },
+                            seeAllOnTap: () {
+                              // Get.to(() => CustomerMobileSubscriptionScreen());
+                            },
+                          );
                   }),
                   Spacing.height(isMobile ? 24 : 40),
                   CommonText(
@@ -232,13 +274,15 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       return {
                         'id': product.id,
                         'name': product.name,
-                        'image': (product.images.isNotEmpty) ? product.images.first : '',
+                        'image': (product.images.isNotEmpty)
+                            ? product.images.first
+                            : '',
                         'weight': product.weight,
                         'price': (product.displayPrice != 0)
                             ? '₹${product.displayPrice.toStringAsFixed(2)}'
                             : (product.pricePerKg != 0)
-                            ? '₹${product.pricePerKg.toStringAsFixed(2)}'
-                            : '₹0.00',
+                                ? '₹${product.pricePerKg.toStringAsFixed(2)}'
+                                : '₹0.00',
                         'mrp': product.mrp,
                         'discount': product.offer,
                         'offer': product.offer,
@@ -252,21 +296,25 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       cWebHomeController: cWebHomeController,
                       cartController: cartController,
                       wishlistController: wishlistController,
-                      isAddToBagLoading: cartController.isAddToCartLoading.value,
+                      isAddToBagLoading:
+                          cartController.isAddToCartLoading.value,
                       productsOverride: wishlistProducts,
                       isRatingShow: false,
                       showLastWidget: true,
                       showFavoriteAsFilled: true,
                       searchQuery: homeController.searchQuery.value,
                       onAddToBag: (product) {
-                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(productId: product['id'] ?? "");
+                        if (product['id'] != null &&
+                            product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(
+                              productId: product['id'] ?? "");
                         }
                       },
                       onFavorite: (product) {
                         final wishlistItemId = product['wishlistItemId'] ?? '';
                         if (wishlistItemId.isNotEmpty) {
-                          wishlistController.removeFromWishList(productId: product['id'] ?? '');
+                          wishlistController.removeFromWishList(
+                              productId: product['id'] ?? '');
                         }
                       },
                     );
@@ -275,10 +323,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
               ),
             ),
             Spacing.height(40),
-             Padding(
-               padding: EdgeInsets.symmetric(horizontal: Get.width * 0.13),
-               child: CommonWebFooter(padding: EdgeInsets.symmetric(horizontal: 20)),
-             ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.13),
+              child: CommonWebFooter(
+                  padding: EdgeInsets.symmetric(horizontal: 20)),
+            ),
           ],
         ),
       ),

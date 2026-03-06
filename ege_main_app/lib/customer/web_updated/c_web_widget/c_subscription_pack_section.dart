@@ -134,6 +134,9 @@ class SubscriptionPackSection extends StatelessWidget {
                             child: SizedBox(
                               width: cardWidth,
                               child: _buildSubscriptionCard(
+                                onTap: (){
+                                  onTap!(plan?.name??"");
+                                },
                                 subscriptionPlanModel: plan,
                                 index: index,
                                 plan: plan,
