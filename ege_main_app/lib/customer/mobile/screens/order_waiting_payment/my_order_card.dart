@@ -58,8 +58,7 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
                   return;
                 }
 
-                deliveryController.submitDeliveryReview(orderId: orderId ?? "", review: reviewText, photo: photo);
-                // deliveryController.submitDeliveryReview(orderId: orderId ?? "", review: reviewText, photo: photo, sourceScreen: widget.sourceScreen);
+                deliveryController.submitDeliveryReview(orderId: orderId ?? "", review: reviewText, photo: photo, sourceScreen: "");
               },
             );
           },);

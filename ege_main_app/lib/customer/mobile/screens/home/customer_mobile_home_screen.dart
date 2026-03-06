@@ -25,6 +25,7 @@ import 'package:ege_main_app/customer/widgets/common_banner_card_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -58,6 +59,7 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
   final SpeechController speechController = Get.put(SpeechController());
+  final NotificationController notificationController = Get.put(NotificationController());
   final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
   late final ProfileController profileController;
 
@@ -255,10 +257,37 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         ),
                         Spacing.width(8),
                         InkWell(onTap: () {
-                          // Get.to(() => NotificationScreen());
-                          Get.to(() => MyOrderScreen());
+                          Get.to(() => NotificationScreen());
+                          // Get.to(() => MyOrderScreen());
                         },
-                            child: CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20))),
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20)),
+                                Positioned(
+                                  top: -6,
+                                  right: -4,
+                                  child: Obx(() {
+                                    final count = notificationController.unreadCount.value;
+                                    if (count == 0) return SizedBox.shrink();
+                                    return Container(
+                                      padding: EdgeInsets.all(4.r),
+                                      constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                                      decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.2.w)),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        '$count',
+                                        style: TextStyle(
+                                          color: AppColors.backGroundColor,
+                                          fontSize: AppDimensions.fontSmall - 4.sp,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ),
+                              ],
+                            )),
                       ],
                     )
                   ],
@@ -466,8 +495,15 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     onAddToBag: (product) {
                       print("Adding to bag: ${product['name']}");
                       print("Adding to id: ${product['id']}");
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        cartController.postCartData(productId: (product['id'] ?? ""));
+
+                      if(product['notify'] == "true") {
+                        productsDetailController.customerNotifyMe(productId: product['id']);
+                      } else {
+                        if (product['id'] != null && product['id']
+                            .toString()
+                            .isNotEmpty) {
+                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        }
                       }
                     },
                     onFavorite: (product) {
