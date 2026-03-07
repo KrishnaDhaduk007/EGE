@@ -1,6 +1,7 @@
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/subscription/my_subscriptions_model.dart';
 import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
@@ -26,6 +27,9 @@ class SubscriptionController extends GetxController {
   var singleSubscriptionData = Rx<SingleSubscriptionModel?>(null);
   var isSingleSubscriptionLoading = false.obs;
   var isDeletingSubscription = false.obs;
+  var isUpdatingSubscriptionDates = false.obs;
+  var isPausingSubscription = false.obs;
+  var isCancellingSubscription = false.obs;
   var isGridView = true.obs;
 
 @override
@@ -176,6 +180,96 @@ class SubscriptionController extends GetxController {
         },
         onErrorCallback: (error, statusCode) {
           isDeletingSubscription(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void updateSubscriptionDates({required String subscriptionId, required String startDate, required String endDate}) {
+    isUpdatingSubscriptionDates(true);
+
+    final requestBody = {
+      ApiParams.startDate: startDate,
+      ApiParams.endDate: endDate,
+    };
+
+    ApiClient().patchRequest(
+      url: ApiConstant.updateSubscriptionDatesUrl(subscriptionId),
+      body: requestBody,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isUpdatingSubscriptionDates(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionDatesUpdatedSuccessfully;
+          }
+
+          Constant().showCommonSnackBar(message: message);
+          getSingleSubscriptionById(subscriptionId: subscriptionId);
+        },
+        onErrorCallback: (error, statusCode) {
+          isUpdatingSubscriptionDates(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void pauseSubscription({required String subscriptionId, String? reason}) {
+    isPausingSubscription(true);
+
+    final requestBody = reason != null && reason.isNotEmpty 
+        ? {ApiParams.reason: reason}
+        : <String, dynamic>{};
+
+    ApiClient().patchRequest(
+      url: ApiConstant.pauseSubscriptionUrl(subscriptionId),
+      body: requestBody,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isPausingSubscription(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionPausedSuccessfully;
+          }
+
+          Constant().showCommonSnackBar(message: message);
+          getSingleSubscriptionById(subscriptionId: subscriptionId);
+        },
+        onErrorCallback: (error, statusCode) {
+          isPausingSubscription(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void cancelSubscription({required String subscriptionId}) {
+    isCancellingSubscription(true);
+
+    ApiClient().patchRequest(
+      url: ApiConstant.cancelSubscriptionUrl(subscriptionId),
+      body: <String, dynamic>{},
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isCancellingSubscription(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionCancelledSuccessfully;
+          }
+
+          Get.back();
+          Constant().showCommonSnackBar(message: message);
+        },
+        onErrorCallback: (error, statusCode) {
+          isCancellingSubscription(false);
           Constant().showCommonSnackBar(message: error.toString(), isError: true);
         },
       ),

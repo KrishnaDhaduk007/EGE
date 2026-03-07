@@ -142,6 +142,9 @@ class ApiConstant {
   static const String subscribeCustomUrl = "${baseUrl}subscriptions/subscribe/custom";
   static const String mySubscriptionsUrl = "${baseUrl}subscriptions/my-subscriptions";
   static String subscriptionByIdUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId";
+  static String updateSubscriptionDatesUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId/dates";
+  static String pauseSubscriptionUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId/pause";
+  static String cancelSubscriptionUrl(String subscriptionId) => "${baseUrl}subscriptions/my-subscriptions/$subscriptionId/cancel";
 
   /// Recent Searches
   static const String recentSearches = "${baseUrl}products/recent-searches";

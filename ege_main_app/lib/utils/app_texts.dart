@@ -718,6 +718,9 @@ class AppTexts {
   static const String subscriptionVitamin = "Subscription Vitamin";
   static const String detailsOfProduct = "Details of Product";
   static const String cancelPlan = "Cancel Plan";
+  static const String pausePlan = "Pause Plan";
+  static const String subscriptionDatesUpdatedSuccessfully = "Subscription dates updated successfully";
+  static const String subscriptionPausedSuccessfully = "Subscription paused successfully";
   static const String selectedRange = "Selected range";
   static const String notificationsSettings = "Notifications settings";
   static const String perWeek = " per week";

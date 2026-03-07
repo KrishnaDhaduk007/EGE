@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_expl
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
 import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
@@ -31,17 +32,20 @@ class TrendingNowSection extends StatelessWidget {
   final bool? isShowAddToBag;
   final List<Map<String, String>>? productsOverride;
   final bool? isAddToBagLoading;
+  final bool? isShowFavorite;
+  final bool? isNotifyMeLoading;
   final Function(Map<String, String> product)? onFavorite;
   final Function(Map<String, String> product)? onAddToBag;
   final Function()? onSeeAll;
   final bool showAll;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final String? searchQuery;
   final double? fontSize;
   final bool isVerticalList;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.isNotifyMeLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false, this.productsDetailController, this.isShowFavorite});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -138,7 +142,10 @@ class TrendingNowSection extends StatelessWidget {
                           onAddToBag: () => onAddToBag?.call(products[index]),
                           cartController: cartController,
                           isAddToBagLoading: isAddToBagLoading,
+                          isNotifyMeLoading: isNotifyMeLoading,
                           wishlistController: wishlistController,
+                          productsDetailController: productsDetailController,
+                          isShowFavorite: isShowFavorite
                         );
                       },
                     ),
@@ -169,6 +176,8 @@ class TrendingNowSection extends StatelessWidget {
                               cartController: cartController,
                               isAddToBagLoading: isAddToBagLoading,
                               wishlistController: wishlistController,
+                              isNotifyMeLoading: isNotifyMeLoading,
+                              isShowFavorite: isShowFavorite
                             ),
                           );
                         },
@@ -193,7 +202,10 @@ class TrendingNowSection extends StatelessWidget {
                               onFavorite: () => onFavorite?.call(products[index]),
                               onAddToBag: () => onAddToBag?.call(products[index]),
                               cartController: cartController,
+                              isNotifyMeLoading: isNotifyMeLoading,
                               wishlistController: wishlistController,
+                              productsDetailController: productsDetailController,
+                              isShowFavorite: isShowFavorite
                             ),
                           );
                         },

@@ -161,7 +161,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                           ),
                           child: Center(
                             child: CommonText(
-                              text: subscriptionController.getPlanLetter(index),
+                              text: plan.name?.substring(0, 1).toUpperCase() ?? "S",
                               fontSize: 35.sp,
                               fontWeight: AppFontWeights.bold,
                               color: subscriptionController.getPlanTextColor(index),
@@ -304,8 +304,8 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     CommonText(
-                      text: "${subscriptionController.selectedPlanProducts.length} Products",
-                      fontSize: AppDimensions.fontMedium,
+                      text: "${subscriptionController.selectedPlanProducts.length}  ${AppTexts.products}",
+                      fontSize: AppDimensions.fontXMedium,
                       fontWeight: AppFontWeights.extraBold,
                       color: AppColors.buttonColor,
                     ),
@@ -313,16 +313,30 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                       onTap: () {
                         subscriptionController.isGridView.value = !subscriptionController.isGridView.value;
                       },
-                      child: getSvgImage(ImagePath.more),
+                      child: getSvgImage(ImagePath.more,height: 30.h,width: 30.w),
                     ),
                   ],
                 ),
-              ),
-              Obx(
-                () {
-                  // Get products only for the selected plan
+              ).paddingOnly(bottom: 12.h),
+              Obx(() {
                   final selectedPlanProducts = subscriptionController.getProductsForPlan(selectedPlanName.value);
-                  final List<Map<String, String>> subscriptionProductData = selectedPlanProducts.isNotEmpty ? selectedPlanProducts.map((product) => {'id': product.product?.id ?? '', 'name': product.product?.name ?? '', 'image': (product.product?.images != null && product.product!.images!.isNotEmpty) ? product.product!.images!.first : '', 'weight': '${product.quantity ?? 1} kg', 'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0) ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}' : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}', 'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00', 'discount': '00', 'offer': '00', 'rating': product.product?.averageRating?.toString() ?? '0.0', 'isLiked': 'false'}).toList() : <Map<String, String>>[];
+                  final List<Map<String, String>> subscriptionProductData = selectedPlanProducts.isNotEmpty ?
+                  selectedPlanProducts.map((product) =>
+                  {
+                    'id': product.product?.id ?? '',
+                    'name': product.product?.name ?? '',
+                    'image': (product.product?.images != null && product.product!.images!.isNotEmpty)
+                        ? product.product!.images!.first : '',
+                    'weight': '${product.quantity ?? 1} kg',
+                    'price': (product.product?.pricePerKg != null && product.product!.pricePerKg != 0)
+                        ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}'
+                        : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}',
+                    'mrp': product.product?.pricePerKg?.toStringAsFixed(2) ?? '00',
+                    'discount': product.offer ?? '00',
+                    'offer': product.offer ?? '00',
+                    'rating': product.product?.averageRating?.toString() ?? '0.0',
+
+                  }).toList() : <Map<String, String>>[];
                   return subscriptionController.isSubscriptionPlansLoading.value
                       ? CommonLoader()
                       : TrendingNowSection(
@@ -333,6 +347,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                           isDurationWidget: false,
                           fontSize: AppDimensions.fontSmall,
                           isGradient: false,
+                          isShowFavorite: false,
                           isAddToBagLoading: cartController.isAddToCartLoading.value,
                           showAll: false,
                           isGridView: subscriptionController.isGridView.value,
@@ -468,7 +483,21 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                     ),
                     InkWell(
                       onTap: () {
-                        Get.to(() => CustomerMobileManageSubscriptionScreen(subscriptionId: "${subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.firstWhere((plan) => plan.name == selectedPlanName.value).id}"));
+
+                        final planId = subscriptionController.subscriptionPlansData.value
+                            ?.subscriptionPlans
+                            ?.firstWhere((plan) => plan.name == selectedPlanName.value)
+                            .id;
+
+                        final plan = subscriptionController.subscriptionPlansData.value
+                            ?.subscriptionPlans
+                            ?.firstWhere((plan) => plan.name == selectedPlanName.value);
+
+                        print("Selected Plan Name: ${plan?.name}");
+                        print("Selected Plan ID: $planId");
+
+                        Get.to(() => CustomerMobileManageSubscriptionScreen(subscriptionId: "$planId"));
+                        // Get.to(() => CustomerMobileManageSubscriptionScreen(subscriptionId: "${subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.firstWhere((plan) => plan.name == selectedPlanName.value).id}"));
                       },
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingSmall, vertical: 4.h),

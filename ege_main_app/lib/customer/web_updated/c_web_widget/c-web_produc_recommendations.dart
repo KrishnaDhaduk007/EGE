@@ -5,6 +5,7 @@ import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_no
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
 import 'package:flutter/material.dart';
@@ -16,10 +17,12 @@ class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final List<Map<String, String>>? productsOverride;
   final bool? showFavoriteAsFilled;
   final void Function(Map<String, String>)? onAddToBag;
@@ -40,6 +43,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.showHeader,
     this.isLoading,
     this.isAddToBagLoading,
+    this.isNotifyMeLoading,
     this.productsOverride,
     this.showFavoriteAsFilled,
     this.onAddToBag,
@@ -49,7 +53,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.isShowSelection,
     this.onSelectionTap,
     this.onLongTap,
-    this.isSelected,
+    this.isSelected, this.productsDetailController,
   });
 
   double _cardWidth(double w, bool isTablet) {
@@ -159,8 +163,10 @@ class ProductRecommendationsView extends StatelessWidget {
                       isFavorite: showFavoriteAsFilled == true ? true : null,
                       isRatingShow: false,
                       isAddToBagLoading: isAddToBagLoading,
+                      isNotifyMeLoading: isNotifyMeLoading,
                       cartController: cartController,
                       wishlistController: wishlistController,
+                      productsDetailController: productsDetailController,
                       onAddToBag: () {
                         if (onAddToBag != null) onAddToBag!(product);
                       },
@@ -217,8 +223,10 @@ class ProductRecommendationsView extends StatelessWidget {
           isFavorite: showFavoriteAsFilled == true ? true : null,
           isRatingShow: true,
           isAddToBagLoading: isAddToBagLoading,
+          isNotifyMeLoading: isNotifyMeLoading,
           cartController: cartController,
           wishlistController: wishlistController,
+          productsDetailController: productsDetailController,
           isShowAddToBag: isShowAddToBag,
           onAddToBag: () {
             if (onAddToBag != null) onAddToBag!(product);

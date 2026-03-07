@@ -79,6 +79,9 @@ class ApiParams {
   static const String delivery = "Delivery";
   static const String profile = "profile";
   static const String search = "search";
+  static const String startDate = "startDate";
+  static const String endDate = "endDate";
+  static const String reason = "reason";
   static const String b2b = "b2b";
   static const String userData = "userData";
   static const String eGECustomer = "EGE Customer";

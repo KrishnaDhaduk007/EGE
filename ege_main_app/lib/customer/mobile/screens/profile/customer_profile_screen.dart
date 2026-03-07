@@ -25,22 +25,15 @@ class CustomerProfileScreen extends StatefulWidget {
 }
 
 class CustomerProfileScreenState extends State<CustomerProfileScreen> {
-  late final ProfileController controller;
+  final ProfileController controller = Get.put(ProfileController());
 
   @override
   void initState() {
-    super.initState();
-    try {
-      controller = Get.find<ProfileController>();
-    } catch (e) {
-      controller = Get.put(ProfileController(), permanent: true);
-    }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (controller.profileData.value == null) {
         controller.getProfileData();
-      }
     });
+    super.initState();
   }
 
   @override
@@ -97,7 +90,7 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
 
                   return Column(
                     children: [
-                      CommonText(text: profileName, color: AppColors.backGroundColor, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
+                      CommonText(text: firstName, color: AppColors.backGroundColor, fontSize: AppDimensions.fontXMedium, fontWeight: FontWeight.w700),
                       CommonText(
                         text: profile?.role != null && profile!.role.isNotEmpty ? profile.role[0].toUpperCase() + profile.role.substring(1).toLowerCase() : '',
                         color: AppColors.backGroundColor,

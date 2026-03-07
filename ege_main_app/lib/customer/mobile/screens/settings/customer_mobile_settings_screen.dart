@@ -1,7 +1,9 @@
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_transaction_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/notification/push_notification_screen.dart';
 import 'package:ege_main_app/delivery/controller/profile/delivery_edit_profile_screen.dart';
 import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
@@ -28,7 +30,7 @@ class CustomerMobileSettingsScreen extends StatelessWidget {
         showGradient: true,
         leading: InkWell(
           onTap: () {
-            Get.back();
+            Get.offAll(CustomerProfileScreen());
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),

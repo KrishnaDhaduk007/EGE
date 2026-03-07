@@ -1,3 +1,4 @@
+import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
@@ -20,19 +21,22 @@ class CustomProductCard extends StatelessWidget {
   final bool? isShowAddToBag;
   final bool? isMobile;
   final bool? isFavorite;
+  final bool? isShowFavorite;
   final bool isRatingShow;
   final RxBool? isShowSelection;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final void Function()? onFavorite;
   final void Function()? onTap;
   final void Function(Map<String, String>)? onSelectionTap;
   final void Function()? onLongTap;
   final bool Function(Map<String, String>)? isSelected;
 
-  const CustomProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true, this.onLongTap,  this.isShowSelection, this.onSelectionTap, this.isSelected});
+  const CustomProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.isNotifyMeLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true, this.onLongTap,  this.isShowSelection, this.onSelectionTap, this.isSelected, this.productsDetailController, this.isShowFavorite});
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +93,7 @@ class CustomProductCard extends StatelessWidget {
                     ),
                   ),
                   if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
-                  Positioned(
+                  (isShowFavorite ?? true) ? Positioned(
                     top: 8.h,
                     right: 8.w,
                     child:  isShowSelection != null ? Obx(() => isShowSelection!.value
@@ -147,7 +151,7 @@ class CustomProductCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                  ),
+                  ) : SizedBox(),
                   // Positioned(
                   //   top: 8.h,
                   //   right: 25.w,
@@ -182,14 +186,28 @@ class CustomProductCard extends StatelessWidget {
                       left: 12.w,
                       right: 12.w,
                       child: InkWell(
-                        onTap: isAddToBagLoading == true
-                            ? null
-                            : () {
-                          print("Product: ${product['name']}");
+                        onTap: (product['notify'] == 'true')
+                            ? (isNotifyMeLoading == true && productsDetailController?.notifyLoadingProductId.value == product['id'])
+                            ? null : () {
+                          print("Notify me: ${product['name']}");
+                          if (onAddToBag != null) {
+                            onAddToBag!();
+                          }
+                        } : (isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'])
+                            ? null : () {
+                          print("Adding to bag: ${product['name']}");
                           if (onAddToBag != null) {
                             onAddToBag!();
                           }
                         },
+                        // onTap: isAddToBagLoading == true
+                        //     ? null
+                        //     : () {
+                        //   print("Product: ${product['name']}");
+                        //   if (onAddToBag != null) {
+                        //     onAddToBag!();
+                        //   }
+                        // },
                         child: _addToBagButton(),
                       ),
                     ),
@@ -312,7 +330,10 @@ class CustomProductCard extends StatelessWidget {
   }
 
   Widget _addToBagButton() {
-    final isLoading = isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'];
+    final isLoading = (product['notify'] == 'true')
+        ? (isNotifyMeLoading == true && productsDetailController?.notifyLoadingProductId.value == product['id'])
+        : (isAddToBagLoading == true && cartController?.loadingProductId.value == product['id']);
+
     return Container(
       padding: EdgeInsets.symmetric(vertical: 2.h),
       decoration: BoxDecoration(
@@ -380,15 +401,17 @@ class CustomVerticalProductCard extends StatelessWidget {
   final bool? isShowAddToBag;
   final bool? isMobile;
   final bool? isFavorite;
+  final bool? isShowFavorite;
   final bool isRatingShow;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final CartController? cartController;
   final WishListController? wishlistController;
   final void Function()? onFavorite;
   final void Function()? onTap;
 
-  const CustomVerticalProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true});
+  const CustomVerticalProductCard({super.key, required this.product, this.isShowCarbonProduct = false, this.isMobile, this.isFavorite, this.isRatingShow = true, this.onAddToBag, this.isAddToBagLoading, this.cartController, this.wishlistController, this.onFavorite, this.onTap, this.isShowAddToBag = true, this.isNotifyMeLoading, this.isShowFavorite});
 
   @override
   Widget build(BuildContext context) {
@@ -428,7 +451,7 @@ class CustomVerticalProductCard extends StatelessWidget {
                     ),
                   ),
                   if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF") Positioned(top: 0, left: 0, child: _offerTag()),
-                  Positioned(
+                  (isShowFavorite ?? true) ? Positioned(
                     top: 8.h,
                     right: 8.w,
                     child: InkWell(
@@ -450,7 +473,7 @@ class CustomVerticalProductCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                  ),
+                  ) : SizedBox(),
                   // if(isCarbonView??false)
                   if (isShowCarbonProduct ?? false && !isMobile!)
                     Positioned(

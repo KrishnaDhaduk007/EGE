@@ -195,7 +195,7 @@ class WishlistResponse {
 }
 */
 class CarbonFootprint {
-  final int rating;
+  final dynamic rating;
   final String tag;
 
   CarbonFootprint({
@@ -212,13 +212,13 @@ class CarbonFootprint {
 }
 
 class NutritionInfo {
-  final int energyKj;
-  final double proteinG;
-  final double carbohydrateG;
-  final double sugarsG;
-  final double dietaryFiberG;
-  final int sodiumMg;
-  final int servingSizeG;
+  final dynamic energyKj;
+  final dynamic proteinG;
+  final dynamic carbohydrateG;
+  final dynamic sugarsG;
+  final dynamic dietaryFiberG;
+  final dynamic sodiumMg;
+  final dynamic servingSizeG;
 
   NutritionInfo({
     required this.energyKj,
@@ -246,22 +246,22 @@ class NutritionInfo {
 class WishlistProductModel {
   final String id;
   final String name;
-  final double pricePerKg;
+  final dynamic pricePerKg;
   final List<String> images;
   final String description;
   final String status;
   final String category;
-  final double averageRating;
-  final int ratingCount;
+  final dynamic averageRating;
+  final dynamic ratingCount;
   final List<dynamic> ratings;
   final bool isMostSelling;
   final bool isLiked;
   final String? expiryDate;
   final String? sourceLocation;
-  final double totalStockKg;
-  final double reservedKg;
-  final double soldKg;
-  final int seasonalCapacity;
+  final dynamic totalStockKg;
+  final dynamic reservedKg;
+  final dynamic soldKg;
+  final dynamic seasonalCapacity;
   final List<String> productSKUs;
   final String barcodeValue;
   final String? barcodeImage;
@@ -270,14 +270,14 @@ class WishlistProductModel {
   final bool notify;
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
-  final int retailMarkupPercent;
-  final int averageCo2Rating;
-  final int co2RatingCount;
-  final int b2bDiscountPercent;
-  final double displayPrice;
-  final double basePrice;
-  final double b2bPrice;
-  final double b2cPrice;
+  final dynamic retailMarkupPercent;
+  final dynamic averageCo2Rating;
+  final dynamic co2RatingCount;
+  final dynamic b2bDiscountPercent;
+  final dynamic displayPrice;
+  final dynamic basePrice;
+  final dynamic b2bPrice;
+  final dynamic b2cPrice;
   final String offer;
   final String weight;
   final String mrp;

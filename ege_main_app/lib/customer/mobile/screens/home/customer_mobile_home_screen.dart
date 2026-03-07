@@ -422,6 +422,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     isDurationWidget: false,
                     isGradient: true,isShowAddToBag: true,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    isNotifyMeLoading: productsDetailController.isNotifyLoading.value,
+                    productsDetailController: productsDetailController,
                     showAll: homeController.showAllFlashSale.value,
                     searchQuery: homeController.searchQuery.value,
                     productsOverride: flashSaleProductData,
@@ -492,6 +494,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     productsOverride: products,isShowAddToBag: true,
                     isLoading: cWebHomeController.isProductTypeLoading.value,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    isNotifyMeLoading: productsDetailController.isNotifyLoading.value,
+                    productsDetailController: productsDetailController,
                     onAddToBag: (product) {
                       print("Adding to bag: ${product['name']}");
                       print("Adding to id: ${product['id']}");
