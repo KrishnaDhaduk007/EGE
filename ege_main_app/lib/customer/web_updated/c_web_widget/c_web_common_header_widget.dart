@@ -16,6 +16,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../web/screen/profile/customer_web_profile_screen.dart';
+import '../../web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
+
 class CommonHeaderWidget extends StatelessWidget {
   CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed, this.onChanged, this.controller, this.bagOnTap, this.notiflyOnTap});
   final bool? isTopBanner;
@@ -98,9 +101,13 @@ class CommonHeaderWidget extends StatelessWidget {
         Spacing.width(Get.width * 0.02),
         _buildBusinessSwitch(context),
         Spacing.width(Get.width * 0.015),
-        Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed,bagOnTap)),
+        Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed,(){
+          Get.to(CustomerWishlistBagScreen());
+        })),
         Spacing.width(Get.width * 0.015),
-        Obx(() => _buildIconWithBadge(ImagePath.notificationSvg, cWebHomeController.cartCount.value, AppColors.alertRed,notiflyOnTap)),
+        Obx(() => _buildIconWithBadge(ImagePath.notificationSvg, cWebHomeController.cartCount.value, AppColors.alertRed,(){
+          Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Notifications",));
+        })),
         Spacing.width(Get.width * 0.015),
         CommonButton(
             textColor: AppColors.backGroundColor,
@@ -237,12 +244,17 @@ class CommonHeaderWidget extends StatelessWidget {
             ),
           ),
           Spacer(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CommonText(text: "Delivery", fontSize: AppDimensions.fontNenoSmall, color: AppColors.buttonColor, fontWeight: AppFontWeights.medium),
-              CommonText(text: "Enter Your Address", fontSize: AppDimensions.fontSmall, color: AppColors.red, fontWeight: AppFontWeights.semiBold, overflow: TextOverflow.ellipsis, decoration: TextDecoration.underline, decorationColor: AppColors.red),
-            ],
+          GestureDetector(
+            onTap: (){
+               Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Address List",));
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CommonText(text: "Delivery", fontSize: AppDimensions.fontNenoSmall, color: AppColors.buttonColor, fontWeight: AppFontWeights.medium),
+                CommonText(text: "Enter Your Address", fontSize: AppDimensions.fontSmall, color: AppColors.red, fontWeight: AppFontWeights.semiBold, overflow: TextOverflow.ellipsis, decoration: TextDecoration.underline, decorationColor: AppColors.red),
+              ],
+            ),
           ),
           Spacing.width(Get.width * 0.02),
           _buildSupportInfo(),

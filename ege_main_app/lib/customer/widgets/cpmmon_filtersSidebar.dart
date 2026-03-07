@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+
+import '../controller/home/home_controller.dart';
 
 class ProductFilterWidget extends StatefulWidget {
   const ProductFilterWidget({Key? key}) : super(key: key);
@@ -10,7 +14,7 @@ class ProductFilterWidget extends StatefulWidget {
 class _ProductFilterWidgetState extends State<ProductFilterWidget> {
   String selectedCategory = '';
   List<String> selectedWeights = [];
-  RangeValues priceRange = const RangeValues(20, 700);
+  RangeValues priceRange = const RangeValues(5, 700);
 
   final List<CategoryItem> categories = [
     CategoryItem('Fresh Vegetables'),
@@ -370,15 +374,46 @@ class _ProductFilterWidgetState extends State<ProductFilterWidget> {
             ),
           ),
         ),
+        const SizedBox(height: 20),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              final HomeController homeController = Get.find();
+                homeController.clearFilters();
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFF333333),
+              foregroundColor: Colors.white,
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+              elevation: 0,
+            ),
+            child: const Text(
+              'Clear Filter',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }
 
   void _applyFilters() {
-    // Handle the filter application logic here
-    print('Selected Category: $selectedCategory');
-    print('Selected Weights: $selectedWeights');
-    print('Price Range: ₹${priceRange.start.round()} - ₹${priceRange.end.round()}');
+    final HomeController homeController = Get.find();
+
+    homeController.setPriceFilter(
+      priceRange.start,
+      priceRange.end,
+    );
+
+    homeController.setWeightFilter(selectedWeights);
+    homeController.setCategoryFilter(selectedCategory);
   }
 }
 

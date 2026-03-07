@@ -20,6 +20,7 @@ class CustomProductCard extends StatelessWidget {
   final bool? isMobile;
   final bool? isFavorite;
   final bool isRatingShow;
+  final bool isWishListTrue;
   final RxBool? isShowSelection;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
@@ -48,7 +49,7 @@ class CustomProductCard extends StatelessWidget {
     this.onLongTap,
     this.isShowSelection,
     this.onSelectionTap,
-    this.isSelected,
+    this.isSelected, required this.isWishListTrue,
   });
 
   @override
@@ -134,7 +135,7 @@ class CustomProductCard extends StatelessWidget {
                       right: 10,
                       child: InkWell(
                         onTap: isAddToBagLoading == true ? null : () => onAddToBag?.call(),
-                        child: _addToBagButton(mobile),
+                        child: _addToBagButton(mobile,isWishListTrue),
                       ),
                     ),
                 ],
@@ -157,44 +158,44 @@ class CustomProductCard extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 2),
-                        getSvgImage("carbon.svg", color: AppColors.darkGreen, height: 8, width: 8),
-                        // SizedBox(height: mobile ? 2 : 4),
-                        // CommonText(
-                        //   text: product['weight'] ?? "",
-                        //   fontSize: weightFontSize,
-                        //   fontWeight: AppFontWeights.extraBold,
-                        //   color: AppColors.buttonColor,
-                        // ),
+                        getSvgImage("carbon.svg", color: AppColors.darkGreen),
+                        SizedBox(height: mobile ? 2 : 4),
+                        CommonText(
+                          text: product['weight'] ?? "",
+                          fontSize: weightFontSize,
+                          fontWeight: AppFontWeights.extraBold,
+                          color: AppColors.buttonColor,
+                        ),
                       ],
                     ),
-                    SizedBox(height: mobile ? 2 : 4),
-                    CommonText(
-                      text: product['weight'] ?? "",
-                      fontSize: weightFontSize,
-                      fontWeight: AppFontWeights.extraBold,
-                      color: AppColors.buttonColor,
-                    ),
-                    if (isRatingShow)
-                      Row(
-                        children: [
-                          CustomRatingBar(
-                            currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
-                            onRatingChanged: (rating) {},
-                            allowHalfRating: true,
-                            size: mobile ? 8 : 10,
-                            activeColor: AppColors.darkOrange,
-                            isReadOnly: true,
-                          ),
-                          const SizedBox(width: 2),
-                          CommonText(
-                            text: product['rating'] ?? "0",
-                            fontSize: mobile ? 8 : 10,
-                            fontWeight: AppFontWeights.semiBold,
-                            color: AppColors.buttonColor,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
+                    // SizedBox(height: mobile ? 2 : 4),
+                    // CommonText(
+                    //   text: product['weight'] ?? "",
+                    //   fontSize: weightFontSize,
+                    //   fontWeight: AppFontWeights.extraBold,
+                    //   color: AppColors.buttonColor,
+                    // ),
+                    // if (isRatingShow)
+                    //   Row(
+                    //     children: [
+                    //       CustomRatingBar(
+                    //         currentRating: double.tryParse(product['rating'] ?? "0") ?? 4,
+                    //         onRatingChanged: (rating) {},
+                    //         allowHalfRating: true,
+                    //         size: mobile ? 8 : 10,
+                    //         activeColor: AppColors.darkOrange,
+                    //         isReadOnly: true,
+                    //       ),
+                    //       const SizedBox(width: 2),
+                    //       CommonText(
+                    //         text: product['rating'] ?? "0",
+                    //         fontSize: mobile ? 8 : 10,
+                    //         fontWeight: AppFontWeights.semiBold,
+                    //         color: AppColors.buttonColor,
+                    //         overflow: TextOverflow.ellipsis,
+                    //       ),
+                    //     ],
+                    //   ),
                     Row(
                       children: [
                         Expanded(
@@ -270,7 +271,7 @@ class CustomProductCard extends StatelessWidget {
     );
   }
 
-  Widget _addToBagButton(bool mobile) {
+  Widget _addToBagButton(bool mobile, bool isWishListTrue) {
     final isLoading =
         isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'];
     return Container(
@@ -283,7 +284,7 @@ class CustomProductCard extends StatelessWidget {
         child: isLoading
             ? CommonLoader(color: AppColors.backGroundColor, size: 12, strokeWidth: 1.5)
             : CommonText(
-          text: AppTexts.addToBag,
+          text: !isWishListTrue  ?AppTexts.addToBag :AppTexts.removeFromWishlists,
           fontSize: mobile ? 9 : 10,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,

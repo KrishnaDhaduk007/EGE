@@ -154,6 +154,7 @@ class ProductRecommendationsView extends StatelessWidget {
                   child: SizedBox(
                     width: cardWidth,
                     child: CustomProductCard(
+                      isWishListTrue: false,
                       onTap: () {
                         if(kIsWeb){
                           Get.to(() => CWebProductScreen(
@@ -218,6 +219,7 @@ class ProductRecommendationsView extends StatelessWidget {
       itemBuilder: (context, index) {
         final product = filteredProducts[index];
         return CustomProductCard(
+          isWishListTrue: false,
           onTap: () {
             Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
           },

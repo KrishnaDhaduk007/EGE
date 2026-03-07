@@ -174,6 +174,7 @@ class AppTexts {
   static const String cO2ReviewDeletedSuccessfully = "CO2 Review deleted successfully";
   static const String cO2ReviewUpdatedSuccessfully = "CO2 Review updated successfully";
   static const String noTransactionsFound = "No transactions found";
+  static const String removeFromWishlists = "Remove from Wishlists";
   static const String monday = "Monday";
   static const String tuesday = "Tuesday";
   static const String wednesday = "Wednesday";

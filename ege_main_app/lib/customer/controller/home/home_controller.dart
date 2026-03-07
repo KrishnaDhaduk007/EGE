@@ -47,6 +47,7 @@ class HomeController extends GetxController {
     currentTime.value = DateFormat('HH:mm:ss').format(now);
   }
 
+
   void onSearchChanged(String query) {
     searchQuery.value = query.toLowerCase().trim();
     searchText.value = query;
@@ -442,7 +443,72 @@ class HomeController extends GetxController {
   RxBool isFlashSaleLoading = false.obs;
   RxBool showAllFlashSale = false.obs;
   RxList<GetAllProductModel> flashSaleList = <GetAllProductModel>[].obs;
+  RxList<GetAllProductModel> allFlashSaleList = <GetAllProductModel>[].obs;
+  RxString selectedCategory = "".obs;
 
+  RxDouble minPrice = 0.0.obs;
+  RxDouble maxPrice = 1000.0.obs;
+
+  RxList<String> selectedWeights = <String>[].obs;
+
+
+  void setPriceFilter(double min, double max) {
+    minPrice.value = min;
+    maxPrice.value = max;
+    applyFilters();
+  }
+
+  void setWeightFilter(List<String> weights) {
+    selectedWeights.value = weights;
+    applyFilters();
+  }
+
+  Map<String, String> categoryMap = {
+    "Fresh Vegetables": "Vegetables",
+    "Fresh Fruits": "Fruits",
+    "Mangoes & Melons": "Fruits",
+  };
+  void applyFilters() {
+    String apiCategory =
+        categoryMap[selectedCategory.value] ?? selectedCategory.value;
+
+    final filtered = allFlashSaleList.where((product) {
+
+      double price = product.displayPrice ?? product.pricePerKg ?? 0;
+
+      bool priceMatch =
+          price >= minPrice.value && price <= maxPrice.value;
+
+      bool weightMatch = selectedWeights.isEmpty
+          ? true
+          : selectedWeights.any((w) =>
+      product.weight!
+          .toLowerCase()
+          .replaceAll(" ", "") ==
+          w.toLowerCase().replaceAll(" ", ""));
+      bool categoryMatch = selectedCategory.value.isEmpty
+          ? true
+          : product.category?.name == apiCategory;
+
+
+      return priceMatch && weightMatch && categoryMatch;
+
+    }).toList();
+
+    flashSaleList.value = filtered;
+  }
+  void setCategoryFilter(String category) {
+    selectedCategory.value = category;
+    applyFilters();
+  }
+
+  void clearFilters() {
+    selectedCategory.value = "";
+    selectedWeights.clear();
+    minPrice.value = 0;
+    maxPrice.value = 1000;
+    flashSaleList.value = allFlashSaleList;
+  }
   void getBestSellers() {
     isBestSellersLoading(true);
     bestSellersList.clear();
@@ -470,6 +536,7 @@ class HomeController extends GetxController {
   void getFlashSale() {
     isFlashSaleLoading(true);
     flashSaleList.clear();
+    allFlashSaleList.clear();
 
     String flashSaleUrl = "${ApiConstant.productsUrl}?${ApiParams.type}=${ApiParams.flashSale}";
     
@@ -481,6 +548,12 @@ class HomeController extends GetxController {
               return GetAllProductModel.fromJson(element);
             }).toList();
           isFlashSaleLoading(false);
+          allFlashSaleList.value = (data as List)
+              .map((e) => GetAllProductModel.fromJson(e))
+              .toList();
+
+          flashSaleList.value = allFlashSaleList;
+
           print("Flash Sale Success: Found ${flashSaleList.length} products");
         },
         onErrorCallback: (message, statusCode) {

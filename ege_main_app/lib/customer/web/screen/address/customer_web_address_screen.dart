@@ -110,6 +110,8 @@ class CustomerWebAddressScreen extends StatelessWidget {
             textColor: AppColors.pinkMagenta,
             borderColor: AppColors.pinkMagenta,
             onPressed: () {
+              controller.clearAddressForm();
+
               showDialog(
                 context: context,
                 builder: (_) {

@@ -195,7 +195,7 @@ class WishlistResponse {
 }
 */
 class CarbonFootprint {
-  final int rating;
+  final double  rating;
   final String tag;
 
   CarbonFootprint({
@@ -205,7 +205,7 @@ class CarbonFootprint {
 
   factory CarbonFootprint.fromJson(Map<String, dynamic> json) {
     return CarbonFootprint(
-      rating: json['rating'] ?? 0,
+      rating: (json['rating'] ?? 0).toDouble(),
       tag: json['tag'] ?? '',
     );
   }
@@ -265,7 +265,7 @@ class WishlistProductModel {
   final List<String> productSKUs;
   final String barcodeValue;
   final String? barcodeImage;
-  final dynamic barcodeMetadata;
+  final  Map<String, dynamic>? barcodeMetadata;
   final String userId;
   final bool notify;
   final CarbonFootprint? carbonFootprint;
@@ -336,7 +336,9 @@ class WishlistProductModel {
       images: List<String>.from(json['images'] ?? []),
       description: json['description'] ?? '',
       status: json['status'] ?? '',
-      category: json['category'] ?? '',
+      category: json['category'] is String
+          ? json['category']
+          : json['category']?['name'] ?? '',
       averageRating: (json['average_rating'] ?? 0).toDouble(),
       ratingCount: json['rating_count'] ?? 0,
       ratings: json['ratings'] ?? [],

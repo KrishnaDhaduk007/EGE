@@ -1,8 +1,8 @@
 import 'package:ege_main_app/customer/mobile/screens/login/mobile_login_screen_1.dart';
-import 'package:ege_main_app/customer/web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:responsive_builder/responsive_builder.dart';
+import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import 'login_web.dart';
 
 class LoginResponsive extends StatelessWidget {

@@ -3,7 +3,12 @@ import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/search/product_search_model.dart';
+import 'package:ege_main_app/customer/web/screen/wishlist/customer_web_wishlist_screen.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:get/get.dart';
+
+import '../../../web/screen/subscription/customer_web_subscription_screen.dart';
+import '../../screens/screens/store/c_web_store_screen.dart';
 
 class CWebHomeController extends GetxController {
   var isDropdownOpen = false.obs;
@@ -68,6 +73,29 @@ class CWebHomeController extends GetxController {
 
   void changeNavIndex(int index) {
     selectedNavItemsIndex.value = index;
+
+    switch (index) {
+      case 0:
+        Get.to(() => CustomerWebHomeScreen());
+        break;
+
+      case 1:
+        Get.to(() => CWebStoreScreen());
+        break;
+
+      case 2:
+        Get.to(() => CustomerWebWishlistScreen());
+        break;
+
+      case 3:
+        Get.to(() => CustomerWebSubscriptionScreen());
+        break;
+
+      case 4:
+        break;
+      case 5:
+        break;
+    }
   }
 
   void increaseCart() {

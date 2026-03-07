@@ -440,36 +440,6 @@ class CommonWishlistFilterBar extends StatelessWidget {
           );
         },
       ),
-      // items: List<PopupMenuEntry<int>>.generate(
-      //   options.length * 2 - 1,
-      //       (i) {
-      //     if (i.isOdd) {
-      //       return const PopupMenuDivider(height: 2, color: AppColors.borderColor);
-      //     }
-      //     final index = i ~/ 2;
-      //     bool isSelected = selectedSortOption == index;
-      //     return PopupMenuItem<int>(
-      //       value: index,
-      //       padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium),
-      //       child: Row(
-      //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      //         children: [
-      //           CommonText(
-      //             text: options[index],
-      //             fontSize: AppDimensions.fontXMedium,
-      //             fontWeight: AppFontWeights.medium,
-      //             color: AppColors.buttonColor,
-      //           ),
-      //           Icon(
-      //             isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
-      //             size: 20.sp,
-      //             color: isSelected ? AppColors.buttonColor : Colors.grey,
-      //           ),
-      //         ],
-      //       ),
-      //     );
-      //   },
-      // ),
     );
 
     if (selected != null) {

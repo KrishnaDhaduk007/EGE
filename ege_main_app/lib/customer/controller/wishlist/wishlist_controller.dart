@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
@@ -27,6 +29,12 @@ class WishListController extends GetxController {
   final RxList<SelectedProduct> selectedProducts = <SelectedProduct>[].obs;
   final RxBool isSubscribing = false.obs;
 
+
+  @override
+  void onInit() {
+    getWishlist();
+    super.onInit();
+  }
   RxInt selectedSortIndex = 0.obs;
   // final List<String> sortOptions = [
   //   AppTexts.ecoFriendly,
@@ -58,29 +66,6 @@ class WishListController extends GetxController {
 
   RxInt selectedWishListOption = 0.obs;
 
-  RxList<Map<String, String>> products = <Map<String, String>>[
-    {
-      'image': 'assets/images/celery.png',
-      'netWorkImage': 'https://media.istockphoto.com/id/450035867/photo/celery.jpg?s=612x612&w=0&k=20&c=98YJaCPO9vpVFg0dAzE5zHkbCTFHmKcyEP65xf4wzXg=',
-      'name': 'Celery',
-      'quantity': 'Quantity: 4 kg',
-      'price': '₹72.40',
-    },
-    {
-      'image': 'assets/images/broad_beans.png',
-      'netWorkImage': 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9M1wLc4YpK-NZORC1lOksFIQeQZcEs6DUWw&s',
-      'name': 'Broad Beans',
-      'quantity': 'Quantity: 1 kg',
-      'price': '₹4.36',
-    },
-    {
-      'image': 'assets/images/courgettes.png',
-      'netWorkImage': 'https://media.istockphoto.com/id/450035867/photo/celery.jpg?s=612x612&w=0&k=20&c=98YJaCPO9vpVFg0dAzE5zHkbCTFHmKcyEP65xf4wzXg=',
-      'name': 'Courgettes',
-      'quantity': 'Quantity: 2 kg',
-      'price': '₹20.21',
-    },
-  ].obs;
   var isCheckoutTapped = false.obs;
 
   final TextEditingController promoCodeController = TextEditingController();
@@ -102,11 +87,71 @@ class WishListController extends GetxController {
   void toggleFavorite(int index) {
     favorites[index] = !favorites[index];
   }
+  void clearAllFilters() {
+    List<WishlistItemModel> items = [...wishlistItems];
+    filteredWishlistItems.value = items;
+  }
 
-  RxString selectedSort = 'Latest Saved'.obs;
-  RxString selectedCategory = 'Cashback'.obs;
-  RxString selectedDiscount = 'Free Shipping'.obs;
-  RxString selectedFilter = ''.obs;
+  void applySort(int optionIndex) {
+    List<WishlistItemModel> items = [...wishlistItems];
+
+    switch (optionIndex) {
+      case 0: // Latest Saved
+        items.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        break;
+
+      case 1:
+        items.sort((a, b) =>
+            (b.product?.ratingCount ?? 0).compareTo(a.product?.ratingCount ?? 0));
+        break;
+
+      case 2: // Highest Price
+        items.sort((a, b) =>
+            (b.product?.displayPrice ?? 0).compareTo(a.product?.displayPrice ?? 0));
+        break;
+
+      case 3: // Lowest Price
+        items.sort((a, b) =>
+            (a.product?.displayPrice ?? 0).compareTo(b.product?.displayPrice ?? 0));
+        break;
+
+      case 4: // Most Purchases
+        items.sort((a, b) =>
+            (b.product?.soldKg ?? 0).compareTo(a.product?.soldKg ?? 0));
+        break;
+    }
+
+    filteredWishlistItems.value = items;
+  }
+  Map<String, String> categoryMap = {
+    "Fresh Vegetables": "Vegetables",
+    "Fresh Fruits": "Fruits",
+    "Mangoes & Melons": "Fruits",
+  };
+
+  void applyCategoryFilter(int optionIndex) {
+    print("s,dsln ${optionIndex}");
+    List<String> categories = ['Fruits', 'Vegetables', 'Dairy'];
+
+    String selectedCategory = categories[optionIndex];
+
+    filteredWishlistItems.value = wishlistItems.where((item) {
+      final apiCategory = item.product?.category ?? '';
+
+      return apiCategory
+          .toLowerCase()
+          .contains(selectedCategory.toLowerCase());
+    }).toList();
+
+  }
+
+
+  void applyDiscountFilter(int optionIndex) {
+    filteredWishlistItems.value = wishlistItems.where((item) {
+      return item.product?.offer != null &&
+          item.product!.offer.contains('%');
+    }).toList();
+  }
 
   List<String> discountOptions = [
     'Cashback',
@@ -139,21 +184,27 @@ class WishListController extends GetxController {
   ];
 
   void getWishlist({String? sortBy}) {
+    print("wish 0000 ");
     isLoadingWishlist.value = true;
 
     Map<String, dynamic> queryParams = {};
     if (sortBy != null && sortBy.isNotEmpty) {
       queryParams['sortBy'] = sortBy;
     }
+    print("wish 221111 ");
 
     ApiClient().getRequest(
       url: ApiConstant.wishlistUrl,
       queryParams: queryParams.isNotEmpty ? queryParams : null,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
+          print("wish 23234454 ${jsonEncode(data)} ");
+          print("cose-xxxxxx ${jsonEncode(data)} ");
+
           isLoadingWishlist.value = false;
           final response = WishlistResponse.fromJson(data);
           wishlistItems.value = response.wishlist;
+          print("wish -- ${jsonEncode(data)}");
           _updateFilteredItems();
         },
         onErrorCallback: (message, statusCode) {
@@ -254,21 +305,24 @@ class WishListController extends GetxController {
   }
 
   void _updateFilteredItems() {
-    if (searchQuery.value.isEmpty) {
-      filteredWishlistItems.value = wishlistItems;
-    } else {
-      filteredWishlistItems.value = wishlistItems.where((item) {
+    List<WishlistItemModel> items = [...wishlistItems];
+
+    if (searchQuery.value.isNotEmpty) {
+      items = items.where((item) {
         final product = item.product;
         if (product == null) return false;
-        
+
         final query = searchQuery.value.toLowerCase();
         final name = product.name.toLowerCase();
         final category = product.category.toLowerCase();
         final description = product.description.toLowerCase();
-        
-        return name.contains(query) || category.contains(query) || description.contains(query);
+
+        return name.contains(query) ||
+            category.contains(query) ||
+            description.contains(query);
       }).toList();
     }
+    filteredWishlistItems.value = items;
   }
 
   void updateSearchQuery(String query) {

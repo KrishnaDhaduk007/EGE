@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
+import 'package:get/get.dart';
 
 class SubscriptionPackSection extends StatelessWidget {
   final String? title;
@@ -79,40 +80,6 @@ class SubscriptionPackSection extends StatelessWidget {
         ),
         Spacing.height(isMobile ? 16.h : 32.h),
         // Obx(() {
-
-        isMobile
-            ? SizedBox(
-                height: MediaQuery.of(context).size.height * 0.28,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: filteredPlans?.length ?? 0,
-                  itemBuilder: (context, index) {
-                    final plan = filteredPlans?[index];
-
-                    final isSelected = subscriptionController.selectedPlans
-                        .contains(plan?.id);
-
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 6.w),
-                      child: SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.45,
-                        child: _buildSubscriptionCard(
-                          subscriptionPlanModel: plan,
-                          index: index,
-                          plan: plan,
-                          isSelected: isSelected,
-                          isMobile: true,
-                          onTap: () {
-                            onTap!(plan?.name??"");
-;                          },
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              )
-            : // inside build()
-
             SizedBox(
                 height: listHeight,
                 child: Row(
@@ -196,18 +163,18 @@ class SubscriptionPackSection extends StatelessWidget {
         GestureDetector(onTap: onTap,
           child: Container(
             height: containerHeight,
-            padding: EdgeInsets.all(
-                isMobile ? 12.w : AppDimensions.paddingAllXMedium.left),
+            // padding: EdgeInsets.all(
+            // AppDimensions.paddingAllXMedium.left),
             decoration: BoxDecoration(
-              color: _getPlanColor(index),
-              borderRadius: BorderRadius.circular(isMobile ? 16.r : 20.r),
+              color: subscriptionController.getPlanColor(index),
+              borderRadius: BorderRadius.circular(20.r),
             ),
             child: Center(
               child: CommonText(
-                text:_getPlanLetter(index),
+                text: subscriptionPlanModel?.name!.trim().substring(0,1).toUpperCase()??"",
                 fontSize: letterFontSize,
                 fontWeight: AppFontWeights.bold,
-                color: _getPlanTextColor(index),
+                color: subscriptionController.getPlanTextColor(index),
                 // color: AppColors.blueLightGray,
               ),
             ),

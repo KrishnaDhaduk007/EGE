@@ -1,187 +1,4 @@
-// import 'package:ege_main_app/customer/controller/search/search_controller.dart';
-// import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
-// import 'package:ege_main_app/customer/widgets/common_text.dart';
-// import 'package:ege_main_app/customer/widgets/common_web_appbar.dart';
-// import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
-// import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
-// import 'package:ege_main_app/utils/colors.dart';
-// import 'package:ege_main_app/utils/constant.dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter_screenutil/flutter_screenutil.dart';
-// import 'package:get/get.dart';
-//
-// class CWebSubscriptionScreen extends StatefulWidget {
-//   const CWebSubscriptionScreen({super.key});
-//
-//   @override
-//   State<CWebSubscriptionScreen> createState() => _CWebSubscriptionScreenState();
-// }
-//
-// class _CWebSubscriptionScreenState extends State<CWebSubscriptionScreen> {
-//   final ProductSearchController searchController = Get.put(ProductSearchController());
-//   final SubscriptionController subscriptionController = Get.put(SubscriptionController());
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.backGroundColor,
-//       body: LayoutBuilder(
-//         builder: (context, constraints) {
-//           bool isDesktop = constraints.maxWidth > 900;
-//           return SingleChildScrollView(
-//             child: Center(
-//               child: ConstrainedBox(
-//                 constraints: BoxConstraints(maxWidth: 1300.w),
-//                 child: Padding(
-//                   padding: EdgeInsets.symmetric(
-//                     horizontal: 40.w,
-//                   ),
-//                   child: Column(
-//                     children: [
-//                       CommonWebAppbar(
-//                         controller: searchController.searchValueController,
-//                         focusNode: searchController.searchFocusNode,
-//                         padding: EdgeInsets.zero,
-//                         onChanged: (val) {},
-//                       ),
-//                       Spacing.height(10),
-//                       _buildWebSubscriptionSection(context),
-//                       Spacing.height(90),
-//                       CommonWebFooter(padding: EdgeInsets.zero),
-//                       Spacing.height(50),
-//                     ],
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           );
-//         },
-//       ),
-//     );
-//   }
-//
-//   Widget _buildWebSubscriptionSection(BuildContext context) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         CommonText(
-//           text: "Subscription",
-//           fontSize: AppDimensions.fontXLarge32,
-//           fontWeight: AppFontWeights.bold,
-//           color: AppColors.buttonColor,
-//         ),
-//         Spacing.height(50),
-//         Obx(
-//           () => Row(
-//             children: List.generate(
-//               subscriptionController.subscriptionPlans.length,
-//               (index) {
-//                 final plan = subscriptionController.subscriptionPlans[index];
-//                 final isSelected =
-//                     subscriptionController.selectedPlans.contains(plan['id']);
-//                 return Expanded(
-//                   child: Padding(
-//                     padding: EdgeInsets.symmetric(horizontal: 6.w),
-//                     child: _buildSubscriptionCard(
-//                       price: plan['price'],
-//                       letter: plan['letter'],
-//                       bgColor: plan['color'],
-//                       title: plan['title'],
-//                       textColor: plan['textColor'],
-//                       isFavorite: isSelected,
-//                       onFavoriteTap: () {
-//                         if (subscriptionController.selectedPlans
-//                             .contains(plan['id'])) {
-//                           subscriptionController.selectedPlans
-//                               .remove(plan['id']);
-//                         } else {
-//                           subscriptionController.selectedPlans.add(plan['id']);
-//                         }
-//                       },
-//                     ),
-//                   ),
-//                 );
-//               },
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-//
-//   Widget _buildSubscriptionCard({
-//     String? letter,
-//     Color? bgColor,
-//     String? title,
-//     String? price,
-//     Color? textColor,
-//     final VoidCallback? onFavoriteTap,
-//     required bool isFavorite,
-//   }) {
-//     return Column(
-//       crossAxisAlignment: CrossAxisAlignment.start,
-//       children: [
-//         Container(
-//           height: 322.h,
-//           padding: AppDimensions.paddingAllXMedium,
-//           decoration: BoxDecoration(
-//             color: bgColor,
-//             borderRadius: BorderRadius.circular(20.r),
-//           ),
-//           child: Column(
-//             children: [
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.end,
-//                 children: [
-//                   GestureDetector(
-//                     onTap: onFavoriteTap,
-//                     child: Container(
-//                       padding: AppDimensions.paddingAllSmall,
-//                       decoration: BoxDecoration(
-//                         color: AppColors.buttonColor,
-//                         shape: BoxShape.circle,
-//                       ),
-//                       child: Icon(
-//                         isFavorite ? Icons.favorite : Icons.favorite_outline,
-//                         color: AppColors.backGroundColor,
-//                         size: 25.r,
-//                       ),
-//                     ),
-//                   ),
-//                 ],
-//               ),
-//               Spacing.height(23),
-//               Center(
-//                 child: CommonText(
-//                   text: "$letter",
-//                   fontSize: 80,
-//                   fontWeight: AppFontWeights.bold,
-//                   color: textColor ?? AppColors.blueLightGray,
-//                 ),
-//               ),
-//             ],
-//           ),
-//         ),
-//         Spacing.height(12),
-//         CommonText(
-//           text: "$title",
-//           fontSize: AppDimensions.fontXMedium + 2,
-//           fontWeight: AppFontWeights.bold,
-//           color: AppColors.buttonColor,
-//         ),
-//         Spacing.height(4),
-//         CommonText(
-//           text: "$price",
-//           fontSize: AppDimensions.fontXMedium,
-//           fontWeight: AppFontWeights.bold,
-//           color: AppColors.buttonColor,
-//         ),
-//       ],
-//     );
-//   }
-// }
 
-///====================
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -468,12 +285,13 @@ class _CustomerWebSubscriptionScreenState
                                         )
                                       : SizedBox.shrink();
                                 },
-                              )
+                              ),
                           ],
                         ),
                       );
                     },
                   ),
+                  Spacing.height(20),
                   Obx(
                     () {
                       if (!subscriptionController
@@ -482,171 +300,166 @@ class _CustomerWebSubscriptionScreenState
                       }
                       return Padding(
                         padding: EdgeInsets.symmetric(
-                            horizontal: 100.w, vertical: 30.h),
-                        child: SizedBox(
-                          height: 625,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                  flex: 7,
-                                  child: Obx(
-                                    () {
-                                      final List<Map<String, String>>
-                                          subscriptionProductData =
-                                          subscriptionController
-                                                  .allSubscriptionProducts
-                                                  .isNotEmpty
-                                              ? subscriptionController
-                                                  .allSubscriptionProducts
-                                                  .map((product) => {
-                                                        'id': product
-                                                                .product?.id ??
-                                                            '',
-                                                        'name': product.product
-                                                                ?.name ??
-                                                            '',
-                                                        'image': (product
-                                                                        .product
-                                                                        ?.images !=
-                                                                    null &&
-                                                                product
-                                                                    .product!
-                                                                    .images!
-                                                                    .isNotEmpty)
-                                                            ? product.product!
-                                                                .images!.first
-                                                            : '',
-                                                        'weight':
-                                                            '${product.quantity ?? 1} kg',
-                                                        'price': (product
-                                                                        .product
-                                                                        ?.pricePerKg !=
-                                                                    null &&
-                                                                product.product!
-                                                                        .pricePerKg !=
-                                                                    0)
-                                                            ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}'
-                                                            : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}',
-                                                        'mrp': product.product
-                                                                ?.pricePerKg
-                                                                ?.toStringAsFixed(
-                                                                    2) ??
-                                                            '00',
-                                                        'discount': '00',
-                                                        'offer': '00',
-                                                        'rating': product
-                                                                .product
-                                                                ?.averageRating
-                                                                ?.toString() ??
-                                                            '0.0',
-                                                        'isLiked': 'false'
-                                                      })
-                                                  .toList()
-                                              : <Map<String, String>>[];
-                                      return subscriptionController
-                                              .isSubscriptionPlansLoading.value
-                                          ? CommonLoader()
-                                          : TrendingNowSection(
-                                              cartController: cartController,
-                                              wishlistController:
-                                                  wishListController,
-                                              titleText: selectedPlanName.value,
-                                              isHeader: false,
-                                              isDurationWidget: false,
-                                              fontSize: AppDimensions.fontSmall,
-                                              isGradient: false,
-                                              isAddToBagLoading: cartController
-                                                  .isAddToCartLoading.value,
-                                              showAll: false,
-                                              isGridView: subscriptionController
-                                                  .isGridView.value,
-                                              isVerticalList: true,
-                                              searchQuery: '',
-                                              productsOverride:
-                                                  subscriptionProductData,
-                                              isShowAddToBag: false,
-                                              lastRow: false,
-                                            );
-                                    },
-                                  )),
-                              Spacing.width(10),
-                              Expanded(
-                                flex: isDesktop ? 3 : 2,
-                                child: Container(
-                                  height: Get.height,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(26.r),
-                                    color: AppColors.darkGreen,
-                                  ),
-                                  padding: EdgeInsets.all(20.w),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      Spacing.height(20),
-                                      CommonText(
-                                        text: "Subscribe your \nown list",
-                                        fontSize: isDesktop
-                                            ? 32.sp
-                                            : isTablet
-                                                ? 28.sp
-                                                : 22.sp,
-                                        fontWeight: AppFontWeights.bold,
-                                        color: AppColors.backGroundColor,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      Spacing.height(12),
-                                      CommonText(
-                                        text:
-                                            "Fresh vegetables are an essential component of a healthy and wholesome diet.",
-                                        fontSize: 12.sp,
-                                        fontWeight: AppFontWeights.semiBold,
-                                        color: AppColors.backGroundColor,
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      Spacing.height(16),
-                                      ElevatedButton(
-                                        onPressed: () {},
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: Color(0xffFED700),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(30.r),
-                                          ),
-                                          padding: EdgeInsets.symmetric(
-                                            horizontal: 16.w,
-                                            vertical: 20.h,
-                                          ),
-                                          minimumSize: Size.zero,
-                                          tapTargetSize:
-                                              MaterialTapTargetSize.shrinkWrap,
+                            horizontal: 100.w),
+                        child: Row(
+                          children: [
+                            Expanded(
+                                flex: 7,
+                                child: Obx(
+                                  () {
+                                    final List<Map<String, String>>
+                                        subscriptionProductData =
+                                        subscriptionController
+                                                .allSubscriptionProducts
+                                                .isNotEmpty
+                                            ? subscriptionController
+                                                .allSubscriptionProducts
+                                                .map((product) => {
+                                                      'id': product
+                                                              .product?.id ??
+                                                          '',
+                                                      'name': product.product
+                                                              ?.name ??
+                                                          '',
+                                                      'image': (product
+                                                                      .product
+                                                                      ?.images !=
+                                                                  null &&
+                                                              product
+                                                                  .product!
+                                                                  .images!
+                                                                  .isNotEmpty)
+                                                          ? product.product!
+                                                              .images!.first
+                                                          : '',
+                                                      'weight':
+                                                          '${product.quantity ?? 1} kg',
+                                                      'price': (product
+                                                                      .product
+                                                                      ?.pricePerKg !=
+                                                                  null &&
+                                                              product.product!
+                                                                      .pricePerKg !=
+                                                                  0)
+                                                          ? '₹${product.product!.pricePerKg!.toStringAsFixed(2)}'
+                                                          : '₹${product.price?.toStringAsFixed(2) ?? '0.00'}',
+                                                      'mrp': product.product
+                                                              ?.pricePerKg
+                                                              ?.toStringAsFixed(
+                                                                  2) ??
+                                                          '00',
+                                                      'discount': '00',
+                                                      'offer': '00',
+                                                      'rating': product
+                                                              .product
+                                                              ?.averageRating
+                                                              ?.toString() ??
+                                                          '0.0',
+                                                      'isLiked': 'false'
+                                                    })
+                                                .toList()
+                                            : <Map<String, String>>[];
+                                    return subscriptionController
+                                            .isSubscriptionPlansLoading.value
+                                        ? CommonLoader()
+                                        : TrendingNowSection(
+                                            cartController: cartController,
+                                            wishlistController:
+                                                wishListController,
+                                            titleText: selectedPlanName.value,
+                                            isHeader: false,
+                                            isDurationWidget: false,
+                                            fontSize: AppDimensions.fontSmall,
+                                            isGradient: false,
+                                            isAddToBagLoading: cartController
+                                                .isAddToCartLoading.value,
+                                            showAll: false,
+                                            isGridView: subscriptionController
+                                                .isGridView.value,
+                                            isVerticalList: true,
+                                            searchQuery: '',
+                                            productsOverride:
+                                                subscriptionProductData,
+                                            isShowAddToBag: false,
+                                            lastRow: false,
+                                          );
+                                  },
+                                )),
+                            Expanded(
+                              flex: isDesktop ? 3 : 2,
+                              child: Container(
+                                height:  400,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(26.r),
+                                  color: AppColors.darkGreen,
+                                ),
+                                padding: EdgeInsets.all(20.w),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.center,
+                                  children: [
+                                    Spacing.height(20),
+                                    CommonText(
+                                      text: "Subscribe your \nown list",
+                                      fontSize: isDesktop
+                                          ? 32.sp
+                                          : isTablet
+                                              ? 28.sp
+                                              : 22.sp,
+                                      fontWeight: AppFontWeights.bold,
+                                      color: AppColors.backGroundColor,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    Spacing.height(12),
+                                    CommonText(
+                                      text:
+                                          "Fresh vegetables are an essential component of a healthy and wholesome diet.",
+                                      fontSize: 12.sp,
+                                      fontWeight: AppFontWeights.semiBold,
+                                      color: AppColors.backGroundColor,
+                                      textAlign: TextAlign.center,
+                                    ),
+                                    Spacing.height(16),
+                                    ElevatedButton(
+                                      onPressed: () {},
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Color(0xffFED700),
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(30.r),
                                         ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            CommonText(
-                                                text: "Select Products",
-                                                fontSize: Get.width * 0.010,
-                                                color: AppColors.buttonColor,
-                                                fontWeight:
-                                                    AppFontWeights.medium),
-                                            SizedBox(width: 2.w),
-                                            Icon(
-                                              Icons.arrow_forward,
-                                              size: 16.sp,
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16.w,
+                                          vertical: 20.h,
+                                        ),
+                                        minimumSize: Size.zero,
+                                        tapTargetSize:
+                                            MaterialTapTargetSize.shrinkWrap,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          CommonText(
+                                              text: "Select Products",
+                                              fontSize: Get.width * 0.010,
                                               color: AppColors.buttonColor,
-                                            ),
-                                          ],
-                                        ),
+                                              fontWeight:
+                                                  AppFontWeights.medium),
+                                          SizedBox(width: 2.w),
+                                          Icon(
+                                            Icons.arrow_forward,
+                                            size: 16.sp,
+                                            color: AppColors.buttonColor,
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Spacing.height(60),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       );
                     },
@@ -657,7 +470,7 @@ class _CustomerWebSubscriptionScreenState
                         ? CommonLoader()
                         : Padding(
                             padding: EdgeInsets.symmetric(horizontal: 100.w),
-                            child: SubscriptionPackSection(
+                            child: SubscriptionPackSection  (
                               title: !subscriptionController
                                       .isSubscriptionDetailShow.value
                                   ? "Subscription pack"

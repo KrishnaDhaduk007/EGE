@@ -12,8 +12,13 @@ import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../utils/app_texts.dart';
+import '../../../../../widgets/common_loader/common_loader.dart';
+import '../../../../controller/cart/cart_controller.dart';
+import '../../../../controller/home/home_controller.dart';
+import '../../../../controller/speech/speech_controller.dart';
+import '../../../../controller/wishlist/wishlist_controller.dart';
 import '../../../../web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
-
 
 class CWebStoreScreen extends StatefulWidget {
   const CWebStoreScreen({super.key});
@@ -24,6 +29,10 @@ class CWebStoreScreen extends StatefulWidget {
 
 class _CWebStoreScreenState extends State<CWebStoreScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
+  final HomeController homeController = Get.put(HomeController());
+  final CartController cartController = Get.put(CartController());
+  final WishListController wishlistController = Get.put(WishListController());
+  final SpeechController speechController = Get.put(SpeechController());
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +44,7 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
           children: [
             CommonHeaderWidget(
               isTopBanner: true,
-              onPressed: (){
+              onPressed: () {
                 Get.to(CustomerWishlistBagScreen());
               },
             ),
@@ -95,7 +104,8 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                   Spacing.height(20),
                   CategoryCircles(),
                   Spacing.height(20),
-                  Row(crossAxisAlignment: CrossAxisAlignment.start,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         flex: 3,
@@ -107,24 +117,115 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              TrendingNowSection(
-                                isGridView: true,
-                                isCarbonView: true,
-                                isHeader: true,
-                                titleText: "Buy Fresh Vegetables",
+                              Obx(
+                                () {
+                                  final flashSaleProductData = homeController
+                                      .flashSaleList
+                                      .map((p) => {
+                                            'id': p.id ?? '',
+                                            'name': p.name ?? '',
+                                            'image': (p.images != null &&
+                                                    p.images!.isNotEmpty)
+                                                ? p.images!.first
+                                                : '',
+                                            'weight': p.weight ?? '0 kg',
+                                            'price': (p.displayPrice != null &&
+                                                    p.displayPrice != 0)
+                                                ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                                                : (p.pricePerKg != null &&
+                                                        p.pricePerKg != 0)
+                                                    ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                                                    : '₹0.00',
+                                            'mrp': p.mrp ?? '00',
+                                            'discount': p.offer ?? '00',
+                                            'offer': p.offer ?? '00',
+                                            'rating':
+                                                p.averageRating?.toString() ??
+                                                    '0.0',
+                                            'isLiked':
+                                                p.isLiked?.toString() ?? 'false'
+                                          })
+                                      .toList();
+                                  return homeController.isFlashSaleLoading.value
+                                      ? CommonLoader()
+                                      : TrendingNowSection(
+                                    crossAxisCount: 5,
+                                          cartController: cartController,
+                                           wishlistController:
+                                              wishlistController,
+                                          titleText: AppTexts.buyFreshVegetables,
+                                          isDurationWidget: false,
+                                          isGradient: false,
+                                          isGridView: true,
+                                          lastRow: true,
+                                          isShowLast: false,
+                                          isAddToBagLoading: cartController
+                                              .isAddToCartLoading.value,
+                                          showAll: homeController
+                                              .showAllFlashSale.value,
+                                          searchQuery:
+                                              homeController.searchQuery.value,
+                                          productsOverride:
+                                              flashSaleProductData,
+                                          onAddToBag: (product) {
+                                            if (product['id'] != null &&
+                                                product['id']
+                                                    .toString()
+                                                    .isNotEmpty) {
+                                              cartController.postCartData(
+                                                  productId:
+                                                      (product['id'] ?? ""));
+                                            }
+                                          },
+                                          onFavorite: (product) {
+                                            if (product['id'] != null &&
+                                                product['id']
+                                                    .toString()
+                                                    .isNotEmpty) {
+                                              final productId = product['id']!;
+                                              if (product['isLiked'] ==
+                                                  'false') {
+                                                wishlistController
+                                                    .addToWishlist(productId,
+                                                        onSuccess:
+                                                            (wishlistItemId) {
+                                                  homeController.getFlashSale();
+                                                });
+                                              } else {
+                                                wishlistController
+                                                    .removeFromWishList(
+                                                        productId:
+                                                            productId ?? '');
+                                                homeController.getFlashSale();
+                                              }
+                                            }
+                                          },
+                                          onSeeAll: () {
+                                            homeController
+                                                    .showAllFlashSale.value =
+                                                !homeController
+                                                    .showAllFlashSale.value;
+                                          },
+                                        );
+                                },
                               ),
-                              Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceAround,
                                 // crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Expanded(flex: 3,
+                                  Expanded(
+                                    flex: 3,
                                     child: SizedBox(
                                       height: 55,
                                       child: ListView.builder(
                                         scrollDirection: Axis.horizontal,
-                                        itemCount: cWebHomeController.pageList.length,
+                                        itemCount:
+                                            cWebHomeController.pageList.length,
                                         itemBuilder: (context, index) {
-                                          final isSelected = index ==
-                                              cWebHomeController.selectedIndex.value;
+                                          final isSelected = index   ==
+                                              cWebHomeController
+                                                  .selectedIndex.value;
                                           return Padding(
                                             padding: const EdgeInsets.all(8.0),
                                             child: Container(
@@ -132,20 +233,26 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                                                 decoration: BoxDecoration(
                                                     color: isSelected
                                                         ? AppColors.greenColor
-                                                        : AppColors.backGroundColor,
+                                                        : AppColors
+                                                            .backGroundColor,
                                                     borderRadius:
-                                                        BorderRadius.circular(12.r)),
+                                                        BorderRadius.circular(
+                                                            12.r)),
                                                 child: Padding(
-                                                  padding: const EdgeInsets.all(8.0),
+                                                  padding:
+                                                      const EdgeInsets.all(8.0),
                                                   child: Center(
                                                     child: CommonText(
-                                                      fontWeight: AppFontWeights.bold,
+                                                      fontWeight:
+                                                          AppFontWeights.bold,
                                                       text: cWebHomeController
                                                           .pageList[index]
                                                           .toString(),
                                                       color: isSelected
-                                                          ? AppColors.backGroundColor
-                                                          : AppColors.blackColor,
+                                                          ? AppColors
+                                                              .backGroundColor
+                                                          : AppColors
+                                                              .blackColor,
                                                     ),
                                                   ),
                                                 )),
@@ -154,10 +261,12 @@ class _CWebStoreScreenState extends State<CWebStoreScreen> {
                                       ),
                                     ),
                                   ),
-                                  Expanded(flex: 4,child: Icon(Icons.more_horiz)),
-                                  Expanded(flex: 4,child: Icon(Icons.arrow_right_alt_outlined))
-
-
+                                  Expanded(
+                                      flex: 4, child: Icon(Icons.more_horiz)),
+                                  Expanded(
+                                      flex: 4,
+                                      child:
+                                          Icon(Icons.arrow_right_alt_outlined))
                                 ],
                               ),
                             ],

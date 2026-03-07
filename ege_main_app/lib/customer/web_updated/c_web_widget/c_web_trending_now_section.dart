@@ -42,8 +42,11 @@ class TrendingNowSection extends StatelessWidget {
   final String? searchQuery;
   final double? fontSize;
   final bool isVerticalList;
+  final bool? isShowLast;
+  final bool? isWishListTrue;
+  final int? crossAxisCount;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false, this.isShowLast, this.crossAxisCount, this.isWishListTrue});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -71,7 +74,7 @@ class TrendingNowSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (isHeader!) _buildHeader(isMobile, titleText, fontSize ?? 14.sp),
+            if (isHeader!) _buildHeader(  isMobile, titleText, fontSize ?? 14.sp),
             Builder(
               builder: (context) {
                 final products = filteredProducts;
@@ -79,9 +82,13 @@ class TrendingNowSection extends StatelessWidget {
                 if (isGridView) {
                   final showPromoAtEnd = true;
                   final maxItems = 5;
-                  final totalCount = isMobile ? (showAll ? products.length : (products.length >= maxItems ? maxItems : products.length)) : (showPromoAtEnd ? products.length + 1 : products.length);
+                  // final totalCount = isMobile ? (showAll ? products.length : (products.length >= maxItems ? maxItems : products.length)) : (showPromoAtEnd ? products.length + 1 : products.length);
                   final itemHeight = isMobile ? 200.0.h : (isDesktop ? 230.0 : 300.0);
-
+                  final totalCount = isMobile
+                      ? (showAll
+                      ? products.length
+                      : (products.length >= maxItems ? maxItems : products.length))
+                      : products.length + ((isShowLast ?? false) ? 1 : 0);
                   return Container(
                     padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w, right: AppDimensions.paddingMedium.w, top: AppDimensions.paddingMedium.h),
                     decoration: BoxDecoration(
@@ -110,13 +117,13 @@ class TrendingNowSection extends StatelessWidget {
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: totalCount,
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: isMobile ? 3 : (isDesktop ? 7 : 6),
+                        crossAxisCount: isMobile ? 3 : (isDesktop ? crossAxisCount ??7 : 6),
                         mainAxisExtent: itemHeight,
                         mainAxisSpacing: isMobile ? 8.h : 12.h,
                         crossAxisSpacing: isMobile ? 8.w : 12.w,
                       ),
                       itemBuilder: (context, index) {
-                        if (!isMobile && showPromoAtEnd && index == products.length ) {
+                        if ((isShowLast ?? false) && !isMobile && showPromoAtEnd && index == products.length) {
                           return SizedBox(
                             height: 230,
                             child: filteredProducts.length >0 ?ExploreMoreCardView(
@@ -125,6 +132,7 @@ class TrendingNowSection extends StatelessWidget {
                           );
                         }
                         return CustomProductCard(
+                          isWishListTrue: isWishListTrue ??false,
                           onTap: () {
                             if(kIsWeb){
                               Get.to(() => CWebProductScreen(
@@ -193,6 +201,7 @@ class TrendingNowSection extends StatelessWidget {
                           return SizedBox(
                             width: isMobile ? Get.width * 0.35 : Get.width * 0.1,
                             child: CustomProductCard(
+                              isWishListTrue: isWishListTrue ??false,
                               onTap: () {},
                               product: products[index],
                               isShowCarbonProduct: isCarbonView,

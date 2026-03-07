@@ -318,7 +318,8 @@ import '../notification/customer_web_notification_screen.dart';
 import '../setting/customer_web_setting_screen.dart';
 
 class CustomerWebProfileScreen extends StatefulWidget {
-  const CustomerWebProfileScreen({super.key, this.onTap});
+   CustomerWebProfileScreen({super.key, this.onTap, this.selectedMenuTitle});
+     String? selectedMenuTitle;
 
   final void Function()? onTap;
 
@@ -331,8 +332,14 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
   final DeliveryProfileController controller = Get.put(DeliveryProfileController());
   final ProductSearchController searchController =
       Get.put(ProductSearchController());
-  bool isEditMode = false;
   String? _selectedMenuTitle = "Address List";
+
+  @override
+  void initState() {
+    _selectedMenuTitle = widget.selectedMenuTitle ?? "Address List";
+    super.initState();
+  }
+  bool isEditMode = false;
 
   String userName = '';
   String userEmail = 'jackson.carter@email.com';
