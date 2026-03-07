@@ -1,5 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
@@ -12,10 +10,8 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
-import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
-import '../../mobile/screens/products_detail/products_detail_screen.dart';
 
 class CustomProductCard extends StatelessWidget {
   final Map<String, String> product;
