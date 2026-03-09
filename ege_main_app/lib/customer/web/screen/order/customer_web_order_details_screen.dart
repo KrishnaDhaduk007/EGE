@@ -22,6 +22,7 @@ import '../../../controller/home/home_controller.dart';
 import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
+import '../../../web_updated/screens/screens/c_web_map.dart';
 import '../invoice/customer_web_invoice_screen.dart';
 
 class CustomerWebMyOrderDetailsScreen extends StatefulWidget {
@@ -212,8 +213,8 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
           backgroundColor: AppColors.buttonColor,
           textColor: AppColors.backGroundColor,
           onPressed: () {
-            Get.to(CustomerWebInvoiceScreen(orderId: "69a6b81fc8ae4c203aec5287",));
-          },
+            Get.to(CWebMap(orderId: "",));
+            },
         ),
       ],
     );

@@ -357,7 +357,8 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
             child: Column(
               children: [
                 CommonHeaderWidget(onPressed: (){
-                  Get.to(CustomerWebSettingScreen());
+                  Get.to(CustomerWebManagePlanScreen(subscriptionId: '',));
+
 
                 },),
                 Padding(

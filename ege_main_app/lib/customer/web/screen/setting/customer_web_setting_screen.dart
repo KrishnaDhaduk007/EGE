@@ -5,6 +5,7 @@ import 'package:get/get_core/src/get_main.dart';
 
 import '../../../../utils/colors.dart';
 import '../../../../utils/constant.dart';
+import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/subscription/subscription_controller.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
@@ -14,16 +15,25 @@ import '../../../widgets/common_text.dart';
 import '../../../widgets/common_web_footer.dart';
 import '../../../widgets/spacing_widget.dart';
 
-class CustomerWebSettingScreen extends StatefulWidget {
-  const CustomerWebSettingScreen({super.key});
+class CustomerWebManagePlanScreen extends StatefulWidget {
+  const CustomerWebManagePlanScreen({super.key, required this.subscriptionId});
+  final String subscriptionId;
 
   @override
-  State<CustomerWebSettingScreen> createState() => _CustomerWebSettingScreenState();
+  State<CustomerWebManagePlanScreen> createState() => _CustomerWebManagePlanScreenState();
 }
 
-class _CustomerWebSettingScreenState extends State<CustomerWebSettingScreen> {
+class _CustomerWebManagePlanScreenState extends State<CustomerWebManagePlanScreen> {
   final SubscriptionController subscriptionController =
   Get.put(SubscriptionController());
+
+
+  @override
+  void initState() {
+    subscriptionController.getSingleSubscriptionById(subscriptionId: widget.subscriptionId);
+    super.initState();
+  }
+
 
   bool get isMobile => Get.width < 600;
   bool get isTablet => Get.width >= 600 && Get.width < 1024;
@@ -42,66 +52,15 @@ class _CustomerWebSettingScreenState extends State<CustomerWebSettingScreen> {
                 Get.to(CWebTransactionScreen());
               },
             ),
-            _buildResponsiveContent(),
+        _buildDesktopLayout()
           ],
         ),
       ),
     );
   }
 
-  Widget _buildResponsiveContent() {
-    if (isMobile) {
-      return _buildMobileLayout();
-    } else if (isTablet) {
-      return _buildTabletLayout();
-    } else {
-      return _buildDesktopLayout();
-    }
-  }
 
-  Widget _buildMobileLayout() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      child: Column(
-        children: [
-          Spacing.height(30),
-          _buildHeaderSection(),
-          Spacing.height(30),
-          SubscriptionPackSection(
-            subscriptionController: subscriptionController,
-            title: '',
-          ),
-          Spacing.height(80),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            child: CommonWebFooter(),
-          ),
-        ],
-      ),
-    );
-  }
 
-  Widget _buildTabletLayout() {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 50.w),
-      child: Column(
-        children: [
-          Spacing.height(40),
-          _buildHeaderSection(),
-          Spacing.height(40),
-          SubscriptionPackSection(
-            subscriptionController: subscriptionController,
-            title: '',
-          ),
-          Spacing.height(100),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30.w),
-            child: CommonWebFooter(),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _buildDesktopLayout() {
     return Padding(
@@ -111,10 +70,17 @@ class _CustomerWebSettingScreenState extends State<CustomerWebSettingScreen> {
           Spacing.height(50),
           _buildHeaderSection(),
           Spacing.height(50),
-          SubscriptionPackSection(
-            subscriptionController: subscriptionController,
-            title: '',
-          ),
+          Obx(() {
+            return subscriptionController
+                .isSubscriptionPlansLoading.value
+                ? CommonLoader()
+                : SubscriptionPackSection(managePlan: true,
+                  title: "",
+                  subscriptionController: subscriptionController,
+                  onTap: (name,id) async {
+                  },
+                );
+          }),
           Spacing.height(150),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 50.w),
@@ -161,7 +127,7 @@ class _CustomerWebSettingScreenState extends State<CustomerWebSettingScreen> {
             fontWeight: FontWeight.w600,
           ),
           SizedBox(
-            width: isTablet ? 200.w : 250.w,
+            width: 280.w,
             child: CommonButton(
               backgroundColor: AppColors.buttonColor,
               height: 45,

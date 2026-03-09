@@ -26,6 +26,7 @@ import '../../../web/screen/order/customer_web_order_details_screen.dart';
 import '../../../web/screen/order/customer_web_order_screen.dart';
 import '../../../widgets/best_sellers_widget.dart';
 import '../../../widgets/common_text.dart';
+import 'c_web_map.dart';
 
 class CustomerWebHomeScreen extends StatefulWidget {
   const CustomerWebHomeScreen({super.key});
@@ -237,10 +238,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                             .isSubscriptionPlansLoading.value
                         ? CommonLoader()
                         : SubscriptionPackSection(
+                      managePlan: false,
                             title: 'Subscription pack',
                             subscriptionController: subscriptionController,
                             searchQuery: homeController.searchQuery.value,
-                            onTap: (name) {
+                            onTap: (name,id) {
                               // Get.to(() => CustomerMobileSubscriptionScreen());
                               // Get.to(() => SubscriptionListScreen(titleText:name));
                             },

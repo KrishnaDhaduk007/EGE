@@ -10,12 +10,9 @@ import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
-import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
@@ -467,8 +464,9 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                   return cSubscriptionController.isSubscriptionPlansLoading.value ? CommonLoader() :
                   SubscriptionPackSection(title: 'Subscription pack',
                     subscriptionController: cSubscriptionController,
+                    managePlan: false,
                     searchQuery: homeController.searchQuery.value,
-                    onTap: (name) {
+                    onTap: (name,id) {
                       Get.to(() => CustomerMobileSubscriptionScreen());
                       // Get.to(() => SubscriptionListScreen(titleText:name));
                     },

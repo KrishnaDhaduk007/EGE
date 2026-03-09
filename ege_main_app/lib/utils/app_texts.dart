@@ -208,6 +208,7 @@ class AppTexts {
   static const String failedToStartSpeechRecognition = "Failed to start speech recognition";
   static const String speechRecognitionInitializationFailed = "Speech recognition initialization failed";
   static const String mobileNumber = "Mobile number";
+  static const String mobileNumberCap = "Mobile Number";
   static const String general = "General";
   static const String pleaseSelectAReasonForCancellingTheOrder = "⚠️ Please select a reason for cancelling the order.";
   static const String pleaseEnterValidEmail = "Please enter valid email";
@@ -232,6 +233,7 @@ class AppTexts {
   static const String analytics = "Analytics";
   static const String reports = "Reports";
   static const String save = "Save";
+  static const String subscriptionPack = "Subscription pack";
   static const String selectPinPoint = "Select pin point";
   static const String cancel = "Cancel";
   static const String delete = "Delete";
@@ -265,6 +267,7 @@ class AppTexts {
   static const String waitingPayment = "Waiting Payment";
   static const String pending = "Pending";
   static const String assigned = "Assigned";
+  static const String paymentPending = "Payment Pending";
   static const String confirmed = "Confirmed";
   static const String received = "Received";
   static const String cancelled = "Cancelled";
@@ -284,6 +287,7 @@ class AppTexts {
   static const String shipment = "Shipment";
   static const String receipt = "Receipt";
   static const String customer = "Customer";
+  static const String noSubscriptionDataFound = "No subscription data found";
   static const String customerExampleCom = "customer@example.com";
   static const String customerExampleNo = "0000000000";
   static const String shippingInformation = "Shipping Information";
@@ -385,6 +389,7 @@ class AppTexts {
   static const String contactUs = "Contact Us";
   static const String helpSupport = "Help & Support";
   static const String faq = "FAQ";
+  static const String areYouSureYouWantToDeleteThisAddress = "Are you sure you want to delete this address?";
   static const String rateApp = "Rate App";
   static const String shareApp = "Share App";
   static const String language = "Language";
@@ -472,6 +477,7 @@ class AppTexts {
   static const String customerEmail = "Customer Email";
   static const String loyaltyPoints = "Loyalty Points";
   static const String points = "points";
+  static const String pleaseWriteAReviewBeforeSubmitting = "Please write a review before submitting";
   static const String whatsOtherSaved = "What\'s other saved";
   static const String cO2Average = "CO2 Average";
   static const String membershipType = "Membership Type";
@@ -681,10 +687,13 @@ class AppTexts {
   static const String personalAddress = "Personal Address";
   static const String countryOrRegion = "Country or Region";
   static const String selectCity = "Select city";
+  static const String pleaseSelectCity = "Please select city";
+  static const String pleaseSelectProvince = "Please select province";
   static const String noCitiesAvailable = "No cities available";
   static const String sampleAddress = "39 Southend Avenue";
   static const String postalCode = "Postal code";
   static const String pleaseEnterPostalCode = "Please enter postal code";
+  static const String pleaseEnterAValidDigitPostalCode = "Please enter a valid 6-digit postal code";
   static const String savingInProgress = "Saving...";
   static const String saveProfile = "Save Profile";
   static const String storeName = "Store name";
@@ -711,6 +720,9 @@ class AppTexts {
   static const String subscriptionVitamin = "Subscription Vitamin";
   static const String detailsOfProduct = "Details of Product";
   static const String cancelPlan = "Cancel Plan";
+  static const String pausePlan = "Pause Plan";
+  static const String subscriptionDatesUpdatedSuccessfully = "Subscription dates updated successfully";
+  static const String subscriptionPausedSuccessfully = "Subscription paused successfully";
   static const String selectedRange = "Selected range";
   static const String notificationsSettings = "Notifications settings";
   static const String perWeek = " per week";
@@ -791,6 +803,7 @@ class AppTexts {
   static const String oneBestAppForAllNeeds  = "One best app for all your needs";
   static const String orderCarbonImpactedProducts = "Order carbon\nimpacted products";
   static const String continueWithEmail  = "Continue with Email";
+  static const String continueWithMobile  = "Continue with Mobile";
   static const String continueWithGoogle   = "Continue with Google";
   static const String continueWithApple    = "Continue with Apple";
   static const String termsOfService = "terms of service";

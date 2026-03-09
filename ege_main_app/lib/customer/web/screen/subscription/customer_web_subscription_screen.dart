@@ -55,7 +55,7 @@ class _CustomerWebSubscriptionScreenState
   final RxString selectedStartDate = ''.obs;
 
   final RxString selectedPlanName = ''.obs;
-
+  final RxString selectedSubscriptionId = ''.obs;
   @override
   void dispose() {
     // TODO: implement dispose
@@ -77,12 +77,6 @@ class _CustomerWebSubscriptionScreenState
                 children: [
                   CommonHeaderWidget(
                     isTopBanner: false,
-                    onPressed: () {
-                      Get.to(CWebStoreScreen());
-                    },
-                      notiflyOnTap: (){
-                        Get.to(CustomerWebMyOrderScreen());
-                      }
                   ),
                   Spacing.height(20),
                   Obx(
@@ -255,7 +249,7 @@ class _CustomerWebSubscriptionScreenState
                                               Spacing.width(16),
                                               TextButton(
                                                 onPressed: () {
-                                                 Get.to(CustomerWebSettingScreen());
+                                                 Get.to(CustomerWebManagePlanScreen(subscriptionId: selectedSubscriptionId.value,));
                                                 },
                                                 style: TextButton.styleFrom(
                                                   backgroundColor:
@@ -475,12 +469,14 @@ class _CustomerWebSubscriptionScreenState
                                       .isSubscriptionDetailShow.value
                                   ? "Subscription pack"
                                   : 'Other packs',
+                              managePlan: false,
                               subscriptionController: subscriptionController,
-                              onTap: (name) async {
-                                selectedPlanName.value = name ?? "";
-                                subscriptionController.isSubscriptionDetailShow.value = true;
-                                await  subscriptionController.getSubscriptionPlans();
-                              },
+                                onTap: (name,id) async {
+                                  selectedPlanName.value = name ?? "";
+                                  selectedSubscriptionId.value = id ?? "";
+                                  subscriptionController.isSubscriptionDetailShow.value = true;
+                                  await  subscriptionController.getSubscriptionPlans(id: id);
+                                },
                             ),
                           );
                   }),
@@ -615,84 +611,6 @@ class _CustomerWebSubscriptionScreenState
           );
         },
       ),
-    );
-  }
-
-  Widget _buildWebSubscriptionSection(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CommonText(
-          text: "Subscription",
-          fontSize: AppDimensions.fontXLarge32,
-          fontWeight: AppFontWeights.bold,
-          color: AppColors.buttonColor,
-        ),
-        Spacing.height(50),
-        Obx(() {
-          final plans = subscriptionController.subscriptionPlans;
-          return isMobile
-              ? Column(
-                  children: List.generate(plans.length, (index) {
-                    final plan = plans[index];
-                    final isSelected = subscriptionController.selectedPlans
-                        .contains(plan['id']);
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 10.h),
-                      child: _buildSubscriptionCard(
-                        price: plan['price'],
-                        letter: plan['letter'],
-                        bgColor: plan['color'],
-                        title: plan['title'],
-                        textColor: plan['textColor'],
-                        isFavorite: isSelected,
-                        onFavoriteTap: () {
-                          if (isSelected) {
-                            subscriptionController.selectedPlans
-                                .remove(plan['id']);
-                          } else {
-                            subscriptionController.selectedPlans
-                                .add(plan['id']);
-                          }
-                        },
-                      ),
-                    );
-                  }),
-                )
-              : Row(
-                  children: List.generate(plans.length, (index) {
-                    final plan = plans[index];
-                    final isSelected = subscriptionController.selectedPlans
-                        .contains(plan['id']);
-                    return Expanded(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 6.w),
-                        child: _buildSubscriptionCard(
-                          price: plan['price'],
-                          letter: plan['letter'],
-                          bgColor: plan['color'],
-                          title: plan['title'],
-                          textColor: plan['textColor'],
-                          isFavorite: isSelected,
-                          onFavoriteTap: () {
-                            if (isSelected) {
-                              subscriptionController.selectedPlans
-                                  .remove(plan['id']);
-                            } else {
-                              subscriptionController.selectedPlans
-                                  .add(plan['id']);
-                            }
-                          },
-                        ),
-                      ),
-                    );
-                  }),
-                );
-        }),
-      ],
     );
   }
 

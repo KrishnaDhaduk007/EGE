@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/web/screen/wishlist/customer_web_wishlist_
 import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:get/get.dart';
 
+import '../../../web/screen/profile/customer_web_profile_screen.dart';
 import '../../../web/screen/subscription/customer_web_subscription_screen.dart';
 import '../../screens/screens/store/c_web_store_screen.dart';
 
@@ -92,6 +93,7 @@ class CWebHomeController extends GetxController {
         break;
 
       case 4:
+        Get.to(() => CustomerWebProfileScreen());
         break;
       case 5:
         break;

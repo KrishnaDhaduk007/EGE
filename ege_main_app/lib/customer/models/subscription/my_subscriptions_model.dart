@@ -1,3 +1,5 @@
+import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
+
 import '../home/carbonfoot_print.dart';
 import '../home/nutrition_info_model.dart';
 

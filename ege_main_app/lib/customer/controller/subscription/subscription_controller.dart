@@ -1,8 +1,7 @@
-import 'dart:convert';
-
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/subscription/my_subscriptions_model.dart';
 import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:ege_main_app/customer/models/subscription/subscription_plans_model.dart';
@@ -20,13 +19,19 @@ class SubscriptionController extends GetxController {
   var subscriptionPlansData = Rx<SubscriptionPlansModel?>(null);
   var subscriptionProductModel = Rx<SubscriptionProductModel?>(null);
   var allSubscriptionProducts = <SubscriptionProductModel>[].obs;
+  var selectedPlanProducts = <SubscriptionProductModel>[].obs;
   var isSubscriptionPlansLoading = false.obs;
   var isSubscribeLoading = false.obs;
   var mySubscriptionsData = Rx<MySubscriptionsResponseModel?>(null);
   var isMySubscriptionsLoading = false.obs;
   var singleSubscriptionData = Rx<SingleSubscriptionModel?>(null);
+  RxList<SingleSubscriptionModel> singleSubscriptionDataList = <SingleSubscriptionModel>[].obs;
+
   var isSingleSubscriptionLoading = false.obs;
   var isDeletingSubscription = false.obs;
+  var isUpdatingSubscriptionDates = false.obs;
+  var isPausingSubscription = false.obs;
+  var isCancellingSubscription = false.obs;
   var isGridView = true.obs;
   var isSubscriptionDetailShow = false.obs;
 
@@ -45,7 +50,7 @@ class SubscriptionController extends GetxController {
     print('Removed ${product.name} from favorites');
   }
 
-   getSubscriptionPlans() {
+   getSubscriptionPlans({String? id}) {
     allSubscriptionProducts.value=[];
     isSubscriptionPlansLoading(true);
     ApiClient().getRequest<Map<String, dynamic>>(
@@ -53,17 +58,15 @@ class SubscriptionController extends GetxController {
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           isSubscriptionPlansLoading(false);
-          print("isSubscriptionPlansLoading : ");
-            final parsedData = SubscriptionPlansModel.fromJson(data);
+          final parsedData = SubscriptionPlansModel.fromJson(data);
             subscriptionPlansData.value = parsedData;
             subscriptionPlansData.value?.subscriptionPlans?.forEach((element) {
-              if (element.products != null && element.products!.isNotEmpty) {
-                allSubscriptionProducts.addAll(element.products!);
+              if(id == element.id){
+                if (element.products != null && element.products!.isNotEmpty) {
+                  allSubscriptionProducts.addAll(element.products!);
+                }
               }
             });
-            if (allSubscriptionProducts.isNotEmpty) {
-              subscriptionProductModel.value = allSubscriptionProducts.first;
-            }
         },
         onErrorCallback: (message, code) {
           isSubscriptionPlansLoading(false);
@@ -71,6 +74,31 @@ class SubscriptionController extends GetxController {
         },
       ),
     );
+  }
+
+  List<SubscriptionProductModel> getProductsForPlan(String planName) {
+    final plan = subscriptionPlansData.value?.subscriptionPlans?.firstWhere(
+      (plan) => plan.name == planName,
+      orElse: () => SubscriptionPlanModel(),
+    );
+
+    if (plan?.products != null && plan!.products!.isNotEmpty) {
+      return plan.products!;
+    }
+
+    return [];
+  }
+
+  void setSelectedPlanProducts(String planName) {
+    selectedPlanProducts.value = [];
+    if (subscriptionPlansData.value?.subscriptionPlans != null) {
+      final selectedPlan = subscriptionPlansData.value!.subscriptionPlans!.firstWhereOrNull(
+        (plan) => plan.name == planName,
+      );
+      if (selectedPlan?.products != null) {
+        selectedPlanProducts.value = selectedPlan!.products!;
+      }
+    }
   }
 
   void subscribePlan({
@@ -88,12 +116,10 @@ class SubscriptionController extends GetxController {
           final responseMessage = (data as Map<String, dynamic>?)?["message"] ?? AppTexts.successfullySubscribedToPlan;
           Constant().showCommonSnackBar(message: responseMessage);
           getSubscriptionPlans();
-          // planCheck.value = true;
-          Get.back();
         },
         onErrorCallback: (message, code) {
           isSubscribeLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );
@@ -111,13 +137,13 @@ class SubscriptionController extends GetxController {
         },
         onErrorCallback: (message, code) {
           isMySubscriptionsLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );
   }
 
-  void getSubscriptionById({required String subscriptionId}) {
+  void getSingleSubscriptionById({required String subscriptionId}) {
     isSingleSubscriptionLoading(true);
 
     ApiClient().getRequest<Map<String, dynamic>>(
@@ -126,10 +152,14 @@ class SubscriptionController extends GetxController {
         onSuccessCallback: (data) {
           isSingleSubscriptionLoading(false);
           singleSubscriptionData.value = SingleSubscriptionModel.fromJson(data);
+          singleSubscriptionDataList.clear();
+          if (singleSubscriptionData.value != null) {
+            singleSubscriptionDataList.add(singleSubscriptionData.value!);
+          }
         },
         onErrorCallback: (message, code) {
           isSingleSubscriptionLoading(false);
-          Constant().showCommonSnackBar(message: message);
+          Constant().showCommonSnackBar(message: message,isError: true);
         },
       ),
     );
@@ -156,6 +186,96 @@ class SubscriptionController extends GetxController {
         },
         onErrorCallback: (error, statusCode) {
           isDeletingSubscription(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void updateSubscriptionDates({required String subscriptionId, required String startDate, required String endDate}) {
+    isUpdatingSubscriptionDates(true);
+
+    final requestBody = {
+      ApiParams.startDate: startDate,
+      ApiParams.endDate: endDate,
+    };
+
+    ApiClient().patchRequest(
+      url: ApiConstant.updateSubscriptionDatesUrl(subscriptionId),
+      body: requestBody,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isUpdatingSubscriptionDates(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionDatesUpdatedSuccessfully;
+          }
+
+          Constant().showCommonSnackBar(message: message);
+          getSingleSubscriptionById(subscriptionId: subscriptionId);
+        },
+        onErrorCallback: (error, statusCode) {
+          isUpdatingSubscriptionDates(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void pauseSubscription({required String subscriptionId, String? reason}) {
+    isPausingSubscription(true);
+
+    final requestBody = reason != null && reason.isNotEmpty
+        ? {ApiParams.reason: reason}
+        : <String, dynamic>{};
+
+    ApiClient().patchRequest(
+      url: ApiConstant.pauseSubscriptionUrl(subscriptionId),
+      body: requestBody,
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isPausingSubscription(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionPausedSuccessfully;
+          }
+
+          Constant().showCommonSnackBar(message: message);
+          getSingleSubscriptionById(subscriptionId: subscriptionId);
+        },
+        onErrorCallback: (error, statusCode) {
+          isPausingSubscription(false);
+          Constant().showCommonSnackBar(message: error.toString(), isError: true);
+        },
+      ),
+    );
+  }
+
+  void cancelSubscription({required String subscriptionId}) {
+    isCancellingSubscription(true);
+
+    ApiClient().patchRequest(
+      url: ApiConstant.cancelSubscriptionUrl(subscriptionId),
+      body: <String, dynamic>{},
+      listener: CommonApiResponseListener(
+        onSuccessCallback: (data) {
+          isCancellingSubscription(false);
+          String message = "";
+          if (data is Map<String, dynamic> && data['message'] != null) {
+            message = data['message'].toString();
+          } else {
+            message = AppTexts.subscriptionCancelledSuccessfully;
+          }
+
+          Get.back();
+          Constant().showCommonSnackBar(message: message);
+        },
+        onErrorCallback: (error, statusCode) {
+          isCancellingSubscription(false);
           Constant().showCommonSnackBar(message: error.toString(), isError: true);
         },
       ),

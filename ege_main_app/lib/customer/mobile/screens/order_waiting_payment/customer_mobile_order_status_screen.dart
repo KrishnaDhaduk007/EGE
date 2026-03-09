@@ -217,7 +217,7 @@ class _CustomerMobileOrderStatusScreenState extends State<CustomerMobileOrderSta
                 text: AppTexts.liveTrackOrder,
                 fontSize: AppDimensions.fontMedium,
                 onPressed: () {
-                  Get.to(CustomerMobileLiveTrackingScreen());
+                  Get.to(CustomerMobileLiveTrackingScreen(orderId: '',));
                 },
               ),
             ),

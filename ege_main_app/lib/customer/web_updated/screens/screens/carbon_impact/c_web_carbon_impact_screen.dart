@@ -75,7 +75,7 @@ class _CWebCarbonImpactScreenState extends State<CWebCarbonImpactScreen> {
             CommonHeaderWidget(
               isTopBanner: true,
               onPressed: () {
-                Get.to(CWebMap());
+
               },
             ),
             Padding(
