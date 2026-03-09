@@ -154,18 +154,18 @@ class NewAddressScreenState extends State<NewAddressScreen> {
               _mapPreviewCard(),
               Spacing.height(12),
               Obx(() => CommonButton(
-                    width: double.infinity,
-                    text: controller.isAddingAddress.value ? (widget.isEditAddress ? '${AppTexts.updating}...' : '${AppTexts.saving}...') : AppTexts.save,
-                    onPressed: controller.isAddingAddress.value
-                        ? null
-                        : () {
-                            if (widget.isEditAddress) {
-                              controller.updateAddress();
-                            } else {
-                              controller.addAddress();
-                            }
-                          },
-                  )),
+                width: double.infinity,
+                text: controller.isAddingAddress.value ? (widget.isEditAddress ? '${AppTexts.updating}...' : '${AppTexts.saving}...') : AppTexts.save,
+                onPressed: controller.isAddingAddress.value
+                    ? null
+                    : () {
+                  if (widget.isEditAddress) {
+                    controller.updateAddress();
+                  } else {
+                    controller.addAddress();
+                  }
+                },
+              )),
               Spacing.height(40),
             ],
           ),
@@ -176,18 +176,66 @@ class NewAddressScreenState extends State<NewAddressScreen> {
 
   Widget _mapPreviewCard() {
     return Obx(() => Container(
-          height: 150.h,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(color: Colors.grey[300]!, width: 1.w),
-          ),
-          child: MapPreviewCard(
-            latitude: controller.selectedLatitude.value != 0.0 ? controller.selectedLatitude.value : 28.6139,
-            longitude: controller.selectedLongitude.value != 0.0 ? controller.selectedLongitude.value : 77.2090,
-            height: 150.h,
-            borderRadius: 12.r,
-          ),
-        ));
+      height: 150.h,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: Colors.grey[300]!, width: 1.w),
+      ),
+      child: controller.addressController.text.isEmpty && controller.selectedLatitude.value == 0.0
+        ? Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.location_on_outlined, color: Colors.grey, size: 32.r),
+                SizedBox(height: 8.h),
+                CommonText(
+                  text: 'Enter an address to see location',
+                  fontSize: AppDimensions.fontSmall,
+                  color: Colors.grey,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          )
+        : controller.isGeocodingAddress.value
+          ? Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircularProgressIndicator(color: AppColors.buttonColor),
+                  SizedBox(height: 8.h),
+                  CommonText(
+                    text: 'Getting location...',
+                    fontSize: AppDimensions.fontSmall,
+                    color: AppColors.blueGrey,
+                  ),
+                ],
+              ),
+            )
+          : controller.geocodingError.value.isNotEmpty
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.error_outline, color: Colors.red, size: 24.r),
+                      SizedBox(height: 8.h),
+                      CommonText(
+                        text: controller.geocodingError.value,
+                        fontSize: AppDimensions.fontSmall,
+                        color: AppColors.alertRed,
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                )
+              : MapPreviewCard(
+                  latitude: controller.selectedLatitude.value != 0.0 
+                      ? controller.selectedLatitude.value : 28.6139,
+                  longitude: controller.selectedLongitude.value != 0.0 
+                      ? controller.selectedLongitude.value : 77.2090,
+                  height: 150.h, borderRadius: 12.r
+                ),
+    ));
   }
 
   Widget dropdownField(String value, List<String> items, ValueChanged<String?> onChanged, {String? hint}) {
