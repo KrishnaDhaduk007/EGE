@@ -257,7 +257,8 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         ),
                         Spacing.width(8),
                         InkWell(onTap: () {
-                          Get.to(() => NotificationScreen());
+                          Get.to(() => CustomerAddressScreen());
+                          // Get.to(() => NotificationScreen());
                           // Get.to(() => MyOrderScreen());
                         },
                             child: Stack(

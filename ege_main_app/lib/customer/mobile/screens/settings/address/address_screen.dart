@@ -257,9 +257,9 @@ class _CustomerAddressScreenState extends State<CustomerAddressScreen> {
                 child: MapPreviewCard(
                   latitude: latitude ?? 19.0760,
                   longitude: longitude ?? 72.8777,
-                  markerLabel: title ?? "Address",
-                  height: 180,
-                  borderRadius: 16,
+                  // markerLabel: title ?? "Address",
+                  height: 180.h,
+                  borderRadius: 16.r,
                 ),
               )
             ],

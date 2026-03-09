@@ -120,6 +120,12 @@ class SettingsController extends GetxController {
       return;
     }
 
+    final pinCodeError = validatePinCode(pinCodeController.text);
+    if (pinCodeError != null) {
+      Constant().showCommonSnackBar(message: pinCodeError, isError: true);
+      return;
+    }
+
     isAddingAddress.value = true;
     ApiClient().postRequest(
       url: ApiConstant.addAddress,
@@ -167,6 +173,12 @@ class SettingsController extends GetxController {
         // cityController.text.isEmpty || stateNAController.text.isEmpty ||
         pinCodeController.text.isEmpty) {
       Constant().showCommonSnackBar(message: AppTexts.pleaseFillAllRequiredFields, isError: true);
+      return;
+    }
+
+    final pinCodeError = validatePinCode(pinCodeController.text);
+    if (pinCodeError != null) {
+      Constant().showCommonSnackBar(message: pinCodeError, isError: true);
       return;
     }
 
@@ -320,6 +332,73 @@ class SettingsController extends GetxController {
   RxBool isDeletingAddress = false.obs;
   Rx<GetAddressModel?> selectedAddressForEdit = Rx<GetAddressModel?>(null);
   
+  RxBool isGeocodingAddress = false.obs;
+  RxString geocodingError = ''.obs;
+  String _lastAddressValue = '';
+  DateTime? _lastGeocodeTime;
+
+  Future<void> getAddressCoordinates(String address) async {
+    if (address.trim().isEmpty) {
+      selectedLatitude.value = 0.0;
+      selectedLongitude.value = 0.0;
+      geocodingError.value = '';
+      return;
+    }
+
+    isGeocodingAddress.value = true;
+    geocodingError.value = '';
+
+    try {
+      String fullAddress = address.trim();
+      if (selectedCity.value.isNotEmpty && selectedCity.value != 'Please choose one') {
+        fullAddress += ', $selectedCity';
+      }
+      if (selectedProvince.value.isNotEmpty && selectedProvince.value != 'Please choose one') {
+        fullAddress += ', $selectedProvince';
+      }
+      fullAddress += ', India';
+
+      List<Location> locations = await locationFromAddress(fullAddress);
+      
+      if (locations.isNotEmpty) {
+        Location location = locations.first;
+        selectedLatitude.value = location.latitude;
+        selectedLongitude.value = location.longitude;
+        geocodingError.value = '';
+      } else {
+        selectedLatitude.value = 0.0;
+        selectedLongitude.value = 0.0;
+        geocodingError.value = 'Address not found';
+      }
+    } catch (e) {
+      selectedLatitude.value = 0.0;
+      selectedLongitude.value = 0.0;
+      geocodingError.value = 'Failed to get location: $e';
+    } finally {
+      isGeocodingAddress.value = false;
+    }
+  }
+
+  void _triggerGeocodingIfNeeded() {
+    final currentAddress = addressController.text.trim();
+    
+    if (currentAddress.length < 3) return;
+    if (currentAddress == _lastAddressValue) return;
+    final now = DateTime.now();
+    if (_lastGeocodeTime != null && now.difference(_lastGeocodeTime!).inMilliseconds < 1000) {
+      return;
+    }
+    
+    _lastAddressValue = currentAddress;
+    _lastGeocodeTime = now;
+    
+    Future.delayed(Duration(milliseconds: 800), () {
+      if (addressController.text.trim() == currentAddress && !isGeocodingAddress.value) {
+        getAddressCoordinates(currentAddress);
+      }
+    });
+  }
+  
   /// Location fields are already declared above
 
   /// Pin Point Section
@@ -438,6 +517,14 @@ class SettingsController extends GetxController {
       showClearButton.value = searchController.text.isNotEmpty;
       filterAddresses(searchController.text);
     });
+    
+    addressController.addListener(() {
+      _triggerGeocodingIfNeeded();
+    });
+    
+    ever(selectedCity, (_) => _triggerGeocodingIfNeeded());
+    ever(selectedProvince, (_) => _triggerGeocodingIfNeeded());
+    
     getAddresses();
   }
 

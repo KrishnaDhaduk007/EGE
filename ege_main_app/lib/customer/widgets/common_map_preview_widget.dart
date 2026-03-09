@@ -35,7 +35,7 @@ class MapPreviewCard extends StatelessWidget {
             initialCenter: LatLng(latitude, longitude),
             initialZoom: 15.0,
             interactionOptions: const InteractionOptions(
-              flags: InteractiveFlag.none,
+              flags: InteractiveFlag.all
             ),
           //   interactiveFlags: InteractiveFlag.none,
           ),
@@ -48,12 +48,12 @@ class MapPreviewCard extends StatelessWidget {
               markers: [
                 Marker(
                   point: LatLng(latitude, longitude),
-                  width: 45.w,
-                  height: 45.h,
+                  width: 55.w,
+                  height: 55.h,
                   // builder: (ctx) =>
                    child:Column(
                     children: [
-                      Icon(Icons.location_pin, color: Colors.red, size: 16.r),
+                      Icon(Icons.location_pin, color: Colors.red, size: 20.r),
                       if (markerLabel != null)
                         Text(
                           markerLabel!,
