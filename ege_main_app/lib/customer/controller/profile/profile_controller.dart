@@ -10,6 +10,7 @@ import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
 import 'package:ege_main_app/customer/models/profile/co2_summary_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:image_picker/image_picker.dart';
@@ -236,6 +237,22 @@ class ProfileController extends GetxController {
     'Bulgaria': ['Burgas', 'Plovdiv', 'Sofia', 'Varna', 'Ruse', 'Stara Zagora'],
   };
 
+  List<FlSpot> getCO2ChartSpots() {
+    final data = co2SummaryData.value?.monthlyBreakdown ?? [];
+
+    return List.generate(
+      data.length,
+          (index) => FlSpot(
+        index.toDouble(),
+        data[index].co2SavedGrams.toDouble(),
+      ),
+    );
+  }
+
+  List<String> getMonths() {
+    final data = co2SummaryData.value?.monthlyBreakdown ?? [];
+    return data.map((e) => e.month).toList();
+  }
 
   String _normalizeCountryKey(String raw) {
     final target = raw.trim().toLowerCase();

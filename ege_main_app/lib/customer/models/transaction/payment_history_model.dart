@@ -2,6 +2,8 @@ class PaymentHistoryModel {
   bool? success;
   List<PaymentData>? data;
   Pagination? pagination;
+  dynamic totalSuccessAmount;
+  dynamic totalSuccessCount;
 
   PaymentHistoryModel({this.success, this.data, this.pagination});
 
@@ -16,6 +18,9 @@ class PaymentHistoryModel {
     pagination = json['pagination'] != null
         ? Pagination.fromJson(json['pagination'])
         : null;
+
+    totalSuccessAmount = json['totalSuccessAmount'];
+    totalSuccessCount = json['totalSuccessCount'];
   }
 
   Map<String, dynamic> toJson() {
@@ -27,6 +32,8 @@ class PaymentHistoryModel {
     if (pagination != null) {
       data['pagination'] = pagination!.toJson();
     }
+    data['totalSuccessAmount'] = totalSuccessAmount;
+    data['totalSuccessCount'] = totalSuccessCount;
     return data;
   }
 }
@@ -35,7 +42,7 @@ class PaymentData {
   String? sId;
   OrderId? orderId;
   String? userId;
-  int? amount;
+  dynamic amount;
   String? currency;
   String? paymentMethod;
   String? paymentStatus;
@@ -46,7 +53,7 @@ class PaymentData {
   dynamic paymentGatewayResponse;
   dynamic failureReason;
   dynamic refundId;
-  int? refundAmount;
+  dynamic refundAmount;
   String? refundStatus;
   String? createdAt;
   String? updatedAt;
@@ -125,10 +132,10 @@ class OrderId {
   dynamic farmer;
   String? farmerStatus;
   List<Products>? products;
-  int? totalAmount;
+  dynamic totalAmount;
   dynamic coupon;
   dynamic couponCode;
-  int? discountAmount;
+  dynamic discountAmount;
   String? status;
   String? trackingStatus;
   String? paymentStatus;
@@ -321,8 +328,8 @@ class OrderId {
 
 class Products {
   Product? product;
-  int? quantity;
-  int? price;
+  dynamic quantity;
+  dynamic price;
   String? sId;
 
   Products({this.product, this.quantity, this.price, this.sId});
@@ -349,7 +356,7 @@ class Products {
 class Product {
   String? sId;
   String? name;
-  int? pricePerKg;
+  dynamic pricePerKg;
   List<String>? images;
 
   Product({this.sId, this.name, this.pricePerKg, this.images});
@@ -413,12 +420,12 @@ class LastUpdatedBy {
 }
 
 class Pagination {
-  int? currentPage;
-  int? totalPages;
-  int? totalCount;
-  int? limit;
-  bool? hasNextPage;
-  bool? hasPrevPage;
+  dynamic currentPage;
+  dynamic totalPages;
+  dynamic totalCount;
+  dynamic limit;
+  dynamic  hasNextPage;
+  dynamic  hasPrevPage;
 
   Pagination({
     this.currentPage,

@@ -15,6 +15,7 @@ class CustomerTransactionController extends GetxController {
   RxInt totalCount = 0.obs;
   RxBool hasNextPage = false.obs;
   RxBool hasPrevPage = false.obs;
+  RxDouble totalSuccessAmount = 0.0.obs;
 
   @override
   void onInit() {
@@ -24,15 +25,9 @@ class CustomerTransactionController extends GetxController {
 
   Map<String, List<dynamic>> getTransactionsByDate() {
     Map<String, List<dynamic>> groupedTransactions = {};
-    
-    // Filter only succeeded and failed transactions
-    List<dynamic> filteredTransactions = transactions.where((transaction) => 
-      transaction.paymentStatus == AppTexts.succeeded || 
-      transaction.paymentStatus == 'failed' ||
-      transaction.paymentStatus == 'Failed'
-    ).toList();
 
-    for (var transaction in filteredTransactions) {
+
+    for (var transaction in transactions) {
       String createdAt = getDateFormatting(transaction.createdAt);
       if (!groupedTransactions.containsKey(createdAt)) {
         groupedTransactions[createdAt] = [];
@@ -74,6 +69,9 @@ class CustomerTransactionController extends GetxController {
             hasNextPage.value = paginationData?['hasNextPage'] ?? false;
             hasPrevPage.value = paginationData?['hasPrevPage'] ?? false;
 
+
+            totalSuccessAmount.value = data['totalSuccessAmount']?.toDouble() ?? 0.0;
+
           }
           isHistoryLoading(false);
         },
@@ -95,13 +93,8 @@ class CustomerTransactionController extends GetxController {
     return total;
   }
 
-  // Get count of only succeeded and failed transactions
   int getFilteredTransactionCount() {
-    return transactions.where((transaction) => 
-      transaction.paymentStatus == AppTexts.succeeded || 
-      transaction.paymentStatus == 'failed' ||
-      transaction.paymentStatus == 'Failed'
-    ).length;
+    return transactions.length;
   }
 
 }

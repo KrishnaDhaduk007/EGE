@@ -1,9 +1,11 @@
 import 'package:ege_main_app/utils/constant.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 
 import '../../../customer/controller/cart_checklist/cart_check_list_controller.dart';
+import '../../../razorpay/razorpay_web.dart';
 
 class PaymentController extends GetxController {
   late Razorpay _razorpay;
@@ -40,6 +42,19 @@ class PaymentController extends GetxController {
       // );
       return;
     }
+
+    if (kIsWeb) {
+
+      RazorpayWeb.openCheckout(
+        amount,
+        name,
+        email,
+        contact,
+      );
+
+      return;
+    }
+
 
     var options = {
       'key': 'rzp_test_R7aKSq3MmQm8zj',

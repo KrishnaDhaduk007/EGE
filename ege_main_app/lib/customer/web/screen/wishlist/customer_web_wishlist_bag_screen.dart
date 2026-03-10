@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../../../razorpay/razorpay_web.dart';
 import '../../../../utils/storage.dart';
 import '../../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../../controller/settings/settings_controller.dart';
@@ -27,6 +28,7 @@ import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../widgets/constant_widget.dart';
 import '../order/customer_web_order_details_screen.dart';
+import 'dart:js' as js;
 
 class CustomerWishlistBagScreen extends StatefulWidget {
   const CustomerWishlistBagScreen({super.key});
@@ -53,7 +55,38 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
     super.initState();
     cartController.getCartData();
     settingsController.getAddresses();
+    initRazorpayCallbacks();
+  }
 
+  void initRazorpayCallbacks() {
+    js.context['onPaymentSuccess'] = (paymentId, orderId, signature) {
+
+      print("PAYMENT SUCCESS");
+      print(paymentId);
+
+      cartCheckListController.isCheckoutLoading(false);
+      //
+      // paymentController.placeOrder(
+      //   paymentId: paymentId,
+      //   orderId: orderId,
+      //   signature: signature,
+      // );
+
+      Get.to(CustomerWebMyOrderDetailsScreen());
+    };
+
+    js.context['onPaymentFailed'] = (error) {
+
+      print("PAYMENT FAILED: $error");
+
+      cartCheckListController.isCheckoutLoading(false);
+
+      Get.snackbar(
+        "Payment Failed",
+        error.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+      );
+    };
   }
 
   @override
@@ -585,7 +618,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                   }
                 });
 
-                Get.to(CustomerWebMyOrderDetailsScreen());
+                // Get.to(CustomerWebMyOrderDetailsScreen());
               });
               // G
               // wishListController.isCheckoutTapped.value = !isTapped;

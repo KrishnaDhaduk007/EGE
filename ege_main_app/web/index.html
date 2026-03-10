@@ -37,20 +37,48 @@
     const analytics = getAnalytics(app);
   </script>
 
-
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
 </head>
 
 <body>
 
 <script src="flutter_bootstrap.js" async></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
 <script>
   window.openRazorpay = function(options) {
-   var rzp = new Razorpay(options);
-   rzp.open();
- }
+
+    // ✅ Payment Success
+    options.handler = function (response) {
+      console.log("Payment Success");
+
+      console.log("Payment ID:", response.razorpay_payment_id);
+      console.log("Order ID:", response.razorpay_order_id);
+      console.log("Signature:", response.razorpay_signature);
+
+      // Send data back to Flutter
+      if (window.onPaymentSuccess) {
+        window.onPaymentSuccess(
+          response.razorpay_payment_id,
+          response.razorpay_order_id,
+          response.razorpay_signature
+        );
+      }
+    };
+
+    var rzp = new Razorpay(options);
+
+    // ❌ Payment Failed
+    rzp.on('payment.failed', function (response){
+        console.log("Payment Failed");
+        console.log(response.error.description);
+
+        if (window.onPaymentFailed) {
+          window.onPaymentFailed(response.error.description);
+        }
+    });
+
+    rzp.open();
+  }
 </script>
 
 </body>
