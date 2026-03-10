@@ -1,4 +1,5 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
+import 'package:ege_main_app/customer/controller/transaction/customer_transaction_contoller.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_common_header_widget.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/carbon_impact/c_web_carbon_impact_screen.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
@@ -44,6 +45,7 @@ class CWebTransactionScreen extends StatelessWidget {
   }
 
   final ProductSearchController searchController = Get.put(ProductSearchController());
+  final CustomerTransactionController transactionController = Get.find<CustomerTransactionController>();
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +119,7 @@ class CWebTransactionScreen extends StatelessWidget {
                   fontWeight: AppFontWeights.normal,
                 ),
                 CommonText(
-                  text: '₹1,245.00',
+                  text: '₹${transactionController.totalSuccessAmount.value.toStringAsFixed(2)}',
                   fontSize: AppDimensions.fontMedium,
                   color: AppColors.backGroundColor,
                   fontWeight: AppFontWeights.originalBold,
@@ -155,7 +157,7 @@ class CWebTransactionScreen extends StatelessWidget {
               ),
               Spacing.width(4),
               CommonText(
-                text: '₹1,245.00',
+                text: '₹${transactionController.totalSuccessAmount.value.toStringAsFixed(2)}',
                 fontSize: isTablet ? AppDimensions.fontMedium : AppDimensions.fontXMedium,
                 color: AppColors.backGroundColor,
                 fontWeight: AppFontWeights.originalBold,

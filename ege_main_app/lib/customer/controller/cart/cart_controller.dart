@@ -213,9 +213,8 @@ class CartController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
-          Constant().showCommonSnackBar(message: "${response['message']}");
+          // Constant().showCommonSnackBar(message: "${response['message']}");
           getCartData();
-          print("object=====getcartdata ");
           isPutCartLoading(false);
           loadingProductId.value = '';
         },

@@ -1,11 +1,13 @@
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
+import 'package:ege_main_app/utils/colors.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/customer/models/transaction/payment_history_model.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:intl/intl.dart';
 
 class CustomerTransactionController extends GetxController {
   RxList<PaymentData> transactions = <PaymentData>[].obs;
@@ -15,6 +17,7 @@ class CustomerTransactionController extends GetxController {
   RxInt totalCount = 0.obs;
   RxBool hasNextPage = false.obs;
   RxBool hasPrevPage = false.obs;
+  RxDouble totalSuccessAmount = 0.0.obs;
 
   @override
   void onInit() {
@@ -25,14 +28,7 @@ class CustomerTransactionController extends GetxController {
   Map<String, List<dynamic>> getTransactionsByDate() {
     Map<String, List<dynamic>> groupedTransactions = {};
     
-    // Filter only succeeded and failed transactions
-    List<dynamic> filteredTransactions = transactions.where((transaction) => 
-      transaction.paymentStatus == AppTexts.succeeded || 
-      transaction.paymentStatus == 'failed' ||
-      transaction.paymentStatus == 'Failed'
-    ).toList();
-
-    for (var transaction in filteredTransactions) {
+    for (var transaction in transactions) {
       String createdAt = getDateFormatting(transaction.createdAt);
       if (!groupedTransactions.containsKey(createdAt)) {
         groupedTransactions[createdAt] = [];
@@ -74,6 +70,8 @@ class CustomerTransactionController extends GetxController {
             hasNextPage.value = paginationData?['hasNextPage'] ?? false;
             hasPrevPage.value = paginationData?['hasPrevPage'] ?? false;
 
+            totalSuccessAmount.value = data['totalSuccessAmount']?.toDouble() ?? 0.0;
+
           }
           isHistoryLoading(false);
         },
@@ -95,13 +93,38 @@ class CustomerTransactionController extends GetxController {
     return total;
   }
 
-  // Get count of only succeeded and failed transactions
   int getFilteredTransactionCount() {
-    return transactions.where((transaction) => 
-      transaction.paymentStatus == AppTexts.succeeded || 
-      transaction.paymentStatus == 'failed' ||
-      transaction.paymentStatus == 'Failed'
-    ).length;
+    return transactions.length;
+  }
+
+  String getDisplayStatus(String? status) {
+    if (status == null) return '-';
+    if (status.toLowerCase() == ApiParams.succeeded) return ApiParams.completedCap;
+    if (status.toLowerCase() == 'failed') return AppTexts.canceled;
+    return status[0].toUpperCase() + status.substring(1);
+  }
+
+  Color getStatusColor(String? status) {
+    final lowerStatus = status?.toLowerCase() ?? '';
+    switch (lowerStatus) {
+      case 'succeeded':
+      case 'completed':
+        return AppColors.successGreen;
+      case 'failed':
+      case 'cancelled':
+        return AppColors.errorOrangeRed;
+      case 'pending':
+      case 'pending':
+        return AppColors.yellowAmber;
+      case 'processing':
+      case 'processing':
+        return AppColors.blue;
+      case 'refunded':
+      case 'refunded':
+        return AppColors.closeColor;
+      default:
+        return AppColors.buttonColor;
+    }
   }
 
 }

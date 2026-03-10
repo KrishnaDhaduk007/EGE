@@ -69,7 +69,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
               ),
               Spacing.height(8),
               Obx(() => CommonText(
-                    text: "₹${customerTransactionController.getTotalSpend().toStringAsFixed(2)}",
+                    text: "₹${customerTransactionController.totalSuccessAmount.value.toStringAsFixed(2)}",
                     color: AppColors.backGroundColor,
                     fontSize: AppDimensions.fontLarge + 20.sp,
                     fontWeight: FontWeight.w700,
@@ -83,7 +83,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                 color: AppColors.backGroundColor,
               ),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge),
+                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium - 2.sp),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -100,7 +100,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                     Expanded(
                       child: Obx(() {
                         if (customerTransactionController.isHistoryLoading.value) {
-                          return Center(child: CommonLoader(color: AppColors.buttonColor));
+                          return CommonLoader(color: AppColors.pinkMagenta);
                         }
 
                         if (customerTransactionController.getFilteredTransactionCount() == 0) {
@@ -143,7 +143,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                                                 decoration: BoxDecoration(color: AppColors.blueLightGray.withOpacity(0.14), shape: BoxShape.circle),
                                                 child: getSvgImage(order.paymentStatus != AppTexts.succeeded ? ImagePath.arrowBarDown : ImagePath.arrowBarUp, width: 20.w, height: 20.h),
                                               ),
-                                              Spacing.width(16),
+                                              Spacing.width(10),
                                               Expanded(
                                                 child: Column(
                                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +151,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                                                     CommonText(
                                                       text: "${AppTexts.order} #${order.orderId?.sId ?? '-'}",
                                                       color: AppColors.buttonColor,
-                                                      fontSize: AppDimensions.fontMedium,
+                                                      fontSize: AppDimensions.fontSmall,
                                                       fontWeight: AppFontWeights.extraBold,
                                                       overflow: TextOverflow.ellipsis,
                                                     ),
@@ -169,15 +169,15 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                                                 crossAxisAlignment: CrossAxisAlignment.end,
                                                 children: [
                                                   CommonText(
-                                                    text: order.paymentStatus == AppTexts.succeeded ? "₹${order.amount}" : "-₹${order.amount}",
+                                                    text: order.paymentStatus == AppTexts.succeeded ? "+₹${order.amount}" : "-₹${order.amount}",
                                                     color: AppColors.buttonColor,
                                                     fontSize: AppDimensions.fontMedium,
                                                     fontWeight: AppFontWeights.bold,
                                                   ),
                                                   Spacing.height(6),
                                                   CommonText(
-                                                    text: "${order.paymentStatus}",
-                                                    color: order.paymentStatus == AppTexts.succeeded ? AppColors.successGreen : AppColors.errorOrangeRed,
+                                                    text: customerTransactionController.getDisplayStatus(order.paymentStatus),
+                                                    color: customerTransactionController.getStatusColor(order.paymentStatus),
                                                     fontSize: AppDimensions.fontSmall,
                                                     fontWeight: AppFontWeights.bold,
                                                   ),
@@ -199,7 +199,7 @@ class _CustomerMobileTransactionScreenState extends State<CustomerMobileTransact
                                 totalCount: customerTransactionController.getFilteredTransactionCount(),
                                 hasPrevPage: customerTransactionController.hasPrevPage.value,
                                 hasNextPage: customerTransactionController.hasNextPage.value,
-                                itemCountLabel: 'transactions',
+                                itemCountLabel: AppTexts.transactionsSmall,
                                 onPreviousPage: customerTransactionController.hasPrevPage.value 
                                     ? () => customerTransactionController.getPaymentHistory(page: customerTransactionController.currentPage.value - 1)
                                     : null,

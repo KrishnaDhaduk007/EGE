@@ -1,9 +1,12 @@
 class PaymentHistoryModel {
   bool? success;
   List<PaymentData>? data;
+  List<String>? availableStatuses;
+  int? totalSuccessCount;
+  double? totalSuccessAmount;
   Pagination? pagination;
 
-  PaymentHistoryModel({this.success, this.data, this.pagination});
+  PaymentHistoryModel({this.success, this.data, this.availableStatuses, this.totalSuccessCount, this.totalSuccessAmount, this.pagination});
 
   PaymentHistoryModel.fromJson(Map<String, dynamic> json) {
     success = json['success'];
@@ -13,6 +16,9 @@ class PaymentHistoryModel {
         data!.add(PaymentData.fromJson(v));
       });
     }
+    availableStatuses = json['availableStatuses']?.cast<String>();
+    totalSuccessCount = json['totalSuccessCount'];
+    totalSuccessAmount = json['totalSuccessAmount']?.toDouble();
     pagination = json['pagination'] != null
         ? Pagination.fromJson(json['pagination'])
         : null;
@@ -24,6 +30,9 @@ class PaymentHistoryModel {
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
+    data['availableStatuses'] = availableStatuses;
+    data['totalSuccessCount'] = totalSuccessCount;
+    data['totalSuccessAmount'] = totalSuccessAmount;
     if (pagination != null) {
       data['pagination'] = pagination!.toJson();
     }
@@ -35,7 +44,7 @@ class PaymentData {
   String? sId;
   OrderId? orderId;
   String? userId;
-  int? amount;
+  dynamic amount;
   String? currency;
   String? paymentMethod;
   String? paymentStatus;
@@ -46,7 +55,7 @@ class PaymentData {
   dynamic paymentGatewayResponse;
   dynamic failureReason;
   dynamic refundId;
-  int? refundAmount;
+  dynamic refundAmount;
   String? refundStatus;
   String? createdAt;
   String? updatedAt;
@@ -125,10 +134,10 @@ class OrderId {
   dynamic farmer;
   String? farmerStatus;
   List<Products>? products;
-  int? totalAmount;
+  dynamic totalAmount;
   dynamic coupon;
   dynamic couponCode;
-  int? discountAmount;
+  dynamic discountAmount;
   String? status;
   String? trackingStatus;
   String? paymentStatus;
@@ -321,8 +330,8 @@ class OrderId {
 
 class Products {
   Product? product;
-  int? quantity;
-  int? price;
+  dynamic quantity;
+  dynamic price;
   String? sId;
 
   Products({this.product, this.quantity, this.price, this.sId});
@@ -349,7 +358,7 @@ class Products {
 class Product {
   String? sId;
   String? name;
-  int? pricePerKg;
+  dynamic pricePerKg;
   List<String>? images;
 
   Product({this.sId, this.name, this.pricePerKg, this.images});
@@ -413,10 +422,10 @@ class LastUpdatedBy {
 }
 
 class Pagination {
-  int? currentPage;
-  int? totalPages;
-  int? totalCount;
-  int? limit;
+  dynamic currentPage;
+  dynamic totalPages;
+  dynamic totalCount;
+  dynamic limit;
   bool? hasNextPage;
   bool? hasPrevPage;
 
