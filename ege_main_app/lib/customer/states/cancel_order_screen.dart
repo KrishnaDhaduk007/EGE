@@ -210,7 +210,7 @@ class _CancelOrderScreenState extends State<CancelOrderScreen> {
                     } else {
                       Constant().showCommonSnackBar(message: "Order ID not available", isError: true);
                     }
-                  },     );
+                  },);
               },),
               Spacing.height(32),
             ],

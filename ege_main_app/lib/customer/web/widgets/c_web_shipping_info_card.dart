@@ -86,7 +86,6 @@ class CWebShippingInfoCard extends StatelessWidget {
               ),
               Spacing.height(16),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CommonText(
                     text: deliveryAddressTitle,
@@ -94,14 +93,19 @@ class CWebShippingInfoCard extends StatelessWidget {
                     fontWeight: AppFontWeights.medium,
                     color: AppColors.blueLightGray,
                   ),
-                  CommonText(
-                    text: deliveryAddressValue,
-                    fontSize: AppDimensions.fontXMedium,
-                    fontWeight: AppFontWeights.bold,
-                    color: AppColors.buttonColor,
+                  const Spacer(),
+                  Expanded(
+                    child: CommonText(
+                      text: deliveryAddressValue,
+                      fontSize: AppDimensions.fontMedium,
+                      fontWeight: AppFontWeights.bold,
+                      color: AppColors.buttonColor,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.right,
+                    ),
                   ),
                 ],
-              ),
+              )
             ],
           ),
         );

@@ -7,9 +7,9 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:ege_main_app/widgets/common_tabs/common_tabs_filter_bar.dart';
+import 'package:ege_main_app/customer/web_updated/widgets/safe_product_card_wrapper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
@@ -153,35 +153,37 @@ class ProductRecommendationsView extends StatelessWidget {
                   padding: padding ?? const EdgeInsets.only(left: 12, right: 0, bottom: 15),
                   child: SizedBox(
                     width: cardWidth,
-                    child: CustomProductCard(
-                      isWishListTrue: false,
-                      onTap: () {
-                        if(kIsWeb){
-                          Get.to(() => CWebProductScreen(
-                            productId: product['id'].toString(),
-                          ));
-                        }else{
-                          Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
-                        }
-                      },
-                      onLongTap: onLongTap,
-                      isShowSelection: isShowSelection,
-                      onSelectionTap: onSelectionTap,
-                      isSelected: isSelected,
-                      product: product,
-                      isShowCarbonProduct: true,
-                      isMobile: false,
-                      isFavorite: showFavoriteAsFilled == true ? true : null,
-                      isRatingShow: isRatingShow,
-                      isAddToBagLoading: isAddToBagLoading,
-                      cartController: cartController,
-                      wishlistController: wishlistController,
-                      onAddToBag: () {
-                        if (onAddToBag != null) onAddToBag!(product);
-                      },
-                      onFavorite: () {
-                        if (onFavorite != null) onFavorite!(product);
-                      },
+                    child: SafeProductCardWrapper(
+                      child: CustomProductCard(
+                        isWishListTrue: false,
+                        onTap: () {
+                          if(kIsWeb){
+                            Get.to(() => CWebProductScreen(
+                              productId: product['id'].toString(),
+                            ));
+                          }else{
+                            Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+                          }
+                        },
+                        onLongTap: onLongTap,
+                        isShowSelection: isShowSelection,
+                        onSelectionTap: onSelectionTap,
+                        isSelected: isSelected,
+                        product: product,
+                        isShowCarbonProduct: true,
+                        isMobile: false,
+                        isFavorite: showFavoriteAsFilled == true ? true : null,
+                        isRatingShow: isRatingShow,
+                        isAddToBagLoading: isAddToBagLoading,
+                        cartController: cartController,
+                        wishlistController: wishlistController,
+                        onAddToBag: () {
+                          if (onAddToBag != null) onAddToBag!(product);
+                        },
+                        onFavorite: () {
+                          if (onFavorite != null) onFavorite!(product);
+                        },
+                      ),
                     ),
                   ),
                 );
@@ -218,30 +220,32 @@ class ProductRecommendationsView extends StatelessWidget {
       ),
       itemBuilder: (context, index) {
         final product = filteredProducts[index];
-        return CustomProductCard(
-          isWishListTrue: false,
-          onTap: () {
-            Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
-          },
-          onLongTap: onLongTap,
-          isShowSelection: isShowSelection,
-          onSelectionTap: onSelectionTap,
-          isSelected: isSelected,
-          product: product,
-          isShowCarbonProduct: false,
-          isMobile: true,
-          isFavorite: showFavoriteAsFilled == true ? true : null,
-          isRatingShow: true,
-          isAddToBagLoading: isAddToBagLoading,
-          cartController: cartController,
-          wishlistController: wishlistController,
-          isShowAddToBag: isShowAddToBag,
-          onAddToBag: () {
-            if (onAddToBag != null) onAddToBag!(product);
-          },
-          onFavorite: () {
-            if (onFavorite != null) onFavorite!(product);
-          },
+        return SafeProductCardWrapper(
+          child: CustomProductCard(
+            isWishListTrue: false,
+            onTap: () {
+              Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
+            },
+            onLongTap: onLongTap,
+            isShowSelection: isShowSelection,
+            onSelectionTap: onSelectionTap,
+            isSelected: isSelected,
+            product: product,
+            isShowCarbonProduct: false,
+            isMobile: true,
+            isFavorite: showFavoriteAsFilled == true ? true : null,
+            isRatingShow: true,
+            isAddToBagLoading: isAddToBagLoading,
+            cartController: cartController,
+            wishlistController: wishlistController,
+            isShowAddToBag: isShowAddToBag,
+            onAddToBag: () {
+              if (onAddToBag != null) onAddToBag!(product);
+            },
+            onFavorite: () {
+              if (onFavorite != null) onFavorite!(product);
+            },
+          ),
         );
       },
     );

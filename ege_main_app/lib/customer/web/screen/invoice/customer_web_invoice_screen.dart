@@ -4,6 +4,7 @@ import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.da
 import 'package:ege_main_app/customer/web/widgets/c_profile_details_widget.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_payment_info_card.dart';
 import 'package:ege_main_app/customer/web/widgets/c_web_shipping_info_card.dart';
+import 'package:ege_main_app/customer/web_updated/screens/screens/c_web_map.dart';
 import 'package:ege_main_app/customer/widgets/common_web_footer.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -42,16 +43,20 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
 
   @override
   void initState() {
-    invoiceController.getInvoiceData(orderId: widget.orderId);
     super.initState();
+    
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      invoiceController.getInvoiceData(orderId: widget.orderId);
+      myOrderController.getOrderByIdDetails(orderId: widget.orderId);
+    });
   }
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return Scaffold(
-          backgroundColor: AppColors.backGroundColor,
-          body: SingleChildScrollView(
+    return Scaffold(
+      backgroundColor: AppColors.backGroundColor,
+      body: LayoutBuilder(
+        builder: (context,constraints) {
+          return SingleChildScrollView(
             child: Column(
               children: [
                 CommonHeaderWidget(
@@ -78,58 +83,57 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
                                 Spacing.width(50),
                                 Expanded(child: _buildRightSection()),
                                 Spacing.width(50),
-
-                                Obx(() {
-                                  final products = cWebHomeController.productTypeList
-                                      .map((p) => {
-                                    'id': p.id ?? '',
-                                    'name': p.name ?? '',
-                                    'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                                    'weight': p.weight ?? '0 kg',
-                                    'price': (p.displayPrice != null && p.displayPrice != 0)
-                                        ? '₹${p.displayPrice!.toStringAsFixed(2)}'
-                                        : (p.pricePerKg != null && p.pricePerKg != 0)
-                                        ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                                        : '₹0.00',
-                                    'mrp': p.mrp ?? '00',
-                                    'discount': p.offer ?? '00',
-                                    'offer': p.offer ?? '00',
-                                    'rating': p.averageRating?.toString() ?? '0.0',
-                                    'isLiked': p.isLiked?.toString() ?? 'false',
-                                  })
-                                      .toList();
-
-                                  return ProductRecommendationsView(
-                                    cartController: cartController,
-                                    wishlistController: wishListController,
-                                    cWebHomeController: cWebHomeController,
-                                    productsOverride: products,
-                                    showHeader: false,
-                                    showLastWidget: false,
-                                    isLoading: cWebHomeController.isProductTypeLoading.value,
-                                    isAddToBagLoading: cartController.isAddToCartLoading.value,
-                                    onAddToBag: (product) {
-                                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                                        cartController.postCartData(productId: (product['id'] ?? ""));
-                                      }
-                                    },
-                                    onFavorite: (product) {
-                                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                                        final productId = product['id']!;
-                                        if (product['isLiked'] == 'false') {
-                                          wishListController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                                            cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
-                                          });
-                                        } else {
-                                          wishListController.removeFromWishList(productId: product["id"] ?? '');
-                                          cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
-                                        }
-                                      }
-                                    },
-                                  );
-                                }),
                               ],
                             ),
+                      Obx(() {
+                        final products = cWebHomeController.productTypeList
+                            .map((p) => {
+                          'id': p.id ?? '',
+                          'name': p.name ?? '',
+                          'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
+                          'weight': p.weight ?? '0 kg',
+                          'price': (p.displayPrice != null && p.displayPrice != 0)
+                              ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                              : (p.pricePerKg != null && p.pricePerKg != 0)
+                              ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                              : '₹0.00',
+                          'mrp': p.mrp ?? '00',
+                          'discount': p.offer ?? '00',
+                          'offer': p.offer ?? '00',
+                          'rating': p.averageRating?.toString() ?? '0.0',
+                          'isLiked': p.isLiked?.toString() ?? 'false',
+                        })
+                            .toList();
+
+                        return ProductRecommendationsView(
+                          cartController: cartController,
+                          wishlistController: wishListController,
+                          cWebHomeController: cWebHomeController,
+                          productsOverride: products,
+                          showHeader: false,
+                          showLastWidget: false,
+                          isLoading: cWebHomeController.isProductTypeLoading.value,
+                          isAddToBagLoading: cartController.isAddToCartLoading.value,
+                          onAddToBag: (product) {
+                            if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                              cartController.postCartData(productId: (product['id'] ?? ""));
+                            }
+                          },
+                          onFavorite: (product) {
+                            if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                              final productId = product['id']!;
+                              if (product['isLiked'] == 'false') {
+                                wishListController.addToWishlist(productId, onSuccess: (wishlistItemId) {
+                                  cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                                });
+                              } else {
+                                wishListController.removeFromWishList(productId: product["id"] ?? '');
+                                cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                              }
+                            }
+                          },
+                        );
+                      }),
                       Spacing.height(90),
                        CommonWebFooter(padding: EdgeInsets.zero),
                     ],
@@ -137,9 +141,9 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
                 ),
               ],
             ),
-          ),
-        );
-      },
+          );
+        }
+      ),
     );
   }
 
@@ -180,6 +184,7 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
             backgroundColor: AppColors.buttonColor,
             textColor: AppColors.backGroundColor,
             onPressed: () {
+              Get.to(CWebMap(orderId: '${myOrderController.orderDetailList.value?.order.id}',));
             },
           ),
         ],
@@ -302,11 +307,11 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
           Spacing.height(15),
           CWebShippingInfoCard(
             shipmentTitle: 'Shipment',
-            shipmentValue: 'Payment Information',
+            shipmentValue: '${myOrderController.orderDetailList.value?.order.shipmentLabel}',
             receiptTitle: 'Receipt',
-            receiptValue: '${invoiceController.getInvoiceList.value?.invoiceNumber}',
+            receiptValue: '${myOrderController.orderDetailList.value?.order.receiptNumber}',
             deliveryAddressTitle: 'Delivery Address',
-            deliveryAddressValue: 'Home',
+            deliveryAddressValue: '${myOrderController.orderDetailList.value?.order.deliveryAddress}',
           ),
           Spacing.height(18),
          CWebPaymentSummaryCard(

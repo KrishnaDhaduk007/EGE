@@ -327,6 +327,7 @@ class ProductDetail {
   final double totalStockKg;
   final double reservedKg;
   final double soldKg;
+  final bool? isLiked;
   final double seasonalCapacity;
   final List<String> productSKUs;
   final double pricePerKg;
@@ -361,6 +362,7 @@ class ProductDetail {
     required this.totalStockKg,
     required this.reservedKg,
     required this.soldKg,
+     this.isLiked,
     required this.seasonalCapacity,
     required this.productSKUs,
     required this.pricePerKg,

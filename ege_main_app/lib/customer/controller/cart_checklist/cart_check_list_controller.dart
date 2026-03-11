@@ -1,11 +1,15 @@
+import 'dart:convert';
+
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/utils/constant.dart';
+
+import '../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../web/screen/order/customer_web_order_details_screen.dart';
 
 
 class CartCheckListController extends GetxController {
@@ -67,17 +71,16 @@ class CartCheckListController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
-          String message = response['message'] ?? 'Checkout session created successfully';
+          String razorpayOrderId = response['razorpayOrder']['id'];
+          int amount = response['razorpayOrder']['amount'];
+          PaymentController paymentController = Get.find<PaymentController>();
 
-            // verifyPayment(
-            //   razorpayOrderId: response.orderId!,
-            //   razorpayPaymentId: response.paymentId!,
-            //   razorpaySignature: response.signature!,
-            // );
-          Constant().showCommonSnackBar(message: message, isError: false);
+          paymentController.openCheckout(
+            amount: amount,
+            orderId: razorpayOrderId,
+          );
+
           isCheckoutLoading(false);
-          
-          Get.to(() => CheckoutSuccessScreen());
           },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);
@@ -107,12 +110,11 @@ class CartCheckListController extends GetxController {
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
           String message = response['message'] ?? 'Payment verified successfully';
-          
+
           Constant().showCommonSnackBar(message: message, isError: false);
           isCheckoutLoading(false);
-          
-          // Navigate to success screen after verification
-          Get.to(() => CheckoutSuccessScreen());
+          final orderId = response['order']['_id'];
+          Get.offAll(() => CustomerWebMyOrderDetailsScreen(orderId: orderId));
         },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);

@@ -24,9 +24,7 @@ import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
-import '../../../web_updated/screens/screens/store/c_web_store_screen.dart';
 import '../../../widgets/common_button_widget.dart';
-import '../order/customer_web_order_screen.dart';
 import '../setting/customer_web_setting_screen.dart';
 
 class CustomerWebSubscriptionScreen extends StatefulWidget {
@@ -216,7 +214,7 @@ class _CustomerWebSubscriptionScreenState
                                                     text: TextSpan(
                                                       children: [
                                                         TextSpan(
-                                                          text: '₹29.00',
+                                                          text: '₹${subscriptionController.subscriptionPlansData.value!.subscriptionPlans!.first.totalPrice}',
                                                           style: TextStyle(
                                                             color: AppColors
                                                                 .backGroundColor,

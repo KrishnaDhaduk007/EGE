@@ -26,20 +26,31 @@ import '../../../web_updated/screens/screens/c_web_map.dart';
 import '../invoice/customer_web_invoice_screen.dart';
 
 class CustomerWebMyOrderDetailsScreen extends StatefulWidget {
-  const CustomerWebMyOrderDetailsScreen({super.key});
+  const CustomerWebMyOrderDetailsScreen({super.key, required this.orderId});
+
+  final String orderId;
+
   @override
-  State<CustomerWebMyOrderDetailsScreen> createState() => _CustomerWebMyOrderDetailsScreenState();
+  State<CustomerWebMyOrderDetailsScreen> createState() =>
+      _CustomerWebMyOrderDetailsScreenState();
 }
 
-class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDetailsScreen> {
+class _CustomerWebMyOrderDetailsScreenState
+    extends State<CustomerWebMyOrderDetailsScreen> {
   final MyOrderController myOrderController = Get.put(MyOrderController());
-  final ProductSearchController searchController = Get.put(ProductSearchController());
+  final ProductSearchController searchController =
+      Get.put(ProductSearchController());
   final WishListController wishListController = Get.put(WishListController());
   final HomeController homeController = Get.put(HomeController());
   final WishListController wishlistController = Get.put(WishListController());
   final CartController cartController = Get.put(CartController());
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
+  @override
+  void initState() {
+    myOrderController.getOrderByIdDetails(orderId: widget.orderId);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +74,11 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CommonText(text: AppTexts.orderDetail, fontSize: AppDimensions.fontXLarge26, fontWeight: AppFontWeights.bold, color: AppColors.buttonColor),
+                        CommonText(
+                            text: AppTexts.orderDetail,
+                            fontSize: AppDimensions.fontXLarge26,
+                            fontWeight: AppFontWeights.bold,
+                            color: AppColors.buttonColor),
                         Spacing.height(50),
                         isTabletOrMobile
                             ? Column(
@@ -86,21 +101,27 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
                         Obx(() {
                           final products = cWebHomeController.productTypeList
                               .map((p) => {
-                            'id': p.id ?? '',
-                            'name': p.name ?? '',
-                            'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
-                            'weight': p.weight ?? '0 kg',
-                            'price': (p.displayPrice != null && p.displayPrice != 0)
-                                ? '₹${p.displayPrice!.toStringAsFixed(2)}'
-                                : (p.pricePerKg != null && p.pricePerKg != 0)
-                                ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                                : '₹0.00',
-                            'mrp': p.mrp ?? '00',
-                            'discount': p.offer ?? '00',
-                            'offer': p.offer ?? '00',
-                            'rating': p.averageRating?.toString() ?? '0.0',
-                            'isLiked': p.isLiked?.toString() ?? 'false',
-                          })
+                                    'id': p.id ?? '',
+                                    'name': p.name ?? '',
+                                    'image': (p.images != null &&
+                                            p.images!.isNotEmpty)
+                                        ? p.images!.first
+                                        : '',
+                                    'weight': p.weight ?? '0 kg',
+                                    'price': (p.displayPrice != null &&
+                                            p.displayPrice != 0)
+                                        ? '₹${p.displayPrice!.toStringAsFixed(2)}'
+                                        : (p.pricePerKg != null &&
+                                                p.pricePerKg != 0)
+                                            ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
+                                            : '₹0.00',
+                                    'mrp': p.mrp ?? '00',
+                                    'discount': p.offer ?? '00',
+                                    'offer': p.offer ?? '00',
+                                    'rating':
+                                        p.averageRating?.toString() ?? '0.0',
+                                    'isLiked': p.isLiked?.toString() ?? 'false',
+                                  })
                               .toList();
 
                           return ProductRecommendationsView(
@@ -111,33 +132,46 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
                             showHeader: false,
                             showLastWidget: false,
                             searchQuery: homeController.searchQuery.value,
-                            isLoading: cWebHomeController.isProductTypeLoading.value,
-                            isAddToBagLoading: cartController.isAddToCartLoading.value,
+                            isLoading:
+                                cWebHomeController.isProductTypeLoading.value,
+                            isAddToBagLoading:
+                                cartController.isAddToCartLoading.value,
                             onAddToBag: (product) {
-                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                                cartController.postCartData(productId: (product['id'] ?? ""));
+                              if (product['id'] != null &&
+                                  product['id'].toString().isNotEmpty) {
+                                cartController.postCartData(
+                                    productId: (product['id'] ?? ""));
                               }
                             },
                             onFavorite: (product) {
-                              if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                              if (product['id'] != null &&
+                                  product['id'].toString().isNotEmpty) {
                                 final productId = product['id']!;
                                 if (product['isLiked'] == 'false') {
-                                  wishlistController.addToWishlist(productId, onSuccess: (wishlistItemId) {
-                                    cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                                  wishlistController.addToWishlist(productId,
+                                      onSuccess: (wishlistItemId) {
+                                    cWebHomeController.getProductsByType(
+                                        cWebHomeController
+                                            .selectedProductType.value);
                                   });
                                 } else {
-                                  wishlistController.removeFromWishList(productId: product["id"] ?? '');
-                                  cWebHomeController.getProductsByType(cWebHomeController.selectedProductType.value);
+                                  wishlistController.removeFromWishList(
+                                      productId: product["id"] ?? '');
+                                  cWebHomeController.getProductsByType(
+                                      cWebHomeController
+                                          .selectedProductType.value);
                                 }
                               }
                             },
                           );
                         }),
-
                         Spacing.height(90),
                         if (!isTabletOrMobile)
                           Padding(
-                            padding: EdgeInsets.only(left: Get.width * 0.05, right: Get.width * 0.05, bottom: Get.width * 0.01),
+                            padding: EdgeInsets.only(
+                                left: Get.width * 0.05,
+                                right: Get.width * 0.05,
+                                bottom: Get.width * 0.01),
                             child: CommonWebFooter(padding: EdgeInsets.zero),
                           ),
                       ],
@@ -153,9 +187,6 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
   }
 
   Widget _buildLeftSection() {
-    DateTime now = DateTime.now();
-    String formattedTime =
-    DateFormat('d MMMM yyyy, hh:mm a').format(now);
     return Column(
       children: [
         Container(
@@ -172,16 +203,24 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
                   color: AppColors.darkOrange,
                   shape: BoxShape.circle,
                 ),
-                child: getSvgImage(ImagePath.deliveredSvg, height: 34.h, width: 34.w),
+                child: getSvgImage(ImagePath.deliveredSvg,
+                    height: 34.h, width: 34.w),
               ),
               Spacing.width(12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CommonText(text: AppTexts.inProgress, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold, color: AppColors.darkOrange),
+                    CommonText(
+                        text: AppTexts.inProgress,
+                        fontSize: AppDimensions.fontXMedium,
+                        fontWeight: AppFontWeights.bold,
+                        color: AppColors.darkOrange),
                     Spacing.height(4),
-                    CommonText(text: AppTexts.ordersWillBeReceived, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.medium),
+                    CommonText(
+                        text: AppTexts.ordersWillBeReceivedIn2Days,
+                        fontSize: AppDimensions.fontMedium,
+                        fontWeight: AppFontWeights.medium),
                   ],
                 ),
               ),
@@ -199,9 +238,32 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
           ),
           child: Column(
             children: [
-              _buildOrderInfoRow(AppTexts.purchaseNumber, '2509226632'),
+              Obx(() {
+                final orderData = myOrderController.orderDetailList.value;
+
+                if (orderData == null || orderData.order.purchaseNumber == null) {
+                  return const SizedBox();
+                }
+
+                return _buildOrderInfoRow(
+                  AppTexts.purchaseNumber,
+                  '${orderData.order.purchaseNumber}',
+                );
+              }),
               Divider(color: AppColors.lightXGray),
-              _buildOrderInfoRow(AppTexts.orderDate, formattedTime),
+
+              Obx(() {
+                final orderData = myOrderController.orderDetailList.value;
+
+                if (orderData == null || orderData.order.createdAt.isEmpty) {
+                  return const SizedBox();
+                }
+
+                return _buildOrderInfoRow(
+                  AppTexts.orderDate,
+                  formatDate(orderData.order.createdAt),
+                );
+              }),
               Divider(color: AppColors.lightXGray),
             ],
           ),
@@ -213,15 +275,20 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
           backgroundColor: AppColors.buttonColor,
           textColor: AppColors.backGroundColor,
           onPressed: () {
-            Get.to(CWebMap(orderId: "",));
-            },
+            Get.to(CWebMap(
+              orderId: "",
+            ));
+          },
         ),
       ],
     );
   }
-  String formatDateTime(DateTime dateTime) {
-    return DateFormat('d MMMM yyyy, hh:mm a').format(dateTime);
+
+  String formatDate(String dateString) {
+    DateTime dateTime = DateTime.parse(dateString).toLocal();
+    return DateFormat('dd MMMM yyyy, hh:mm a').format(dateTime);
   }
+
   Widget _buildOrderInfoRow(String label, String value) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 5.r),
@@ -237,7 +304,7 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
           const Spacer(),
           CommonText(
             text: value,
-            fontSize: AppDimensions.fontXMedium,
+            fontSize: AppDimensions.fontXMedium-5,
             fontWeight: AppFontWeights.medium,
             color: AppColors.blueLightGray,
           ),
@@ -248,11 +315,11 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
 
   Widget _buildRightSection() {
     return Obx(() {
-      if (cartController.isCartLoading.value) {
+      if (myOrderController.isOrderDetailLoading.value) {
         return Center(child: CommonLoader());
       }
 
-      if (cartController.getCartList.isEmpty) {
+      if (myOrderController.orderDetailList.value!.order.products.isEmpty) {
         return Center(
           child: CommonText(
               text: AppTexts.emptyCart,
@@ -260,57 +327,45 @@ class _CustomerWebMyOrderDetailsScreenState extends State<CustomerWebMyOrderDeta
               color: AppColors.grayColorWild),
         );
       }
+      final orderProducts =
+          myOrderController.orderDetailList.value!.order.products;
 
       return WishListProductListCard(
         height: 500,
         isShow: true,
-        products: cartController.getCartList
+        products: orderProducts
             .map((cartItem) => {
-          'netWorkImage': cartItem.product.images.isNotEmpty
-              ? cartItem.product.images.first
-              : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
-          'name': cartItem.product.name,
-          'quantity': '${cartItem.quantity}kg',
-          'price':
-          '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
-        })
+                  'netWorkImage': cartItem.product.images.isNotEmpty
+                      ? cartItem.product.images.first
+                      : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
+                  'name': cartItem.product.name,
+                  'quantity': '${cartItem.quantity}kg',
+                  'price':
+                      '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
+                })
             .toList(),
-        quantities:
-        cartController.getCartList.map((item) => item.quantity).toList(),
-        favorites: cartController.getCartList
-            .map((item) => item.product.isLiked)
+        quantities: myOrderController.orderDetailList.value!.order.products
+            .map((item) => item.quantity)
             .toList(),
+        favorites:
+            orderProducts.map((item) => item.product.isLiked ?? false).toList(),
         onQuantityIncrement: (index) {
-          final cartItem = cartController.getCartList[index];
-          cartController.incrementQuantity(
-              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
         onQuantityDecrement: (index) {
-          final cartItem = cartController.getCartList[index];
-          cartController.decrementQuantity(
-              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
         onFavoriteToWishlist: (index) {
-          final cartItem = cartController.getCartList[index];
-          final product = cartItem.product;
+          final orderItem = orderProducts[index];
+          final product = orderItem.product;
 
           if (product.isLiked == true) {
-            wishListController.removeFromWishList(
-                productId: cartItem.product.id);
-            print("Remove from wishlist - Product ID: ${product.id}");
-            cartController.getCartData();
+            wishListController.removeFromWishList(productId: product.id);
           } else {
-            print("Adding to wishlist product ID: ${product.id}");
             wishListController.addToWishlist(product.id ?? '',
                 onSuccess: (wishlistItemId) {
-                  cartController.getCartData();
-                });
+            });
           }
         },
         onDeleteToWishlist: (index) {
-          final cartItem = cartController.getCartList[index];
-          cartController.deleteCartItem(
-              cartItem.id, cartItem.product.id, cartItem.quantity);
         },
       );
     });

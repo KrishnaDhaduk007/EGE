@@ -175,51 +175,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     ),
                   ],
                 ),
-                // Spacing.height(20),
-                // CommonText(
-                //   text: AppTexts.paymentMethod,
-                //   fontSize: AppDimensions.fontXMedium,
-                //   fontWeight: AppFontWeights.bold,
-                // ),
-                // Spacing.height(20),
-                // Container(
-                //   margin: EdgeInsets.only(bottom: 15.h),
-                //   padding: EdgeInsets.symmetric(vertical: 10.h),
-                //   decoration: BoxDecoration(
-                //     color: AppColors.backGroundColor,
-                //     borderRadius: BorderRadius.circular(12.r),
-                //     border: Border.all(
-                //       color: AppColors.lightGray,
-                //     ),
-                //   ),
-                //   child: Row(
-                //     children: [
-                //       // Icon Circle
-                //       Spacing.width(16),
-                //       Container(
-                //         padding: EdgeInsets.all(10.r),
-                //         decoration: BoxDecoration(
-                //           color: AppColors.lightXXGray,
-                //           shape: BoxShape.circle,
-                //         ),
-                //         child: getSvgImage(ImagePath.upi),
-                //       ),
-                //       Spacing.width(12),
-                //       CommonText(
-                //         text: AppTexts.upi,
-                //         fontSize: AppDimensions.fontMedium,
-                //         fontWeight: AppFontWeights.bold,
-                //       ),
-                //       Spacer(),
-                //       CommonText(
-                //         text: AppTexts.random123upi,
-                //         fontSize: AppDimensions.fontSmall,
-                //         color: AppColors.blueLightGray,
-                //       ),
-                //       Spacing.width(16),
-                //     ],
-                //   ),
-                // ),
                 Spacing.height(25),
                 Obx(
                   () {
@@ -249,9 +204,9 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 // Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.deliveryFee,
-                  value: cartController.cartResponseData.value?.deliveryFee == 0
+                  value: (cartController.cartResponseData.value?.originalSubtotal ?? 0) >= 599
                       ? 'Free'
-                      : '₹${cartController.cartResponseData.value?.deliveryFee.toString() ?? '0'}',
+                      : '₹80',
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),
@@ -268,11 +223,11 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 // Spacing.height(10),
                 Obx(
                   () {
+                    final originalSubtotal = cartController.cartResponseData.value?.totalAmount ?? 0;
+                    final grandTotal = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
                     return OrderSummaryRow(
                       label: AppTexts.grandTotal,
-                      value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
-                      // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
-                      // value: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
+                      value: '₹${grandTotal.toStringAsFixed(2)}',
                       valueColor: AppColors.buttonColor,
                       labelColor: AppColors.buttonColor,
                     );
@@ -294,7 +249,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
               padding: AppDimensions.paddingAllLarge,
               color: AppColors.transparent,
               width: double.infinity,
-              child: CommonButton(
+              child: Obx(() =>  CommonButton(
                 width: double.infinity,
                 text: AppTexts.confirmOrder,
                 isLoading: cartCheckListController.isCheckoutLoading.value,
@@ -304,52 +259,18 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                     deliveryAddressId: widget.selectAddressId ?? '',
                     deliverySpeed: widget.deliveryType,
                   );
-
-                  final loginData = GetStorageData().getLoginData();
-                  final profileData = profileController.profileData.value;
-                  String userName = '';
-                  String userEmail = '';
-                  String userContact = '';
-
-                  if (loginData?.user != null) {
-                    final user = loginData!.user!;
-                    userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
-                    userContact = user.mobile ?? '';
-                  }
-                  if (profileData != null) {
-                    if (userName.isEmpty) {
-                      userName = '${profileData.firstName} ${profileData.lastName}'.trim();
-                    }
-                    if (userContact.isEmpty) {
-                      userContact = profileData.mobile;
-                    }
-                    userEmail = profileData.email ?? '';
-                  }
-                  if (userName.isEmpty) {
-                    Constant().showCommonSnackBar(message: AppTexts.profileRequiredPleaseComplete, isError: true);
-                    return;
-                  }
-
-                  final totalAmount = cartController.finalAmount.value;
                   cartCheckListController.isCheckoutLoading(true);
-
                   Future.delayed(const Duration(milliseconds: 100), () {
-                    paymentController.openCheckout(
-                      amount: totalAmount.toInt() * 100,
-                      name: userName.isNotEmpty ? userName : AppTexts.customer,
-                      email: userEmail.isNotEmpty ? userEmail : AppTexts.customerExampleCom,
-                      contact: userContact.isNotEmpty ? userContact : AppTexts.customerExampleNo,
-                    );
 
-                    Future.delayed(const Duration(seconds: 2), () {
-                      if (cartCheckListController.isCheckoutLoading.value) {
-                        cartCheckListController.isCheckoutLoading(false);
-                      }
-                    });
+                    cartCheckListController.checkoutPayment(
+                      deliveryAddressId: widget.selectAddressId ?? '',
+                      deliverySpeed: widget.deliveryType,
+                      paymentMethod: "razorpay",
+                    );
                   });
                   // Get.to(CheckoutSuccessScreen());
                 },
-              ),
+              ),)
             ),
           ),
         ],

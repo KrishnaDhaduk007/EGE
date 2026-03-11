@@ -188,13 +188,13 @@ class WishListProductListCard extends StatelessWidget {
                             Spacing.height(50),
                           if ((isShow ?? false))
                             CommonButton(
-                              width: 140,
+                              width: 130,
                               height: 40,
                               backgroundColor: AppColors.darkGreen,
                               text: "Check Product",
                               fontSize: 10,
                               rightIcon: Padding(
-                                padding: const EdgeInsets.only(left: 25),
+                                padding: const EdgeInsets.only(left: 10),
                                 child: Icon(Icons.arrow_right_alt_outlined,color: AppColors.backGroundColor,),
                               ),
                               onPressed: () {},

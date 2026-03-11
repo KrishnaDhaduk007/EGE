@@ -4,12 +4,7 @@ import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
-import 'package:ege_main_app/config/app_config.dart';
-import 'package:ege_main_app/delivery/screen/home/delivery_home_screen.dart';
-import 'package:ege_main_app/delivery/screen/delivery/delivery_screen.dart';
-import 'package:ege_main_app/customer/mobile/screens/home/customer_mobile_home_screen.dart';
 import 'package:ege_main_app/utils/constant.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide MultipartFile;
 import 'package:dio/dio.dart';
 
@@ -49,21 +44,10 @@ class DeliveryController extends GetxController {
           final message = response?['message'] ?? 'Operation successful';
 
           Constant().showCommonSnackBar(message: message);
-
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-
-              if (AppConfig.appFlavor == AppFlavor.delivery) {
-                  if (sourceScreen == ApiParams.deliveryHomeScreen) {
-                    Get.offAll(() => DeliveryHomeScreen());
-                  } else if (sourceScreen == ApiParams.deliverScreen) {
-                    Get.offAll(() => DeliveryScreen());
-                  } else {
-                    Get.offAll(() => DeliveryHomeScreen());
-                  }
-              } else if (AppConfig.appFlavor == AppFlavor.customer) {
-                  Get.offAll(() => CustomerMobileHomeScreen());
-              }
-            });
+          if(Get.isOverlaysOpen )
+            {
+              Get.back(closeOverlays: true);
+            }
         },
         onErrorCallback: (message, code) {
           isReviewLoading(false);

@@ -79,7 +79,6 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                 value,
               ),
               bagOnTap: () {
-                Get.to(CustomerWebMyOrderDetailsScreen());
               },
             ),
             Padding(

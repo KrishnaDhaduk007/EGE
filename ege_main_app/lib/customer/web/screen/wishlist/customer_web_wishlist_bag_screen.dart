@@ -17,17 +17,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
-import '../../../../razorpay/razorpay_web.dart';
-import '../../../../utils/storage.dart';
 import '../../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../../controller/settings/settings_controller.dart';
 import '../../../mobile/screens/order_waiting_payment/promo_select_promo_available_screen.dart';
 import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
-import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../widgets/constant_widget.dart';
-import '../order/customer_web_order_details_screen.dart';
 import 'dart:js' as js;
 
 class CustomerWishlistBagScreen extends StatefulWidget {
@@ -59,34 +55,25 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   }
 
   void initRazorpayCallbacks() {
-    js.context['onPaymentSuccess'] = (paymentId, orderId, signature) {
-
-      print("PAYMENT SUCCESS");
-      print(paymentId);
-
+    js.context['onPaymentSuccess'] = js.allowInterop((paymentId, orderId, signature) {
       cartCheckListController.isCheckoutLoading(false);
-      //
-      // paymentController.placeOrder(
-      //   paymentId: paymentId,
-      //   orderId: orderId,
-      //   signature: signature,
-      // );
+      cartCheckListController.verifyPayment(
+        razorpayOrderId: orderId ?? '',
+        razorpayPaymentId: paymentId ?? '',
+        razorpaySignature: signature ?? '',
+      );
+    });
 
-      Get.to(CustomerWebMyOrderDetailsScreen());
-    };
-
-    js.context['onPaymentFailed'] = (error) {
-
-      print("PAYMENT FAILED: $error");
-
+    js.context['onPaymentFailed'] = js.allowInterop((error) {
       cartCheckListController.isCheckoutLoading(false);
-
       Get.snackbar(
         "Payment Failed",
         error.toString(),
         snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.withOpacity(0.9),
+        colorText: Colors.white,
       );
-    };
+    });
   }
 
   @override
@@ -103,7 +90,6 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                 CommonHeaderWidget(
                   isTopBanner: true,
                   onPressed: () {
-                    Get.to(CustomerWebMyOrderDetailsScreen());
                   },
                 ),
                 Padding(
@@ -590,38 +576,44 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                 : '${AppTexts.checkout} (${cartController.getCartList.length})',
             textColor: AppColors.backGroundColor,
             onPressed: () {
-              final loginData = GetStorageData().getLoginData();
-
-              String userName = '';
-              String userEmail = '';
-              String userContact = '';
-
-              if (loginData?.user != null) {
-                final user = loginData!.user!;
-                userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
-                userContact = user.mobile ?? '';
-              }
               final totalAmount = cartController.finalAmount.value;
+              final selectedAddressId = settingsController.addressList.isNotEmpty &&
+                  settingsController.selectedAddIndex.value < settingsController.addressList.length
+                  ? settingsController.addressList[settingsController.selectedAddIndex.value].id
+                  : '';
+              if (totalAmount <= 0) {
+                Get.snackbar(
+                  "Invalid Amount",
+                  "Payment amount must be greater than 0",
+                  snackPosition: SnackPosition.BOTTOM,
+                  backgroundColor: Colors.red.withOpacity(0.9),
+                  colorText: Colors.white,
+                );
+                return;
+              }
 
               cartCheckListController.isCheckoutLoading(true);
-              Future.delayed(const Duration(milliseconds: 100), () {
-                paymentController.openCheckout(
-                  amount: totalAmount.toInt()  * 100,
-                  name: userName.isNotEmpty ? userName : AppTexts.customer,
-                  email: userEmail.isNotEmpty ? userEmail : AppTexts.customerExampleCom,
-                  contact: userContact.isNotEmpty ? userContact : AppTexts.customerExampleNo,
-                );
-
-                Future.delayed(const Duration(seconds: 2), () {
-                  if (cartCheckListController.isCheckoutLoading.value) {
-                    cartCheckListController.isCheckoutLoading(false);
-                  }
-                });
-
-                // Get.to(CustomerWebMyOrderDetailsScreen());
+              
+              Future.delayed(const Duration(seconds: 30), () {
+                if (cartCheckListController.isCheckoutLoading.value) {
+                  cartCheckListController.isCheckoutLoading(false);
+                  Get.snackbar(
+                    "Payment Timeout",
+                    "Payment process timed out. Please try again.",
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.orange.withOpacity(0.9),
+                    colorText: Colors.white,
+                  );
+                }
               });
-              // G
-              // wishListController.isCheckoutTapped.value = !isTapped;
+              
+              Future.delayed(const Duration(milliseconds: 100), () {
+                cartCheckListController.checkoutPayment(
+                  deliveryAddressId:  selectedAddressId,
+                  deliverySpeed: "quick",
+                  paymentMethod: "razorpay",
+                );
+              });
             },
           );
         })
@@ -668,8 +660,10 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
          await showDialog(
           context: context,
           builder: (context) {
-            return Padding(
-              padding:  EdgeInsets.all(8.0.r),
+            return Dialog(
+              clipBehavior: Clip.antiAlias,
+              backgroundColor: AppColors.backGroundColor,insetPadding: EdgeInsets.symmetric(horizontal: 400,vertical: 40),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(45.r)),
               child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
             );
           },

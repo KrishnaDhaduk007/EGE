@@ -28,6 +28,7 @@ class PaymentController extends GetxController {
     String? name,
     String? email,
     String? contact,
+    String? orderId,
   }) {
     // Validate amount
     if (amount <= 0) {
@@ -50,6 +51,7 @@ class PaymentController extends GetxController {
         name,
         email,
         contact,
+          orderId
       );
 
       return;
@@ -59,6 +61,7 @@ class PaymentController extends GetxController {
     var options = {
       'key': 'rzp_test_R7aKSq3MmQm8zj',
       'amount': amount,
+      'order_id': orderId,
       'currency': 'INR',
       'name': name?.isNotEmpty == true ? name : 'EGE Customer',
       'description': 'Payment for order',
@@ -103,14 +106,14 @@ class PaymentController extends GetxController {
     debugPrint("   Payment ID   : ${response.paymentId}");
     debugPrint("   Order ID     : ${response.orderId}");
     debugPrint("   Signature    : ${response.signature}");
-
+    CartCheckListController controller = Get.find<CartCheckListController>();
+    controller.isCheckoutLoading(false);
     try {
       CartCheckListController cartController = Get.find<CartCheckListController>();
       cartController.isCheckoutLoading(false);
     } catch (e) {
       debugPrint("❌ Error resetting loading state: $e");
     }
-
     // Show success message immediately
     Get.snackbar(
       'Payment Success ✅',
@@ -122,11 +125,10 @@ class PaymentController extends GetxController {
     );
 
     try {
-      CartCheckListController controller = Get.find<CartCheckListController>();
-      controller.checkoutPayment(
-        deliveryAddressId: controller.selectedDeliveryAddressId.value,
-        deliverySpeed: controller.selectedDeliverySpeed.value,
-        paymentMethod: "razorpay",
+      controller.verifyPayment(
+        razorpayOrderId: response.orderId!,
+        razorpayPaymentId: response.paymentId!,
+        razorpaySignature: response.signature!,
       );
     } catch (e) {
       debugPrint(" Error finding CartCheckListController: $e");
