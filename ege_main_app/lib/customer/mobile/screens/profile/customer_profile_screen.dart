@@ -1,5 +1,6 @@
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_carbon_Impact_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_transaction_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
@@ -138,7 +139,12 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
                         _buildQuickAction(ImagePath.wallet, AppTexts.payment),
-                        _buildQuickAction(ImagePath.boxSvg, AppTexts.lastOrder),
+                        InkWell(
+                          onTap: () {
+                            Get.to(MyOrderScreen());
+                          },
+                          child: _buildQuickAction(ImagePath.boxSvg, AppTexts.lastOrder),
+                        ),
                         _buildQuickAction(ImagePath.truckDeliverySvg, AppTexts.trackOrder),
                         // _buildQuickAction(ImagePath.star, AppTexts.review),
                       ],

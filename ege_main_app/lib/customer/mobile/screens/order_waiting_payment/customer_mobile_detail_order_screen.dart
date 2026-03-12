@@ -203,7 +203,7 @@ class _CustomerMobileDetailOrderScreenState extends State<CustomerMobileDetailOr
                                                 ),
                                                 Spacing.height(6),
                                                 CommonText(
-                                                  text: "${AppTexts.quantity}: ${productList?.quantity}",
+                                                  text: "${AppTexts.quantity}: ${productList?.quantity}${AppTexts.kgCap}",
                                                   fontSize: AppDimensions.fontSmall,
                                                   fontWeight: AppFontWeights.medium,
                                                 ),

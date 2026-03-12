@@ -401,13 +401,17 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               ),
               Spacing.height(22),
               Obx(() {
+                  final profile = profileController.profileData.value;
+                  final customerType = profile?.customerType ?? ApiParams.b2b;
                   final flashSaleProductData = homeController.flashSaleList.map((p) => {
                             'id': p.id ?? '',
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
                             'weight': p.weight ?? '0 kg',
-                            'price': (p.displayPrice != null && p.displayPrice != 0)
-                                ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                             ? '₹${Constant.calculatePriceByCustomerType(
+                                customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                                 : '₹0.00',
                             'mrp': p.mrp ?? '00',
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
@@ -471,13 +475,18 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
+                  final profile = profileController.profileData.value;
+                  final customerType = profile?.customerType ?? ApiParams.b2b;
                   final products = cWebHomeController.productTypeList
                       .map((p) => {
                             'id': p.id ?? '',
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
                             'weight': p.weight ?? '0 kg',
-                            'price': (p.displayPrice != null && p.displayPrice != 0) ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                                ? '₹${Constant.calculatePriceByCustomerType(
+                                  customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                                : '₹0.00',
                             'mrp': p.mrp ?? '00',
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
@@ -616,147 +625,3 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     },);
   }
 }
-
-// class BestSellersScreen extends StatelessWidget {
-//   final List<CategoryModel> categories = [
-//     CategoryModel("Fresh Vegetables", ["veg1.png", "veg2.png", "veg3.png", "veg4.png"]),
-//     CategoryModel("Mangoes & Melons", ["mango1.png", "mango2.png", "mango3.png", "mango4.png"]),
-//     CategoryModel("Fresh Fruits", ["fruit1.png", "fruit2.png", "fruit3.png", "fruit4.png"]),
-//     CategoryModel("Cuts & Sprouts", ["cut1.png", "cut2.png", "cut3.png", "cut4.png"]),
-//   ];
-//
-//    BestSellersScreen({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Scaffold(
-//       backgroundColor: AppColors.backGroundColor,
-//       bottomNavigationBar: _buildBottomNavBar(),
-//       body: SafeArea(
-//         child: Padding(
-//           padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-//           child: Column(
-//             crossAxisAlignment: CrossAxisAlignment.start,
-//             children: [
-//               Row(
-//                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-//                 children: [
-//                   Text(
-//                     AppTexts.bestSellers,
-//                     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-//                   ),
-//                   Text(
-//                     AppTexts.seeAll,
-//                     style: TextStyle(color: Colors.blue, fontSize: 14),
-//                   ),
-//                 ],
-//               ),
-//               SizedBox(height: 20),
-//               // Grid View
-//               Expanded(
-//                 child: GridView.builder(
-//                   itemCount: categories.length,
-//                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                     crossAxisCount: 2,
-//                     childAspectRatio: 0.85,
-//                     crossAxisSpacing: 15,
-//                     mainAxisSpacing: 15,
-//                   ),
-//                   itemBuilder: (context, index) {
-//                     final cat = categories[index];
-//                     return _buildCategoryCard(cat);
-//                   },
-//                 ),
-//               )
-//             ],
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   Widget _buildCategoryCard(CategoryModel category) {
-//     return Container(
-//       decoration: BoxDecoration(
-//         borderRadius: BorderRadius.circular(16),
-//         color: AppColors.backGroundColor,
-//         boxShadow: [BoxShadow(color: Colors.grey.shade200, blurRadius: 6, spreadRadius: 2)],
-//       ),
-//       padding: EdgeInsets.all(10),
-//       child: Column(
-//         children: [
-//           Expanded(
-//             child: GridView.builder(
-//               physics: NeverScrollableScrollPhysics(),
-//               padding: EdgeInsets.zero,
-//               itemCount: category.images.length > 4 ? 4 : category.images.length,
-//               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                 crossAxisCount: 2,
-//                 mainAxisSpacing: 6,
-//                 crossAxisSpacing: 6,
-//               ),
-//               itemBuilder: (context, i) => ClipRRect(
-//                 borderRadius: BorderRadius.circular(8),
-//                 child: Image.network(
-//                   "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQW357WkqIvNWu2t-VUu6gnDufxz7wIk37afA&s",
-//                   // "assets/images/${category.images[i]}",
-//                   fit: BoxFit.cover,
-//                 ),
-//               ),
-//             ),
-//           ),
-//           SizedBox(height: 8),
-//           Text(
-//             category.title,
-//             style: TextStyle(fontWeight: FontWeight.bold),
-//             textAlign: TextAlign.center,
-//           ),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget _buildBottomNavBar() {
-//     return Container(
-//       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-//       decoration: BoxDecoration(
-//         color: Color(0xFFFEEFF6),
-//         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-//       ),
-//       child: Row(
-//         mainAxisAlignment: MainAxisAlignment.spaceAround,
-//         children: [
-//           _buildNavItem(Icons.home, AppTexts.home, true),
-//           _buildNavItem(Icons.search, AppTexts.search, false),
-//           _buildNavItem(Icons.dashboard_customize, AppTexts.category, false),
-//           _buildNavItem(Icons.subscriptions, AppTexts.subscription, false),
-//           _buildNavItem(Icons.favorite_border, AppTexts.wishlist, false),
-//         ],
-//       ),
-//     );
-//   }
-//
-//   Widget _buildNavItem(IconData icon, String label, bool selected) {
-//     return Column(
-//       mainAxisSize: MainAxisSize.min,
-//       children: [
-//         Icon(icon, color: selected ? Colors.pink : Colors.grey),
-//         SizedBox(height: 4),
-//         Text(
-//           label,
-//           style: TextStyle(
-//             color: selected ? Colors.pink : Colors.grey,
-//             fontSize: 12,
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }
-//
-// class CategoryModel {
-//   final String title;
-//   final List<String> images;
-//
-//   CategoryModel(this.title, this.images);
-// }

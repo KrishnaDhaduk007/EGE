@@ -1,6 +1,8 @@
 import 'package:ege_main_app/customer/controller/search/search_controller.dart';
 import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
+import 'package:ege_main_app/api_service/api_params.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/states/no_results_widget.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -27,6 +29,7 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
   final ProductSearchController productSearchController = Get.put(ProductSearchController());
   final WishListController wishlistController = Get.put(WishListController());
   final SpeechController speechController = Get.put(SpeechController());
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {
@@ -205,11 +208,19 @@ class _CustomerMobileSearchScreenState extends State<CustomerMobileSearchScreen>
                                       Row(
                                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                         children: [
-                                          CommonText(
-                                            text: '₹${product.displayPrice ?? 0} per kg',
-                                            fontSize: AppDimensions.fontMedium,
-                                            fontWeight: AppFontWeights.bold,
-                                          ),
+                                          Obx(() {
+                                            final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                                            final price = Constant.calculatePriceByCustomerType(
+                                              customerType: customerType,
+                                              pricePerKg: product.pricePerKg ?? 0,
+                                              retailMarkupPercent: product.retailMarkupPercent ?? 0,
+                                            );
+                                            return CommonText(
+                                              text: '₹${price.toStringAsFixed(0)} ${AppTexts.perKg}',
+                                              fontSize: AppDimensions.fontMedium,
+                                              fontWeight: AppFontWeights.bold,
+                                            );
+                                          }),
                                           InkWell(
                                             child: Icon(
                                               product.isLiked == true ? Icons.favorite : Icons.favorite_border,

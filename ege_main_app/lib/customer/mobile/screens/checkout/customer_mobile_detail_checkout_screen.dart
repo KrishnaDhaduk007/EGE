@@ -1,3 +1,4 @@
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
@@ -120,16 +121,24 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                                         ),
                                         Spacing.height(6),
                                         CommonText(
-                                          text: "${AppTexts.quantity}: ${item.quantity}",
+                                          text: "${AppTexts.quantity}: ${item.quantity}${AppTexts.kgCap}",
                                           fontSize: AppDimensions.fontSmall,
                                           fontWeight: AppFontWeights.medium,
                                         ),
                                         Spacing.height(6),
-                                        CommonText(
-                                          text: "₹${item.product.pricePerKg.toStringAsFixed(2)}",
-                                          fontSize: AppDimensions.fontMedium,
-                                          fontWeight: AppFontWeights.bold,
-                                        ),
+                                        Obx(() {
+                                          final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                                          final price = Constant.  calculatePriceByCustomerType(
+                                            customerType: customerType,
+                                            pricePerKg: item.product.pricePerKg,
+                                            retailMarkupPercent: item.product.retailMarkupPercent ?? 0,
+                                          );
+                                          return CommonText(
+                                            text: "₹${price.toStringAsFixed(2)}",
+                                            fontSize: AppDimensions.fontMedium,
+                                            fontWeight: AppFontWeights.bold,
+                                          );
+                                        }),
                                       ],
                                     ),
                                   ),
@@ -183,15 +192,28 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 ),
                 Spacing.height(25),
                 Obx(
-                  () {
+                      () {
+                    final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                    final b2cSubtotal = cartController.calculateB2CSubtotal(customerType);
+                    final subtotal = customerType == ApiParams.b2c
+                        ? b2cSubtotal
+                        : (cartController.cartResponseData.value?.originalSubtotal ?? 0.0);
                     return OrderSummaryRow(
                       label: AppTexts.subTotal,
-                      value: '₹${cartController.cartResponseData.value?.originalSubtotal.toStringAsFixed(2)}',
-                      // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
-                      // value: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                      value: '₹${subtotal.toStringAsFixed(2)}',
                     );
                   },
                 ),
+                // Obx(
+                //   () {
+                //     return OrderSummaryRow(
+                //       label: AppTexts.subTotal,
+                //       value: '₹${cartController.cartResponseData.value?.originalSubtotal.toStringAsFixed(2)}',
+                //       // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
+                //       // value: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
+                //     );
+                //   },
+                // ),
                 Spacing.height(10),
                 Obx(
                   () {
@@ -203,11 +225,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   },
                 ),
                 Spacing.height(10),
-                // OrderSummaryRow(
-                //   label: AppTexts.subscriptionBenefit,
-                //   value: '₹0.00',
-                // ),
-                // Spacing.height(10),
                 OrderSummaryRow(
                   label: AppTexts.deliveryFee,
                   value: (cartController.cartResponseData.value?.originalSubtotal ?? 0) >= 599
@@ -216,28 +233,21 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   valueColor: AppColors.alertRed,
                 ),
                 Spacing.height(10),
-                // OrderSummaryRow(
-                //   label: AppTexts.carbonImpact,
-                //   value: ((cartController.cartResponseData.value?.carbonImpactPoints ?? 0) > 0)
-                //       ? '-₹${cartController.cartResponseData.value?.carbonImpactPoints}'
-                //       : '₹0',
-                //   // value: '-₹5.00',
-                //   image: ImagePath.carbon,
-                //   valueColor: AppColors.pinkMagenta,
-                //   labelColor: AppColors.pinkMagenta,
-                // ),
-                // Spacing.height(10),
                 Obx(
                   () {
-                    final originalSubtotal = cartController.cartResponseData.value?.totalAmount ?? 0;
-                    // final originalSubtotal = cartController.cartResponseData.value?.originalSubtotal ?? 0;
-                    final grandTotal = originalSubtotal >= 599 ? originalSubtotal : originalSubtotal + 80;
+                    final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                    final b2cSubtotal = cartController.calculateB2CSubtotal(customerType);
+                    final b2cGrandTotal = cartController.calculateB2CGrandTotal(customerType, b2cSubtotal);
+
+                    final grandTotal = customerType == ApiParams.b2c
+                        ? b2cGrandTotal
+                        : (cartController.cartResponseData.value?.totalAmount ?? 0) >= 599
+                            ? (cartController.cartResponseData.value?.totalAmount ?? 0)
+                            : (cartController.cartResponseData.value?.totalAmount ?? 0) + 80;
+
                     return OrderSummaryRow(
                       label: AppTexts.grandTotal,
                       value: '₹${grandTotal.toStringAsFixed(2)}',
-                      // value: '₹${cartController.cartResponseData.value?.subtotal.toStringAsFixed(2)}',
-                      // value: '₹${cartController.cartResponseData.value?.totalAmount.toStringAsFixed(2)}',
-                      // value: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
                       valueColor: AppColors.buttonColor,
                       labelColor: AppColors.buttonColor,
                     );
@@ -245,8 +255,6 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                 ),
                 Spacing.height(30),
                 SizedBox(height: MediaQuery.of(context).size.height),
-                /// temp hide
-                // TrendingNowSection(titleText: AppTexts.youMightAlsoLike),
               ],
             ),
           ),

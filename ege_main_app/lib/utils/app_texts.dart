@@ -299,6 +299,7 @@ class AppTexts {
   static const String totalStock = "Total Stock";
   static const String sold = "Sold";
   static const String perKg = "per kg";
+  static const String kgCap = "Kg";
   static const String sKU = "SKU";
   static const String moreItem = "more item";
   static const String earningOnOrder = "Earning on Order";

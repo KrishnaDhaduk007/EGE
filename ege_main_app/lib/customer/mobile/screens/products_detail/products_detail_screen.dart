@@ -1,6 +1,8 @@
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/products_detail/product_review_screen.dart';
@@ -32,6 +34,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
   final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
   final WishListController wishListController = Get.put(WishListController());
   final HomeController homeController = Get.put(HomeController());
+  final ProfileController profileController = Get.put(ProfileController());
   final CartController cartController = Get.put(CartController());
 
   @override
@@ -250,7 +253,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              getSvgImage("carbon.svg", height: 16.h, width: 16.w),
+                              getSvgImage(ImagePath.carbon, height: 16.h, width: 16.w),
                               Spacing.width(4),
                               CommonText(
                                 text: productsDetailController.getIdByProductData.value?.carbonFootprint?.tag ?? AppTexts.lowCarbon,
@@ -264,7 +267,7 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                         Spacing.height(16),
                         Row(
                           children: [
-                            getSvgImage("carbon.svg", color: AppColors.pinkMagenta, height: 20.h, width: 20.w),
+                            getSvgImage(ImagePath.carbon, color: AppColors.pinkMagenta, height: 20.h, width: 20.w),
                             Spacing.width(4),
                             CommonText(
                               text: '${AppTexts.carbonFootprintRating}: ${productsDetailController.getIdByProductData.value?.carbonFootprint?.rating}% ${AppTexts.cO2Saved}',
@@ -360,12 +363,21 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                         Spacing.height(18),
                         Row(
                           children: [
-                            CommonText(
-                              text: "₹${productsDetailController.getIdByProductData.value?.displayPrice?.toStringAsFixed(0)}",
-                              fontSize: AppDimensions.fontSmall,
-                              fontWeight: AppFontWeights.extraBold,
-                              color: AppColors.buttonColor,
-                            ),
+                            Obx(() {
+                              final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                              final product = productsDetailController.getIdByProductData.value;
+                              final price = Constant.calculatePriceByCustomerType(
+                                customerType: customerType,
+                                pricePerKg: product?.pricePerKg ?? 0,
+                                retailMarkupPercent: product?.retailMarkupPercent ?? 0,
+                              );
+                              return CommonText(
+                                text: "₹${price.toStringAsFixed(0)}",
+                                fontSize: AppDimensions.fontSmall,
+                                fontWeight: AppFontWeights.extraBold,
+                                color: AppColors.buttonColor,
+                              );
+                            }),
                             CommonText(
                               text: " ${AppTexts.mRP} ",
                               fontSize: AppDimensions.fontSmall,
@@ -447,44 +459,6 @@ class ProductDetailScreenState extends State<ProductDetailScreen> {
                 ],
               ),
             ),
-            // SizedBox(height: MediaQuery.of(context).size.height),
-            // Positioned(
-            //   bottom: 0,
-            //   left: 0,
-            //   right: 0,
-            //   child: Container(
-            //     color: AppColors.backGroundColor,
-            //     padding: EdgeInsets.all(12),
-            //     child: Row(
-            //       children: [
-            //         GestureDetector(
-            //           onTap: () {
-            //             setState(() {
-            //               controller.isStar.value = !controller.isStar.value;
-            //             });
-            //           },
-            //           child: Container(
-            //             padding: EdgeInsets.all(12.r),
-            //             decoration: BoxDecoration(
-            //                 color: AppColors.backGroundColor,
-            //                 border: Border.all(color: AppColors.buttonColor),
-            //                 // borderRadius: BorderRadius.circular(12),
-            //                 shape: BoxShape.circle),
-            //             child: Icon(
-            //               controller.isStar.value ? Icons.star : Icons.star_border,
-            //               color: AppColors.buttonColor,
-            //               size: 30,
-            //             ),
-            //           ),
-            //         ),
-            //         SizedBox(width: 16),
-            //         Expanded(
-            //           child: CommonButton(text: 'Add to Bag', onPressed: () {}),
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // ),
           ],
         );
       }),

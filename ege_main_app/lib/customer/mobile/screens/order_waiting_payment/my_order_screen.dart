@@ -42,19 +42,18 @@ class _MyOrderScreenState extends State<MyOrderScreen> {
         backgroundColor: AppColors.backGroundColor,
         appBar: CommonAppBar(
           showGradient: true,
+          isShowAddToBagButton: false,
           leading: InkWell(
             splashColor: Colors.transparent,
             onTap: () {
-              Get.offAll(CustomerMainScreen());
+              if (Navigator.canPop(context)) {
+                Get.back();
+              } else {
+                Get.offAll(CustomerMainScreen());
+              }
             },
             child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
           ),
-          actions: [
-            IconButton(
-              icon: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor),
-              onPressed: () {},
-            ),
-          ],
           title: AppTexts.myOrder,
         ),
         body: Column(

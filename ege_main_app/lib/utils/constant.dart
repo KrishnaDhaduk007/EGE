@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/models/profile/get_profile_model.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -272,6 +273,20 @@ class Constant {
     } catch (e) {
       print('Error getting location address: $e');
       return 'Unable to get location';
+    }
+  }
+
+  /// ✅ Calculate Product Price based on Customer Type
+  /// For B2B: returns base price (pricePerKg)
+  /// For B2C: returns pricePerKg + (pricePerKg * retailMarkupPercent / 100)
+  static double calculatePriceByCustomerType({
+    required String customerType, required num pricePerKg,
+    required num retailMarkupPercent
+  }) {
+    if (customerType == ApiParams.b2b) {
+      return pricePerKg.toDouble();
+    } else {
+      return pricePerKg.toDouble() + (pricePerKg.toDouble() * retailMarkupPercent.toDouble() / 100);
     }
   }
 }

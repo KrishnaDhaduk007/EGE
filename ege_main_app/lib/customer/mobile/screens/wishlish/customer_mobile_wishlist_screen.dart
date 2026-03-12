@@ -1,6 +1,8 @@
 import 'dart:convert';
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/wishlish/filter_bottom_sheet.dart';
 import 'package:ege_main_app/customer/models/wishlist/selected_product_model.dart';
@@ -36,6 +38,7 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
   final CWebHomeController customerWebHomeController = Get.put(CWebHomeController());
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {
@@ -236,7 +239,19 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                                           children: [
                                             CommonText(text: productName, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.medium),
                                             Spacing.height(5),
-                                            CommonText(text: productPrice, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
+                                            Obx(() {
+                                              final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+                                              final price = Constant.calculatePriceByCustomerType(
+                                                customerType: customerType,
+                                                pricePerKg: product?.pricePerKg ?? 0,
+                                                retailMarkupPercent: product?.retailMarkupPercent ?? 0,
+                                              );
+                                              return CommonText(
+                                                text: '₹${price.toStringAsFixed(2)} ${AppTexts.perKg}',
+                                                fontSize: AppDimensions.fontXMedium,
+                                                fontWeight: AppFontWeights.bold,
+                                              );
+                                            }),
                                             Spacing.height(5),
                                           ],
                                         ),
@@ -257,18 +272,20 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
                         : Padding(
                             padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                             child: Obx(() {
+                              final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
                               final products = wishListController.filteredWishlistItems.where((item) => item.product != null).map((item) {
                                 final p = item.product!;
+                                final price = Constant.calculatePriceByCustomerType(
+                                  customerType: customerType,
+                                  pricePerKg: p.pricePerKg ?? 0,
+                                  retailMarkupPercent: p.retailMarkupPercent ?? 0,
+                                );
                                 return {
                                   'id': p.id ?? '',
                                   'name': p.name,
                                   'image': (p.images.isNotEmpty) ? p.images.first : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                                   'weight': p.weight,
-                                  'price': (p.displayPrice != 0)
-                                      ? '₹${p.displayPrice.toStringAsFixed(2)}'
-                                      : (p.pricePerKg != 0)
-                                          ? '₹${p.pricePerKg.toStringAsFixed(2)}'
-                                          : '₹0.00',
+                                  'price': '₹${price.toStringAsFixed(2)}',
                                   'mrp': p.mrp,
                                   'discount': p.offer,
                                   'offer': p.offer,

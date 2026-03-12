@@ -1,5 +1,6 @@
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
@@ -47,6 +48,7 @@ class CartCheckListController extends GetxController {
     isCheckoutLoading(true);
     
     final CartController cartController = Get.find<CartController>();
+    final ProfileController profileController = Get.find<ProfileController>();
 
     List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
       return {
@@ -73,8 +75,18 @@ class CartCheckListController extends GetxController {
           int amount = response['razorpayOrder']['amount'];
           PaymentController paymentController = Get.find<PaymentController>();
 
+          final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+          int finalAmount;
+          if (customerType == ApiParams.b2c) {
+            final b2cSubtotal = cartController.calculateB2CSubtotal(customerType);
+            final b2cGrandTotal = cartController.calculateB2CGrandTotal(customerType, b2cSubtotal);
+           finalAmount = (b2cGrandTotal * 100).toInt();
+          } else {
+            finalAmount = amount * 100;
+          }
+
           paymentController.openCheckout(
-            amount: amount,
+            amount: finalAmount,
             orderId: razorpayOrderId,
           );
 
@@ -123,43 +135,43 @@ class CartCheckListController extends GetxController {
     );
   }
 
-  void checkoutOrder({String? status,String? paymentStatus,String? paymentType,String? pinCode }) {
-    isCheckoutLoading(true);
-    
-    final CartController cartController = Get.find<CartController>();
-    
-    List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
-      return {
-        ApiParams.product: item.product.id,
-        ApiParams.quantity: item.quantity,
-      };
-    }).toList();
-
-
-    ApiClient().postRequest(
-      url: ApiConstant.ordersUrl,
-      body: {
-        ApiParams.products: products,
-        ApiParams.status:status,
-        ApiParams.paymentStatus: paymentStatus,
-        ApiParams.paymentType: paymentType,
-        ApiParams.pinCode: pinCode,
-      },
-      listener: CommonApiResponseListener(
-        onSuccessCallback: (data) {
-          final response = data as Map<String, dynamic>;
-          String message = response['message'] ?? 'Order placed successfully';
-
-          Constant().showCommonSnackBar(message: message, isError: false);
-          cartController.getCartData();
-          
-          isCheckoutLoading(false);
-        },
-        onErrorCallback: (error, statusCode) {
-          isCheckoutLoading(false);
-          Constant().showCommonSnackBar(message: error, isError: true);
-        },
-      ),
-    );
-  }
+  // void checkoutOrder({String? status,String? paymentStatus,String? paymentType,String? pinCode }) {
+  //   isCheckoutLoading(true);
+  //
+  //   final CartController cartController = Get.find<CartController>();
+  //
+  //   List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
+  //     return {
+  //       ApiParams.product: item.product.id,
+  //       ApiParams.quantity: item.quantity,
+  //     };
+  //   }).toList();
+  //
+  //
+  //   ApiClient().postRequest(
+  //     url: ApiConstant.ordersUrl,
+  //     body: {
+  //       ApiParams.products: products,
+  //       ApiParams.status:status,
+  //       ApiParams.paymentStatus: paymentStatus,
+  //       ApiParams.paymentType: paymentType,
+  //       ApiParams.pinCode: pinCode,
+  //     },
+  //     listener: CommonApiResponseListener(
+  //       onSuccessCallback: (data) {
+  //         final response = data as Map<String, dynamic>;
+  //         String message = response['message'] ?? 'Order placed successfully';
+  //
+  //         Constant().showCommonSnackBar(message: message, isError: false);
+  //         cartController.getCartData();
+  //
+  //         isCheckoutLoading(false);
+  //       },
+  //       onErrorCallback: (error, statusCode) {
+  //         isCheckoutLoading(false);
+  //         Constant().showCommonSnackBar(message: error, isError: true);
+  //       },
+  //     ),
+  //   );
+  // }
 }

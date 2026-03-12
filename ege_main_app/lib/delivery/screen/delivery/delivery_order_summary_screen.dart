@@ -213,7 +213,7 @@ class _DOrderSummaryScreenState extends State<DOrderSummaryScreen> {
                     fontWeight: AppFontWeights.bold
                   ),
                   CommonText(
-                      text: '${AppTexts.quantity}: ${product.quantity} kg',
+                      text: '${AppTexts.quantity}: ${product.quantity} ${AppTexts.kgCap}',
                       fontSize: AppDimensions.fontSmall,
                       color: AppColors.buttonColor,
                       fontWeight: AppFontWeights.medium

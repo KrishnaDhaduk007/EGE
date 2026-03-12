@@ -40,6 +40,11 @@ class GetAllProductModel {
   final String? weight;
   final String? mrp;
   bool? isLiked;
+  final dynamic averageCo2Rating;
+  final dynamic co2RatingCount;
+  final dynamic retailMarkupPercent;
+  final bool? isSubscribed;
+
 
   GetAllProductModel({
     this.id,
@@ -79,6 +84,10 @@ class GetAllProductModel {
     this.weight,
     this.mrp,
     this.isLiked,
+    this.averageCo2Rating,
+    this.co2RatingCount,
+    this.retailMarkupPercent,
+    this.isSubscribed,
   });
 
   factory GetAllProductModel.fromJson(Map<String, dynamic>? json) {
@@ -123,6 +132,10 @@ class GetAllProductModel {
       weight: json['weight'] as String?,
       mrp: json['mrp'] as String?,
       isLiked: json['isLiked'] as bool?,
+      averageCo2Rating: json['average_co2_rating'],
+      co2RatingCount: json['co2_rating_count'],
+      retailMarkupPercent: json['retailMarkupPercent'],
+      isSubscribed: json['isSubscribed'] as bool?,
     );
     } catch (e) {
       print('Error parsing GetAllProductModel: $e');
@@ -170,6 +183,10 @@ class GetAllProductModel {
       'weight': weight,
       'mrp': mrp,
       'isLiked': isLiked,
+      'average_co2_rating': averageCo2Rating,
+      'co2_rating_count': co2RatingCount,
+      'retailMarkupPercent': retailMarkupPercent,
+      'isSubscribed': isSubscribed,
     };
   }
 }

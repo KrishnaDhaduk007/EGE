@@ -150,7 +150,7 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
                     ),
                     Spacing.height(4),
                     CommonText(
-                      text: '${AppTexts.quantity}: ${product?.qty ?? 0}',
+                      text: '${AppTexts.quantity}: ${product?.qty ?? 0}${AppTexts.kgCap}',
                       fontSize: AppDimensions.fontSmall,
                     ),
                     Spacing.height(5),

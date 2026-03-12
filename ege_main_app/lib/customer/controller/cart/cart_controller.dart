@@ -24,6 +24,29 @@ class CartController extends GetxController {
   var isPutCartLoading = false.obs;
   var loadingProductId = ''.obs;
 
+  /// Calculate B2C Subtotal (sum of all items with B2C pricing)
+  double calculateB2CSubtotal(String customerType) {
+    double subtotal = 0.0;
+    for (var item in getCartList) {
+      final price = Constant.calculatePriceByCustomerType(
+        customerType: customerType,
+        pricePerKg: item.product.pricePerKg,
+        retailMarkupPercent: item.product.retailMarkupPercent ?? 0,
+      );
+      subtotal += price * item.quantity.toDouble();
+    }
+    return subtotal;
+  }
+
+  /// Calculate B2C Grand Total
+  double calculateB2CGrandTotal(String customerType, double b2cSubtotal) {
+    final discount = cartResponseData.value?.discount ?? 0.0;
+    final subtotalAfterDiscount = b2cSubtotal - discount;
+    // Free delivery above 599
+    final delivery = b2cSubtotal >= 599 ? 0.0 : 80.0;
+    return subtotalAfterDiscount + delivery;
+  }
+
   void getCartData() {
     isCartLoading(true);
     ApiClient().getRequest(
