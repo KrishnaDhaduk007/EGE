@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
+import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
@@ -10,6 +11,8 @@ import 'package:ege_main_app/utils/constant.dart';
 
 import '../../../farmer/controller/payment/farmer_payment_controller.dart';
 import '../../web/screen/order/customer_web_order_details_screen.dart';
+import '../profile/profile_controller.dart';
+import '../subscription/subscription_controller.dart';
 
 
 class CartCheckListController extends GetxController {
@@ -45,17 +48,31 @@ class CartCheckListController extends GetxController {
     required String deliveryAddressId,
     required String deliverySpeed,
     required String paymentMethod,
+    required bool isSubcribe,
   }) {
     isCheckoutLoading(true);
     
     final CartController cartController = Get.find<CartController>();
+    final SubscriptionController subscriptionController = Get.put(SubscriptionController());
+    final ProfileController profileController = Get.find<ProfileController>();
 
-    List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
-      return {
-        ApiParams.product: item.product.id,
-        ApiParams.quantity: item.quantity,
-      };
-    }).toList();
+    List<Map<String, dynamic>> products = [];
+
+    if (isSubcribe) {
+      products = subscriptionController.allSubscriptionProducts.map((item) {
+        return {
+          ApiParams.product: item.product?.id,
+          ApiParams.quantity: item.quantity,
+        };
+      },).toList();
+    } else {
+      products = cartController.getCartList.map((item) {
+        return {
+          ApiParams.product: item.product.id,
+          ApiParams.quantity: item.quantity,
+        };
+      }).toList();
+    }
 
     final requestBody = {
       ApiParams.products: products,
@@ -75,8 +92,18 @@ class CartCheckListController extends GetxController {
           int amount = response['razorpayOrder']['amount'];
           PaymentController paymentController = Get.find<PaymentController>();
 
+          final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+          int finalAmount;
+          if (customerType == ApiParams.b2c) {
+            final b2cSubtotal = cartController.calculateB2CSubtotal(customerType);
+            final b2cGrandTotal = cartController.calculateB2CGrandTotal(customerType, b2cSubtotal);
+           finalAmount = (b2cGrandTotal * 100).toInt();
+          } else {
+            finalAmount = amount * 100;
+          }
+
           paymentController.openCheckout(
-            amount: amount,
+            amount: finalAmount,
             orderId: razorpayOrderId,
           );
 
@@ -94,6 +121,7 @@ class CartCheckListController extends GetxController {
     required String razorpayOrderId,
     required String razorpayPaymentId,
     required String razorpaySignature,
+    required bool isSubcribe,
   }) {
     isCheckoutLoading(true);
     
@@ -110,11 +138,55 @@ class CartCheckListController extends GetxController {
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
           String message = response['message'] ?? 'Payment verified successfully';
+          SubscriptionController subscriptionController = Get.find<SubscriptionController>();
+
+          String currentTime = DateTime.now().toIso8601String();
 
           Constant().showCommonSnackBar(message: message, isError: false);
           isCheckoutLoading(false);
           final orderId = response['order']['_id'];
-          Get.offAll(() => CustomerWebMyOrderDetailsScreen(orderId: orderId));
+
+          if(isSubcribe){
+            if (subscriptionController
+                .subscriptionPlansData
+                .value
+                ?.subscriptionPlans
+                ?.isNotEmpty ==
+                true) {
+              final firstPlan =
+                  subscriptionController
+                      .subscriptionPlansData
+                      .value!
+                      .subscriptionPlans!
+                      .first;
+
+              final subscriptionRequest =
+              SubscribePlanRequestModel(
+                startDate: currentTime,
+                deliveryAddress:
+                "123 Main St, City",
+                pincode: "123456",
+                customerContactNumber:
+                "9876543210",
+                paymentMethod: "cash_on_delivery",
+              );
+
+              subscriptionController
+                  .subscribePlan(
+                requestData: subscriptionRequest,
+                subscriptionsId: firstPlan.id!,
+              );
+            } else {
+              Constant().showCommonSnackBar(
+                  message:
+                  "No subscription plans availa ble",
+                  isError: true);
+            }
+          }else{
+            Get.offAll(() => CustomerWebMyOrderDetailsScreen(orderId: orderId));
+
+          }
+
         },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);

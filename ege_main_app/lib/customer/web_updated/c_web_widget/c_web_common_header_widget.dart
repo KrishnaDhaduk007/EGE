@@ -16,6 +16,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../controller/cart_checklist/cart_check_list_controller.dart';
+import '../../controller/profile/profile_controller.dart';
 import '../../web/screen/profile/customer_web_profile_screen.dart';
 import '../../web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
 
@@ -31,6 +33,8 @@ class CommonHeaderWidget extends StatelessWidget {
   final cWebHomeController = Get.put(CWebHomeController());
   final homeController = Get.put(HomeController());
   final cartController = Get.put(CartController());
+  final ProfileController profileController = Get.put(ProfileController());
+  final  CartCheckListController cartCheckListController = Get.put(CartCheckListController());
 
   @override
   Widget build(BuildContext context) {
@@ -191,6 +195,7 @@ class CommonHeaderWidget extends StatelessWidget {
 
 
   Widget _buildBusinessSwitch(BuildContext context) {
+
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     return Row(
@@ -202,19 +207,26 @@ class CommonHeaderWidget extends StatelessWidget {
           fontWeight: AppFontWeights.semiBold,
         ),
         Spacing.width(Get.width * 0.01),
-        Obx(() => FlutterSwitch(
-          value: homeController.rxValue.value,
-          onToggle: (value) => homeController.rxValue.value = value,
-          activeColor: AppColors.darkGreen,
-          inactiveColor: AppColors.lightGray,
-          toggleColor: AppColors.backGroundColor,
-          width: width * 0.025,
-          height: Get.height * 0.03,
-          toggleSize: width/80,
-          borderRadius: 50.0.r,
-          padding: 2.0,
-          showOnOff: false,
-        )),
+        Obx(() {
+          final profile = profileController.profileData.value;
+          final isBusiness = profile?.customerType == "b2b";
+          return FlutterSwitch(
+            value: isBusiness,
+            onToggle: (value) {
+              cartCheckListController.rxValue.value = value;
+              _updateCustomerType(value);
+            },
+            activeColor: AppColors.successActionGreen,
+            inactiveColor: AppColors.lightGray,
+            toggleColor: AppColors.backGroundColor,
+            width: width * 0.025,
+            height: Get.height * 0.03,
+            toggleSize: width/80,
+            borderRadius: 50.0.r,
+            padding: 2.0,
+            showOnOff: false,
+          );
+        },),
       ],
     );
   }
@@ -351,6 +363,27 @@ class CommonHeaderWidget extends StatelessWidget {
       color: AppColors.backGroundColor,
       fontWeight: bold ? AppFontWeights.bold : AppFontWeights.normal,
     );
+  }
+
+  void _updateCustomerType(bool isBusiness) {
+    final profile = profileController.profileData.value;
+    if (profile != null) {
+      profileController.updateProfileData(
+        firstName: profile.firstName,
+        lastName: profile.lastName,
+        email: profile.email ?? '',
+        mobile: profile.mobile,
+        address: profile.address ?? '',
+        city: profile.city,
+        province: profile.province,
+        postalCode: profile.postalCode,
+        country: profile.country,
+        industry: profile.industry ?? '',
+        customerType: isBusiness ? "b2b" : "b2c",
+        shouldNavigateBack: false,
+        showSnackbar: false,
+      );
+    }
   }
 }
 

@@ -20,6 +20,7 @@ import '../../../../widgets/no_data/no_data_found.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
 import '../../../widgets/common_web_footer.dart';
 import '../invoice/customer_web_invoice_screen.dart';
+import 'customer_web_order_details_screen.dart';
 
 final MyOrderController myOrderController = Get.put(MyOrderController());
 
@@ -365,7 +366,7 @@ class OrderCard extends StatelessWidget {
                                               isReviewLoading: false,
                                               writeReviewController: _writeReviewController,
                                               reviewOnPressed: (photo, reviewText) {
-                                                if (reviewText.isEmpty) {
+                                                if(reviewText.isEmpty) {
                                                   Constant().showCommonSnackBar(message: "Please write a review before submitting", isError: true);
                                                   return;
                                                 }
@@ -376,7 +377,10 @@ class OrderCard extends StatelessWidget {
                                         );
                                       },
                                     );
+                                  }else if(getButtonText() == AppTexts.trackOrder){
+                                    Get.to(() => CustomerWebMyOrderDetailsScreen(orderId: deliveryHistory.id ?? "",));
                                   }
+
                                   },
                               );
                             },

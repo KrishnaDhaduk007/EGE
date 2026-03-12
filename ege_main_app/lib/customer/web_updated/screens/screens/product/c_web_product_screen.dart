@@ -25,6 +25,7 @@ import '../../../../controller/products_detail/products_detail_controller.dart';
 import '../../../../controller/review/customer_review_contoller.dart';
 import '../../../../controller/wishlist/wishlist_controller.dart';
 import '../../../../models/home/get_all_product_model.dart';
+import '../../../../models/review/co2_review_model.dart';
 import '../../../c_web_widget/c-web_produc_recommendations.dart';
 
 
@@ -693,35 +694,20 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
                       SizedBox(
                         width: 300.w,
                         child: Column(
-                          children: List.generate(5, (index) {
-                            return Row(
-                              children: [
-                                CommonText(
-                                  text: "${5 - index} star",
-                                  fontSize: AppDimensions.fontXMedium,
-                                  fontWeight: AppFontWeights.medium,
-                                  color: AppColors.blueLightGray,
-                                ),
-                                Spacing.width(12),
-                                Expanded(
-                                  child: LinearProgressIndicator(
-                                    value: index == 0
-                                        ? 0.8
-                                        : index == 1
-                                            ? 0.6
-                                            : 0.2,
-                                    backgroundColor: Colors.grey[200],
-                                    valueColor: AlwaysStoppedAnimation(
-                                      profileController.selectedReviewTab.value ==
-                                              'product'
-                                          ? AppColors.darkOrange
-                                          : AppColors.pinkMagenta,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          }),
+                          children: [
+                            Obx(() {
+                              final percentages = _calculateRatingPercentages(customerReviewController.productReviewsList);
+                              return Column(
+                                children: [
+                                  _ratingSection('5 ${AppTexts.star}', percentages[5] ?? 0.0, AppColors.pinkMagenta),
+                                  _ratingSection('4 ${AppTexts.star}', percentages[4] ?? 0.0, AppColors.darkOrange),
+                                  _ratingSection('3 ${AppTexts.star}', percentages[3] ?? 0.0, AppColors.darkOrange),
+                                  _ratingSection('2 ${AppTexts.star}', percentages[2] ?? 0.0, AppColors.darkOrange),
+                                  _ratingSection('1 ${AppTexts.star}', percentages[1] ?? 0.0, AppColors.darkOrange),
+                                ],
+                              );
+                            }),
+                          ],
                         ),
                       ),
                     ],
@@ -832,6 +818,54 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
         }):SizedBox.fromSize()
 
       ],
+    );
+  }
+
+  Map<int, double> _calculateRatingPercentages(List<CO2ReviewModel> reviewList) {
+    if (reviewList.isEmpty) {
+      return {5: 0.0, 4: 0.0, 3: 0.0, 2: 0.0, 1: 0.0};
+    }
+
+    final totalReviews = reviewList.length;
+    final ratingCounts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0};
+
+    for (final review in reviewList) {
+      final rating = review.rating.round() ?? 0;
+      if (rating >= 1 && rating <= 5) {
+        ratingCounts[rating] = (ratingCounts[rating] ?? 0) + 1;
+      }
+    }
+
+    return ratingCounts.map((rating, count) => MapEntry(rating, totalReviews > 0 ? (count / totalReviews) * 100 : 0.0));
+  }
+
+  Widget _ratingSection(String label, double percentage, Color color) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40.w,
+            child: CommonText(
+              text: label,
+              fontSize: AppDimensions.fontSmall,
+              color: AppColors.blueLightGray,
+            ),
+          ),
+          Spacing.width(8),
+          Expanded(
+            child: LinearProgressIndicator(
+              value: percentage / 100,
+              backgroundColor: AppColors.blueLightGray,
+              valueColor: AlwaysStoppedAnimation<Color>( profileController.selectedReviewTab.value == 'product'
+                  ? AppColors.darkOrange
+                  : AppColors.pinkMagenta,),
+              borderRadius: BorderRadius.circular(2),
+              minHeight: 7.h,
+            ),
+          ),
+        ],
+      ),
     );
   }
 

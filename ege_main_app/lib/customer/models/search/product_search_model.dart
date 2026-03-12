@@ -82,6 +82,10 @@ class SearchProductData {
   String? coldStorageId;
   CarbonFootprint? carbonFootprint;
   String? wishlistItemId;
+  num? retailMarkupPercent;
+  bool? isSubscribed;
+  num? averageCo2Rating;
+  num? co2RatingCount;
 
   SearchProductData({
     this.id,
@@ -124,6 +128,10 @@ class SearchProductData {
     this.coldStorageId,
     this.carbonFootprint,
     this.wishlistItemId,
+    this.retailMarkupPercent,
+    this.isSubscribed,
+    this.averageCo2Rating,
+    this.co2RatingCount,
   });
 
   SearchProductData.fromJson(Map<String, dynamic> json) {
@@ -179,6 +187,10 @@ class SearchProductData {
         ? CarbonFootprint.fromJson(json['carbon_footprint'])
         : null;
     wishlistItemId = json['wishlistItemId'];
+    retailMarkupPercent = json['retailMarkupPercent'];
+    isSubscribed = json['isSubscribed'];
+    averageCo2Rating = json['average_co2_rating'];
+    co2RatingCount = json['co2_rating_count'];
   }
 
   Map<String, dynamic> toJson() {
@@ -235,6 +247,10 @@ class SearchProductData {
       data['carbon_footprint'] = carbonFootprint!.toJson();
     }
     data['wishlistItemId'] = wishlistItemId;
+    data['retailMarkupPercent'] = retailMarkupPercent;
+    data['isSubscribed'] = isSubscribed;
+    data['average_co2_rating'] = averageCo2Rating;
+    data['co2_rating_count'] = co2RatingCount;
     return data;
   }
 }

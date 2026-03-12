@@ -89,6 +89,7 @@ class AppTexts {
   static const String offline = "Offline";
   static const String cO2Saved = "CO2 saved";
   static const String available = "Available";
+  static const String unavailable = "Unavailable";
   static const String sourceLocation = "Source location";
   static const String carbonFootprintRating = "Carbon footprint rating";
   static const String productNotFound = "Product not found";
@@ -300,6 +301,7 @@ class AppTexts {
   static const String totalStock = "Total Stock";
   static const String sold = "Sold";
   static const String perKg = "per kg";
+  static const String kgCap = "Kg";
   static const String sKU = "SKU";
   static const String moreItem = "more item";
   static const String earningOnOrder = "Earning on Order";
@@ -416,6 +418,8 @@ class AppTexts {
   static const String ratingCount = "Rating Count";
   static const String notify = "Notify";
   static const String productNotificationSentSuccessfully = "Product notification sent successfully!";
+  static const String weWillNotifyYouWhenProductIsAvailable = "We will notify you when product is available";
+  static const String youWillSeeThisProductOnceItIsAvailable = "You will see this product once it is available.";
   static const String notifyMe = "Notify Me";
   static const String mostSelling = "Most Selling";
   static const String status = "Status";
@@ -643,6 +647,7 @@ class AppTexts {
   static const String orderOverview = "Orders Overview";
   static const String allTime = "All Time";
   static const String transactions = "Transactions";
+  static const String transactionsSmall = "transactions";
   static const String transaction = "Transaction";
   static const String requestToEdit = "Request to Edit";
   static const String viewBarcode = "View Barcode";

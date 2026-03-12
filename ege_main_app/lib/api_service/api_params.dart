@@ -8,6 +8,8 @@ class ApiParams {
   static const String mobile = "mobile";
   static const String email = "email";
   static const String approved = "approved";
+  static const String failed = "failed";
+  static const String succeeded = "succeeded";
   static const String co2Review = "co2-review";
   static const String deliveryAddressId = "deliveryAddressId";
   static const String deliverySpeed = "deliverySpeed";
@@ -75,6 +77,7 @@ class ApiParams {
   static const String priceLow = "price_low";
   static const String accept = "accept";
   static const String completed = "completed";
+  static const String completedCap = "Completed";
   static const String invoice = "invoice";
   static const String delivery = "Delivery";
   static const String profile = "profile";
@@ -83,6 +86,7 @@ class ApiParams {
   static const String endDate = "endDate";
   static const String reason = "reason";
   static const String b2b = "b2b";
+  static const String b2c = "b2c";
   static const String userData = "userData";
   static const String eGECustomer = "EGE Customer";
   static const String eGEFarmer = "EGE Farmer";

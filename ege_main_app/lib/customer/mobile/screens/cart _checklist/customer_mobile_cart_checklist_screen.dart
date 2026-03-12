@@ -1,3 +1,4 @@
+import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/cart_checklist/cart_check_list_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
@@ -16,6 +17,8 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/utils/images.dart';
+import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -53,14 +56,14 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
         profileController.getProfileData();
       }
     });
-    
+
     ever(profileController.profileData, (profile) {
       if (profile != null) {
         final isBusiness = profile.customerType == "b2b";
         cartCheckListController.rxValue.value = isBusiness;
       }
     });
-    
+
     if (profileController.profileData.value != null) {
       final profile = profileController.profileData.value!;
       final isBusiness = profile.customerType == "b2b";
@@ -80,46 +83,6 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),
-        actions: [
-          InkWell(
-            onTap: () {
-              Get.to(() => NotificationScreen());
-            },
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                CircleAvatar(
-                  radius: 16.r,
-                  backgroundColor: AppColors.backGroundColor,
-                  child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20.h),
-                ),
-                Positioned(
-                  top: -8.h,
-                  right: -4.h,
-                  child: Obx(() {
-                    final count = notificationController.unreadCount.value;
-                    if (count == 0) return SizedBox.shrink();
-                    return Container(
-                      padding: EdgeInsets.all(4.r),
-                      constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
-                      decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.3.w)),
-                      alignment: Alignment.center,
-                      child: Text(
-                        '$count',
-                        style: TextStyle(
-                          color: AppColors.backGroundColor,
-                          fontSize: AppDimensions.fontSmall - 2.sp,
-                          fontWeight: AppFontWeights.bold,
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-              ],
-            ),
-          ),
-          Spacing.width(15)
-        ],
         title: AppTexts.bag,
       ),
       body: Stack(
@@ -137,7 +100,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                         child: Obx(() {
                         final profile = profileController.profileData.value;
                         final isBusiness = profile?.customerType == "b2b";
-                        
+
                         return FlutterSwitch(
                               value: isBusiness,
                               onToggle: (value) {
@@ -159,91 +122,121 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                       onPressed: () {}),
                 ),
                 Spacing.height(10),
-                GestureDetector(
-                  onTap: () async {
-                    final result = await showDialog(
-                      context: context,
-                      builder: (context) {
-                        return Padding(
-                          padding:  EdgeInsets.all(8.0.r),
-                          child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
-                        );
-                      },
-                    );
-                    if (result != null && result is Map<String, dynamic>) {
-                      try {
-                        final couponData = result;
-                        if (couponData['success'] == true) {
-                          final couponInfo = couponData['coupon'] as Map<String, dynamic>?;
-                          if (couponInfo != null) {
-                            final coupon = Coupon(
-                              code: couponInfo['code']?.toString() ?? '',
-                              description: couponInfo['description']?.toString() ?? '',
-                              discountType: couponInfo['discountType']?.toString() ?? '',
-                              discountValue: couponInfo['discountValue'] ?? 0,
-                              minOrderAmount: 0,
-                              maxDiscountAmount: 0,
-                              userUsedCount: 0,
-                            );
-                            final discountAmount = (couponData['discountAmount'] as num?)?.toDouble() ?? 0.0;
-                            final originalAmount = (couponData['originalAmount'] as num?)?.toDouble() ?? 0.0;
-                            final finalAmount = (couponData['finalAmount'] as num?)?.toDouble() ?? 0.0;
+               Obx(() {
+                 if(cartController.cartResponseData.value!.discount <= 0 ) {
+                   return SizedBox.shrink();
+                 }
+                 return cartController.getCartList.isNotEmpty ? GestureDetector(
+                   onTap: () async {
+                     final result = await showDialog(
+                       context: context,
+                       builder: (context) {
+                         return Padding(
+                           padding:  EdgeInsets.all(8.0.r),
+                           child: PromoCodeSelectScreen(orderAmount: cartController.totalAmount.value),
+                         );
+                       },
+                     );
+                     if (result != null && result is Map<String, dynamic>) {
+                       try {
+                         final couponData = result;
+                         if (couponData['success'] == true) {
+                           final couponInfo = couponData['coupon'] as Map<String, dynamic>?;
+                           if (couponInfo != null) {
+                             final coupon = Coupon(
+                               code: couponInfo['code']?.toString() ?? '',
+                               description: couponInfo['description']?.toString() ?? '',
+                               discountType: couponInfo['discountType']?.toString() ?? '',
+                               discountValue: couponInfo['discountValue'] ?? 0,
+                               minOrderAmount: 0,
+                               maxDiscountAmount: 0,
+                               userUsedCount: 0,
+                             );
+                             final discountAmount = (couponData['discountAmount'] as num?)?.toDouble() ?? 0.0;
+                             final originalAmount = (couponData['originalAmount'] as num?)?.toDouble() ?? 0.0;
+                             final finalAmount = (couponData['finalAmount'] as num?)?.toDouble() ?? 0.0;
 
-                            cartController.applyValidatedCoupon(
-                              coupon,
-                              discountAmount,
-                              originalAmount,
-                              finalAmount,
-                            );
-                          } else {
-                            Constant().showCommonSnackBar(message: "Invalid coupon data", isError: true);
-                          }
-                        } else {
-                          Constant().showCommonSnackBar(message: couponData['message']?.toString() ?? "Coupon validation failed", isError: true);
-                        }
-                      } catch (e) {
-                        Constant().showCommonSnackBar(message: "Error applying coupon", isError: true);
-                      }
-                    }
-                  },
+                             cartController.applyValidatedCoupon(
+                               coupon,
+                               discountAmount,
+                               originalAmount,
+                               finalAmount,
+                             );
+                           } else {
+                             Constant().showCommonSnackBar(message: "Invalid coupon data", isError: true);
+                           }
+                         } else {
+                           Constant().showCommonSnackBar(message: couponData['message']?.toString() ?? "Coupon validation failed", isError: true);
+                         }
+                       } catch (e) {
+                         Constant().showCommonSnackBar(message: "Error applying coupon", isError: true);
+                       }
+                     }
+                   },
 
-                  child: Container(
-                    margin: AppDimensions.paddingHorizontalXMedium,
-                    padding: EdgeInsets.all(12.r),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), border: Border.all(color: AppColors.lightXGray)),
-                    child: Row(
-                      children: [
-                        getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
-                        Spacing.width(8),
-                        Obx(() => CommonText(
-                          text: cartController.selectedCoupon.value != null
-                            ? '${cartController.selectedCoupon.value!.code} applied'
-                            : AppTexts.selectVoucher,
-                          fontSize: AppDimensions.fontMedium,
-                          fontWeight: AppFontWeights.bold
-                        )),
-                        Spacer(),
-                        Obx(() => Container(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.r), border: Border.all(color: AppColors.successGreen)),
-                          child: CommonText(
-                            text: cartController.discountAmount.value > 0
-                              ? '${AppTexts.discount} ₹${cartController.discountAmount.value.toStringAsFixed(0)}'
-                              : AppTexts.addVoucher,
-                            fontSize: AppDimensions.fontSmall - 2.sp,
-                            fontWeight: AppFontWeights.medium,
-                            color: AppColors.successGreen
-                          ),
-                        )),
-                        Spacing.width(3),
-                        Icon(Icons.chevron_right, color: AppColors.blueLightGray),
-                      ],
-                    ),
-                  ),
-                ),
+                   child: Container(
+                     margin: AppDimensions.paddingHorizontalXMedium,
+                     padding: EdgeInsets.all(12.r),
+                     decoration: BoxDecoration(borderRadius: BorderRadius.circular(30.r), border: Border.all(color: AppColors.lightXGray)),
+                     child: Row(
+                       children: [
+                         getSvgImage(ImagePath.ticketDiscountSvg, color: AppColors.darkOrange),
+                         Spacing.width(8),
+                         Obx(() => CommonText(
+                             text: cartController.selectedCoupon.value != null
+                                 ? '${cartController.selectedCoupon.value!.code} applied'
+                                 : AppTexts.selectVoucher,
+                             fontSize: AppDimensions.fontMedium,
+                             fontWeight: AppFontWeights.bold
+                         )),
+                         Spacer(),
+                         Obx(() => Container(
+                           padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                           decoration: BoxDecoration(borderRadius: BorderRadius.circular(15.r), border: Border.all(color: AppColors.successGreen)),
+                           child: CommonText(
+                               text: cartController.cartResponseData.value!.discount > 0
+                                   ? '${AppTexts.discount} ₹${cartController.cartResponseData.value!.discount.toStringAsFixed(0)}'
+                                   : AppTexts.addVoucher,
+                               fontSize: AppDimensions.fontSmall - 2.sp,
+                               fontWeight: AppFontWeights.medium,
+                               color: AppColors.successGreen
+                           ),
+                         )),
+                         Spacing.width(3),
+                         Icon(Icons.chevron_right, color: AppColors.blueLightGray),
+                       ],
+                     ),
+                   ),
+                 ) : SizedBox.shrink();
+               },),
                 Spacing.height(30),
                 Obx(
                   () {
+
+                    if(cartController.isCartLoading.value) {
+                      return CommonLoader();
+                    }
+
+                    if (cartController.getCartList.isEmpty) {
+                      return SizedBox(
+                        height: 300.h,
+                        child: Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                Icons.shopping_cart_outlined,
+                                size: 80.sp,
+                                color: AppColors.blueLightGray,
+                              ),
+                              Spacing.height(20),
+                              NoDataFound(message:AppTexts.emptyCart ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
                     return ListView.separated(
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
@@ -326,11 +319,19 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                         children: [
                                           CommonText(text: item.product.name, fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold),
                                           Spacing.height(6),
-                                          CommonText(text: "${AppTexts.quantity}: ${item.quantity}", fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium),
+                                          CommonText(text: "${AppTexts.quantity}: ${item.quantity}${AppTexts.kgCap}", fontSize: AppDimensions.fontSmall, fontWeight: AppFontWeights.medium),
                                           Spacing.height(6),
                                           Row(
                                             children: [
-                                              CommonText(text: "₹${item.product.pricePerKg.toStringAsFixed(2)}", fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold),
+                                              Obx(() {
+                                                final profile = profileController.profileData.value;
+                                                final price = Constant.calculatePriceByCustomerType(
+                                                  customerType: profile?.customerType ?? ApiParams.b2b,
+                                                  pricePerKg: item.product.pricePerKg,
+                                                  retailMarkupPercent: item.product.retailMarkupPercent,
+                                                );
+                                                return CommonText(text: "₹${price.toStringAsFixed(2)}", fontSize: AppDimensions.fontMedium, fontWeight: AppFontWeights.bold);
+                                              }),
                                               Spacer(),
                                               Row(
                                                 children: [
@@ -359,7 +360,7 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                                                     child: Container(
                                                       width: 24.w,
                                                       height: 24.h,
-                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6.r)),
+                                                      decoration: BoxDecoration(border: Border.all(color: AppColors.lightGray), borderRadius: BorderRadius.circular(6)),
                                                       child: Icon(Icons.add, size: 16.sp, color: AppColors.buttonColor),
                                                     ),
                                                   ),
@@ -394,126 +395,137 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
               padding: AppDimensions.paddingAllLarge,
               color: AppColors.backGroundColor,
               width: double.infinity,
-              child: Column(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Obx(() => CommonButton(
-                    width: double.infinity,
-                    text: AppTexts.youAreSavingCO2OnThisOrder(cartController.totalCo2Savings.value),
-                    fontSize: 13,
-                    backgroundColor: AppColors.pinkMagenta,
-                    icon: getSvgImage(ImagePath.carbon, width: 19.w, height: 19.h),
-                    onPressed: () {},
-                  )),
-                  Spacing.height(20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CommonText(text: AppTexts.totalPrice, fontSize: AppDimensions.fontSmall, color: AppColors.blueLightGray),
-                          Obx(
+                      CommonText(text: AppTexts.totalPrice, fontSize: AppDimensions.fontSmall, color: AppColors.blueLightGray),
+                      Obx(
                             () {
-                              if (cartController.discountAmount.value > 0) {
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    CommonText(
-                                      text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
-                                      fontSize: AppDimensions.fontSmall,
-                                      fontWeight: AppFontWeights.medium,
-                                      color: AppColors.blueLightGray,
-                                      decoration: TextDecoration.lineThrough,
-                                    ),
-                                    CommonText(
-                                      text: '₹${cartController.finalAmount.value.toStringAsFixed(2)}',
-                                      fontSize: AppDimensions.fontLarge,
-                                      fontWeight: AppFontWeights.bold,
-                                      color: AppColors.successGreen,
-                                    ),
-                                  ],
-                                );
-                              } else {
-                                return CommonText(
-                                  text: '₹${cartController.totalAmount.value.toStringAsFixed(2)}',
-                                  fontSize: AppDimensions.fontLarge,
-                                  fontWeight: AppFontWeights.bold
-                                );
-                              }
-                            },
-                          )
-                        ],
-                      ),
-                      Obx(() => CommonButton(
-                            width: 150.w,
-                            height: 50.h,
-                            text: cartCheckListController.isCheckoutLoading.value ? "Processing..." : "${AppTexts.checkout} (${cartController.getCartList.value.length})",
-                            isLoading: cartCheckListController.isCheckoutLoading.value,
-                            fontSize: AppDimensions.fontSmall + 1.sp,
-                            onPressed: () {
-                              DeliveryTypeBottomSheet.show(
-                                context: context,
-                                onDeliverySelected: (deliveryType) {
-                                  print("deliveryType=====$deliveryType");
-                                  Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
-                                },
-                              );
-                              
-                              // Hidden payment logic - can be restored later if needed
-                              /*
-                              final loginData = GetStorageData().getLoginData();
-                              final profileData = profileController.profileData.value;
-                              String userName = '';
-                              String userEmail = '';
-                              String userContact = '';
-                              
-                              if (loginData?.user != null) {
-                                final user = loginData!.user!;
-                                userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
-                                userContact = user.mobile ?? '';
-                              }
-                              if (profileData != null) {
-                                if (userName.isEmpty) {
-                                  userName = '${profileData.firstName} ${profileData.lastName}'.trim();
-                                }
-                                if (userContact.isEmpty) {
-                                  userContact = profileData.mobile;
-                                }
-                                userEmail = profileData.email ?? '';
-                              }
-                              if (userName.isEmpty) {
-                                Get.snackbar(
-                                  'Profile Required ',
-                                  'Please complete your profile before checkout',
-                                  snackPosition: SnackPosition.BOTTOM,
-                                  backgroundColor: Colors.orange.withOpacity(0.9),
-                                  colorText: Colors.white,
-                                );
-                                return;
-                              }
+                          final profile = profileController.profileData.value;
+                          final customerType = profile?.customerType ?? ApiParams.b2b;
 
-                              final totalAmount = cartController.finalAmount.value;
-                              cartCheckListController.isCheckoutLoading(true);
-                              
-                              Future.delayed(const Duration(milliseconds: 100), () {
-                                paymentController.openCheckout(
-                                  amount: totalAmount.toInt() * 100,
-                                  name: userName.isNotEmpty ? userName : 'Customer',
-                                  email: userEmail.isNotEmpty ? userEmail : 'customer@example.com',
-                                  contact: userContact.isNotEmpty ? userContact : '0000000000',
-                                );
-                                
-                                Future.delayed(const Duration(seconds: 2), () {
-                                  if (cartCheckListController.isCheckoutLoading.value) {
-                                    cartCheckListController.isCheckoutLoading(false);
-                                  }
-                                });
-                              });
-                              */
-                            },
-                          )),
+                          final double subtotal = cartController.calculateB2CSubtotal(customerType);
+
+                          final double deliveryFee = subtotal >= 599 ? 0.0 : 80.0;
+                          final double totalWithDelivery = subtotal + deliveryFee;
+
+                          final double discount = cartController.discountAmount.value > 0
+                              ? cartController.discountAmount.value
+                              : (cartController.cartResponseData.value?.discount ?? 0).toDouble();
+
+                          final bool hasDiscount = discount > 0;
+
+                          if (cartController.cartResponseData.value!.cart.isEmpty) {
+                            return CommonText(
+                              text: '₹0.00',
+                              fontSize: AppDimensions.fontLarge,
+                              fontWeight: AppFontWeights.bold,
+                            );
+                          }
+
+                          if (hasDiscount) {
+                            final double discountedTotal = totalWithDelivery - discount;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CommonText(
+                                  text: '₹${totalWithDelivery.toStringAsFixed(2)}',
+                                  fontSize: AppDimensions.fontSmall,
+                                  fontWeight: AppFontWeights.medium,
+                                  color: AppColors.blueLightGray,
+                                  decoration: TextDecoration.lineThrough,
+                                ),
+                                CommonText(
+                                  text: '₹${discountedTotal.toStringAsFixed(2)}',
+                                  fontSize: AppDimensions.fontLarge,
+                                  fontWeight: AppFontWeights.bold,
+                                  color: AppColors.successGreen,
+                                ),
+                              ],
+                            );
+                          } else {
+                            return CommonText(
+                              text: '₹${totalWithDelivery.toStringAsFixed(2)}',
+                              fontSize: AppDimensions.fontLarge,
+                              fontWeight: AppFontWeights.bold,
+                            );
+                          }
+                        },
+                      )
                     ],
                   ),
+                  Obx(() => CommonButton(
+                        width: 150.w,
+                        height: 60.h,
+                        text: cartCheckListController.isCheckoutLoading.value ? "Processing..." : "${AppTexts.checkout} (${cartController.getCartList.value.length})",
+                        isLoading: cartCheckListController.isCheckoutLoading.value,
+                        fontSize: AppDimensions.fontSmall + 1.sp,
+                        onPressed: () {
+                          if(cartController.getCartList.isNotEmpty){
+                            DeliveryTypeBottomSheet.show(
+                              context: context,
+                              onDeliverySelected: (deliveryType) {
+                                Get.to(() => CustomerAddressScreen(deliveryType: deliveryType));
+                              },
+                            );
+                          }
+
+                          // Hidden payment logic - can be restored later if needed
+                          /*
+                          final loginData = GetStorageData().getLoginData();
+                          final profileData = profileController.profileData.value;
+                          String userName = '';
+                          String userEmail = '';
+                          String userContact = '';
+
+                          if (loginData?.user != null) {
+                            final user = loginData!.user!;
+                            userName = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
+                            userContact = user.mobile ?? '';
+                          }
+                          if (profileData != null) {
+                            if (userName.isEmpty) {
+                              userName = '${profileData.firstName} ${profileData.lastName}'.trim();
+                            }
+                            if (userContact.isEmpty) {
+                              userContact = profileData.mobile;
+                            }
+                            userEmail = profileData.email ?? '';
+                          }
+                          if (userName.isEmpty) {
+                            Get.snackbar(
+                              'Profile Required ',
+                              'Please complete your profile before checkout',
+                              snackPosition: SnackPosition.BOTTOM,
+                              backgroundColor: Colors.orange.withOpacity(0.9),
+                              colorText: Colors.white,
+                            );
+                            return;
+                          }
+
+                          final totalAmount = cartController.finalAmount.value;
+                          cartCheckListController.isCheckoutLoading(true);
+
+                          Future.delayed(const Duration(milliseconds: 100), () {
+                            paymentController.openCheckout(
+                              amount: totalAmount.toInt() * 100,
+                              name: userName.isNotEmpty ? userName : 'Customer',
+                              email: userEmail.isNotEmpty ? userEmail : 'customer@example.com',
+                              contact: userContact.isNotEmpty ? userContact : '0000000000',
+                            );
+
+                            Future.delayed(const Duration(seconds: 2), () {
+                              if (cartCheckListController.isCheckoutLoading.value) {
+                                cartCheckListController.isCheckoutLoading(false);
+                              }
+                            });
+                          });
+                          */
+                        },
+                      )),
                 ],
               ),
             ),
@@ -544,62 +556,4 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
     }
   }
 
-  void _showAvailabilityBottomSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-      ),
-      builder: (context) {
-        return Padding(
-          padding: EdgeInsets.all(20.w),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CommonButton(
-                  width: double.infinity,
-                  text: AppTexts.businessPrice,
-                  // text: 'Switch to Business',
-                  rightIcon: Padding(
-                    padding: EdgeInsets.only(left: 90.w),
-                    child: Obx(() => FlutterSwitch(
-                          value: rxValue.value,
-                          onToggle: (value) => rxValue.value = value,
-                          activeColor: AppColors.greenColor,
-                          inactiveColor: AppColors.lightGray,
-                          toggleColor: AppColors.backGroundColor,
-                          width: 44.0.w,
-                          height: 24.0.h,
-                          toggleSize: 24.0,
-                          borderRadius: 30.0,
-                          padding: 2.0,
-                          showOnOff: false
-                        )),
-                  ),
-                  backgroundColor: AppColors.pinkMagenta,
-                  onPressed: () {
-                    // Navigator.pop(context);
-                    // Get.to(CheckoutScreen());
-                  }),
-              Spacing.height(20),
-              CommonText(text: AppTexts.orderSummary, fontSize: AppDimensions.fontXMedium, fontWeight: AppFontWeights.bold),
-              Spacing.height(15),
-              OrderSummaryRow(label: AppTexts.subTotal, value: '₹960.97'),
-              Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.discount, value: '-₹100.00'),
-              Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.subscriptionBenefit, value: '₹30.00'),
-              Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.deliveryFee, value: 'Free', valueColor: AppColors.alertRed),
-              Spacing.height(10),
-              OrderSummaryRow(label: AppTexts.carbonImpact, value: '-₹50.00', image: ImagePath.carbon, valueColor: AppColors.pinkMagenta, labelColor: AppColors.pinkMagenta),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }

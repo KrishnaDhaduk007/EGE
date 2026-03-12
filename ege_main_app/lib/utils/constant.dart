@@ -14,6 +14,8 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:geolocator/geolocator.dart';
 
+import '../api_service/api_params.dart';
+
 class Constant {
   static String assetImagePath = "assets/images/";
   static String svgAssetImagePath = "assets/svg_image/";
@@ -272,6 +274,19 @@ class Constant {
     } catch (e) {
       print('Error getting location address: $e');
       return 'Unable to get location';
+    }
+  }
+  /// ✅ Calculate Product Price based on Customer Type
+  /// For B2B: returns base price (pricePerKg)
+  /// For B2C: returns pricePerKg + (pricePerKg * retailMarkupPercent / 100)
+  static double calculatePriceByCustomerType({
+    required String customerType, required num pricePerKg,
+    required num retailMarkupPercent
+  }) {
+    if (customerType == ApiParams.b2b) {
+      return pricePerKg.toDouble();
+    } else {
+      return pricePerKg.toDouble() + (pricePerKg.toDouble() * retailMarkupPercent.toDouble() / 100);
     }
   }
 }

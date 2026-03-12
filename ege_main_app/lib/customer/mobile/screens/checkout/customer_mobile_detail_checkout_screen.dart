@@ -114,7 +114,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                                         ),
                                         Spacing.height(6),
                                         CommonText(
-                                          text: "${AppTexts.quantity}: ${item.quantity}",
+                                          text: "${AppTexts.quantity}: ${item.quantity}kg",
                                           fontSize: AppDimensions.fontSmall,
                                           fontWeight: AppFontWeights.medium,
                                         ),
@@ -266,6 +266,7 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                       deliveryAddressId: widget.selectAddressId ?? '',
                       deliverySpeed: widget.deliveryType,
                       paymentMethod: "razorpay",
+                      isSubcribe: false,
                     );
                   });
                   // Get.to(CheckoutSuccessScreen());

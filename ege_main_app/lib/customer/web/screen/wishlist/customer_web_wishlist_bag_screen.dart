@@ -16,6 +16,7 @@ import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../api_service/api_params.dart';
 import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
 import '../../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../../controller/settings/settings_controller.dart';
@@ -49,9 +50,11 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   @override
   void initState() {
     super.initState();
-    cartController.getCartData();
-    settingsController.getAddresses();
-    initRazorpayCallbacks();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      cartController.getCartData();
+      settingsController.getAddresses();
+      initRazorpayCallbacks();
+    });
   }
 
   void initRazorpayCallbacks() {
@@ -61,6 +64,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
         razorpayOrderId: orderId ?? '',
         razorpayPaymentId: paymentId ?? '',
         razorpaySignature: signature ?? '',
+        isSubcribe: false
       );
     });
 
@@ -229,7 +233,11 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
   }
 
   Widget _buildLeftSection() {
+
     return Obx(() {
+      final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+
+
       if (cartController.isCartLoading.value) {
         return Center(child: CommonLoader());
       }
@@ -251,8 +259,11 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                       : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqfRfZnTFQeA68wMO71A35DizJ4z89-r0UYg&s',
                   'name': cartItem.product.name,
                   'quantity': '${cartItem.quantity}kg',
-                  'price':
-                      '₹${(cartItem.product.pricePerKg * cartItem.quantity).toStringAsFixed(2)}',
+                  'price': '${ Constant.calculatePriceByCustomerType(
+                    customerType: customerType,
+                    pricePerKg: cartItem.product.pricePerKg ?? 0,
+                    retailMarkupPercent: cartItem.product.retailMarkupPercent ?? 0,
+                  )}',
                 })
             .toList(),
         quantities:
@@ -489,15 +500,22 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
         Spacing.height(20),
         _carbonSavingInfo(),
         Spacing.height(20),
-    Obx(() => OrderSummaryCard(
-    orderSummaryTitle: 'Order Summary',
-    subtotal:
-    "₹${(cartController.cartResponseData.value?.subtotal ?? 0).toDouble().toStringAsFixed(2)}",
-     discount: "₹${(cartController.cartResponseData.value?.discount ?? 0).toDouble().toStringAsFixed(2)}",
-    subscriptionBenefit: "₹0.00",
-    deliveryFee: "${(cartController.cartResponseData.value?.deliveryFee==0 ? "Free": cartController.cartResponseData.value?.deliveryFee?? 0)}",
-    carbonImpact: "₹ ${(cartController.cartResponseData.value?.carbonImpactPoints ?? 0).toDouble().toStringAsFixed(2)}",
-    )),
+    Obx(() {
+      final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
+      final b2cSubtotal = cartController.calculateB2CSubtotal(customerType);
+      final subtotal = customerType == ApiParams.b2c
+          ? b2cSubtotal
+          : (cartController.cartResponseData.value?.originalSubtotal ?? 0.0);
+      return OrderSummaryCard(
+        orderSummaryTitle: 'Order Summary',
+        // subtotal: "₹${(cartController.cartResponseData.value?.subtotal ?? 0).toDouble().toStringAsFixed(2)}",
+        subtotal: subtotal.toStringAsFixed(2),
+        discount: "₹${(cartController.cartResponseData.value?.discount ?? 0).toDouble().toStringAsFixed(2)}",
+        subscriptionBenefit: "₹0.00",
+        deliveryFee: "${(cartController.cartResponseData.value?.deliveryFee==0 ? "Free": cartController.cartResponseData.value?.deliveryFee?? 0)}",
+        carbonImpact: "₹ ${(cartController.cartResponseData.value?.carbonImpactPoints ?? 0).toDouble().toStringAsFixed(2)}",
+      );
+    },),
         Spacing.height(30),
         Obx(() {
           if (!wishListController.isCheckoutTapped.value) {
@@ -612,6 +630,7 @@ class _CustomerWishlistBagScreenState extends State<CustomerWishlistBagScreen> {
                   deliveryAddressId:  selectedAddressId,
                   deliverySpeed: "quick",
                   paymentMethod: "razorpay",
+                  isSubcribe: false
                 );
               });
             },

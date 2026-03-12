@@ -18,7 +18,6 @@ import '../../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../../controller/check_out/check_out_controller.dart';
 import '../../../controller/settings/settings_controller.dart';
 import '../../../controller/wishlist/wishlist_controller.dart';
-import '../../../models/subscription/subscribe_plan_request_model.dart';
 import '../../../web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import '../../../web_updated/c_web_widget/c_subscription_pack_section.dart';
 import '../../../web_updated/c_web_widget/c_web_common_header_widget.dart';
@@ -26,6 +25,7 @@ import '../../../web_updated/c_web_widget/c_web_trending_now_section.dart';
 import '../../../web_updated/controller/home/c_web_home_controller.dart';
 import '../../../widgets/common_button_widget.dart';
 import '../setting/customer_web_setting_screen.dart';
+import 'dart:js' as js;
 
 class CustomerWebSubscriptionScreen extends StatefulWidget {
   const CustomerWebSubscriptionScreen({super.key});
@@ -59,6 +59,39 @@ class _CustomerWebSubscriptionScreenState
     // TODO: implement dispose
     super.dispose();
   }
+
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      initRazorpayCallbacks();
+    });
+  }
+
+  void initRazorpayCallbacks() {
+    js.context['onPaymentSuccess'] = js.allowInterop((paymentId, orderId, signature) {
+      cartCheckListController.isCheckoutLoading(false);
+      cartCheckListController.verifyPayment(
+        razorpayOrderId: orderId ?? '',
+        razorpayPaymentId: paymentId ?? '',
+        razorpaySignature: signature ?? '',
+        isSubcribe: true
+      );
+    });
+
+    js.context['onPaymentFailed'] = js.allowInterop((error) {
+      cartCheckListController.isCheckoutLoading(false);
+      Get.snackbar(
+        "Payment Failed",
+        error.toString(),
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red.withOpacity(0.9),
+        colorText: Colors.white,
+      );
+    });
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -110,49 +143,20 @@ class _CustomerWebSubscriptionScreenState
                                             .isSubscribeLoading.value,
                                         text: AppTexts.subscribeVitaminAPack,
                                         onPressed: () {
-                                          if (subscriptionController
-                                                  .subscriptionPlansData
-                                                  .value
-                                                  ?.subscriptionPlans
-                                                  ?.isNotEmpty ==
-                                              true) {
-                                            final firstPlan =
-                                                subscriptionController
-                                                    .subscriptionPlansData
-                                                    .value!
-                                                    .subscriptionPlans!
-                                                    .first;
-
-                                            final subscriptionRequest =
-                                                SubscribePlanRequestModel(
-                                              startDate: selectedStartDate
-                                                      .value.isNotEmpty
-                                                  ? selectedStartDate.value
-                                                  : "2024-03-01",
-                                              deliveryAddress:
-                                                  "123 Main St, City",
-                                              pincode: "123456",
-                                              customerContactNumber:
-                                                  "9876543210",
-                                              paymentMethod: "cash_on_delivery",
+                                          Future.delayed(const Duration(milliseconds: 100), () {
+                                            cartCheckListController.checkoutPayment(
+                                              deliveryAddressId: "695b6c8ee657836f794336fd",
+                                              deliverySpeed: "regular",
+                                              paymentMethod: "razorpay",
+                                              isSubcribe: true,
                                             );
-
-                                            subscriptionController
-                                                .subscribePlan(
-                                              requestData: subscriptionRequest,
-                                              subscriptionsId: firstPlan.id!,
-                                            );
-                                          } else {
-                                            Constant().showCommonSnackBar(
-                                                message:
-                                                    "No subscription plans available",
-                                                isError: true);
-                                          }
+                                          });
                                         },
                                       )
                                     : SizedBox.shrink();
                               },
                             ),
+
                             if (subscriptionController
                                     .subscriptionPlansData
                                     .value!

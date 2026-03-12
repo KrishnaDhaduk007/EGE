@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
 import 'package:ege_main_app/api_service/api_params.dart';
@@ -15,6 +13,7 @@ class CartController extends GetxController {
   var cartResponseData = Rxn<GetCartModel>();
   var addCartList = Rxn<CartItemModel>();
   var totalAmount = 0.0.obs;
+  var deliveryFee = 0.0.obs;
   var discountAmount = 0.0.obs;
   var finalAmount = 0.0.obs;
   var totalCo2Savings = 0.0.obs;
@@ -23,6 +22,29 @@ class CartController extends GetxController {
   var isAddToCartLoading = false.obs;
   var isPutCartLoading = false.obs;
   var loadingProductId = ''.obs;
+
+  /// Calculate B2C Subtotal (sum of all items with B2C pricing)
+  double calculateB2CSubtotal(String customerType) {
+    double subtotal = 0.0;
+    for (var item in getCartList) {
+      final price = Constant.calculatePriceByCustomerType(
+        customerType: customerType,
+        pricePerKg: item.product.pricePerKg,
+        retailMarkupPercent: item.product.retailMarkupPercent ?? 0,
+      );
+      subtotal += price * item.quantity.toDouble();
+    }
+    return subtotal;
+  }
+
+  /// Calculate B2C Grand Total
+  double calculateB2CGrandTotal(String customerType, double b2cSubtotal) {
+    final discount = cartResponseData.value?.discount ?? 0.0;
+    final subtotalAfterDiscount = b2cSubtotal - discount;
+    // Free delivery above 599
+    final delivery = b2cSubtotal >= 599 ? 0.0 : 80.0;
+    return subtotalAfterDiscount + delivery;
+  }
 
   void getCartData() {
     isCartLoading(true);
@@ -34,12 +56,12 @@ class CartController extends GetxController {
           cartResponseData.value = cartResponse;
           getCartList.value = cartResponse.cart;
           totalAmount.value = cartResponse.totalAmount.toDouble();
+          deliveryFee.value = cartResponse.deliveryFee.toDouble();
           _calculateFinalAmount();
           isCartLoading(false);
         },
         onErrorCallback: (code, message) {
           isCartLoading(false);
-
         },
       ),
     );
@@ -212,9 +234,8 @@ class CartController extends GetxController {
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
-          Constant().showCommonSnackBar(message: "${response['message']}");
+          // Constant().showCommonSnackBar(message: "${response['message']}");
           getCartData();
-          print("object=====getcartdata ");
           isPutCartLoading(false);
           loadingProductId.value = '';
         },
