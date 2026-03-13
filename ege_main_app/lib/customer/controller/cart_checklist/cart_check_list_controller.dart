@@ -49,6 +49,7 @@ class CartCheckListController extends GetxController {
     required String deliverySpeed,
     required String paymentMethod,
     required bool isSubcribe,
+    required String subscriptionPlanId,
   }) {
     isCheckoutLoading(true);
     
@@ -57,14 +58,15 @@ class CartCheckListController extends GetxController {
     final ProfileController profileController = Get.find<ProfileController>();
 
     List<Map<String, dynamic>> products = [];
-
+    Map<String, dynamic> requestBody = {};
     if (isSubcribe) {
-      products = subscriptionController.allSubscriptionProducts.map((item) {
-        return {
-          ApiParams.product: item.product?.id,
-          ApiParams.quantity: item.quantity,
-        };
-      },).toList();
+       requestBody = {
+        ApiParams.subscriptionPlanId: subscriptionPlanId,
+        ApiParams.deliveryAddressId: deliveryAddressId,
+        ApiParams.deliverySpeed: deliverySpeed,
+        ApiParams.paymentMethod: paymentMethod,
+      };
+
     } else {
       products = cartController.getCartList.map((item) {
         return {
@@ -72,14 +74,15 @@ class CartCheckListController extends GetxController {
           ApiParams.quantity: item.quantity,
         };
       }).toList();
+
+       requestBody = {
+        ApiParams.products: products,
+        ApiParams.deliveryAddressId: deliveryAddressId,
+        ApiParams.deliverySpeed: deliverySpeed,
+        ApiParams.paymentMethod: paymentMethod,
+      };
     }
 
-    final requestBody = {
-      ApiParams.products: products,
-      ApiParams.deliveryAddressId: deliveryAddressId,
-      ApiParams.deliverySpeed: deliverySpeed,
-      ApiParams.paymentMethod: paymentMethod,
-    };
 
 
     ApiClient().postRequest(

@@ -38,7 +38,7 @@ class AppColors {
   static const borderColor = Color(0xFFEEEFF2);
 
   // farmer app color
-  static const color = Color(0xFFFAFAFA99);
+  static const color = Color(0xFAFAFA99);
   static const closeColor = Color(0xFFA0AEC0);
   static const textFiledColor = Color.fromRGBO(250, 250, 250, 0.6);
   static const mediumOrange = Color(0xffFE964A);
