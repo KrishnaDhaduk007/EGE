@@ -14,16 +14,19 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
+import '../../controller/products_detail/products_detail_controller.dart';
 import '../screens/screens/product/c_web_product_screen.dart';
 
 class ProductRecommendationsView extends StatelessWidget {
   final CWebHomeController? cWebHomeController;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final bool? showLastWidget;
   final bool? showHeader;
   final bool? isLoading;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final List<Map<String, String>>? productsOverride;
   final bool? showFavoriteAsFilled;
   final void Function(Map<String, String>)? onAddToBag;
@@ -46,6 +49,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.showHeader,
     this.isLoading,
     this.isAddToBagLoading,
+    this.isNotifyMeLoading,
     this.productsOverride,
     this.showFavoriteAsFilled,
     this.onAddToBag,
@@ -55,7 +59,7 @@ class ProductRecommendationsView extends StatelessWidget {
     this.isShowSelection,
     this.onSelectionTap,
     this.onLongTap,
-    this.isSelected,
+    this.isSelected,this.productsDetailController,
     this.isRatingShow, this.padding,
   });
 
@@ -142,6 +146,7 @@ class ProductRecommendationsView extends StatelessWidget {
         : SizedBox(
       height: listHeight,
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: ListView.builder(
@@ -192,11 +197,10 @@ class ProductRecommendationsView extends StatelessWidget {
           ),
           if (showLastWidget ?? false)
             SizedBox(
-              width: cardWidth,
-              height: listHeight,
+              height: listHeight/1.2,
               child: Padding(
                 padding: const EdgeInsets.only(bottom: 70),
-                child: const ExploreMoreCardView(),
+                child:  ExploreMoreCardView(productsList: filteredProducts),
               ),
             ),
         ],

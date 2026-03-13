@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
+import '../../controller/products_detail/products_detail_controller.dart';
 import '../../mobile/screens/products_detail/products_detail_screen.dart';
 
 class TrendingNowSection extends StatelessWidget {
@@ -33,12 +34,15 @@ class TrendingNowSection extends StatelessWidget {
   final bool? isShowAddToBag;
   final List<Map<String, String>>? productsOverride;
   final bool? isAddToBagLoading;
+  final bool? isShowFavorite;
+  final bool? isNotifyMeLoading;
   final Function(Map<String, String> product)? onFavorite;
   final Function(Map<String, String> product)? onAddToBag;
   final Function()? onSeeAll;
   final bool showAll;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final String? searchQuery;
   final double? fontSize;
   final bool isVerticalList;
@@ -46,7 +50,7 @@ class TrendingNowSection extends StatelessWidget {
   final bool? isWishListTrue;
   final int? crossAxisCount;
 
-  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false, this.isShowLast, this.crossAxisCount, this.isWishListTrue});
+  TrendingNowSection({super.key, this.titleText, this.isGridView = true, this.isCarbonView, this.isHeader = true, this.isDurationWidget = false, this.isGradient = false, this.lastRow, this.productsOverride, this.onFavorite, this.onAddToBag, this.onSeeAll, this.showAll = false, this.cartController, this.wishlistController, this.isAddToBagLoading, this.searchQuery, this.isShowAddToBag, this.fontSize, this.isVerticalList = false, this.isShowLast, this.crossAxisCount, this.isWishListTrue, this.isShowFavorite, this.isNotifyMeLoading, this.productsDetailController});
 
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
 
@@ -74,7 +78,8 @@ class TrendingNowSection extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (isHeader!) _buildHeader(  isMobile, titleText, fontSize ?? 14.sp),
+            if (isHeader!) _buildHeader(isMobile, titleText, fontSize ?? 14.sp),
+            // SizedBox(height: isMobile ? 10.h : 15.h),
             Builder(
               builder: (context) {
                 final products = filteredProducts;
@@ -127,6 +132,7 @@ class TrendingNowSection extends StatelessWidget {
                           return SizedBox(
                             height: 230,
                             child: filteredProducts.length >0 ?ExploreMoreCardView(
+                              productsList: products,
                               lastRow: lastRow,
                             ):SizedBox.shrink(),
                           );
@@ -154,7 +160,10 @@ class TrendingNowSection extends StatelessWidget {
                           onAddToBag: () => onAddToBag?.call(products[index]),
                           cartController: cartController,
                           isAddToBagLoading: isAddToBagLoading,
+                          isNotifyMeLoading: isNotifyMeLoading,
                           wishlistController: wishlistController,
+                          productsDetailController: productsDetailController,
+                          isShowFavorite: isShowFavorite
                         );
                       },
                     ),
@@ -185,6 +194,8 @@ class TrendingNowSection extends StatelessWidget {
                               cartController: cartController,
                               isAddToBagLoading: isAddToBagLoading,
                               wishlistController: wishlistController,
+                              isNotifyMeLoading: isNotifyMeLoading,
+                              isShowFavorite: isShowFavorite
                             ),
                           );
                         },
@@ -210,7 +221,10 @@ class TrendingNowSection extends StatelessWidget {
                               onFavorite: () => onFavorite?.call(products[index]),
                               onAddToBag: () => onAddToBag?.call(products[index]),
                               cartController: cartController,
+                              isNotifyMeLoading: isNotifyMeLoading,
                               wishlistController: wishlistController,
+                              productsDetailController: productsDetailController,
+                              isShowFavorite: isShowFavorite
                             ),
                           );
                         },

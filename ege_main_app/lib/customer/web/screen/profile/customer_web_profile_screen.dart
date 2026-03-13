@@ -136,6 +136,9 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
                                   _selectedMenuTitle == "Carbon Impact"
                                       ? _buildCarbonImpactSection( isMobile, isTablet, isDesktop)
                                       : SizedBox(),
+                                  _selectedMenuTitle == "Carbon Impact"
+                                      ? _buildCarbonImpactSection( isMobile, isTablet, isDesktop)
+                                      : SizedBox(),
                                   _selectedMenuTitle == "Account Setting"
                                       ? Obx(
                                           () {
@@ -695,82 +698,6 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
     );
   }
 
-  Widget _buildLineChart1() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: AppColors.backGroundColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      height: 120,
-      child: LineChart(
-        LineChartData(
-          titlesData: FlTitlesData(
-            bottomTitles: AxisTitles(
-              sideTitles: SideTitles(
-                showTitles: true,
-                interval: 1,
-                getTitlesWidget: (value, meta) {
-                  final dates = [
-                    '24 May',
-                    '25 May',
-                    '26 May',
-                    '27 May',
-                    '28 May'
-                  ];
-                  if (value.toInt() >= 0 && value.toInt() < dates.length) {
-                    return CommonText(
-                      text: dates[value.toInt()],
-                      color: AppColors.blueLightGray,
-                      fontSize: AppDimensions.fontSmall - 2,
-                      fontWeight: FontWeight.w600,
-                    );
-                  }
-                  return const SizedBox.shrink();
-                },
-              ),
-            ),
-            leftTitles: AxisTitles(
-                sideTitles: SideTitles(showTitles: false)),
-            rightTitles: AxisTitles(
-                sideTitles: SideTitles(showTitles: false)),
-            topTitles: AxisTitles(
-                sideTitles: SideTitles(showTitles: false)),
-          ),
-          gridData: FlGridData(show: false),
-          borderData: FlBorderData(show: false),
-          lineBarsData: [
-            LineChartBarData(
-              spots: const [
-                FlSpot(0, 1),
-                FlSpot(1, 2.2),
-                FlSpot(2, 1.8),
-                FlSpot(3, 2.5),
-                FlSpot(4, 2),
-              ],
-              isCurved: true,
-              color: AppColors.darkOrange,
-              barWidth: 1,
-              dotData: FlDotData(show: false),
-            ),
-            LineChartBarData(
-              spots: const [
-                FlSpot(0, 1.5),
-                FlSpot(1, 1.7),
-                FlSpot(2, 2.8),
-                FlSpot(3, 2.2),
-                FlSpot(4, 2.9),
-              ],
-              isCurved: true,
-              color: AppColors.greenColor,
-              barWidth: 1,
-              dotData: FlDotData(show: false),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _buildOthersSavedCard() {
     return Container(
@@ -881,65 +808,6 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
           ),
         );
       }),
-    );
-  }
-
-  Widget _buildPaginationRow() {
-    final pageNumbers = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        IconButton(
-          icon: Icon(Icons.chevron_left,
-              color: AppColors.blackColor.withOpacity(0.2)),
-          onPressed: () {},
-        ),
-        for (var i = 1; i <= 5; i++)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 5,vertical: 5),
-            child: Container(
-              decoration: BoxDecoration(color: i == 2 ? Colors.green.withOpacity(0.2) : Colors.transparent, borderRadius: BorderRadius.circular(8)),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14,vertical: 10),
-                child: CommonText(
-                  text: "$i",
-                  fontSize: AppDimensions.fontNenoSmall,
-                  color: i == 2 ? AppColors.greenColor : AppColors.blackColor.withOpacity(0.2),
-                  fontWeight: AppFontWeights.originalBold,
-                ),
-              ),
-            ),
-          ),
-        IconButton(
-          icon: Icon(Icons.chevron_right,
-              color: AppColors.blackColor.withOpacity(0.2)),
-          onPressed: () {},
-        ),
-      ],
-    );
-
-    final dropdown = DropdownButtonHideUnderline(
-      child: DropdownButton<int>(
-        value: 5,
-        items: [5, 10, 20]
-            .map((e) => DropdownMenuItem<int>(
-            value: e,
-            child: CommonText(
-              text: "Show result:        $e",
-              fontSize: AppDimensions.fontNenoSmall,
-              color: AppColors.slateGray,
-              fontWeight: AppFontWeights.originalBold,
-            )))
-            .toList(),
-        dropdownColor: AppColors.backGroundColor,
-        onChanged: (_) {},
-        icon: const Icon(Icons.keyboard_arrow_down_rounded),
-      ),
-    );
-
-
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [dropdown, pageNumbers],
     );
   }
 
@@ -1169,7 +1037,7 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
       case "failed":
         return Colors.red.shade100;
       case "pending":
-        return Colors.yellow.shade100;
+        return Colors.amber.shade100;
       case "succeeded":
         return Colors.green.shade100;
       default:
@@ -1184,7 +1052,7 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
       case "failed":
         return Colors.red;
       case "pending":
-        return Colors.black.withOpacity(0.5);
+        return Colors.amber;
       case "succeeded":
         return Colors.green;
       default:
@@ -1216,11 +1084,14 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Obx(() {
-            return  CommonText(
-              text: "Show result: ${controller.transactions.length}",
-              fontSize: AppDimensions.fontNenoSmall,
-              color: AppColors.slateGray,
-              fontWeight: AppFontWeights.originalBold,
+            return  Expanded(
+              child: CommonText(
+                text: "Show result: ${controller.transactions.length}",
+                fontSize: AppDimensions.fontNenoSmall,
+                color: AppColors.slateGray,
+                overflow: TextOverflow.ellipsis,
+                fontWeight: AppFontWeights.originalBold,
+              ),
             );
           },),
           Row(
@@ -1242,7 +1113,9 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
               ),
 
               /// Page Numbers
-              for (var i = 1; i <= controller.totalPages.value; i++)
+              for (var i = controller.currentPage.value - 0;
+              i <= controller.currentPage.value + 5;
+              i++)
                 GestureDetector(
                   onTap: () {
                     controller.getPaymentHistory(page: i);

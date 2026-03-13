@@ -100,7 +100,7 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
                       } else {
                         crossAxisCount = 1;
                       }
-                      final childAspectRatio = 1.2;
+                      final childAspectRatio = 1.4;
                       return Obx(
                         () {
                           List<DeliveryHistoryModel> filteredOrders =
@@ -122,6 +122,7 @@ class _CustomerWebMyOrderScreenState extends State<CustomerWebMyOrderScreen> {
 
                           return GridView.builder(
                             shrinkWrap: true,
+
                             physics: const NeverScrollableScrollPhysics(),
                             itemCount: filteredOrders.length,
                             padding: EdgeInsets.zero,

@@ -6,11 +6,15 @@ import 'package:ege_main_app/customer/widgets/custom_rating_bar.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/images.dart';
 import 'package:ege_main_app/widgets/common_loader/common_loader.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
+
+import '../../controller/products_detail/products_detail_controller.dart';
+import '../../widgets/spacing_widget.dart';
 
 
 class CustomProductCard extends StatelessWidget {
@@ -19,13 +23,16 @@ class CustomProductCard extends StatelessWidget {
   final bool? isShowAddToBag;
   final bool? isMobile;
   final bool? isFavorite;
+  final bool? isShowFavorite;
   final bool isRatingShow;
   final bool isWishListTrue;
   final RxBool? isShowSelection;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final CartController? cartController;
   final WishListController? wishlistController;
+  final ProductsDetailController? productsDetailController;
   final void Function()? onFavorite;
   final void Function()? onTap;
   final void Function(Map<String, String>)? onSelectionTap;
@@ -49,7 +56,7 @@ class CustomProductCard extends StatelessWidget {
     this.onLongTap,
     this.isShowSelection,
     this.onSelectionTap,
-    this.isSelected, required this.isWishListTrue,
+    this.isSelected, required this.isWishListTrue, this.isShowFavorite, this.isNotifyMeLoading, this.productsDetailController,
   });
 
   @override
@@ -104,7 +111,7 @@ class CustomProductCard extends StatelessWidget {
                     ),
                   ),
                   if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
-                    Positioned(top: 0, left: 0, child: _offerTag(mobile)),
+                    Positioned(top: 0, left: 0, child: _offerTag()),
                   Positioned(
                     top: 6,
                     right: 6,
@@ -126,16 +133,37 @@ class CustomProductCard extends StatelessWidget {
                       bottom: 40,
                       left: 12,
                       right: 12,
-                      child: _lowCarbonBadge(mobile),
+                      child: _lowCarbonBadge(),
                     ),
                   if ((isShowAddToBag ?? false) && !mobile)
                     Positioned(
-                      bottom: 10,
-                      left: 10,
-                      right: 10,
+                      bottom: 12.h,
+                      left: 12.w,
+                      right: 12.w,
                       child: InkWell(
-                        onTap: isAddToBagLoading == true ? null : () => onAddToBag?.call(),
-                        child: _addToBagButton(mobile,isWishListTrue),
+                        onTap: (product['notify'] == 'true')
+                            ? (isNotifyMeLoading == true && productsDetailController?.notifyLoadingProductId.value == product['id'])
+                            ? null : () {
+                          print("Notify me: ${product['name']}");
+                          if (onAddToBag != null) {
+                            onAddToBag!();
+                          }
+                        } : (isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'])
+                            ? null : () {
+                          print("Adding to bag: ${product['name']}");
+                          if (onAddToBag != null) {
+                            onAddToBag!();
+                          }
+                        },
+                        // onTap: isAddToBagLoading == true
+                        //     ? null
+                        //     : () {
+                        //   print("Product: ${product['name']}");
+                        //   if (onAddToBag != null) {
+                        //     onAddToBag!();
+                        //   }
+                        // },
+                        child: _addToBagButton(isWishListTrue),
                       ),
                     ),
                 ],
@@ -234,8 +262,9 @@ class CustomProductCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: CommonText(
-                              text:  (product['offer'] ?? "").replaceAll('\n', ' '),
-                              fontSize: mobile ? 7 : 9,
+                              text: product['offer'] ?? "",
+                              // text: product['discount'] ?? "",
+                              fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6.sp : AppDimensions.fontSmall - 2.sp,
                               fontWeight: AppFontWeights.extraBold,
                               color: AppColors.backGroundColor,
                             ),
@@ -271,21 +300,23 @@ class CustomProductCard extends StatelessWidget {
     );
   }
 
-  Widget _addToBagButton(bool mobile, bool isWishListTrue) {
-    final isLoading =
-        isAddToBagLoading == true && cartController?.loadingProductId.value == product['id'];
+  Widget _addToBagButton(isWishListTrue) {
+    final isLoading = (product['notify'] == 'true')
+        ? (isNotifyMeLoading == true && productsDetailController?.notifyLoadingProductId.value == product['id'])
+        : (isAddToBagLoading == true && cartController?.loadingProductId.value == product['id']);
+
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 3),
+      padding: EdgeInsets.symmetric(vertical: 2.h),
       decoration: BoxDecoration(
-        color: AppColors.blue,
-        borderRadius: BorderRadius.circular(20),
+        color: product['notify'] == 'true' ? AppColors.pinkMagenta : AppColors.blue,
+        borderRadius: BorderRadius.circular(20.r),
       ),
       child: Center(
         child: isLoading
-            ? CommonLoader(color: AppColors.backGroundColor, size: 12, strokeWidth: 1.5)
+            ? CommonLoader(color: AppColors.backGroundColor, size: 14.sp, strokeWidth: 2.w)
             : CommonText(
-          text: !isWishListTrue  ?AppTexts.addToBag :AppTexts.removeFromWishlists,
-          fontSize: mobile ? 9 : 10,
+          text: product['notify'] == 'true' ? AppTexts.notifyMe : !isWishListTrue  ?AppTexts.addToBag :AppTexts.removeFromWishlists,
+          fontSize: isWishListTrue  ? 8:isMobile! ? 10.sp : AppDimensions.fontNenoSmall - 1.sp,
           fontWeight: AppFontWeights.bold,
           color: AppColors.backGroundColor,
         ),
@@ -293,24 +324,23 @@ class CustomProductCard extends StatelessWidget {
     );
   }
 
-  Widget _lowCarbonBadge(bool mobile) {
+  Widget _lowCarbonBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 2, vertical: mobile ? 2 : 4),
+      padding: EdgeInsets.symmetric(horizontal: 2.w, vertical: isMobile! ? 2.h : 4.h),
       decoration: BoxDecoration(
         color: AppColors.darkGreen,
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
+        borderRadius: BorderRadius.circular(20.r),
+        gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          getSvgImage(ImagePath.carbon,
-              color: AppColors.backGroundColor, height: mobile ? 12 : 14, width: mobile ? 12 : 14),
-          const SizedBox(width: 2),
+          getSvgImage(ImagePath.carbon, color: AppColors.backGroundColor, height: isMobile! ? 14.h : 16.h, width: isMobile! ? 14.w : 16.w),
+          Spacing.width(2),
           CommonText(
             text: AppTexts.lowCarbonProduct,
-            fontSize: mobile ? 7 : 9,
+            fontSize: isMobile! ? 5.sp : AppDimensions.fontSmall - 4.sp,
             fontWeight: AppFontWeights.semiBold,
             color: AppColors.backGroundColor,
           ),
@@ -319,19 +349,16 @@ class CustomProductCard extends StatelessWidget {
     );
   }
 
-  Widget _offerTag(bool mobile) {
+  Widget _offerTag() {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.only(
-          bottomRight: Radius.circular(12),
-          topLeft: Radius.circular(12),
-        ),
-        gradient: const LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
+        borderRadius: BorderRadius.only(bottomRight: Radius.circular(12.r), topLeft: Radius.circular(12.r)),
+        gradient: LinearGradient(colors: [Color(0xFF009F51), Color(0xFF006031)]),
       ),
       child: CommonText(
         text: product['offer'] ?? "",
-        fontSize: mobile ? 7 : 9,
+        fontSize: isMobile! ? 8.sp : AppDimensions.fontSmall - 4.sp,
         fontWeight: AppFontWeights.extraBold,
         color: AppColors.backGroundColor,
       ),
@@ -339,17 +366,17 @@ class CustomProductCard extends StatelessWidget {
   }
 }
 
-// ── Vertical variant ────────────────────────────────────────────────────────
-
 class CustomVerticalProductCard extends StatelessWidget {
   final Map<String, String> product;
   final bool? isShowCarbonProduct;
   final bool? isShowAddToBag;
   final bool? isMobile;
   final bool? isFavorite;
+  final bool? isShowFavorite;
   final bool isRatingShow;
   final void Function()? onAddToBag;
   final bool? isAddToBagLoading;
+  final bool? isNotifyMeLoading;
   final CartController? cartController;
   final WishListController? wishlistController;
   final void Function()? onFavorite;
@@ -368,7 +395,7 @@ class CustomVerticalProductCard extends StatelessWidget {
     this.wishlistController,
     this.onFavorite,
     this.onTap,
-    this.isShowAddToBag = true,
+    this.isShowAddToBag = true, this.isShowFavorite, this.isNotifyMeLoading,
   });
 
   @override

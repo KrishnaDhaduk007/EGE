@@ -111,6 +111,7 @@ class SubscriptionPackSection extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: 6.w),
                         child: SizedBox(
                           width: cardWidth,
+                          height:  300.h,
                           child: _buildSubscriptionCard(
                             onTap: () {
                               onTap!(

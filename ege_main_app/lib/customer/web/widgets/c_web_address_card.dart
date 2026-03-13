@@ -98,8 +98,8 @@ class CWebAddressCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: MapPreviewCard(
-                  latitude: 19.0760,
-                  longitude: 72.8777,
+                  latitude:  addressData.latitude??19.0760,
+                  longitude: addressData.longitude??72.8777,
                   height: 170,
                   borderRadius: 16,
                 ),

@@ -22,8 +22,9 @@ import '../../web/screen/profile/customer_web_profile_screen.dart';
 import '../../web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
 
 class CommonHeaderWidget extends StatelessWidget {
-  CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed, this.onChanged, this.controller, this.bagOnTap, this.notiflyOnTap});
+  CommonHeaderWidget({super.key, this.isTopBanner, this.onPressed,  this.isShowSearchBar,this.onChanged, this.controller, this.bagOnTap, this.notiflyOnTap});
   final bool? isTopBanner;
+  final bool? isShowSearchBar;
   final void Function()? onPressed;
   final void Function(String)? onChanged;
   final TextEditingController? controller;
@@ -53,7 +54,7 @@ class CommonHeaderWidget extends StatelessWidget {
             child: Column(
               children: [
                 Spacing.height(Get.height * 0.010),
-                _searchHeaderBar(context,onChanged,controller,bagOnTap,notiflyOnTap),
+                _searchHeaderBar(isShowSearchBar,context,onChanged,controller,bagOnTap,notiflyOnTap),
                 Spacing.height(Get.height * 0.023),
                 _buildNavigationBar(),
               ],
@@ -95,12 +96,13 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _searchHeaderBar(BuildContext context,void Function(String)? onChanged,TextEditingController? controller,void Function()? bagOnTap,void Function()? notiflyOnTap) {
+  Widget _searchHeaderBar(final bool? isShowSearchBar,BuildContext context,void Function(String)? onChanged,TextEditingController? controller,void Function()? bagOnTap,void Function()? notiflyOnTap) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         getSvgImage(ImagePath.egeLogoNewSvg, height: Get.height * 0.12, width: Get.width * 0.06),
         Spacing.width(Get.width * 0.2),
+        if(isShowSearchBar??false)
         Expanded(child: _buildSearchField(onChanged,controller)),
         Spacing.width(Get.width * 0.02),
         _buildBusinessSwitch(context),

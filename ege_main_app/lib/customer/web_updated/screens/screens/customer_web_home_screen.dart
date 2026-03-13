@@ -73,6 +73,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
               notiflyOnTap: () {
                 Get.to(CustomerWebMyOrderScreen());
               },
+              isShowSearchBar: true,
               isTopBanner: true,
               controller: homeController.searchController,
               onChanged: (value) => homeController.onSearchChanged(
@@ -118,7 +119,8 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                               })
                           .toList();
                       return homeController.isFlashSaleLoading.value
-                          ? CommonLoader()
+                          ? CommonLoader() :
+                      homeController.flashSaleList.isEmpty ? const SizedBox.shrink()
                           : TrendingNowSection(
                               cartController: cartController,
                               wishlistController: wishlistController,
@@ -161,6 +163,8 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   Spacing.height(isMobile ? 12 : 15),
                   Obx(() => homeController.isBestSellersLoading.value
                       ? CommonLoader()
+                      :
+                  homeController.bestSellersList.isEmpty ? const SizedBox.shrink()
                       : BannerWithCategoriesSection(
                           products: homeController.bestSellersList,
                         )),
@@ -170,6 +174,9 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   const OfferCardsListView(),
                   Spacing.height(isMobile ? 24 : 35),
                   Obx(() {
+                    if(cWebHomeController.productTypeList.isEmpty){
+                      return SizedBox.shrink();
+                    }
                     final products = cWebHomeController.productTypeList
                         .map((p) => {
                               'id': p.id ?? '',
@@ -231,7 +238,6 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       },
                     );
                   }),
-                  Spacing.height(isMobile ? 12 : 15),
                   Obx(() {
                     return subscriptionController
                             .isSubscriptionPlansLoading.value
@@ -258,8 +264,13 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                     color: AppColors.buttonColor,
                   ),
                   ProductRecommendationsView(
+                    cartController: cartController,
+                    wishlistController: wishlistController,
+                    isAddToBagLoading:
+                    cartController.isAddToCartLoading.value,
                     cWebHomeController: cWebHomeController,
                     showLastWidget: true,
+
                     searchQuery: homeController.searchQuery.value,
                   ),
                   Spacing.height(isMobile ? 24 : 40),
@@ -270,6 +281,9 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                     color: AppColors.buttonColor,
                   ),
                   Obx(() {
+                    if(wishlistController.wishlistItems.isEmpty){
+                      return SizedBox.shrink();
+                    }
                     final wishlistProducts = wishlistController.wishlistItems
                         .where((item) => item.product != null)
                         .map((item) {

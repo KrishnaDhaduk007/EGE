@@ -4,15 +4,19 @@ import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
 import 'package:ege_main_app/customer/controller/speech/speech_controller.dart';
+import 'package:ege_main_app/customer/controller/products_detail/products_detail_controller.dart';
 import 'package:ege_main_app/customer/controller/subscription/subscription_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
 import 'package:ege_main_app/customer/mobile/screens/cart%20_checklist/customer_mobile_cart_checklist_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/home/reward_voucher_card.dart';
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/profile/customer_profile_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/address/address_screen.dart';
+import 'package:ege_main_app/customer/mobile/screens/settings/notification/notification_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/subscription/customer_mobile_subscription_screen.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c-web_produc_recommendations.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_subscription_pack_section.dart';
+import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_banner_ctegories.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_category_circles.dart';
 import 'package:ege_main_app/customer/web_updated/c_web_widget/c_web_trending_now_section.dart';
 import 'package:ege_main_app/customer/web_updated/controller/home/c_web_home_controller.dart';
@@ -21,6 +25,7 @@ import 'package:ege_main_app/customer/widgets/common_banner_card_card.dart';
 import 'package:ege_main_app/customer/widgets/common_button_widget.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 import 'package:ege_main_app/farmer/background_container_screen.dart';
+import 'package:ege_main_app/farmer/controller/notification/farmer_notification_controller.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/utils/constant.dart';
@@ -35,6 +40,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/storage.dart';
+import '../../../widgets/c_common_bottom_nav.dart';
+import '../checkout/checkout_success_screen.dart';
+import '../order_waiting_payment/customer_mobile_live_tracking_screen.dart';
 import '../subscription/subscription_list_screen.dart';
 
 class CustomerMobileHomeScreen extends StatefulWidget {
@@ -51,12 +60,17 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final CartController cartController = Get.put(CartController());
   final WishListController wishlistController = Get.put(WishListController());
   final SpeechController speechController = Get.put(SpeechController());
+  final NotificationController notificationController = Get.put(NotificationController());
+  final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
   late final ProfileController profileController;
 
   @override
   void initState() {
     super.initState();
-
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken == null){
+      Get.offAll(CustomerMainScreen());
+    }
     cartController.getCartData();
     try {
       profileController = Get.find<ProfileController>();
@@ -244,10 +258,38 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                         ),
                         Spacing.width(8),
                         InkWell(onTap: () {
+                          Get.to(() => CustomerAddressScreen());
                           // Get.to(() => NotificationScreen());
-                          Get.to(() => MyOrderScreen());
+                          // Get.to(() => MyOrderScreen());
                         },
-                            child: CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20))),
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                CircleAvatar(radius: 16.r, backgroundColor: AppColors.backGroundColor, child: getSvgImage(ImagePath.notificationSvg, color: AppColors.buttonColor, height: 20)),
+                                Positioned(
+                                  top: -6,
+                                  right: -4,
+                                  child: Obx(() {
+                                    final count = notificationController.unreadCount.value;
+                                    if (count == 0) return SizedBox.shrink();
+                                    return Container(
+                                      padding: EdgeInsets.all(4.r),
+                                      constraints: BoxConstraints(minWidth: 15.w, minHeight: 15.h),
+                                      decoration: BoxDecoration(color: AppColors.alertRed, shape: BoxShape.circle, border: Border.all(color: AppColors.backGroundColor, width: 1.2.w)),
+                                      alignment: Alignment.center,
+                                      child: Text(
+                                        '$count',
+                                        style: TextStyle(
+                                          color: AppColors.backGroundColor,
+                                          fontSize: AppDimensions.fontSmall - 4.sp,
+                                          fontWeight: AppFontWeights.bold,
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ),
+                              ],
+                            )),
                       ],
                     )
                   ],
@@ -330,10 +372,16 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 child: CustomerRewardVoucherCard(),
               ),
               Spacing.height(24),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.topBannerController,homeController),
-              ),
+              Obx(() {
+                if(homeController.productBannersList.isEmpty){
+                  return SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context, homeController.middleBannerController),
+                );
+              },),
+
               // Spacing.height(18),
               Padding(
                 padding: EdgeInsets.only(left: AppDimensions.paddingMedium.w),
@@ -354,18 +402,23 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
               ),
               Spacing.height(22),
               Obx(() {
+                  final profile = profileController.profileData.value;
+                  final customerType = profile?.customerType ?? ApiParams.b2b;
                   final flashSaleProductData = homeController.flashSaleList.map((p) => {
                             'id': p.id ?? '',
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
                             'weight': p.weight ?? '0 kg',
-                            'price': (p.displayPrice != null && p.displayPrice != 0)
-                                ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                             ? '₹${Constant.calculatePriceByCustomerType(
+                                customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                                 : '₹0.00',
                             'mrp': p.mrp ?? '00',
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
                             'rating': p.averageRating?.toString() ?? '0.0',
-                            'isLiked': p.isLiked?.toString() ?? 'false'
+                            'isLiked': p.isLiked?.toString() ?? 'false',
+                            'notify': p.notify?.toString() ?? 'false'
                           })
                       .toList();
                   return homeController.isFlashSaleLoading.value ? CommonLoader() : TrendingNowSection(
@@ -373,14 +426,20 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     wishlistController: wishlistController,
                     titleText: AppTexts.flashSale,
                     isDurationWidget: false,
-                    isGradient: true,
+                    isGradient: true,isShowAddToBag: true,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    isNotifyMeLoading: productsDetailController.isNotifyLoading.value,
+                    productsDetailController: productsDetailController,
                     showAll: homeController.showAllFlashSale.value,
                     searchQuery: homeController.searchQuery.value,
                     productsOverride: flashSaleProductData,
                     onAddToBag: (product) {
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        cartController.postCartData(productId: (product['id'] ?? ""));
+                      if(product['notify'] == "true") {
+                        productsDetailController.customerNotifyMe(productId: product['id']);
+                      } else {
+                        if (product['id'] != null && product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        }
                       }
                     },
                     onFavorite: (product) {
@@ -403,26 +462,39 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                 },
               ),
               Spacing.height(18),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
-                child: bannerCard(context, homeController.middleBannerController,homeController),
-              ),
+              Obx(() {
+                if(homeController.productBannersList.isEmpty){
+                  return SizedBox.shrink();
+                }
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
+                  child: bannerCard(context, homeController.middleBannerController),
+                );
+              },),
+
               Spacing.height(18),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingMedium.h),
                 child: Obx(() {
+                  final profile = profileController.profileData.value;
+                  final customerType = profile?.customerType ?? ApiParams.b2b;
                   final products = cWebHomeController.productTypeList
                       .map((p) => {
                             'id': p.id ?? '',
                             'name': p.name ?? '',
                             'image': (p.images != null && p.images!.isNotEmpty) ? p.images!.first : '',
                             'weight': p.weight ?? '0 kg',
-                            'price': (p.displayPrice != null && p.displayPrice != 0) ? '₹${p.displayPrice!.toStringAsFixed(2)}' : (p.pricePerKg != null && p.pricePerKg != 0) ? '₹${p.pricePerKg!.toStringAsFixed(2)}' : '₹0.00',
+                            'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                                ? '₹${Constant.calculatePriceByCustomerType(
+                                  customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                                : '₹0.00',
                             'mrp': p.mrp ?? '00',
                             'discount': p.offer ?? '00',
                             'offer': p.offer ?? '00',
                             'rating': p.averageRating?.toString() ?? '0.0',
-                            'isLiked': p.isLiked?.toString() ?? 'false'
+                            'isLiked': p.isLiked?.toString() ?? 'false',
+                            'notify': p.notify?.toString() ?? 'false'
+
                   }).toList();
                   return ProductRecommendationsView(
                     cWebHomeController: cWebHomeController,
@@ -430,14 +502,23 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
                     wishlistController: wishlistController,
                     showHeader: true,
                     searchQuery: homeController.searchQuery.value,
-                    productsOverride: products,
+                    productsOverride: products,isShowAddToBag: true,
                     isLoading: cWebHomeController.isProductTypeLoading.value,
                     isAddToBagLoading: cartController.isAddToCartLoading.value,
+                    isNotifyMeLoading: productsDetailController.isNotifyLoading.value,
+                    productsDetailController: productsDetailController,
                     onAddToBag: (product) {
                       print("Adding to bag: ${product['name']}");
                       print("Adding to id: ${product['id']}");
-                      if (product['id'] != null && product['id'].toString().isNotEmpty) {
-                        cartController.postCartData(productId: (product['id'] ?? ""));
+
+                      if(product['notify'] == "true") {
+                        productsDetailController.customerNotifyMe(productId: product['id']);
+                      } else {
+                        if (product['id'] != null && product['id']
+                            .toString()
+                            .isNotEmpty) {
+                          cartController.postCartData(productId: (product['id'] ?? ""));
+                        }
                       }
                     },
                     onFavorite: (product) {
@@ -505,47 +586,44 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
     }
   }
 
+  Widget bannerCard(BuildContext context, PageController controller) {
+    return Obx(() {
+      if (homeController.isBannersLoading.value) {
+        return CommonBannerCard(
+          backgroundImage: "",
+          title: "",
+          subtitle: "",
+          buttonText: "",
+          onPressed: () {},
+          isLoading: true,
+        );
+      }
 
-}
+      return SizedBox(
+        height: 180.h,
+        child: PageView.builder(
+          controller: controller,
+          itemCount: homeController.productBannersList.length,
+          onPageChanged: (index) {
+            homeController.currentBannerIndex.value = index;
+          },
+          itemBuilder: (context, index) {
+            final banner = homeController.productBannersList[index];
 
-Widget bannerCard(BuildContext context, PageController controller,HomeController homeController) {
-  return Obx(() {
-    final h = MediaQuery.of(context).size.height;
-    if (homeController.isBannersLoading.value) {
-      return CommonBannerCard(
-        backgroundImage: "",
-        title: "",
-        subtitle: "",
-        buttonText: "",
-        onPressed: () {},
-        isLoading: true,
+            return Padding(
+              padding: EdgeInsets.only(right: 8.w),
+              child: CommonBannerCard(
+                backgroundImage: banner.image ?? "",
+                title: banner.title ?? "",
+                subtitle: banner.description ?? "",
+                buttonText: AppTexts.saveCO2,
+                onPressed: () {},
+                isLoading: false,
+              ),
+            );
+          },
+        ),
       );
-    }
-
-    return SizedBox(
-      height: kIsWeb?  h * 0.35: 180.h,
-      child: PageView.builder(
-        controller: controller,
-        itemCount: homeController.productBannersList.length,
-        onPageChanged: (index) {
-          homeController.currentBannerIndex.value = index;
-        },
-        itemBuilder: (context, index) {
-          final banner = homeController.productBannersList[index];
-
-          return Padding(
-            padding: EdgeInsets.only(right: 8.w),
-            child: CommonBannerCard(
-              backgroundImage: banner.image ?? "",
-              title: banner.title ?? "",
-              subtitle: banner.description ?? "",
-              buttonText: AppTexts.saveCO2,
-              onPressed: () {},
-              isLoading: false,
-            ),
-          );
-        },
-      ),
-    );
-  },);
+    },);
+  }
 }

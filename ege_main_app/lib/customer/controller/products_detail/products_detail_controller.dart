@@ -14,6 +14,7 @@ class ProductsDetailController extends GetxController {
   RxBool isProductDetailsLoading = false.obs;
   Rxn<GetAllProductModel> getIdByProductData = Rxn<GetAllProductModel>();
   RxBool isNotifyLoading = false.obs;
+  RxString notifyLoadingProductId = ''.obs;
   RxDouble rating2 = 4.5.obs;
   RxBool isStar = false.obs;
 
@@ -40,18 +41,26 @@ class ProductsDetailController extends GetxController {
     );
   }
 
-  void customerNotifyMe() {
+  void customerNotifyMe({String? productId}) {
     final product = getIdByProductData.value;
-    if (product?.id == null) {
-      return;
-    }
 
+    final String? id = product?.id ?? productId;
+
+    if (id == null) { return; }
+
+    // if (product?.id == null) {
+    //   return;
+    // }
+
+    notifyLoadingProductId.value = id;
     isNotifyLoading(true);
     ApiClient().postRequest(
-      url: ApiConstant.productNotifyUrl(product!.id!),
+      url: ApiConstant.productNotifyUrl(id),
+      // url: ApiConstant.productNotifyUrl(product!.id!),
       body: {},
       listener: CommonApiResponseListener(
         onSuccessCallback: (data) {
+          notifyLoadingProductId.value = '';
           isNotifyLoading(false);
           if (data is Map<String, dynamic> && data['message'] != null) {
             Constant().showCommonSnackBar(message: data['message'], isError: false);
@@ -60,6 +69,7 @@ class ProductsDetailController extends GetxController {
           }
         },
         onErrorCallback: (message, code) {
+          notifyLoadingProductId.value = '';
           isNotifyLoading(false);
           Constant().showCommonSnackBar(message: message, isError: true);
         },
