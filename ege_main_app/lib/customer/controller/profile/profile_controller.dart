@@ -530,6 +530,9 @@ class ProfileController extends GetxController {
 
   @override
   void onClose() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
     fFirstNameController.dispose();
     fLastNameController.dispose();
     fEmailController.dispose();

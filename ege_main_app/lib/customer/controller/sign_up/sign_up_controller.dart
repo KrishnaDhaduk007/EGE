@@ -229,4 +229,16 @@ class DSignUpController extends GetxController {
           },
         ));
   }
+
+  @override
+  void onClose() {
+    firstNameController.dispose();
+    lastNameController.dispose();
+    mobileNumberController.dispose();
+    fullNameController.dispose();
+    emailOrMobileController.dispose();
+    pinCodeController.dispose();
+    passwordController.dispose();
+    super.onClose();
+  }
 }

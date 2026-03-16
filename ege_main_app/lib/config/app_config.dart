@@ -43,6 +43,17 @@ class AppConfig {
     }
   }
 
+  static String get roleName {
+    switch (appFlavor) {
+      case AppFlavor.customer:
+        return ApiParams.roleCustomer;
+      case AppFlavor.farmer:
+        return ApiParams.roleFarmer;
+      case AppFlavor.delivery:
+        return ApiParams.roleDeliveryPartner;
+    }
+  }
+
   static String get appName {
     switch (appFlavor) {
       case AppFlavor.customer:

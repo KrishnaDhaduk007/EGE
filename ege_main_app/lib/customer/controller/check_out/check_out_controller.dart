@@ -204,4 +204,15 @@ class CheckOutController extends GetxController {
       ),
     );
   }
+
+  @override
+  void onClose() {
+    cardNumber.dispose();
+    dateController.dispose();
+    numberController.dispose();
+    cardNameController.dispose();
+    upiNameController.dispose();
+    promoCodeController.dispose();
+    super.onClose();
+  }
 }

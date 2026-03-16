@@ -61,46 +61,87 @@ class _CustomerMobileHomeScreenState extends State<CustomerMobileHomeScreen> {
   final SpeechController speechController = Get.put(SpeechController());
   final NotificationController notificationController = Get.put(NotificationController());
   final ProductsDetailController productsDetailController = Get.put(ProductsDetailController());
-  late final ProfileController profileController;
+  final ProfileController profileController = Get.put(ProfileController());
+
+  // @override
+  // void initState() {
+  //   super.initState();
+  //   final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+  //   if(storedToken == null){
+  //     Get.offAll(CustomerMainScreen());
+  //   }
+  //   cartController.getCartData();
+  //   try {
+  //     profileController = Get.find<ProfileController>();
+  //   } catch (e) {
+  //     profileController = Get.put(ProfileController(), permanent: true);
+  //   }
+  //
+  //   WidgetsBinding.instance.addPostFrameCallback((_) {
+  //     if (profileController.profileData.value == null) {
+  //       profileController.getProfileData();
+  //     }
+  //   });
+  //
+  //   ever(profileController.profileData, (profile) {
+  //     if (profile != null) {
+  //       final isBusiness = profile.customerType == ApiParams.b2b;
+  //       homeController.rxValue.value = isBusiness;
+  //     }
+  //   });
+  //
+  //   initData();
+  //   // homeController.initData();
+  //   homeController.updateTime();
+  //   homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
+  //
+  //   speechController.setCallbacks(
+  //     onFinalResult: (result) {
+  //       homeController.searchController.text = result;
+  //       homeController.onSearchChanged(result);
+  //     },
+  //   );
+  // }
 
   @override
   void initState() {
     super.initState();
-    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
-    if(storedToken == null){
-      Get.offAll(CustomerMainScreen());
-    }
-    cartController.getCartData();
-    try {
-      profileController = Get.find<ProfileController>();
-    } catch (e) {
-      profileController = Get.put(ProfileController(), permanent: true);
-    }
+
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+      if(storedToken == null){
+        Get.offAll(CustomerMainScreen());
+      }
+      cartController.getCartData();
+      // try {
+      //   profileController = Get.find<ProfileController>();
+      // } catch (e) {
+      //   profileController = Get.put(ProfileController(), permanent: true);
+      // }
+
       if (profileController.profileData.value == null) {
         profileController.getProfileData();
       }
+
+      ever(profileController.profileData, (profile) {
+        if (profile != null) {
+          final isBusiness = profile.customerType == ApiParams.b2b;
+          homeController.rxValue.value = isBusiness;
+        }
+      });
+
+      initData();
+      homeController.updateTime();
+      homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
+
+      speechController.setCallbacks(
+        onFinalResult: (result) {
+          homeController.searchController.text = result;
+          homeController.onSearchChanged(result);
+        },
+      );
     });
-
-    ever(profileController.profileData, (profile) {
-      if (profile != null) {
-        final isBusiness = profile.customerType == ApiParams.b2b;
-        homeController.rxValue.value = isBusiness;
-      }
-    });
-
-    initData();
-    // homeController.initData();
-    homeController.updateTime();
-    homeController.timer = Timer.periodic(const Duration(seconds: 1), (timer) => homeController.updateTime());
-
-    speechController.setCallbacks(
-      onFinalResult: (result) {
-        homeController.searchController.text = result;
-        homeController.onSearchChanged(result);
-      },
-    );
   }
 
   initData(){

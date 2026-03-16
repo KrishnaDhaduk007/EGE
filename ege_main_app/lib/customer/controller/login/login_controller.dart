@@ -4,6 +4,9 @@ import 'package:ege_main_app/customer/mobile/screens/forgot_password/success_new
 import 'package:ege_main_app/customer/mobile/screens/login/login_responsive.dart';
 import 'package:ege_main_app/customer/models/login/login_response_model.dart';
 import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
+import 'package:ege_main_app/farmer/controller/login/farmer_login_controller%20.dart';
+import 'package:ege_main_app/farmer/screen/home/farmer_home_screen.dart';
+import 'package:ege_main_app/farmer/screen/login/login_screen.dart';
 import 'package:ege_main_app/farmer/screen/sign_up/farmer_ege_verification_dialog.dart';
 import 'package:ege_main_app/utils/constant.dart';
 import 'package:ege_main_app/utils/storage.dart';
@@ -19,8 +22,8 @@ import 'package:ege_main_app/api_service/api_params.dart';
 import '../../widgets/c_common_bottom_nav.dart';
 
 class LoginController extends GetxController {
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController(text: "9825805271");
+  final TextEditingController passwordController = TextEditingController(text: "Test@123");
   // final TextEditingController emailController = TextEditingController(text: "admin@delivery.com");
   // final TextEditingController passwordController = TextEditingController(text: "Delivery@123");
   // final TextEditingController webMobileNumberController = TextEditingController();
@@ -87,8 +90,14 @@ class LoginController extends GetxController {
 
   @override
   void onClose() {
+    emailController.dispose();
+    passwordController.dispose();
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
     mobileController.dispose();
     mobileFocusNode.dispose();
+    pageController.dispose();
+    if (timer.isActive) timer.cancel();
     super.onClose();
   }
 
@@ -128,17 +137,26 @@ class LoginController extends GetxController {
             print("User ID saved: ${loginResponseModel.user!.id}");
           }
 
-          Constant().showCommonSnackBar(message: "Login Successfully");
+          String? apiRole = loginResponseModel.user?.role;
 
-          if (AppConfig.appFlavor == AppFlavor.customer) {
-            /// Navigate based on platform (web or mobile)
-            if (kIsWeb) {
-              Get.offAll(() => const CustomerWebHomeScreen());
-            } else {
-              Get.offAll(() => CustomerMainScreen());
+          if (apiRole == AppConfig.roleName) {
+            Constant().showCommonSnackBar(message: "Login Successfully");
+
+            if (AppConfig.appFlavor == AppFlavor.customer) {
+              /// Navigate based on platform (web or mobile)
+              if (kIsWeb) {
+                Get.offAll(() => const CustomerWebHomeScreen());
+              } else {
+                Get.offAll(() => CustomerMainScreen());
+              }
+            } else if (AppConfig.appFlavor == AppFlavor.delivery) {
+              Get.offAll(() => DeliveryMainScreen());
             }
-          } else if (AppConfig.appFlavor == AppFlavor.delivery) {
-            Get.offAll(() => DeliveryMainScreen());
+          } else {
+            Constant().showCommonSnackBar(
+                message: "Please use the correct app role for this account",
+                isError: true
+            );
           }
         },
         onErrorCallback: (message, statusCode) {

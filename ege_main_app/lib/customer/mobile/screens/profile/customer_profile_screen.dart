@@ -3,6 +3,7 @@ import 'package:ege_main_app/customer/mobile/screens/profile/customer_mobile_tra
 import 'package:ege_main_app/customer/mobile/screens/order_waiting_payment/my_order_screen.dart';
 import 'package:ege_main_app/customer/mobile/screens/settings/customer_mobile_settings_screen.dart';
 import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
+import 'package:ege_main_app/delivery/controller/profile/delivery_profile_controller.dart';
 import 'package:ege_main_app/farmer/screen/get_help/farmer_get_help_screen.dart';
 import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
@@ -27,6 +28,7 @@ class CustomerProfileScreen extends StatefulWidget {
 
 class CustomerProfileScreenState extends State<CustomerProfileScreen> {
   final ProfileController controller = Get.put(ProfileController());
+  final DeliveryProfileController deliveryProfileController = Get.put(DeliveryProfileController());
 
   @override
   void initState() {
@@ -182,6 +184,14 @@ class CustomerProfileScreenState extends State<CustomerProfileScreen> {
                               onTap: () {
                                 Get.to(GetHelpScreen());
                               },
+                            ),
+                            _buildMenuItem(
+                              image: ImagePath.questionCircleOutlined,
+                              title: AppTexts.logout,
+                              isLast: true,
+                              onTap: () {
+                                deliveryProfileController.logoutUser();
+                                },
                             ),
                             Spacing.height(32),
                           ],

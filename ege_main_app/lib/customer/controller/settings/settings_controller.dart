@@ -556,6 +556,11 @@ class SettingsController extends GetxController {
   @override
   void onClose() {
     searchController.dispose();
+    fullNameController.dispose();
+    phoneController.dispose();
+    addressController.dispose();
+    pinCodeController.dispose();
+    searchLocationController.dispose();
     searchFocusNode.dispose();
     super.onClose();
   }
