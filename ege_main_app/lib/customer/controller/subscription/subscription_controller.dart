@@ -75,6 +75,10 @@ class SubscriptionController extends GetxController {
       ),
     );
   }
+  SubscriptionPlanModel? getSelectedPlan(String planId) {
+    return subscriptionPlansData.value?.subscriptionPlans
+        ?.firstWhereOrNull((plan) => plan.id == planId);
+  }
 
   List<SubscriptionProductModel> getProductsForPlan(String planName) {
     final plan = subscriptionPlansData.value?.subscriptionPlans?.firstWhere(

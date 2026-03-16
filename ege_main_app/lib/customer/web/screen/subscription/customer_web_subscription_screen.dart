@@ -130,18 +130,18 @@ class _CustomerWebSubscriptionScreenState
                             ),
                             Obx(
                               () {
-                                return !subscriptionController
-                                        .subscriptionPlansData
-                                        .value!
-                                        .subscriptionPlans!
-                                        .first
-                                        .purchased!
+                                final isPurchased = subscriptionController
+                                    .getSelectedPlan(selectedSubscriptionId.value)
+                                    ?.purchased ??
+                                    false;
+
+                                return !isPurchased
                                     ? CommonButton(
                                         backgroundColor: AppColors.buttonColor,
                                         height: 45,
                                         isLoading: subscriptionController
                                             .isSubscribeLoading.value,
-                                        text: AppTexts.subscribeVitaminAPack,
+                                        text: "Subscribe ${selectedPlanName.value} Pack",
                                         onPressed: () {
                                           Future.delayed(const Duration(milliseconds: 100), () {
                                             cartCheckListController.checkoutPayment(
@@ -158,12 +158,8 @@ class _CustomerWebSubscriptionScreenState
                               },
                             ),
 
-                            if (subscriptionController
-                                    .subscriptionPlansData
-                                    .value!
-                                    .subscriptionPlans!
-                                    .first
-                                    .purchased ??
+                            if (subscriptionController.getSelectedPlan(selectedSubscriptionId.value)
+                                ?.purchased ??
                                 false)
                               Obx(
                                 () {

@@ -102,9 +102,7 @@ class ProductRecommendationsView extends StatelessWidget {
         if ((showHeader ?? false) && cWebHomeController != null)
           _recommendationsHeaderBar(isMobile),
         Spacing.height(isMobile ? 16 : 32),
-        isMobile
-            ? _mobileGridView(filteredProducts, w, isShowAddToBag: isShowAddToBag ?? true)
-            : _desktopListView(filteredProducts, w, isTablet, context, isRatingShow: isRatingShow ?? true),
+             _desktopListView(filteredProducts, w, isTablet, context, isRatingShow: isRatingShow ?? true),
       ],
     );
   }
@@ -141,6 +139,7 @@ class ProductRecommendationsView extends StatelessWidget {
         : 260.0;
     final cardWidth = _cardWidth(w, isTablet);
 
+    print("listHeight--> $listHeight");
     return isLoading == true
         ? const CommonLoader()
         : SizedBox(
@@ -205,53 +204,6 @@ class ProductRecommendationsView extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-
-  Widget _mobileGridView(List<Map<String, String>> filteredProducts, double w,
-      {required bool isShowAddToBag}) {
-    return isLoading == true
-        ? const CommonLoader()
-        : GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: filteredProducts.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: _mobileCrossAxisCount(w),
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 0.65,
-      ),
-      itemBuilder: (context, index) {
-        final product = filteredProducts[index];
-        return SafeProductCardWrapper(
-          child: CustomProductCard(
-            isWishListTrue: false,
-            onTap: () {
-              Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
-            },
-            onLongTap: onLongTap,
-            isShowSelection: isShowSelection,
-            onSelectionTap: onSelectionTap,
-            isSelected: isSelected,
-            product: product,
-            isShowCarbonProduct: false,
-            isMobile: true,
-            isFavorite: showFavoriteAsFilled == true ? true : null,
-            isRatingShow: true,
-            isAddToBagLoading: isAddToBagLoading,
-            cartController: cartController,
-            wishlistController: wishlistController,
-            isShowAddToBag: isShowAddToBag,
-            onAddToBag: () {
-              if (onAddToBag != null) onAddToBag!(product);
-            },
-            onFavorite: () {
-              if (onFavorite != null) onFavorite!(product);
-            },
-          ),
-        );
-      },
     );
   }
 }

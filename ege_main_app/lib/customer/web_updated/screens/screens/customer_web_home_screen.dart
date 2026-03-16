@@ -16,9 +16,11 @@ import 'package:ege_main_app/utils/app_texts.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import '../../../../api_service/api_params.dart';
 import '../../../../utils/constant.dart';
 import '../../../../utils/storage.dart';
 import '../../../../widgets/common_loader/common_loader.dart';
+import '../../../controller/profile/profile_controller.dart';
 import '../../../controller/subscription/subscription_controller.dart';
 import '../../../mobile/screens/home/customer_mobile_home_screen.dart';
 import '../../../mobile/screens/login/login_web.dart';
@@ -39,6 +41,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   final CWebHomeController cWebHomeController = Get.put(CWebHomeController());
   final HomeController homeController = Get.put(HomeController());
   final CartController cartController = Get.put(CartController());
+  final ProfileController profileController = Get.put(ProfileController());
   final WishListController wishlistController = Get.put(WishListController());
   final SubscriptionController subscriptionController =
       Get.put(SubscriptionController());
@@ -60,6 +63,8 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final profile = profileController.profileData.value;
+    final customerType = profile?.customerType ?? ApiParams.b2b;
     final w = MediaQuery.of(context).size.width;
     final isMobile = w < 600;
 
@@ -104,13 +109,10 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                                         ? p.images!.first
                                         : '',
                                 'weight': p.weight ?? '0 kg',
-                                'price': (p.displayPrice != null &&
-                                        p.displayPrice != 0)
-                                    ? '₹${p.displayPrice!.toStringAsFixed(2)}'
-                                    : (p.pricePerKg != null &&
-                                            p.pricePerKg != 0)
-                                        ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                                        : '₹0.00',
+                        'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                            ? '₹${Constant.calculatePriceByCustomerType(
+                          customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                            : '₹0.00',
                                 'mrp': p.mrp ?? '00',
                                 'discount': p.offer ?? '00',
                                 'offer': p.offer ?? '00',
@@ -174,8 +176,9 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                   const OfferCardsListView(),
                   Spacing.height(isMobile ? 24 : 35),
                   Obx(() {
-                    if(cWebHomeController.productTypeList.isEmpty){
-                      return SizedBox.shrink();
+                    if(subscriptionController
+                        .isSubscriptionPlansLoading.value){
+                      return CommonLoader();
                     }
                     final products = cWebHomeController.productTypeList
                         .map((p) => {
@@ -186,12 +189,16 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                                       ? p.images!.first
                                       : '',
                               'weight': p.weight ?? '0 kg',
-                              'price': (p.displayPrice != null &&
+                      'price': (p.pricePerKg != null && p.pricePerKg != 0)
+                          ? '₹${Constant.calculatePriceByCustomerType(
+                        customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                          : '₹0.00',
+                            /*  'price': (p.displayPrice != null &&
                                       p.displayPrice != 0)
                                   ? '₹${p.displayPrice!.toStringAsFixed(2)}'
                                   : (p.pricePerKg != null && p.pricePerKg != 0)
                                       ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                                      : '₹0.00',
+                                      : '₹0.00',*/
                               'mrp': p.mrp ?? '00',
                               'discount': p.offer ?? '00',
                               'offer': p.offer ?? '00',
@@ -295,11 +302,10 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                             ? product.images.first
                             : '',
                         'weight': product.weight,
-                        'price': (product.displayPrice != 0)
-                            ? '₹${product.displayPrice.toStringAsFixed(2)}'
-                            : (product.pricePerKg != 0)
-                                ? '₹${product.pricePerKg.toStringAsFixed(2)}'
-                                : '₹0.00',
+                        'price': (product.pricePerKg != null && product.pricePerKg != 0)
+                            ? '₹${Constant.calculatePriceByCustomerType(
+                          customerType: customerType,pricePerKg: product.pricePerKg, retailMarkupPercent: product.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                            : '₹0.00',
                         'mrp': product.mrp,
                         'discount': product.offer,
                         'offer': product.offer,

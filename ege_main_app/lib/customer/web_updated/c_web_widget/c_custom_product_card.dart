@@ -14,6 +14,7 @@ import 'package:ege_main_app/customer/widgets/common_text.dart';
 import 'package:ege_main_app/customer/widgets/constant_widget.dart';
 
 import '../../controller/products_detail/products_detail_controller.dart';
+import '../../controller/profile/profile_controller.dart';
 import '../../widgets/spacing_widget.dart';
 
 
