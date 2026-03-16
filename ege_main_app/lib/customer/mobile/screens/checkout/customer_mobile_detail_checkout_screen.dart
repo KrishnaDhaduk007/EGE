@@ -308,9 +308,11 @@ class _CustomerMobileDetailCheckoutScreenState extends State<CustomerMobileDetai
                   cartCheckListController.isCheckoutLoading(true);
                   Future.delayed(const Duration(milliseconds: 100), () {
                     cartCheckListController.checkoutPayment(
+                      subscriptionPlanId: "",
                       deliveryAddressId: widget.selectAddressId ?? '',
                       deliverySpeed: widget.deliveryType,
                       paymentMethod: "razorpay",
+                      isSubcribe: false
                     );
                     // Future.delayed(const Duration(seconds: 2), () {
                     //   if (cartCheckListController.isCheckoutLoading.value) {

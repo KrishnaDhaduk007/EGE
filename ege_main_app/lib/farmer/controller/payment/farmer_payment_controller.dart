@@ -92,9 +92,10 @@ class PaymentController extends GetxController {
     debugPrint("   Order ID     : ${response.orderId}");
     debugPrint("   Signature    : ${response.signature}");
     CartCheckListController controller = Get.find<CartCheckListController>();
+    CartCheckListController cartController = Get.find<CartCheckListController>();
+
     controller.isCheckoutLoading(false);
     try {
-      CartCheckListController cartController = Get.find<CartCheckListController>();
       cartController.isCheckoutLoading(false);
     } catch (e) {
       debugPrint("❌ Error resetting loading state: $e");
@@ -114,8 +115,8 @@ class PaymentController extends GetxController {
         razorpayOrderId: response.orderId!,
         razorpayPaymentId: response.paymentId!,
         razorpaySignature: response.signature!,
+        isSubcribe: cartController.isSubscriptionPayment.value,
       );
-      Get.to(() => CheckoutSuccessScreen());
     } catch (e) {
       debugPrint(" Error finding CartCheckListController: $e");
       Get.offAllNamed('/home');

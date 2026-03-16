@@ -1,7 +1,6 @@
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
-import 'package:ege_main_app/customer/controller/profile/profile_controller.dart';
-import 'package:ege_main_app/customer/mobile/screens/checkout/checkout_success_screen.dart';
+import 'package:ege_main_app/customer/models/subscription/subscribe_plan_request_model.dart';
 import 'package:get/get.dart';
 import 'package:ege_main_app/api_service/api_client.dart';
 import 'package:ege_main_app/api_service/api_const.dart';
@@ -9,14 +8,20 @@ import 'package:ege_main_app/api_service/api_listener.dart';
 import 'package:ege_main_app/utils/constant.dart';
 
 import '../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../mobile/screens/checkout/checkout_success_screen.dart';
+import '../profile/profile_controller.dart';
+import '../subscription/subscription_controller.dart';
 
 
 class CartCheckListController extends GetxController {
   RxMap<String, int> itemQuantities = <String, int>{}.obs;
   RxBool rxValue = false.obs;
   var isCheckoutLoading = false.obs;
-  
-  // Store checkout data
+  final PaymentController paymentController = Get.put(PaymentController());
+  final SubscriptionController subscriptionController = Get.put(SubscriptionController());
+
+  RxBool isSubscriptionPayment = false.obs;
+  RxString currentSubscriptionPlanId = ''.obs;
   RxString selectedDeliveryAddressId = ''.obs;
   RxString selectedDeliverySpeed = ''.obs;
 
@@ -44,25 +49,43 @@ class CartCheckListController extends GetxController {
     required String deliveryAddressId,
     required String deliverySpeed,
     required String paymentMethod,
+    required bool isSubcribe,
+    required String subscriptionPlanId,
   }) {
     isCheckoutLoading(true);
-    
+
+    isSubscriptionPayment.value = isSubcribe;
+    currentSubscriptionPlanId.value = subscriptionPlanId;
+
     final CartController cartController = Get.find<CartController>();
     final ProfileController profileController = Get.find<ProfileController>();
 
-    List<Map<String, dynamic>> products = cartController.getCartList.map((item) {
-      return {
-        ApiParams.product: item.product.id,
-        ApiParams.quantity: item.quantity,
+    List<Map<String, dynamic>> products = [];
+    Map<String, dynamic> requestBody = {};
+    if (isSubcribe) {
+       requestBody = {
+        ApiParams.subscriptionPlanId: subscriptionPlanId,
+        ApiParams.deliveryAddressId: deliveryAddressId,
+        ApiParams.deliverySpeed: deliverySpeed,
+        ApiParams.paymentMethod: paymentMethod,
       };
-    }).toList();
 
-    final requestBody = {
-      ApiParams.products: products,
-      ApiParams.deliveryAddressId: deliveryAddressId,
-      ApiParams.deliverySpeed: deliverySpeed,
-      ApiParams.paymentMethod: paymentMethod,
-    };
+    } else {
+      products = cartController.getCartList.map((item) {
+        return {
+          ApiParams.product: item.product.id,
+          ApiParams.quantity: item.quantity,
+        };
+      }).toList();
+
+       requestBody = {
+        ApiParams.products: products,
+        ApiParams.deliveryAddressId: deliveryAddressId,
+        ApiParams.deliverySpeed: deliverySpeed,
+        ApiParams.paymentMethod: paymentMethod,
+      };
+    }
+
 
 
     ApiClient().postRequest(
@@ -73,7 +96,6 @@ class CartCheckListController extends GetxController {
           final response = data as Map<String, dynamic>;
           String razorpayOrderId = response['razorpayOrder']['id'];
           int amount = response['razorpayOrder']['amount'];
-          PaymentController paymentController = Get.find<PaymentController>();
 
           final customerType = profileController.profileData.value?.customerType ?? ApiParams.b2b;
           int finalAmount;
@@ -104,6 +126,7 @@ class CartCheckListController extends GetxController {
     required String razorpayOrderId,
     required String razorpayPaymentId,
     required String razorpaySignature,
+    required bool isSubcribe,
   }) {
     isCheckoutLoading(true);
     
@@ -120,15 +143,50 @@ class CartCheckListController extends GetxController {
         onSuccessCallback: (data) {
           final response = data as Map<String, dynamic>;
           String message = response['message'] ?? 'Payment verified successfully';
-          
+
+          String currentTime = DateTime.now().toIso8601String();
+
           Constant().showCommonSnackBar(message: message, isError: false);
           isCheckoutLoading(false);
-          
-          // Navigate to success screen after verification
-          // Get.to(() => CheckoutSuccessScreen());
+
+          if(isSubcribe){
+            if (subscriptionController
+                .subscriptionPlansData
+                .value
+                ?.subscriptionPlans
+                ?.isNotEmpty ==
+                true) {
+              String planId = currentSubscriptionPlanId.value;
+              final subscriptionRequest =
+              SubscribePlanRequestModel(
+                startDate: currentTime,
+                deliveryAddress:
+                "123 Main St, City",
+                pincode: "123456",
+                customerContactNumber:
+                "9876543210",
+                paymentMethod: "cash_on_delivery",
+              );
+
+              subscriptionController
+                  .subscribePlan(
+                requestData: subscriptionRequest,
+                subscriptionsId: planId,
+              );
+            } else {
+              Constant().showCommonSnackBar(
+                  message:
+                  "No subscription plans availa ble",
+                  isError: true);
+            }
+            subscriptionController.isSubscribeLoading(false);
+          }else{
+            Get.to(() => CheckoutSuccessScreen());
+          }
         },
         onErrorCallback: (error, statusCode) {
           isCheckoutLoading(false);
+          subscriptionController.isSubscribeLoading(false);
           Constant().showCommonSnackBar(message: error, isError: true);
         },
       ),

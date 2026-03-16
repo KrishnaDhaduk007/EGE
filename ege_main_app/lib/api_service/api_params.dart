@@ -28,6 +28,7 @@ class ApiParams {
   static const String role = "role";
   static const String product = "product";
   static const String products = "products";
+  static const String subscriptionPlanId = "subscriptionPlanId";
   static const String quantity = "quantity";
   static const String received = "received";
   static const String green = "green";
