@@ -22,6 +22,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../farmer/controller/payment/farmer_payment_controller.dart';
+import '../../../controller/cart_checklist/cart_check_list_controller.dart';
+
 class CustomerMobileSubscriptionScreen extends StatefulWidget {
   const CustomerMobileSubscriptionScreen({super.key});
 
@@ -39,6 +42,9 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
   final RxString selectedPlanName = ''.obs;
   final RxString selectedStartDate = ''.obs;
   final RxString selectedEndDate = ''.obs;
+  final CartCheckListController cartCheckListController =
+  Get.put(CartCheckListController());
+  final RxString selectedSubscriptionId = ''.obs;
 
   String getFirstProfileAddress() {
     final profile = profileController.profileData.value;
@@ -141,6 +147,8 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                       if (dateRange != null) {
                         showSubscriptionList.value = true;
                         selectedPlanName.value = plan.name ?? "";
+                        selectedSubscriptionId.value = plan.id ?? "";
+
                         selectedStartDate.value = startDate;
                         selectedEndDate.value = endDate;
                         subscriptionController.setSelectedPlanProducts(plan.name ?? "");
@@ -406,22 +414,17 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
                             text: AppTexts.subscribeVitaminAPack,
                             isLoading: subscriptionController.isSubscribeLoading.value,
                             onPressed: () {
-                              if (subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.isNotEmpty == true) {
-                                final selectedPlan = subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.firstWhere((plan) => plan.name == selectedPlanName.value);
-
-                                final subscriptionRequest = SubscribePlanRequestModel(
-                                  startDate: selectedStartDate.value,
-                                  endDate: selectedEndDate.value,
-                                  deliveryAddress: (selectedPlan?.deliveryAddress?.isNotEmpty == true) ? selectedPlan!.deliveryAddress! : getFirstProfileAddress(),
-                                  pincode: (selectedPlan?.pincode?.isNotEmpty == true) ? selectedPlan!.pincode! : getFirstProfilePinCode(),
-                                  customerContactNumber: (selectedPlan?.customerContactNumber?.isNotEmpty == true) ? selectedPlan!.customerContactNumber! : getProfileContactNumber(),
-                                  paymentMethod: selectedPlan?.paymentMethod ?? "razorpay",
+                              subscriptionController.isSubscribeLoading(true);
+                              Future.delayed(const Duration(milliseconds: 100), () {
+                                cartCheckListController.checkoutPayment(
+                                  subscriptionPlanId: selectedSubscriptionId.value,
+                                  deliveryAddressId: "695b6c8ee657836f794336fd",
+                                  deliverySpeed: "regular",
+                                  paymentMethod: "razorpay",
+                                  isSubcribe: true,
                                 );
 
-                                subscriptionController.subscribePlan(requestData: subscriptionRequest, subscriptionsId: selectedPlan?.id ?? "");
-                              } else {
-                                Constant().showCommonSnackBar(message: AppTexts.noSubscriptionPlansAvailable, isError: true);
-                              }
+                              });
                             },
                           );
                         },
@@ -495,6 +498,22 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
 
                         print("Selected Plan Name: ${plan?.name}");
                         print("Selected Plan ID: $planId");
+
+                        final subscriptionRequest =
+                        SubscribePlanRequestModel(
+                          startDate: DateTime.now().toIso8601String(),
+                          deliveryAddress:
+                          "123 Main St, City",
+                          pincode: "123456",
+                          customerContactNumber:
+                          "9876543210",
+                          paymentMethod: "cash_on_delivery",
+                        );
+                        subscriptionController
+                            .subscribePlan(
+                          requestData: subscriptionRequest,
+                          subscriptionsId: planId.toString(),
+                        );
 
                         Get.to(() => CustomerMobileManageSubscriptionScreen(subscriptionId: "$planId"));
                         // Get.to(() => CustomerMobileManageSubscriptionScreen(subscriptionId: "${subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.firstWhere((plan) => plan.name == selectedPlanName.value).id}"));
