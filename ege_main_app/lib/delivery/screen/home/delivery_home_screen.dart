@@ -42,34 +42,21 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   var customerLatitude = Rx<double?>(null);
   var customerLongitude = Rx<double?>(null);
   var isGeocodingLoading = false.obs;
-  
-  // StreamSubscription<void>? _orderStreamSubscription;
 
   @override
   void initState() {
     super.initState();
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-      initData();
-      // _startOrderStream();
-    // });
+    initData();
   }
 
   @override
   void dispose() {
-    // _orderStreamSubscription?.cancel();
     super.dispose();
   }
 
-  // void _startOrderStream() {
-  //   _orderStreamSubscription = Stream.periodic(Duration(seconds: 3), (count) {
-  //     final status = dHomeController.getStatusFromIndex(dHomeController.selectStatusIndex.value);
-  //     dHomeController.getDeliveryOrders(status: status);
-  //   }).listen((_) {});
-  // }
-
   initData() {
     final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
-    if(storedToken == null){
+    if (storedToken == null) {
       Get.offAll(MobileLoginScreen1());
     }
     dHomeController.updateAvailabilityFromProfile();
@@ -105,11 +92,11 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
             children: [
               Spacing.height(30),
               _availabilityButton(),
-               _statisticsSection(),
+              _statisticsSection(),
               Obx(() {
                 return deliveryProfileController.profileData.value?.availability != AppTexts.available
-                    ? SizedBox.shrink()
-                    : _dailyDeliveriesCap();
+                    || dHomeController.selectStatusIndex.value != 0
+                    ? SizedBox.shrink() : _dailyDeliveriesCap();
               }),
               Spacing.height(10),
               _deliveryTabs(),
@@ -127,10 +114,10 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
       child: Obx(() {
         final isProfileAvailable = deliveryProfileController.profileData.value?.availability == AppTexts.available;
         final availabilityStatus = isProfileAvailable ? AppTexts.on : AppTexts.off;
-        
+
         return CommonButton(
           width: double.infinity,
-          text: 'Availability "$availabilityStatus"',
+          text: '${AppTexts.availability} "$availabilityStatus"',
           rightIcon: Padding(
             padding: EdgeInsets.only(left: 90.w),
             child: FlutterSwitch(
@@ -155,165 +142,152 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
   }
 
   Widget _statisticsSection() {
-    return Obx(() {
-      final isLoading = dHomeController.isStatisticsLoading.value;
-      final getStatisticsData = dHomeController.getStatisticsData.value;
+    return Obx(
+      () {
+        final isLoading = dHomeController.isStatisticsLoading.value;
+        final getStatisticsData = dHomeController.getStatisticsData.value;
 
-      if (isLoading) {
-        return _statisticsShimmer();
-      }
+        if (isLoading) {
+          return _statisticsShimmer();
+        }
 
-      return Padding(
-        padding: AppDimensions.paddingAllSmall,
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CommonText(
-                  text: AppTexts.statistics,
-                  fontSize: AppDimensions.fontXMedium,
-                  color: AppColors.backGroundColor,
-                  fontWeight: AppFontWeights.bold,
-                ),
-                getSvgImage(
-                  'more_filter.svg',
-                  color: AppColors.backGroundColor,
-                  width: 24.w,
-                  height: 24.h,
-                ),
-              ],
-            ),
-            Spacing.height(16),
-            Row(
-              children: [
-                // Expanded(
-                //   child: PerformanceCard(
-                //     title: AppTexts.netIncome,
-                //     value: "₹${getStatisticsData?.netIncome ?? '0'}",
-                //     // value: "₹8,245.00",
-                //     change: 0,
-                //     changeColor: AppColors.pinkMagenta,
-                //     image: "dollar_circle_image.svg",
-                //   ),
-                // ),
-                Expanded(
-                  child: PerformanceCard(
-                    title: AppTexts.totalDeliveries,
-                    value: "₹${getStatisticsData?.totalDeliveries ?? '0'}",
-                    change: 0,
-                    changeColor: AppColors.primaryPink,
-                    image: "shopping_image.svg",
-                  ),
-                ),
-                Spacing.width(15),
-                Expanded(
-                  child: PerformanceCard(
-                    title: AppTexts.pending,
-                    value: "${getStatisticsData?.pendingDeliveries ?? '0'}",
-                    change: 0,
-                    changeColor: AppColors.pinkMagenta,
-                    image: "ticket_icon.svg",
-                  ),
-                ),
-              ],
-            ),
-            Spacing.height(16),
-            Row(
-              children: [
-                Expanded(
-                  child: PerformanceCard(
-                    title: AppTexts.completed,
-                    value: "${getStatisticsData?.completedDeliveries ?? '0'}",//value: "12",
-                    change: 0,
-                    changeColor: AppColors.primaryPink,
-                    image: "completed_icon.svg",
-                  ),
-                ),
-                Spacing.width(15),
-                Expanded(
-                  child: SizedBox.shrink(),
-                ),
-              ],
-            ),
-          ],
-        ),
-      );
-    },);
-  }
-
-  Widget _dailyDeliveriesCap() {
-    return Padding(
-        padding: AppDimensions.paddingAllMedium,
-        child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: AppDimensions.paddingLarge - 2,
-            vertical: AppDimensions.paddingMedium,
-          ),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(30.r),
-            gradient: LinearGradient(
-              colors: [
-                Color(0xffF8C9E1),
-                Color(0xffF9D7E9),
-                Color(0xffFCECF5),
-                Color(0xffFFFDFE),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        return Padding(
+          padding: AppDimensions.paddingAllSmall,
+          child: Column(
             children: [
-              CommonText(
-                text: AppTexts.dailyDeliveriesCapacity,
-                color: AppColors.pinkMagenta,
-                fontWeight: AppFontWeights.bold,
-                fontSize: AppDimensions.fontSmall,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  CommonText(
+                    text: AppTexts.statistics,
+                    fontSize: AppDimensions.fontXMedium,
+                    color: AppColors.backGroundColor,
+                    fontWeight: AppFontWeights.bold,
+                  ),
+                  getSvgImage('more_filter.svg', color: AppColors.backGroundColor, width: 24.w, height: 24.h),
+                ],
               ),
-              // const Spacer(),
+              Spacing.height(16),
               Row(
                 children: [
-                  _capacityButton(Icons.remove, dHomeController.decrementCapacity),
-                  Spacing.width(12),
-                  Obx(() => CommonText(
-                    text: "${dHomeController.dailyCapacity.value}",
-                    color: AppColors.buttonColor,
-                    fontWeight: FontWeight.bold,
-                    fontSize: AppDimensions.fontSmall,
-                  )),
-                  Spacing.width(12),
-                  _capacityButton(Icons.add, dHomeController.incrementCapacity),
+                  Expanded(
+                    child: PerformanceCard(
+                      title: AppTexts.totalDeliveries,
+                      value: "₹${getStatisticsData?.totalDeliveries ?? '0'}",
+                      change: 0,
+                      changeColor: AppColors.primaryPink,
+                      image: "shopping_image.svg",
+                    ),
+                  ),
+                  Spacing.width(15),
+                  Expanded(
+                    child: PerformanceCard(
+                      title: AppTexts.pending,
+                      value: "${getStatisticsData?.pendingDeliveries ?? '0'}",
+                      change: 0,
+                      changeColor: AppColors.pinkMagenta,
+                      image: "ticket_icon.svg",
+                    ),
+                  ),
+                ],
+              ),
+              Spacing.height(16),
+              Row(
+                children: [
+                  Expanded(
+                    child: PerformanceCard(
+                      title: AppTexts.completed,
+                      value: "${getStatisticsData?.completedDeliveries ?? '0'}", //value: "12",
+                      change: 0,
+                      changeColor: AppColors.primaryPink,
+                      image: "completed_icon.svg",
+                    ),
+                  ),
+                  Spacing.width(15),
+                  Expanded(
+                    child: SizedBox.shrink(),
+                  ),
                 ],
               ),
             ],
           ),
-        ),
-      );
+        );
+      },
+    );
   }
 
-  Widget _capacityButton(IconData icon, VoidCallback onTap) {
+  Widget _dailyDeliveriesCap() {
+    return Padding(
+      padding: AppDimensions.paddingAllMedium,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: AppDimensions.paddingLarge - 2, vertical: AppDimensions.paddingMedium),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(30.r),
+          gradient: LinearGradient(
+            colors: [Color(0xffF8C9E1), Color(0xffF9D7E9), Color(0xffFCECF5), Color(0xffFFFDFE)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            CommonText(
+              text: AppTexts.dailyDeliveriesCapacity,
+              color: AppColors.pinkMagenta,
+              fontWeight: AppFontWeights.bold,
+              fontSize: AppDimensions.fontSmall,
+            ),
+            // const Spacer(),
+            Row(
+              children: [
+                _capacityButton(Icons.remove, dHomeController.decrementCapacity, dHomeController.dailyCapacity.value <= 0 ? AppColors.closeColor : AppColors.pinkMagenta),
+                Spacing.width(12),
+                Obx(() => CommonText(
+                      text: "${dHomeController.dailyCapacity.value}",
+                      color: AppColors.buttonColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: AppDimensions.fontSmall,
+                    )),
+                Spacing.width(12),
+                _capacityButton(Icons.add, () {
+                  int maxLimit = dHomeController.deliveryOrders.length;
+
+                  if (dHomeController.dailyCapacity.value >= maxLimit) {
+                    Constant().showCommonSnackBar(message: "You cannot set more than $maxLimit deliveries", isError: true);
+                    return;
+                  }
+
+                  dHomeController.incrementCapacity();
+                }, dHomeController.dailyCapacity.value >= dHomeController.deliveryOrders.length ? AppColors.closeColor : AppColors.pinkMagenta),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _capacityButton(IconData icon, VoidCallback onTap, Color color) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: 22.w,
         height: 22.h,
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.countingBorderColor),
-          borderRadius: BorderRadius.circular(6.r),
-        ),
-        child: Icon(icon, size: 16.sp, color: AppColors.pinkMagenta),
+        decoration: BoxDecoration(border: Border.all(color: AppColors.countingBorderColor), borderRadius: BorderRadius.circular(6.r)),
+        child: Icon(icon, size: 16.sp, color: color),
       ),
     );
   }
 
   Widget _deliveryTabs() {
-    return Obx(() => deliveryProfileController.profileData.value?.availability == AppTexts.offline ? Container() : CommonTabsFilterBar(
-      tabs: dHomeController.deliveryHeaderList,
-      selectedIndex: dHomeController.selectStatusIndex.value,
-      onTap: (index) => dHomeController.selectItem(index),
-    ));
+    return Obx(() => deliveryProfileController.profileData.value?.availability == AppTexts.offline
+        ? Container()
+        : CommonTabsFilterBar(
+            tabs: dHomeController.deliveryHeaderList,
+            selectedIndex: dHomeController.selectStatusIndex.value,
+            onTap: (index) => dHomeController.selectItem(index),
+          ));
   }
 
   Widget _deliverySectionList() {
@@ -324,55 +298,61 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
 
       if (dHomeController.isOrdersLoading.value) {
         return Padding(
-          padding:EdgeInsets.only(top: 40.0.h),
+          padding: EdgeInsets.only(top: 40.0.h),
           child: CommonLoader(),
         );
       }
 
       if (dHomeController.deliveryOrders.isEmpty) {
-        return Padding(
-          padding:EdgeInsets.only(top: 40.0.h),
-          child:NoDataFound(message:AppTexts.noOrdersFound)
-        );
+        return Padding(padding: EdgeInsets.only(top: 40.0.h), child: NoDataFound(message: AppTexts.noOrdersFound));
       }
 
       return ListView.builder(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemCount: dHomeController.deliveryOrders.length,
+        itemCount: dHomeController.selectStatusIndex.value == 0
+            ? dHomeController.deliveryOrders.length.clamp(0, dHomeController.dailyCapacity.value)
+            : dHomeController.deliveryOrders.length,
         itemBuilder: (context, index) {
           final order = dHomeController.deliveryOrders[index];
           final product = order.products.isNotEmpty ? order.products[0].product : null;
 
-          return DeliverOrderCard(
-            orderName: "Order #${order.id}",
-            status: order.trackingStatus,
-            productName: product?.name ?? "-",
-            imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
-            quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
-            totalPrice: order.totalAmount,
-            isMoreItems: order.products.length > 1,
-            buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
-            distance: order.deliveryDistance,
-            onPayNow: () {
-              if (dHomeController.selectStatusIndex.value == 3) {
-                WidgetsBinding.instance.addPostFrameCallback((_) async {
-                  await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
-
-                  await Future.delayed(Duration(milliseconds: 100));
-
-                  Get.to(() => OrderCheckScreen(
-                    isStartDelivery: true,
-                    orderId: order.id,
-                    deliveryLatitude: customerLatitude.value,
-                    deliveryLongitude: customerLongitude.value,
-                    deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,trackingStatus: order.trackingStatus,
-                  ));
-                });
-              } else {
-                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen,distance: order.deliveryDistance ?? 0.0));
-              }
+          return GestureDetector(
+            onTap: () {
+              Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliveryHomeScreen, distance: order.deliveryDistance ?? 0.0));
             },
+            child: DeliverOrderCard(
+              orderName: "${AppTexts.order} #${order.id}",
+              status: order.trackingStatus,
+              productName: product?.name ?? "-",
+              imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
+              quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
+              totalPrice: order.totalAmount,
+              isMoreItems: order.products.length > 1,
+              moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
+              buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
+              distance: order.deliveryDistance,
+              onPayNow: () {
+                if (dHomeController.selectStatusIndex.value == 3) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) async {
+                    await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
+
+                    await Future.delayed(Duration(milliseconds: 100));
+
+                    Get.to(() => OrderCheckScreen(
+                          isStartDelivery: true,
+                          orderId: order.id,
+                          deliveryLatitude: customerLatitude.value,
+                          deliveryLongitude: customerLongitude.value,
+                          deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,
+                          trackingStatus: order.trackingStatus,
+                        ));
+                  });
+                } else {
+                  Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen, distance: order.deliveryDistance ?? 0.0));
+                }
+              },
+            ),
           );
         },
       );
@@ -391,20 +371,12 @@ Widget _statisticsShimmer() {
             Shimmer.fromColors(
               baseColor: Colors.grey[50]!,
               highlightColor: Colors.grey[50]!,
-              child: Container(
-                width: 100.w,
-                height: 20.h,
-                color: AppColors.backGroundColor,
-              ),
+              child: Container(width: 100.w, height: 20.h, color: AppColors.backGroundColor),
             ),
             Shimmer.fromColors(
               baseColor: Colors.grey[50]!,
               highlightColor: Colors.grey[50]!,
-              child: Container(
-                width: 24.w,
-                height: 24.h,
-                color: AppColors.backGroundColor,
-              ),
+              child: Container(width: 24.w, height: 24.h, color: AppColors.backGroundColor),
             ),
           ],
         ),
@@ -419,10 +391,7 @@ Widget _statisticsShimmer() {
                   highlightColor: Colors.grey[50]!,
                   child: Container(
                     height: 100.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.backGroundColor,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                    decoration: BoxDecoration(color: AppColors.backGroundColor, borderRadius: BorderRadius.circular(12.r)),
                   ),
                 ),
               ),
@@ -440,10 +409,7 @@ Widget _statisticsShimmer() {
                   highlightColor: Colors.grey[50]!,
                   child: Container(
                     height: 100.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.backGroundColor,
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+                    decoration: BoxDecoration(color: AppColors.backGroundColor, borderRadius: BorderRadius.circular(12.r)),
                   ),
                 ),
               ),

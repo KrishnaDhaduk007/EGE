@@ -1,4 +1,3 @@
-
 import 'package:ege_main_app/api_service/api_params.dart';
 import 'package:ege_main_app/customer/widgets/common_app_bar.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
@@ -41,9 +40,8 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     super.initState();
     dHomeController = Get.put(DeliveryHomeController(), tag: ApiParams.deliverScreen);
     
-    // Show collected tab if coming from collectOrder, otherwise show all orders
     if (widget.showCollectedTab) {
-      dHomeController.selectStatusIndex.value = 3; // Collected index
+      dHomeController.selectStatusIndex.value = 3;
       dHomeController.getDeliveryOrders(status: 'collected');
     } else {
       dHomeController.selectStatusIndex.value = 0;
@@ -98,14 +96,6 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
     );
   }
 
-  // Widget _deliveryTabs() {
-  //   return Obx(() => CommonTabsFilterBar(
-  //     tabs: dHomeController.deliveryHeaderList,
-  //     selectedIndex: dHomeController.selectStatusIndex.value,
-  //     onTap: (index) => dHomeController.selectItem(index),
-  //   ));
-  // }
-
   Widget _deliveryTabs() {
     return Obx(() => deliveryProfileController.profileData.value?.availability == AppTexts.offline ? Container() : CommonTabsFilterBar(
       tabs: dHomeController.deliveryHeaderList,
@@ -125,96 +115,60 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
       }
 
       if (dHomeController.isOrdersLoading.value) {
-        return Center(
-          child: Padding(
-            padding: EdgeInsets.only(top: 40.0.h),
-            child: CommonLoader(),
-          ),
-        );
+        return Center(child: Padding(padding: EdgeInsets.only(top: 40.0.h), child: CommonLoader()));
       }
 
       if (dHomeController.deliveryOrders.isEmpty) {
-        return Center(
-          child: Padding(
-            padding: EdgeInsets.only(top: 40.0.h),
-            child: NoDataFound(message: AppTexts.noOrdersFound),
-          ),
-        );
+        return Center(child: Padding(padding: EdgeInsets.only(top: 40.0.h), child: NoDataFound(message: AppTexts.noOrdersFound)));
       }
 
-      return Obx(() => ListView.builder(
+      return ListView.builder(
         physics: const BouncingScrollPhysics(),
-        itemCount: dHomeController.deliveryOrders.length,
+        itemCount: dHomeController.selectStatusIndex.value == 0
+            ? dHomeController.deliveryOrders.length.clamp(0, dHomeController.dailyCapacity.value)
+            : dHomeController.deliveryOrders.length,
         itemBuilder: (context, index) {
           final order = dHomeController.deliveryOrders[index];
           final product = order.products.isNotEmpty ? order.products[0].product : null;
 
-          return DeliverOrderCard(
-            orderName: "Order #${order.id}",
-            status: order.trackingStatus,
-            productName: product?.name ?? "-",
-            imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
-            quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
-            totalPrice: order.totalAmount,
-            // isMoreItems: false,
-            isMoreItems: order.products.length > 1,
-            distance: order.deliveryDistance,
-            buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
-            onPayNow: () {
-              if (dHomeController.selectStatusIndex.value == 3) {
-                WidgetsBinding.instance.addPostFrameCallback((_) async {
-                  // Get coordinates from deliveryAddress using geocoding
-                  await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
-                  
-                  await Future.delayed(Duration(milliseconds: 100));
-                  
-                  Get.to(() => OrderCheckScreen(
-                    isStartDelivery: true,
-                    orderId: order.id,
-                    deliveryLatitude: customerLatitude.value,
-                    deliveryLongitude: customerLongitude.value,
-                    deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,trackingStatus: order.trackingStatus,
-                  ));
-                });
-              } else {
-                Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen,distance: order.deliveryDistance ?? 0.0,));
-              }
+          return GestureDetector(
+            onTap: () {
+              Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen, distance: order.deliveryDistance ?? 0.0));
             },
+            child: DeliverOrderCard(
+              orderName: "Order #${order.id}",
+              status: order.trackingStatus,
+              productName: product?.name ?? "-",
+              imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
+              quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
+              totalPrice: order.totalAmount,
+              isMoreItems: order.products.length > 1,
+              distance: order.deliveryDistance,
+              moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
+              buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
+              onPayNow: () {
+                if (dHomeController.selectStatusIndex.value == 3) {
+                  WidgetsBinding.instance.addPostFrameCallback((_) async {
+                    await _getCustomerLocationFromAddress(order.deliveryAddress ?? '');
+                    
+                    await Future.delayed(Duration(milliseconds: 100));
+                    
+                    Get.to(() => OrderCheckScreen(
+                      isStartDelivery: true,
+                      orderId: order.id,
+                      deliveryLatitude: customerLatitude.value,
+                      deliveryLongitude: customerLongitude.value,
+                      deliveryMobileNumber: order.deliveryAddressId?.phone ?? order.user?.mobile,trackingStatus: order.trackingStatus,
+                    ));
+                  });
+                } else {
+                  Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliverScreen,distance: order.deliveryDistance ?? 0.0,));
+                }
+              },
+            ),
           );
         },
-      ));
+      );
     });
   }
-
-  // Widget _deliveryListView() {
-  //   return Expanded(
-  //     child: ListView.builder(
-  //       shrinkWrap: true,
-  //       physics: BouncingScrollPhysics(),
-  //       itemCount: orders.length,
-  //       itemBuilder: (context, index) {
-  //         final order = orders[index];
-  //         return DeliverOrderCard(
-  //           orderName: order["orderName"],
-  //           status: order["status"],
-  //           productName: order["productName"],
-  //           imageUrl: order["imageUrl"],
-  //           quantity: order["quantity"],
-  //           totalPrice: order["totalPrice"] ?? 0.0,
-  //           isMoreItems: order["moreItem"],
-  //           isCarbonShowImage: order["isCarbonShowImage"],
-  //           buttonText: isStartDelivery ? "Start Delivery" : "Check Order",
-  //           onPayNow: () {
-  //             if(isStartDelivery){
-  //               Get.to(() => OrderCheckScreen(isStartDelivery: isStartDelivery));
-  //             } else {
-  //               Get.to(() => DOrderSummaryScreen());
-  //             }
-  //             },
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
-
 }

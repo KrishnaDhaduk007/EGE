@@ -50,6 +50,7 @@ class CustomerMobileMyOrderCard extends StatelessWidget {
         builder: (context) {
           return Obx(() {
             return DeliveryReviewSheet(
+              isAddReviewButton: true,
               isReviewLoading: deliveryController.isReviewLoading.value,
               writeReviewController: _writeReviewController,
               reviewOnPressed: (photo, reviewText) {

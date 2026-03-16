@@ -18,6 +18,7 @@ class DeliverOrderCard extends StatelessWidget {
   final dynamic totalPrice;
   final VoidCallback onPayNow;
   final bool isMoreItems;
+  final int moreItemsCount;
   final bool isCarbonShowImage;
   final String buttonText;
   final double? distance;
@@ -32,6 +33,7 @@ class DeliverOrderCard extends StatelessWidget {
     required this.totalPrice,
     required this.onPayNow,
      this.isMoreItems = false,
+     this.moreItemsCount = 0,
      this.isCarbonShowImage = false,
     this.buttonText = AppTexts.checkOrder,
     this.distance,
@@ -159,7 +161,7 @@ class DeliverOrderCard extends StatelessWidget {
                 Row(
                   children: [
                     CommonText(
-                      text: '2 ${AppTexts.moreItem}',
+                      text: '$moreItemsCount ${AppTexts.moreItem}',
                       fontSize: AppDimensions.fontSmall,
                       fontWeight: AppFontWeights.medium,
                       color: AppColors.buttonColor,

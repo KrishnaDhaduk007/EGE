@@ -924,6 +924,7 @@ class AppTexts {
   static const String whiteOnions = "White onions";
   static const String centralAsia = "Central Asia";
   static const String share = "Share";
+  static const String availability = "Availability";
   static const String on = "ON";
   static const String off = "OFF";
   static const String createYourAccount = "Create your account";

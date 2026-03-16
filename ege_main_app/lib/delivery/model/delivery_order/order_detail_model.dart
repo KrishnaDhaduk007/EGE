@@ -20,13 +20,13 @@ class OrderDetail {
   final String? farmer;
   final String? farmerStatus;
   final List<OrderProductDetail> products;
-  final double totalAmount;
+  final dynamic totalAmount;
   final String? purchaseNumber;
   final String? receiptNumber;
-  final double subscriptionBenefit;
+  final dynamic subscriptionBenefit;
   final String? coupon;
   final String? couponCode;
-  final double discountAmount;
+  final dynamic discountAmount;
   final String status;
   final String trackingStatus;
   final String paymentStatus;
@@ -48,8 +48,8 @@ class OrderDetail {
   final String? preferredDeliveryTime;
   final String? rescheduledDeliveryTime;
   final String? customerNotes;
-  final double? deliveryDistance;
-  final double? co2SavedGrams;
+  final dynamic deliveryDistance;
+  final dynamic co2SavedGrams;
   final String? co2CalculatedAt;
   final String orderType;
   final String? deliverySpeed;
@@ -59,8 +59,8 @@ class OrderDetail {
   final String updatedAt;
   final String? carbonImpact;
   final String? shipmentLabel;
-  final double? originalSubtotal;
-  final double? subtotal;
+  final dynamic? originalSubtotal;
+  final dynamic? subtotal;
 
   OrderDetail({
     this.currentLocation,
@@ -191,13 +191,13 @@ class UserDetail {
   final String customerType;
   final String availability;
   final String farmerApprovalStatus;
-  final int dailyDeliveryCapacity;
+  final dynamic dailyDeliveryCapacity;
   final String? language;
   final String? referredBy;
-  final double referralEarnings;
+  final dynamic referralEarnings;
   final String status;
   final List<dynamic> heardFrom;
-  final double profileRating;
+  final dynamic profileRating;
   final List<String> addresses;
   final List<dynamic> bankAccounts;
   final List<dynamic> vehicles;
@@ -297,8 +297,8 @@ class UserDetail {
 
 class OrderProductDetail {
   final ProductDetail product;
-  final int quantity;
-  final double price;
+  final dynamic quantity;
+  final dynamic price;
   final String id;
 
   OrderProductDetail({
@@ -321,15 +321,15 @@ class OrderProductDetail {
 class ProductDetail {
   final CarbonFootprint? carbonFootprint;
   final NutritionInfo? nutritionInfo;
-  final double retailMarkupPercent;
+  final dynamic retailMarkupPercent;
   final String id;
   final String name;
-  final double totalStockKg;
-  final double reservedKg;
-  final double soldKg;
-  final double seasonalCapacity;
+  final dynamic totalStockKg;
+  final dynamic reservedKg;
+  final dynamic soldKg;
+  final dynamic seasonalCapacity;
   final List<String> productSKUs;
-  final double pricePerKg;
+  final dynamic pricePerKg;
   final List<String> images;
   final Map<String, dynamic>? barcodeMetadata;
   final String? barcodeValue;
@@ -339,15 +339,15 @@ class ProductDetail {
   final String category;
   final String userId;
   final String? sourceLocation;
-  final double averageRating;
-  final int ratingCount;
+  final dynamic averageRating;
+  final dynamic ratingCount;
   final List<dynamic> ratings;
   final bool notify;
   final bool isMostSelling;
   final String? expiryDate;
   final String? coldStorageId;
-  final double averageCo2Rating;
-  final int co2RatingCount;
+  final dynamic averageCo2Rating;
+  final dynamic co2RatingCount;
   final String? flashSaleEndTime;
   final String createdAt;
   final String updatedAt;
@@ -434,7 +434,7 @@ class ProductDetail {
 }
 
 class CarbonFootprint {
-  final int rating;
+  final dynamic rating;
   final String tag;
 
   CarbonFootprint({
@@ -451,13 +451,13 @@ class CarbonFootprint {
 }
 
 class NutritionInfo {
-  final double energyKj;
-  final double proteinG;
-  final double carbohydrateG;
-  final double sugarsG;
-  final double dietaryFiberG;
-  final double sodiumMg;
-  final double servingSizeG;
+  final dynamic energyKj;
+  final dynamic proteinG;
+  final dynamic carbohydrateG;
+  final dynamic sugarsG;
+  final dynamic dietaryFiberG;
+  final dynamic sodiumMg;
+  final dynamic servingSizeG;
 
   NutritionInfo({
     required this.energyKj,
@@ -506,13 +506,13 @@ class DeliveryPartner {
   final String customerType;
   final String availability;
   final String farmerApprovalStatus;
-  final int dailyDeliveryCapacity;
+  final dynamic dailyDeliveryCapacity;
   final String? language;
   final String? referredBy;
-  final double referralEarnings;
+  final dynamic referralEarnings;
   final String status;
   final List<dynamic> heardFrom;
-  final double profileRating;
+  final dynamic profileRating;
   final List<dynamic> addresses;
   final List<String> bankAccounts;
   final List<dynamic> vehicles;
@@ -591,11 +591,11 @@ class DeliveryAddressId {
   final String postalCode;
   final String country;
   final String phone;
-  final double latitude;
-  final double longitude;
+  final dynamic latitude;
+  final dynamic longitude;
   final String createdAt;
   final String updatedAt;
-  final int v;
+  final dynamic v;
 
   DeliveryAddressId({
     required this.id,
@@ -637,8 +637,8 @@ class DeliveryAddressId {
 }
 
 class CurrentLocation {
-  final double? latitude;
-  final double? longitude;
+  final dynamic latitude;
+  final dynamic longitude;
 
   CurrentLocation({
     this.latitude,

@@ -15,7 +15,8 @@ class DeliveryReviewSheet extends StatefulWidget {
   final void Function(File? photo, String reviewText)? reviewOnPressed;
   final TextEditingController writeReviewController;
   final bool isReviewLoading;
-  const DeliveryReviewSheet({super.key,this.reviewOnPressed,required this.writeReviewController,required this.isReviewLoading});
+  final bool? isAddReviewButton;
+  const DeliveryReviewSheet({super.key,this.reviewOnPressed,required this.writeReviewController,required this.isReviewLoading,  this.isAddReviewButton = false});
 
   @override
   State<DeliveryReviewSheet> createState() => _DeliveryReviewSheetState();
@@ -126,7 +127,7 @@ class _DeliveryReviewSheetState extends State<DeliveryReviewSheet> {
             // Button
             CommonButton(
               width: double.infinity,
-              text: 'Complete Delivery',
+              text: (widget.isAddReviewButton ?? false) ? "Add Review" : 'Complete Delivery',
               backgroundColor: AppColors.pinkMagenta,
               textColor: AppColors.backGroundColor,
               isLoading: widget.isReviewLoading,
