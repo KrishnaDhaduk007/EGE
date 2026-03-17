@@ -252,6 +252,7 @@ class ProductSearchController extends GetxController {
 
   RxBool isRecentSearchesLoading = false.obs;
   RxList<RecentTerm> recentSearchesList = <RecentTerm>[].obs;
+  RxList<RecentProduct> recentProductList = <RecentProduct>[].obs;
   RecentSearchesModel? recentSearchesResponse;
 
   RxBool isDeleteRecentSearchLoading = false.obs;
@@ -304,6 +305,7 @@ class ProductSearchController extends GetxController {
           recentSearchesResponse = RecentSearchesModel.fromJson(response);
           if (recentSearchesResponse?.recentTerms != null) {
             recentSearchesList.value = recentSearchesResponse!.recentTerms!;
+            recentProductList.value = recentSearchesResponse!.recentProducts!;
           }
           isRecentSearchesLoading(false);
         },

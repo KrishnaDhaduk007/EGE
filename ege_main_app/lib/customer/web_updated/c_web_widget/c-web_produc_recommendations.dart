@@ -39,6 +39,8 @@ class ProductRecommendationsView extends StatelessWidget {
   final void Function()? onLongTap;
   final bool Function(Map<String, String>)? isSelected;
   final EdgeInsetsGeometry? padding;
+  final void Function()? onPressed;
+  final bool? isGridView;
 
   const ProductRecommendationsView({
     super.key,
@@ -59,8 +61,9 @@ class ProductRecommendationsView extends StatelessWidget {
     this.isShowSelection,
     this.onSelectionTap,
     this.onLongTap,
+    this.isGridView,
     this.isSelected,this.productsDetailController,
-    this.isRatingShow, this.padding,
+    this.isRatingShow, this.padding, this.onPressed,
   });
 
   double _cardWidth(double w, bool isTablet) {
@@ -102,7 +105,11 @@ class ProductRecommendationsView extends StatelessWidget {
         if ((showHeader ?? false) && cWebHomeController != null)
           _recommendationsHeaderBar(isMobile),
         Spacing.height(isMobile ? 16 : 32),
-             _desktopListView(filteredProducts, w, isTablet, context, isRatingShow: isRatingShow ?? true),
+        (isGridView ?? false)
+            ? _gridView(filteredProducts, w, context, onPressed,
+            isRatingShow: isRatingShow ?? true)
+            : _desktopListView(filteredProducts, w, isTablet, context, onPressed,
+            isRatingShow: isRatingShow ?? true),
       ],
     );
   }
@@ -133,30 +140,61 @@ class ProductRecommendationsView extends StatelessWidget {
       ],
     );
   }
-  Widget _desktopListView(List<Map<String, String>> filteredProducts, double w, bool isTablet, BuildContext context, {bool isRatingShow = true}) {
-    final listHeight = w >= 1024 
+  Widget _desktopListView(List<Map<String, String>> filteredProducts, double w, bool isTablet, BuildContext context,void Function()? onPressed, {bool isRatingShow = true} ) {
+    final listHeight = w >= 1024
         ? (isRatingShow ? MediaQuery.of(context).size.height * 0.36 : MediaQuery.of(context).size.height * 0.3 + 27)
         : 260.0;
     final cardWidth = _cardWidth(w, isTablet);
 
-    print("listHeight--> $listHeight");
+    final availableWidth = w - 24;
+    final exploreCardWidth = showLastWidget == true ? cardWidth + 8 : 0;
+    final availableWidthForProducts = availableWidth - exploreCardWidth;
+    final maxProductsInScreen = (availableWidthForProducts / (cardWidth + 8)).floor();
+
+    List<Map<String, String>> productsToShow;
+    int totalItems;
+
+    if (showLastWidget == true) {
+      final productSlots = maxProductsInScreen - 1;
+
+      productsToShow = filteredProducts.length <= productSlots
+          ? filteredProducts
+          : filteredProducts.take(productSlots).toList();
+
+      totalItems = productsToShow.length + 1;
+    } else {
+      productsToShow = filteredProducts.length <= maxProductsInScreen
+          ? filteredProducts
+          : filteredProducts.take(maxProductsInScreen).toList();
+
+      totalItems = productsToShow.length;
+    }
+
     return isLoading == true
         ? const CommonLoader()
         : SizedBox(
-      height: listHeight,
+      height: 250,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
-            child: ListView.builder(
+            child: ListView.separated(
               scrollDirection: Axis.horizontal,
-              itemCount: filteredProducts.length,
+              itemCount: totalItems,
+              separatorBuilder: (context, index) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
-                final product = filteredProducts[index];
+                if (showLastWidget == true && index == productsToShow.length) {
+                  return Padding(
+                    padding: const EdgeInsets.only(left: 12, right: 12, bottom: 15),
+                    child: ExploreMoreCardView(productsList: filteredProducts,onPressed: onPressed,),
+                  );
+                }
+
+                final product = productsToShow[index];
                 return Padding(
                   padding: padding ?? const EdgeInsets.only(left: 12, right: 0, bottom: 15),
                   child: SizedBox(
-                    width: cardWidth,
+                    width: cardWidth/00.9-29,
                     child: SafeProductCardWrapper(
                       child: CustomProductCard(
                         isWishListTrue: false,
@@ -194,16 +232,74 @@ class ProductRecommendationsView extends StatelessWidget {
               },
             ),
           ),
-          if (showLastWidget ?? false)
-            SizedBox(
-              height: listHeight/1.2,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 70),
-                child:  ExploreMoreCardView(productsList: filteredProducts),
-              ),
-            ),
         ],
       ),
+    );
+  }
+  Widget _gridView(
+      List<Map<String, String>> filteredProducts,
+      double w,
+      BuildContext context,
+      void Function()? onPressed, {
+        bool isRatingShow = true,
+      }) {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount:
+      filteredProducts.length + (showLastWidget == true ? 1 : 0),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: w >= 1440
+            ? 6
+            : w >= 1024
+            ? 5
+            : w >= 600
+            ? 3
+            : 2,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+        childAspectRatio: 0.75,
+      ),
+      itemBuilder: (context, index) {
+        if (showLastWidget == true &&
+            index == filteredProducts.length) {
+          return ExploreMoreCardView(
+            productsList: filteredProducts,
+            onPressed: onPressed,
+          );
+        }
+
+        final product = filteredProducts[index];
+
+        return SafeProductCardWrapper(
+          child: CustomProductCard(
+
+            onTap: () {
+              if (kIsWeb) {
+                Get.to(() => CWebProductScreen(
+                  productId: product['id'].toString(),
+                ));
+              } else {
+                Get.to(() => ProductDetailScreen(
+                  productId: product['id'].toString(),
+                ));
+              }
+            },
+            product: product,
+            isMobile: false,
+            isRatingShow: isRatingShow,
+            isAddToBagLoading: isAddToBagLoading,
+            cartController: cartController,
+            wishlistController: wishlistController,
+            onAddToBag: () {
+              if (onAddToBag != null) onAddToBag!(product);
+            },
+            onFavorite: () {
+              if (onFavorite != null) onFavorite!(product);
+            }, isWishListTrue: false,
+          ),
+        );
+      },
     );
   }
 }

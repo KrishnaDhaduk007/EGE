@@ -24,8 +24,7 @@ class CustomerWebManagePlanScreen extends StatefulWidget {
 }
 
 class _CustomerWebManagePlanScreenState extends State<CustomerWebManagePlanScreen> {
-  final SubscriptionController subscriptionController =
-  Get.put(SubscriptionController());
+  final SubscriptionController subscriptionController = Get.find<SubscriptionController>();
 
 
   @override

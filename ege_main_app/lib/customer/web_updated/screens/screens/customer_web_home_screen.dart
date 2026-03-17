@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:ege_main_app/customer/controller/cart/cart_controller.dart';
 import 'package:ege_main_app/customer/controller/home/home_controller.dart';
 import 'package:ege_main_app/customer/controller/wishlist/wishlist_controller.dart';
@@ -18,17 +20,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../api_service/api_params.dart';
 import '../../../../utils/constant.dart';
-import '../../../../utils/storage.dart';
 import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/profile/profile_controller.dart';
+import '../../../controller/search/search_controller.dart';
 import '../../../controller/subscription/subscription_controller.dart';
-import '../../../mobile/screens/home/customer_mobile_home_screen.dart';
-import '../../../mobile/screens/login/login_web.dart';
-import '../../../web/screen/order/customer_web_order_details_screen.dart';
 import '../../../web/screen/order/customer_web_order_screen.dart';
-import '../../../widgets/best_sellers_widget.dart';
 import '../../../widgets/common_text.dart';
-import 'c_web_map.dart';
+import 'all_product_screen.dart';
 
 class CustomerWebHomeScreen extends StatefulWidget {
   const CustomerWebHomeScreen({super.key});
@@ -43,14 +41,16 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   final CartController cartController = Get.put(CartController());
   final ProfileController profileController = Get.put(ProfileController());
   final WishListController wishlistController = Get.put(WishListController());
-  final SubscriptionController subscriptionController =
-      Get.put(SubscriptionController());
+  final SubscriptionController subscriptionController = Get.put(SubscriptionController());
+  final ProductSearchController productSearchController = Get.put(ProductSearchController());
+
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       wishlistController.getWishlist();
+      productSearchController.getRecentSearches();
     });
   }
 
@@ -193,12 +193,6 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                           ? '₹${Constant.calculatePriceByCustomerType(
                         customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
                           : '₹0.00',
-                            /*  'price': (p.displayPrice != null &&
-                                      p.displayPrice != 0)
-                                  ? '₹${p.displayPrice!.toStringAsFixed(2)}'
-                                  : (p.pricePerKg != null && p.pricePerKg != 0)
-                                      ? '₹${p.pricePerKg!.toStringAsFixed(2)}'
-                                      : '₹0.00',*/
                               'mrp': p.mrp ?? '00',
                               'discount': p.offer ?? '00',
                               'offer': p.offer ?? '00',
@@ -216,6 +210,9 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       showLastWidget: true,
                       searchQuery: homeController.searchQuery.value,
                       isLoading: cWebHomeController.isProductTypeLoading.value,
+                      onPressed: (){
+                        Get.to(() => AllProductScreen(isLoading: cWebHomeController.isProductTypeLoading,productList: cWebHomeController.productTypeList,type: ProductListType.productType,));
+                      },
                       isAddToBagLoading:
                           cartController.isAddToCartLoading.value,
                       onAddToBag: (product) {
@@ -270,16 +267,72 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                     fontWeight: AppFontWeights.extraBold,
                     color: AppColors.buttonColor,
                   ),
-                  ProductRecommendationsView(
-                    cartController: cartController,
-                    wishlistController: wishlistController,
-                    isAddToBagLoading:
-                    cartController.isAddToCartLoading.value,
-                    cWebHomeController: cWebHomeController,
-                    showLastWidget: true,
-
-                    searchQuery: homeController.searchQuery.value,
-                  ),
+                  Obx(() {
+                    if(
+                    productSearchController.isRecentSearchesLoading.value){
+                      return CommonLoader();
+                    }
+                    final products = productSearchController.recentProductList
+                        .map((p) => {
+                      'id': p.id ?? '',
+                      'name': p.name ?? '',
+                      'image':
+                      (p.images.isNotEmpty)
+                          ? p.images.first
+                          : '',
+                      'weight': p.pricePerKg.toString() ?? '0 kg',
+                      'price': (p.pricePerKg != 0)
+                          ? '₹${Constant.calculatePriceByCustomerType(
+                        customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                          : '₹0.00',
+                      'mrp': p.displayPrice.toString() ?? '00',
+                      'discount':  p.displayPrice.toString()  ?? '00',
+                      'offer': p.displayPrice.toString() ?? '00',
+                      'rating': p.averageRating.toString() ?? '0.0',
+                      'isLiked': p.isLiked.toString() ?? 'false',
+                    })
+                        .toList();
+                    return ProductRecommendationsView(
+                      cartController: cartController,
+                      wishlistController: wishlistController,
+                      cWebHomeController: cWebHomeController,
+                      productsOverride: products,
+                      showHeader: false,
+                      showLastWidget: true,
+                      searchQuery: homeController.searchQuery.value,
+                      isLoading: cWebHomeController.isProductTypeLoading.value,
+                      isAddToBagLoading:
+                      cartController.isAddToCartLoading.value,
+                      onPressed: (){
+                        Get.to(() => AllProductScreen(isLoading: cWebHomeController.isProductTypeLoading,productList: productSearchController.recentProductList,type: ProductListType.recent,));
+                      },
+                      onAddToBag: (product) {
+                        if (product['id'] != null &&
+                            product['id'].toString().isNotEmpty) {
+                          cartController.postCartData(
+                              productId: (product['id'] ?? ""));
+                        }
+                      },
+                      onFavorite: (product) {
+                        if (product['id'] != null &&
+                            product['id'].toString().isNotEmpty) {
+                          final productId = product['id']!;
+                          if (product['isLiked'] == 'false') {
+                            wishlistController.addToWishlist(productId,
+                                onSuccess: (wishlistItemId) {
+                                  cWebHomeController.getProductsByType(
+                                      cWebHomeController.selectedProductType.value);
+                                });
+                          } else {
+                            wishlistController.removeFromWishList(
+                                productId: product["id"] ?? '');
+                            cWebHomeController.getProductsByType(
+                                cWebHomeController.selectedProductType.value);
+                          }
+                        }
+                      },
+                    );
+                  }),
                   Spacing.height(isMobile ? 24 : 40),
                   CommonText(
                     text: AppTexts.wishlistProducts,
@@ -333,6 +386,9 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                               productId: product['id'] ?? "");
                         }
                       },
+                      onPressed: (){
+                        Get.to(() => AllProductScreen(isLoading: cartController.isAddToCartLoading,productList: wishlistController.wishlistItems,type: ProductListType.wishlist,));
+                      },
                       onFavorite: (product) {
                         final wishlistItemId = product['wishlistItemId'] ?? '';
                         if (wishlistItemId.isNotEmpty) {
@@ -346,11 +402,8 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
               ),
             ),
             Spacing.height(40),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: Get.width * 0.13),
-              child: CommonWebFooter(
-                  padding: EdgeInsets.symmetric(horizontal: 20)),
-            ),
+            CommonWebFooter(
+               ),
           ],
         ),
       ),

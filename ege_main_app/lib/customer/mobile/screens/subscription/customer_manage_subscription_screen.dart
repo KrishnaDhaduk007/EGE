@@ -23,7 +23,7 @@ class CustomerMobileManageSubscriptionScreen extends StatefulWidget {
 }
 
 class _CustomerMobileManageSubscriptionScreenState extends State<CustomerMobileManageSubscriptionScreen> {
-  final SubscriptionController subscriptionController = Get.put(SubscriptionController());
+  final SubscriptionController subscriptionController = Get.find<SubscriptionController>();
 
   final Rx<DateTime?> editedStartDate = Rx<DateTime?>(null);
   final Rx<DateTime?> editedEndDate = Rx<DateTime?>(null);

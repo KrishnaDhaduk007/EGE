@@ -129,13 +129,13 @@ class CustomProductCard extends StatelessWidget {
                         : _favoriteIcon(controller, mobile, iconSize))
                         : _favoriteIcon(controller, mobile, iconSize),
                   ),
-                  if (isShowCarbonProduct == true && !mobile)
+            /*      if (isShowCarbonProduct == true && !mobile)
                     Positioned(
                       bottom: 40,
                       left: 12,
                       right: 12,
                       child: _lowCarbonBadge(),
-                    ),
+                    ),*/
                   if ((isShowAddToBag ?? false) && !mobile)
                     Positioned(
                       bottom: 12.h,
@@ -255,8 +255,8 @@ class CustomProductCard extends StatelessWidget {
                         if ((product['offer']?.isNotEmpty ?? false) && product['offer'] != "0% OFF")
                           Container(
                             padding: EdgeInsets.symmetric(
-                              horizontal: mobile ? 3 : 8,
-                              vertical: mobile ? 1 : 3,
+                              horizontal: 8,
+                              vertical: 1,
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.blue,
@@ -265,11 +265,13 @@ class CustomProductCard extends StatelessWidget {
                             child: CommonText(
                               text: product['offer'] ?? "",
                               // text: product['discount'] ?? "",
+                              maxLines: 1,
                               fontSize: (isMobile ?? false) ? AppDimensions.fontSmall - 6.sp : AppDimensions.fontSmall - 2.sp,
                               fontWeight: AppFontWeights.extraBold,
                               color: AppColors.backGroundColor,
                             ),
                           ),
+                        SizedBox(height: 3,)
                       ],
                     ),
                   ],
