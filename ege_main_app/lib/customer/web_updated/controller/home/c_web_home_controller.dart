@@ -7,6 +7,7 @@ import 'package:ege_main_app/customer/web/screen/wishlist/customer_web_wishlist_
 import 'package:ege_main_app/customer/web_updated/screens/screens/customer_web_home_screen.dart';
 import 'package:get/get.dart';
 
+import '../../../../utils/storage.dart';
 import '../../../web/screen/order/customer_web_order_screen.dart';
 import '../../../web/screen/profile/customer_web_profile_screen.dart';
 import '../../../web/screen/subscription/customer_web_subscription_screen.dart';

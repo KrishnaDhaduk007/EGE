@@ -80,16 +80,7 @@ class _CustomerWebMyOrderDetailsScreenState
                             fontWeight: AppFontWeights.bold,
                             color: AppColors.buttonColor),
                         Spacing.height(50),
-                        isTabletOrMobile
-                            ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  _buildLeftSection(),
-                                  Spacing.height(24),
-                                  _buildRightSection(),
-                                ],
-                              )
-                            : Row(
+                         Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(child: _buildLeftSection()),
@@ -276,7 +267,7 @@ class _CustomerWebMyOrderDetailsScreenState
           textColor: AppColors.backGroundColor,
           onPressed: () {
             Get.to(CWebMap(
-              orderId: "",
+              orderId: widget.orderId,
             ));
           },
         ),
@@ -319,21 +310,24 @@ class _CustomerWebMyOrderDetailsScreenState
         return Center(child: CommonLoader());
       }
 
-      if (myOrderController.orderDetailList.value!.order.products.isEmpty) {
-        return Center(
-          child: CommonText(
-              text: AppTexts.emptyCart,
-              fontSize: AppDimensions.fontMedium,
-              color: AppColors.grayColorWild),
-        );
+      final orderData = myOrderController.orderDetailList.value;
+
+      // ✅ check null FIRST
+      if (orderData == null || orderData.order == null) {
+        return Center(child: SizedBox.shrink());
       }
-      final orderProducts =
-          myOrderController.orderDetailList.value!.order.products;
+
+      final products = orderData.order.products;
+
+      // ✅ check products null
+      if (products == null) {
+        return Center(child: SizedBox.shrink());
+      }
 
       return WishListProductListCard(
         height: 500,
         isShow: true,
-        products: orderProducts
+        products: products
             .map((cartItem) => {
                   'netWorkImage': cartItem.product.images.isNotEmpty
                       ? cartItem.product.images.first
@@ -348,13 +342,13 @@ class _CustomerWebMyOrderDetailsScreenState
             .map((item) => item.quantity)
             .toList(),
         favorites:
-            orderProducts.map((item) => item.product.isLiked ?? false).toList(),
+        products.map((item) => item.product.isLiked ?? false).toList(),
         onQuantityIncrement: (index) {
         },
         onQuantityDecrement: (index) {
         },
         onFavoriteToWishlist: (index) {
-          final orderItem = orderProducts[index];
+          final orderItem = products[index];
           final product = orderItem.product;
 
           if (product.isLiked == true) {

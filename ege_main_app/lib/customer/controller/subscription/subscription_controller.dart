@@ -11,6 +11,8 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../utils/storage.dart';
+
 class SubscriptionController extends GetxController {
   RxString selectedPlan = ''.obs;
   RxSet<String> selectedPlans = <String>{}.obs;
@@ -37,7 +39,11 @@ class SubscriptionController extends GetxController {
 
 @override
   void onInit() {
+  final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+  if(storedToken != null){
     getSubscriptionPlans();
+  }
+
     super.onInit();
   }
 

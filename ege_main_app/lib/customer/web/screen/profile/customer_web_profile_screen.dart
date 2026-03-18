@@ -136,9 +136,6 @@ class _CustomerWebProfileScreenState extends State<CustomerWebProfileScreen> {
                                   _selectedMenuTitle == "Carbon Impact"
                                       ? _buildCarbonImpactSection( isMobile, isTablet, isDesktop)
                                       : SizedBox(),
-                                  _selectedMenuTitle == "Carbon Impact"
-                                      ? _buildCarbonImpactSection( isMobile, isTablet, isDesktop)
-                                      : SizedBox(),
                                   _selectedMenuTitle == "Account Setting"
                                       ? Obx(
                                           () {

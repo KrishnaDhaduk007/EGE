@@ -16,6 +16,7 @@ import 'package:get/get.dart' hide MultipartFile;
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
 import '../../../farmer/screen/transaction/farmer_transaction_screen.dart';
+import '../../../utils/storage.dart';
 
 class ProfileController extends GetxController {
 
@@ -160,8 +161,12 @@ class ProfileController extends GetxController {
         'rating': 5.0,
       },
     ];
-    getCO2Summary();
-    getProfileData();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      getCO2Summary();
+      getProfileData();
+    }
+
 
   }
 

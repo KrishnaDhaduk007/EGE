@@ -183,11 +183,22 @@ class ProductRecommendationsView extends StatelessWidget {
               itemCount: totalItems,
               separatorBuilder: (context, index) => const SizedBox(width: 8),
               itemBuilder: (context, index) {
-                if (showLastWidget == true && index == productsToShow.length) {
+                final hasMoreProducts = filteredProducts.length > productsToShow.length;
+
+                if (showLastWidget == true &&
+                    hasMoreProducts &&
+                    index == productsToShow.length) {
                   return Padding(
                     padding: const EdgeInsets.only(left: 12, right: 12, bottom: 15),
-                    child: ExploreMoreCardView(productsList: filteredProducts,onPressed: onPressed,),
+                    child: ExploreMoreCardView(
+                      productsList: filteredProducts,
+                      onPressed: onPressed,
+                    ),
                   );
+                }
+
+                if (index >= productsToShow.length) {
+                  return const SizedBox();
                 }
 
                 final product = productsToShow[index];

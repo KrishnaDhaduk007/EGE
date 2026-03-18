@@ -21,6 +21,7 @@ import 'package:ege_main_app/widgets/no_data/no_data_found.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../utils/storage.dart';
 import '../../../controller/favorite/favorite_controller.dart';
 
 class CustomerMobileWishlistScreen extends StatefulWidget {
@@ -39,9 +40,12 @@ class _CustomerMobileWishlistScreenState extends State<CustomerMobileWishlistScr
 
   @override
   void initState() {
-    favoriteController.productListCheck.value = false;
-    wishListController.getWishlist();
     super.initState();
+    favoriteController.productListCheck.value = false;
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      wishListController.getWishlist();
+    }
   }
 
   @override

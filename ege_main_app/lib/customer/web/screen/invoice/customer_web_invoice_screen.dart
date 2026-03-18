@@ -200,7 +200,7 @@ class _CustomerWebInvoiceScreenState extends State<CustomerWebInvoiceScreen> {
       return  Column(
         children: [
           Column(
-      children: List.generate( invoiceController.getInvoiceList.value!.items.length, (index) {
+      children: List.generate( invoiceController.getInvoiceList.value?.items.length??0, (index) {
         final item = invoiceController.getInvoiceList.value!.items[index];
         return Padding(
           padding: EdgeInsets.symmetric(

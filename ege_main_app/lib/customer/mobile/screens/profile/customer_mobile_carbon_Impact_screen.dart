@@ -346,6 +346,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
 
+import '../../../../utils/storage.dart';
+
 /// add new N.
 class CustomerMobileCarbonImpactScreen extends StatefulWidget {
   const CustomerMobileCarbonImpactScreen({super.key});
@@ -359,7 +361,10 @@ class _CustomerMobileCarbonImpactScreenState extends State<CustomerMobileCarbonI
 
   @override
   void initState() {
-    profileController.getCO2Summary();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      profileController.getCO2Summary();
+    }
     super.initState();
   }
 

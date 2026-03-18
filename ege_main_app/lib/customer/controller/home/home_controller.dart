@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import '../../../utils/storage.dart';
 import '../../models/home/category_model.dart';
 import '../../models/home/get_all_product_model.dart';
 import '../../models/home/banner_model.dart';
@@ -144,9 +145,13 @@ class HomeController extends GetxController {
   initData() {
     getAllCategory();
     getAllProductList();
-    getProductBanners();
+
     getBestSellers();
     getFlashSale();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      getProductBanners();
+    }
   }
 
   getAllCategory() {

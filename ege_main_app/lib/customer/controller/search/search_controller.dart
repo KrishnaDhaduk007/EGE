@@ -340,7 +340,7 @@ class ProductSearchController extends GetxController {
   void deleteAllRecentSearches() {
     isDeleteAllRecentSearchesLoading(true);
     ApiClient().deleteRequest<Map<String, dynamic>>(
-      url: ApiConstant.deleteAllRecentSearches,
+      url: ApiConstant.recentSearches,
       listener: CommonApiResponseListener<Map<String, dynamic>>(
         onSuccessCallback: (data) {
           getRecentSearches();

@@ -53,11 +53,14 @@ class _CWebProductScreenState extends State<CWebProductScreen> {
 
   @override
   void initState() {
-    productsDetailController.getProductById(widget.productId);
-    cartController.getCartData();
-    customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.review);
-    customerReviewController.getCO2ReviewsByProduct(productId:  widget.productId, type: ApiParams.co2Review);
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      productsDetailController.getProductById(widget.productId);
+      cartController.getCartData();
+      customerReviewController.getCO2ReviewsByProduct(productId: widget.productId, type: ApiParams.review);
+      customerReviewController.getCO2ReviewsByProduct(productId:  widget.productId, type: ApiParams.co2Review);
+    });
+
   }
 
   @override

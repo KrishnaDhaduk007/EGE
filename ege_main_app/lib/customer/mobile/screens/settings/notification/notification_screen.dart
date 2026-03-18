@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../../utils/storage.dart';
+
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
 
@@ -32,7 +34,11 @@ class _NotificationScreenState extends State<NotificationScreen> with SingleTick
   @override
   void initState() {
     super.initState();
-    initData();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      initData();
+    }
+
   }
 
   initData() {

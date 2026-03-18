@@ -132,7 +132,7 @@ class _CustomerWebWishlistScreenState extends State<CustomerWebWishlistScreen> {
                      isGridView: true,
                      isCarbonView: false,
                      isHeader: false,
-                     titleText: "",isShowLast: true,
+                     titleText: "",isShowLast: false,
                      isShowAddToBag: true,
                      lastRow: false,crossAxisCount: 7,
                      searchQuery: homeController.searchQuery.value,

@@ -30,6 +30,7 @@ class MyOrderController extends GetxController {
         },
         onErrorCallback: (message, code) {
           isOrderDetailLoading(false);
+          print("kdfsrhgv ");
           Constant().showCommonSnackBar(message: message, isError: true);
         },
       ),

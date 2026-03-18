@@ -17,7 +17,6 @@ class CategoryCircles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final HomeController homeController = Get.put(HomeController());
-    final CWebHomeController cWebHomeController = Get.find<CWebHomeController>();
 
     Future.microtask(() => homeController.getAllCategory());
 

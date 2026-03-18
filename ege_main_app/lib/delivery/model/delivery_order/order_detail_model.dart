@@ -420,14 +420,14 @@ class ProductDetail {
       userId: json["userId"] ?? "",
       sourceLocation: json["source_location"],
       averageRating: (json["average_rating"] ?? 0).toDouble(),
-      ratingCount: json["rating_count"] ?? 0,
+      ratingCount: (json["rating_count"] ?? 0).toInt(),
       ratings: json["ratings"] as List<dynamic>? ?? [],
       notify: json["notify"] ?? false,
       isMostSelling: json["isMostSelling"] ?? false,
       expiryDate: json["expiryDate"],
       coldStorageId: json["coldStorageId"],
       averageCo2Rating: (json["average_co2_rating"] ?? 0).toDouble(),
-      co2RatingCount: json["co2_rating_count"] ?? 0,
+      co2RatingCount: (json["co2_rating_count"] ?? 0).toInt(),
       flashSaleEndTime: json["flashSaleEndTime"],
       createdAt: json["createdAt"] ?? "",
       updatedAt: json["updatedAt"] ?? "",
@@ -436,7 +436,7 @@ class ProductDetail {
 }
 
 class CarbonFootprint {
-  final int rating;
+  final dynamic rating;
   final String tag;
 
   CarbonFootprint({

@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../api_service/api_params.dart';
 import '../../../../utils/constant.dart';
+import '../../../../utils/storage.dart';
 import '../../../../widgets/common_loader/common_loader.dart';
 import '../../../controller/profile/profile_controller.dart';
 import '../../../controller/search/search_controller.dart';
@@ -49,8 +50,11 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      wishlistController.getWishlist();
-      productSearchController.getRecentSearches();
+      final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+      if(storedToken != null){
+        wishlistController.getWishlist();
+        productSearchController.getRecentSearches();
+      }
     });
   }
 
@@ -243,34 +247,28 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                     );
                   }),
                   Obx(() {
-                    return subscriptionController
-                            .isSubscriptionPlansLoading.value
-                        ? CommonLoader()
-                        : SubscriptionPackSection(
+                    if( subscriptionController
+                        .isSubscriptionPlansLoading.value){
+                      return CommonLoader();
+                    }
+                    if (subscriptionController.subscriptionPlansData.value?.subscriptionPlans?.isEmpty ?? true) {
+                      return const SizedBox.shrink();
+                    }
+                     return SubscriptionPackSection(
                       managePlan: false,
                             title: 'Subscription pack',
                             subscriptionController: subscriptionController,
                             searchQuery: homeController.searchQuery.value,
-                            onTap: (name,id) {
-                              // Get.to(() => CustomerMobileSubscriptionScreen());
-                              // Get.to(() => SubscriptionListScreen(titleText:name));
-                            },
-                            seeAllOnTap: () {
-                              // Get.to(() => CustomerMobileSubscriptionScreen());
-                            },
+                            onTap: (name,id) {},
+                            seeAllOnTap: () {},
                           );
                   }),
-                  Spacing.height(isMobile ? 24 : 40),
-                  CommonText(
-                    text: AppTexts.recentView,
-                    fontSize: AppDimensions.fontSmall,
-                    fontWeight: AppFontWeights.extraBold,
-                    color: AppColors.buttonColor,
-                  ),
                   Obx(() {
-                    if(
-                    productSearchController.isRecentSearchesLoading.value){
+                    if(productSearchController.isRecentSearchesLoading.value){
                       return CommonLoader();
+                    }
+                    if (wishlistController.wishlistItems.isEmpty) {
+                      return const SizedBox.shrink();
                     }
                     final products = productSearchController.recentProductList
                         .map((p) => {
@@ -283,7 +281,7 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       'weight': p.pricePerKg.toString() ?? '0 kg',
                       'price': (p.pricePerKg != 0)
                           ? '₹${Constant.calculatePriceByCustomerType(
-                        customerType: customerType,pricePerKg: p.pricePerKg!, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
+                        customerType: customerType,pricePerKg: p.pricePerKg, retailMarkupPercent: p.retailMarkupPercent ?? 0,).toStringAsFixed(2)}'
                           : '₹0.00',
                       'mrp': p.displayPrice.toString() ?? '00',
                       'discount':  p.displayPrice.toString()  ?? '00',
@@ -292,54 +290,59 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       'isLiked': p.isLiked.toString() ?? 'false',
                     })
                         .toList();
-                    return ProductRecommendationsView(
-                      cartController: cartController,
-                      wishlistController: wishlistController,
-                      cWebHomeController: cWebHomeController,
-                      productsOverride: products,
-                      showHeader: false,
-                      showLastWidget: true,
-                      searchQuery: homeController.searchQuery.value,
-                      isLoading: cWebHomeController.isProductTypeLoading.value,
-                      isAddToBagLoading:
-                      cartController.isAddToCartLoading.value,
-                      onPressed: (){
-                        Get.to(() => AllProductScreen(isLoading: cWebHomeController.isProductTypeLoading,productList: productSearchController.recentProductList,type: ProductListType.recent,));
-                      },
-                      onAddToBag: (product) {
-                        if (product['id'] != null &&
-                            product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(
-                              productId: (product['id'] ?? ""));
-                        }
-                      },
-                      onFavorite: (product) {
-                        if (product['id'] != null &&
-                            product['id'].toString().isNotEmpty) {
-                          final productId = product['id']!;
-                          if (product['isLiked'] == 'false') {
-                            wishlistController.addToWishlist(productId,
-                                onSuccess: (wishlistItemId) {
-                                  cWebHomeController.getProductsByType(
-                                      cWebHomeController.selectedProductType.value);
-                                });
-                          } else {
-                            wishlistController.removeFromWishList(
-                                productId: product["id"] ?? '');
-                            cWebHomeController.getProductsByType(
-                                cWebHomeController.selectedProductType.value);
-                          }
-                        }
-                      },
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Spacing.height(isMobile ? 24 : 40),
+                        CommonText(
+                          text: AppTexts.recentView,
+                          fontSize: AppDimensions.fontSmall,
+                          fontWeight: AppFontWeights.extraBold,
+                          color: AppColors.buttonColor,
+                        ),
+                        ProductRecommendationsView(
+                          cartController: cartController,
+                          wishlistController: wishlistController,
+                          cWebHomeController: cWebHomeController,
+                          productsOverride: products,
+                          showHeader: false,
+                          showLastWidget: true,
+                          searchQuery: homeController.searchQuery.value,
+                          isLoading: cWebHomeController.isProductTypeLoading.value,
+                          isAddToBagLoading:
+                          cartController.isAddToCartLoading.value,
+                          onPressed: (){
+                            Get.to(() => AllProductScreen(isLoading: cWebHomeController.isProductTypeLoading,productList: productSearchController.recentProductList,type: ProductListType.recent,));
+                          },
+                          onAddToBag: (product) {
+                            if (product['id'] != null &&
+                                product['id'].toString().isNotEmpty) {
+                              cartController.postCartData(
+                                  productId: (product['id'] ?? ""));
+                            }
+                          },
+                          onFavorite: (product) {
+                            if (product['id'] != null &&
+                                product['id'].toString().isNotEmpty) {
+                              final productId = product['id']!;
+                              if (product['isLiked'] == 'false') {
+                                wishlistController.addToWishlist(productId,
+                                    onSuccess: (wishlistItemId) {
+                                      cWebHomeController.getProductsByType(
+                                          cWebHomeController.selectedProductType.value);
+                                    });
+                              } else {
+                                wishlistController.removeFromWishList(
+                                    productId: product["id"] ?? '');
+                                cWebHomeController.getProductsByType(
+                                    cWebHomeController.selectedProductType.value);
+                              }
+                            }
+                          },
+                        ),
+                      ],
                     );
                   }),
-                  Spacing.height(isMobile ? 24 : 40),
-                  CommonText(
-                    text: AppTexts.wishlistProducts,
-                    fontSize: AppDimensions.fontSmall,
-                    fontWeight: AppFontWeights.extraBold,
-                    color: AppColors.buttonColor,
-                  ),
                   Obx(() {
                     if(wishlistController.wishlistItems.isEmpty){
                       return SizedBox.shrink();
@@ -368,42 +371,54 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       };
                     }).toList();
 
-                    return ProductRecommendationsView(
-                      cWebHomeController: cWebHomeController,
-                      cartController: cartController,
-                      wishlistController: wishlistController,
-                      isAddToBagLoading:
-                          cartController.isAddToCartLoading.value,
-                      productsOverride: wishlistProducts,
-                      isRatingShow: false,
-                      showLastWidget: true,
-                      showFavoriteAsFilled: true,
-                      searchQuery: homeController.searchQuery.value,
-                      onAddToBag: (product) {
-                        if (product['id'] != null &&
-                            product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(
-                              productId: product['id'] ?? "");
-                        }
-                      },
-                      onPressed: (){
-                        Get.to(() => AllProductScreen(isLoading: cartController.isAddToCartLoading,productList: wishlistController.wishlistItems,type: ProductListType.wishlist,));
-                      },
-                      onFavorite: (product) {
-                        final wishlistItemId = product['wishlistItemId'] ?? '';
-                        if (wishlistItemId.isNotEmpty) {
-                          wishlistController.removeFromWishList(
-                              productId: product['id'] ?? '');
-                        }
-                      },
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Spacing.height(isMobile ? 24 : 40),
+
+                        CommonText(
+                          text: AppTexts.wishlistProducts,
+                          fontSize: AppDimensions.fontSmall,
+                          fontWeight: AppFontWeights.extraBold,
+                          color: AppColors.buttonColor,
+                        ),
+                        ProductRecommendationsView(
+                          cWebHomeController: cWebHomeController,
+                          cartController: cartController,
+                          wishlistController: wishlistController,
+                          isAddToBagLoading:
+                              cartController.isAddToCartLoading.value,
+                          productsOverride: wishlistProducts,
+                          isRatingShow: false,
+                          showLastWidget: true,
+                          showFavoriteAsFilled: true,
+                          searchQuery: homeController.searchQuery.value,
+                          onAddToBag: (product) {
+                            if (product['id'] != null &&
+                                product['id'].toString().isNotEmpty) {
+                              cartController.postCartData(
+                                  productId: product['id'] ?? "");
+                            }
+                          },
+                          onPressed: (){
+                            Get.to(() => AllProductScreen(isLoading: cartController.isAddToCartLoading,productList: wishlistController.wishlistItems,type: ProductListType.wishlist,));
+                          },
+                          onFavorite: (product) {
+                            final wishlistItemId = product['wishlistItemId'] ?? '';
+                            if (wishlistItemId.isNotEmpty) {
+                              wishlistController.removeFromWishList(
+                                  productId: product['id'] ?? '');
+                            }
+                          },
+                        ),
+                      ],
                     );
                   }),
                 ],
               ),
             ),
             Spacing.height(40),
-            CommonWebFooter(
-               ),
+            CommonWebFooter(),
           ],
         ),
       ),

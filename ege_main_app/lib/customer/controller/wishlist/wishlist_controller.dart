@@ -12,6 +12,7 @@ import 'package:ege_main_app/utils/constant.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
+import '../../../utils/storage.dart';
 import '../../mobile/screens/cart _checklist/customer_mobile_cart_checklist_screen.dart';
 
 class WishListController extends GetxController {
@@ -32,7 +33,10 @@ class WishListController extends GetxController {
 
   @override
   void onInit() {
-    getWishlist();
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    if(storedToken != null){
+      getWishlist();
+    }
     super.onInit();
   }
   RxInt selectedSortIndex = 0.obs;

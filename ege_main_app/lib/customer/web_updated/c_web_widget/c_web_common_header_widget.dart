@@ -16,6 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 
+import '../../../utils/storage.dart';
 import '../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../controller/profile/profile_controller.dart';
 import '../../web/screen/profile/customer_web_profile_screen.dart';
@@ -39,9 +40,14 @@ class CommonHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (cartController.getCartList.isEmpty && !cartController.isCartLoading.value) {
-        cartController.getCartData();
+        final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+        if(storedToken != null){
+          cartController.getCartData();
+        }
       }
     });
     
@@ -54,7 +60,7 @@ class CommonHeaderWidget extends StatelessWidget {
             child: Column(
               children: [
                 Spacing.height(Get.height * 0.010),
-                _searchHeaderBar(isShowSearchBar,context,onChanged,controller,bagOnTap,notiflyOnTap),
+                _searchHeaderBar(storedToken,isShowSearchBar,context,onChanged,controller,bagOnTap,notiflyOnTap),
                 Spacing.height(Get.height * 0.023),
                 _buildNavigationBar(),
               ],
@@ -96,7 +102,7 @@ class CommonHeaderWidget extends StatelessWidget {
     );
   }
 
-  Widget _searchHeaderBar(final bool? isShowSearchBar,BuildContext context,void Function(String)? onChanged,TextEditingController? controller,void Function()? bagOnTap,void Function()? notiflyOnTap) {
+  Widget _searchHeaderBar(storedToken,final bool? isShowSearchBar,BuildContext context,void Function(String)? onChanged,TextEditingController? controller,void Function()? bagOnTap,void Function()? notiflyOnTap) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
@@ -115,6 +121,7 @@ class CommonHeaderWidget extends StatelessWidget {
           Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Notifications",));
         })),
         Spacing.width(Get.width * 0.015),
+        if (storedToken == null && storedToken.toString().isEmpty)
         CommonButton(
             textColor: AppColors.backGroundColor,
             borderRadiusGeometry: BorderRadius.circular(Get.width * 0.02),
