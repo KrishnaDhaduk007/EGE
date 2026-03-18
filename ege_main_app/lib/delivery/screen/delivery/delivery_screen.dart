@@ -141,10 +141,11 @@ class _DeliveryScreenState extends State<DeliveryScreen> {
               productName: product?.name ?? "-",
               imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
               quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
-              totalPrice: order.totalAmount,
-              isMoreItems: order.products.length > 1,
+              totalPrice: order.products.first.product.pricePerKg,
+              // totalPrice: order.totalAmount,
+              // isMoreItems: order.products.length > 1,
               distance: order.deliveryDistance,
-              moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
+              // moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
               buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
               onPayNow: () {
                 if (dHomeController.selectStatusIndex.value == 3) {

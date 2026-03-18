@@ -194,7 +194,7 @@ class _OrderInvoiceScreenState extends State<OrderInvoiceScreen> {
                                 ),
                                 Spacing.height(3),
                                 CommonText(
-                                  text: "${AppTexts.quantity}: ${item.quantity}",
+                                  text: "${AppTexts.quantity}: ${item.quantity}${AppTexts.kgCap}",
                                   fontSize: AppDimensions.fontSmall,
                                   fontWeight: AppFontWeights.medium,
                                   color: AppColors.blueLightGray,

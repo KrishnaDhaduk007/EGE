@@ -125,7 +125,7 @@ class DeliverOrderCard extends StatelessWidget {
                       ),
                       Spacing.height(4),
                       CommonText(
-                        text: '${AppTexts.quantity}: $quantity',
+                        text: '${AppTexts.quantity}: $quantity${AppTexts.kgCap}',
                         fontSize: AppDimensions.fontSmall,
                         fontWeight: AppFontWeights.medium,
                         color: AppColors.buttonColor,
@@ -139,7 +139,8 @@ class DeliverOrderCard extends StatelessWidget {
                             fontWeight: AppFontWeights.medium,
                             color: AppColors.buttonColor,
                           ),
-                          distance == 0.0 ? CommonLoader(strokeWidth: 1.3.w,size: 10) : CommonText(
+                          distance == null ? CommonLoader(strokeWidth: 1.3.w,size: 10) : CommonText(
+                          // distance == 0.0 ? CommonLoader(strokeWidth: 1.3.w,size: 10) : CommonText(
                             text: '${(distance ?? 0.0).toStringAsFixed(1)}km',
                             fontSize: AppDimensions.fontSmall,
                             fontWeight: AppFontWeights.extraBold,

@@ -2723,8 +2723,10 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               CommonText(
-                text: isKg ? value : "₹$value",
-                fontSize: AppDimensions.fontXLarge,
+                text: isKg
+                    ? (double.tryParse(value.toString()) ?? 0.0).toStringAsFixed(2)
+                    : "₹${(double.tryParse(value.toString()) ?? 0.0).toStringAsFixed(2)}",
+                fontSize: AppDimensions.fontLarge,
                 fontWeight: AppFontWeights.bold,
               ),
               if (subtitle != null && subtitle.isNotEmpty) ...[
@@ -2744,15 +2746,15 @@ class _FarmerHomeScreenState extends State<FarmerHomeScreen> {
           Row(
             children: [
               CommonText(
-                text: "$change",
-                fontSize: AppDimensions.fontSmall - 1,
+                text: change.toStringAsFixed(2),
+                fontSize: AppDimensions.fontSmall,
                 fontWeight: AppFontWeights.bold,
                 color: changeColor,
               ),
               Spacing.width(3),
               CommonText(
                 text: "from last week",
-                fontSize: AppDimensions.fontSmall - 2,
+                fontSize: AppDimensions.fontSmall - 2.sp,
                 fontWeight: AppFontWeights.medium,
                 color: AppColors.slateGray,
               ),

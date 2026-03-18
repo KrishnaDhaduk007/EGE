@@ -317,6 +317,8 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
           final order = dHomeController.deliveryOrders[index];
           final product = order.products.isNotEmpty ? order.products[0].product : null;
 
+          print("order.deliveryDistance${order.deliveryDistance}");
+
           return GestureDetector(
             onTap: () {
               Get.to(() => DOrderSummaryScreen(orderId: order.id, sourceScreen: ApiParams.deliveryHomeScreen, distance: order.deliveryDistance ?? 0.0));
@@ -327,11 +329,13 @@ class _DeliveryHomeScreenState extends State<DeliveryHomeScreen> {
               productName: product?.name ?? "-",
               imageUrl: product?.images.isNotEmpty == true ? product!.images.first : "",
               quantity: order.products.isNotEmpty ? order.products[0].quantity : 0,
-              totalPrice: order.totalAmount,
-              isMoreItems: order.products.length > 1,
-              moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
+              totalPrice: order.products.first.product.pricePerKg,
+              // totalPrice: order.totalAmount,
+              // isMoreItems: order.products.length > 1,
+              // moreItemsCount: order.products.length > 1 ? order.products.length - 1 : 0,
               buttonText: dHomeController.selectStatusIndex.value == 3 ? AppTexts.startDelivery : AppTexts.checkOrder,
               distance: order.deliveryDistance,
+              // distance: order.deliveryDistance,
               onPayNow: () {
                 if (dHomeController.selectStatusIndex.value == 3) {
                   WidgetsBinding.instance.addPostFrameCallback((_) async {

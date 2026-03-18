@@ -77,7 +77,9 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
 
   @override
   void initState() {
-    subscriptionController.getSubscriptionPlans();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      subscriptionController.getSubscriptionPlans();
+    });
     super.initState();
   }
 
@@ -92,6 +94,7 @@ class _CustomerMobileSubscriptionScreenState extends State<CustomerMobileSubscri
           onTap: () {
             subscriptionController.subscriptionListCheck.value = false;
             showSubscriptionList.value = false;
+            Get.back();
           },
           child: Icon(Icons.arrow_back, color: AppColors.buttonColor),
         ),

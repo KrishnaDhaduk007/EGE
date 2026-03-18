@@ -183,7 +183,7 @@ class PdfService {
                     ),
                     pw.SizedBox(height: 4),
                     pw.Text(
-                      '${AppTexts.quantity}: ${item.quantity}',
+                      '${AppTexts.quantity}: ${item.quantity}${AppTexts.kgCap}',
                       style: pw.TextStyle(
                         fontSize: 12,
                         color: grayColor,

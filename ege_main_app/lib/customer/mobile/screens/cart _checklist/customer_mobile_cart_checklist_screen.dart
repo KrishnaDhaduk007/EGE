@@ -124,9 +124,9 @@ class _CartChecklistScreenState extends State<CartChecklistScreen> {
                 ),
                 Spacing.height(10),
                Obx(() {
-                 if(cartController.cartResponseData.value!.discount <= 0 ) {
-                   return SizedBox.shrink();
-                 }
+                 // if(cartController.cartResponseData.value!.discount <= 0 ) {
+                 //   return SizedBox.shrink();
+                 // }
                  return cartController.getCartList.isNotEmpty ? GestureDetector(
                    onTap: () async {
                      final result = await showDialog(
