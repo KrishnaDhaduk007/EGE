@@ -50,11 +50,13 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      cWebHomeController.checkAuthStatus();
       final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
       if(storedToken != null){
         wishlistController.getWishlist();
         productSearchController.getRecentSearches();
       }
+
     });
   }
 
@@ -220,27 +222,36 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                       isAddToBagLoading:
                           cartController.isAddToCartLoading.value,
                       onAddToBag: (product) {
-                        if (product['id'] != null &&
-                            product['id'].toString().isNotEmpty) {
-                          cartController.postCartData(
-                              productId: (product['id'] ?? ""));
+                        if (!cWebHomeController.isLoggedIn.value){
+                          Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                        }else{
+                          if (product['id'] != null &&
+                              product['id'].toString().isNotEmpty) {
+                            cartController.postCartData(
+                                productId: (product['id'] ?? ""));
+                          }
                         }
+
                       },
                       onFavorite: (product) {
-                        if (product['id'] != null &&
-                            product['id'].toString().isNotEmpty) {
-                          final productId = product['id']!;
-                          if (product['isLiked'] == 'false') {
-                            wishlistController.addToWishlist(productId,
-                                onSuccess: (wishlistItemId) {
+                        if (!cWebHomeController.isLoggedIn.value){
+                          Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                        }else{
+                          if (product['id'] != null &&
+                              product['id'].toString().isNotEmpty) {
+                            final productId = product['id']!;
+                            if (product['isLiked'] == 'false') {
+                              wishlistController.addToWishlist(productId,
+                                  onSuccess: (wishlistItemId) {
+                                    cWebHomeController.getProductsByType(
+                                        cWebHomeController.selectedProductType.value);
+                                  });
+                            } else {
+                              wishlistController.removeFromWishList(
+                                  productId: product["id"] ?? '');
                               cWebHomeController.getProductsByType(
                                   cWebHomeController.selectedProductType.value);
-                            });
-                          } else {
-                            wishlistController.removeFromWishList(
-                                productId: product["id"] ?? '');
-                            cWebHomeController.getProductsByType(
-                                cWebHomeController.selectedProductType.value);
+                            }
                           }
                         }
                       },
@@ -315,29 +326,38 @@ class _CustomerWebHomeScreenState extends State<CustomerWebHomeScreen> {
                             Get.to(() => AllProductScreen(isLoading: cWebHomeController.isProductTypeLoading,productList: productSearchController.recentProductList,type: ProductListType.recent,));
                           },
                           onAddToBag: (product) {
-                            if (product['id'] != null &&
-                                product['id'].toString().isNotEmpty) {
-                              cartController.postCartData(
-                                  productId: (product['id'] ?? ""));
-                            }
+                            if (!cWebHomeController.isLoggedIn.value){
+                              Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                            }else{
+                              if (product['id'] != null &&
+                                  product['id'].toString().isNotEmpty) {
+                                cartController.postCartData(
+                                    productId: (product['id'] ?? ""));
+                              }                            }
+
                           },
                           onFavorite: (product) {
-                            if (product['id'] != null &&
-                                product['id'].toString().isNotEmpty) {
-                              final productId = product['id']!;
-                              if (product['isLiked'] == 'false') {
-                                wishlistController.addToWishlist(productId,
-                                    onSuccess: (wishlistItemId) {
-                                      cWebHomeController.getProductsByType(
-                                          cWebHomeController.selectedProductType.value);
-                                    });
-                              } else {
-                                wishlistController.removeFromWishList(
-                                    productId: product["id"] ?? '');
-                                cWebHomeController.getProductsByType(
-                                    cWebHomeController.selectedProductType.value);
+                            if (!cWebHomeController.isLoggedIn.value){
+                              Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                            }else{
+                              if (product['id'] != null &&
+                                  product['id'].toString().isNotEmpty) {
+                                final productId = product['id']!;
+                                if (product['isLiked'] == 'false') {
+                                  wishlistController.addToWishlist(productId,
+                                      onSuccess: (wishlistItemId) {
+                                        cWebHomeController.getProductsByType(
+                                            cWebHomeController.selectedProductType.value);
+                                      });
+                                } else {
+                                  wishlistController.removeFromWishList(
+                                      productId: product["id"] ?? '');
+                                  cWebHomeController.getProductsByType(
+                                      cWebHomeController.selectedProductType.value);
+                                }
                               }
                             }
+
                           },
                         ),
                       ],

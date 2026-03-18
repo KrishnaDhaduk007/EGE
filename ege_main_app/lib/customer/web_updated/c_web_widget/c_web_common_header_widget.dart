@@ -19,6 +19,7 @@ import 'package:get/get.dart';
 import '../../../utils/storage.dart';
 import '../../controller/cart_checklist/cart_check_list_controller.dart';
 import '../../controller/profile/profile_controller.dart';
+import '../../mobile/screens/login/login_web.dart';
 import '../../web/screen/profile/customer_web_profile_screen.dart';
 import '../../web/screen/wishlist/customer_web_wishlist_bag_screen.dart';
 
@@ -114,14 +115,22 @@ class CommonHeaderWidget extends StatelessWidget {
         _buildBusinessSwitch(context),
         Spacing.width(Get.width * 0.015),
         Obx(() => _buildIconWithBadge(ImagePath.bag, cartController.getCartList.length, AppColors.alertRed,(){
-          Get.to(CustomerWishlistBagScreen());
+          if (!cWebHomeController.isLoggedIn.value){
+            Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+          }else{
+            Get.to(CustomerWishlistBagScreen());
+          }
         })),
         Spacing.width(Get.width * 0.015),
         Obx(() => _buildIconWithBadge(ImagePath.notificationSvg, cWebHomeController.cartCount.value, AppColors.alertRed,(){
-          Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Notifications",));
+          if (!cWebHomeController.isLoggedIn.value){
+            Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+          }else{
+            Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Notifications",));
+          }
         })),
         Spacing.width(Get.width * 0.015),
-        if (storedToken == null && storedToken.toString().isEmpty)
+        if (!cWebHomeController.isLoggedIn.value)
         CommonButton(
             textColor: AppColors.backGroundColor,
             borderRadiusGeometry: BorderRadius.circular(Get.width * 0.02),
@@ -131,6 +140,7 @@ class CommonHeaderWidget extends StatelessWidget {
             text: AppTexts.signInCap,
             onPressed: onPressed ??
                 () {
+              Get.to(LoginWeb());
                 }),
       ],
     );
@@ -222,8 +232,12 @@ class CommonHeaderWidget extends StatelessWidget {
           return FlutterSwitch(
             value: isBusiness,
             onToggle: (value) {
-              cartCheckListController.rxValue.value = value;
-              _updateCustomerType(value);
+                 if (!cWebHomeController.isLoggedIn.value){
+                 Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                  }else{
+                   cartCheckListController.rxValue.value = value;
+                   _updateCustomerType(value);
+                 }
             },
             activeColor: AppColors.successActionGreen,
             inactiveColor: AppColors.lightGray,
@@ -257,7 +271,11 @@ class CommonHeaderWidget extends StatelessWidget {
                 for (int i = 0; i < cWebHomeController.navItems.length; i++)
                   GestureDetector(
                     onTap: () {
-                      cWebHomeController.changeNavIndex(i);
+                      if (!cWebHomeController.isLoggedIn.value){
+                        Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                      }else{
+                        cWebHomeController.changeNavIndex(i);
+                      }
                     },
                     child: _buildNavItem(cWebHomeController.navItems[i], cWebHomeController.selectedNavItemsIndex.value == i),
                   ),
@@ -267,7 +285,11 @@ class CommonHeaderWidget extends StatelessWidget {
           Spacer(),
           GestureDetector(
             onTap: (){
-               Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Address List",));
+              if (!cWebHomeController.isLoggedIn.value){
+                Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+              }else{
+                Get.to(CustomerWebProfileScreen(selectedMenuTitle: "Address List",));
+              }
             },
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

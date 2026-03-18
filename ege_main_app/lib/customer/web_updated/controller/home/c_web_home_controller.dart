@@ -62,10 +62,21 @@ class CWebHomeController extends GetxController {
     1,2,3,4,5,6,
   ];
 
+  var isLoggedIn = false.obs;
+
+  void setLoginStatus(bool status) {
+    isLoggedIn.value = status;
+  }
+
+  void checkAuthStatus() {
+    final storedToken = GetStorageData().getStorage(GetStorageData.authToken);
+    isLoggedIn.value = storedToken != null && storedToken.toString().isNotEmpty;
+  }
 
   @override
   void onInit() {
     super.onInit();
+    checkAuthStatus();
     loadProducts();
     selectProductType('recommended');
   }

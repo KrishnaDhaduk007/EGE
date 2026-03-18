@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:ege_main_app/utils/colors.dart';
 import 'package:ege_main_app/customer/widgets/spacing_widget.dart';
 
+import '../../../utils/constant.dart';
 import '../../controller/products_detail/products_detail_controller.dart';
 import '../screens/screens/product/c_web_product_screen.dart';
 
@@ -211,9 +212,14 @@ class ProductRecommendationsView extends StatelessWidget {
                         isWishListTrue: false,
                         onTap: () {
                           if(kIsWeb){
-                            Get.to(() => CWebProductScreen(
-                              productId: product['id'].toString(),
-                            ));
+                            if (!cWebHomeController!.isLoggedIn.value){
+                              Constant().showCommonSnackBar(message: "Please login to continue",isError: false);
+                            }else{
+                              Get.to(() => CWebProductScreen(
+                                productId: product['id'].toString(),
+                              ));
+                            }
+
                           }else{
                             Get.to(() => ProductDetailScreen(productId: product['id'].toString()));
                           }
